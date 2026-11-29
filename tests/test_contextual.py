@@ -76,3 +76,43 @@ class ContextualTutorTests(unittest.TestCase):
         self.assertIsNone(self.project["questions"][0])
         self.assertEqual(self.project["steps"][0]["draft"]["output"], "три смешные идеи")
         self.assertEqual(self.project["current"], 0)
+
+    def test_extracted_input_list_requires_exact_user_evidence(self):
+        message = "Хочу планировщик. Вход: дата и место. Выход: список задач."
+        payload = {"kind": "answer", "changes": [
+            {"stage": 0, "field": "purpose", "value": "Хочу планировщик"},
+            {"stage": 0, "field": "inputs", "value": ["дата", "место", "номер паспорта"]},
+            {"stage": 0, "field": "output", "value": "список задач"},
+        ], "next_question": {"field": "output", "prompt": "Какой результат нужен?"}}
+        context = self.guide(message, payload)
+        self.assertEqual(context["recent"], [])
+        self.assertNotIn("materials", context)
+        self.assertFalse(self.project["steps"][0]["draft"].get("inputs"))
+        self.assertNotEqual(self.project["questions"][0]["field"], "output")
+        payload["changes"] = [{"stage": 0, "field": "inputs", "value": ["дата", "место"]}]
+        self.guide("дата и место", payload)
+        self.assertEqual(self.project["steps"][0]["draft"]["inputs"], "дата, место")
+
+    def test_span_ids_use_only_exact_parts_of_the_current_message(self):
+        text = "Хочу планировщик. Он читает дату и место. Выдаёт список задач."
+        self.guide(text, {"kind": "answer", "changes": [
+            {"stage": 0, "field": "purpose", "span": 0},
+            {"stage": 0, "field": "inputs", "span": 1},
+            {"stage": 0, "field": "output", "span": 2, "value": "Выдаёт пароль"},
+            {"stage": 0, "field": "audience", "span": 99},
+        ], "next_question": {"field": "output", "prompt": "Что помощник выдаёт?"}})
+        draft = self.project["steps"][0]["draft"]
+        self.assertEqual(draft["purpose"], "Хочу планировщик.")
+        self.assertEqual(draft["inputs"], "Он читает дату и место.")
+        self.assertEqual(draft["output"], "Выдаёт список задач.")
+        self.assertEqual(self.project["questions"][0]["field"], "audience")
+
+    def test_opening_uses_authored_goal_when_model_rewords_it(self):
+        message = "Хочу планировщик. Он читает дату и место. Выдаёт список задач."
+        self.guide(message, {"kind": "answer", "changes": [
+            {"stage": 0, "field": "purpose", "value": "Инструмент планирования"},
+            {"stage": 0, "field": "inputs", "value": "дату и место"},
+            {"stage": 0, "field": "output", "value": "список задач"},
+        ]})
+        self.assertEqual(self.project["steps"][0]["draft"]["purpose"], "Хочу планировщик.")
+        self.assertEqual(self.project["questions"][0]["field"], "audience")

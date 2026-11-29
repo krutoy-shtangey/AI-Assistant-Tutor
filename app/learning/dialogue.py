@@ -14,7 +14,7 @@ KINDS = (
 )
 WRITING_KINDS = {"answer", "correction", "conflict", "uncertain"}
 REPLACE_KINDS = {"correction", "conflict", "uncertain"}
-SOURCES = re.compile(r"\[\[([a-z-]+)\]\]")
+SOURCES = re.compile(r"\[\[([a-z0-9-]+)\]\]")
 
 def meaningless(text):
     """Отсекает шум до обращения к модели. Связность проверяет сама модель."""
@@ -118,12 +118,31 @@ def plan_turn(project, index, text, analysis):
             value = ", ".join(choices) if len(choices) >= 2 else None
         else:
             excerpts = evidence if project.get("adaptive") and not old and target == index else [text]
-            value = next((match for excerpt in excerpts if (match := _reading_value(value, variants, excerpt))), None)
+            if project.get("adaptive") and field == "inputs" and isinstance(value, list) and 1 <= len(value) <= 12:
+                # Some models return a list of input types. Each item still needs exact user evidence.
+                parts = [next((match for excerpt in excerpts if (match := _reading_value(item, None, excerpt))), None)
+                         for item in value]
+                value = ", ".join(dict.fromkeys(parts)) if all(parts) else None
+                if not text_field(value):
+                    value = None
+            else:
+                value = next((match for excerpt in excerpts if (match := _reading_value(value, variants, excerpt))), None)
         if project.get("adaptive") and isinstance(value, str):
             value = clean_decision(field, value)
         if value is not None and value != old:
             seen.add((target, field))
             patches.setdefault(target, {})[field] = value
+
+    # A multi-part opening can contain other grounded decisions even when the
+    # model paraphrases its clearly stated goal. Reuse the user's own sentence.
+    if project.get("adaptive") and index == 0 and kind == "answer" and patches.get(0):
+        opening = project["steps"][0]["draft"]
+        known = patches[0]
+        first = re.split(r"(?<=[.!?;])\s+|\n+", text, maxsplit=1)[0].strip()
+        if (not opening.get("purpose") and "purpose" not in known and {"inputs", "output"} <= known.keys()
+                and re.match(r"^(?:(?:я )?хочу|хотел[аи]? бы)\s+\S", first, re.IGNORECASE)
+                and not first.endswith("?") and text_field(first)):
+            known["purpose"] = first
 
     proposal = None
     already_answered = False

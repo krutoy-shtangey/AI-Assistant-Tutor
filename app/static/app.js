@@ -677,6 +677,12 @@ async function performGuide(operation) {
             main.querySelector(".composer textarea").value = "";
           }
         }
+        if (data.retry) {
+          const retryButtons = log.querySelectorAll('[data-action="retry-guide"]');
+          const failedReply = [...retryButtons].find(control => control.dataset.turn === data.user.turn);
+          if (failedReply === document.activeElement) main.querySelector(".composer textarea")?.focus({preventScroll: true});
+          failedReply?.closest("article")?.remove();
+        }
         if (stream.stopping) tellServerToStop(stream);
         state.viewport?.startTurn(data.retry ? stream.node : stream.node.previousElementSibling);
       } else if (event === "delta") {
@@ -837,6 +843,7 @@ document.addEventListener("submit", event => {
     const value = form.elements.message.value;
     if (!value.trim()) { form.elements.message.focus(); return; }
     state.messages.set(messageKey(), value);
+    form.elements.message.focus({preventScroll: true});
     request("guide", {message: value}, {label: "Наставник отвечает…", draftText: value});
     return;
   }

@@ -4,7 +4,7 @@ import unittest
 from decimal import Decimal
 from unittest.mock import patch
 
-from app.llm import InvalidModelResponse, ModelError, RemoteModel, context
+from app.llm import InvalidModelResponse, ModelError, RemoteModel, TransportError, context
 from experiments.proxyapi_walkthrough import MODEL, URL, MeteredModel, price
 
 
@@ -39,6 +39,30 @@ class ProxyApiTests(unittest.TestCase):
         )):
             with self.assertRaises(InvalidModelResponse):
                 self.model.send("system", "user", structured=True)
+
+    def test_only_confirmed_connection_timeout_is_retried(self):
+        with patch("app.llm.sleep") as sleep, patch.object(
+            self.model.opener, "open", side_effect=TransportError("connect", True)
+        ) as opener:
+            with self.assertRaises(TransportError) as caught:
+                self.model.send("system", "user")
+            self.assertEqual(caught.exception.phase, "connect")
+            self.assertEqual(opener.call_count, 2)
+            sleep.assert_called_once_with(0.5)
+
+        with patch.object(self.model.opener, "open", side_effect=TimeoutError()) as opener:
+            with self.assertRaises(TransportError) as caught:
+                self.model.send("system", "user")
+            self.assertEqual(caught.exception.phase, "headers")
+            opener.assert_called_once()
+
+    def test_read_timeout_never_resends_post(self):
+        with patch.object(self.model.opener, "open", return_value=io.BytesIO()) as opener:
+            with patch.object(self.model, "read_packet", side_effect=TimeoutError()):
+                with self.assertRaises(TransportError) as caught:
+                    self.model.send("system", "user")
+            self.assertEqual(caught.exception.phase, "body")
+            opener.assert_called_once()
 
     def test_live_budget_stops_before_opening_next_request(self):
         model = MeteredModel(self.model, Decimal("0.07"))

@@ -124,14 +124,31 @@ class StreamingTests(unittest.TestCase):
         self.assertEqual(final["messages"][-1]["retry"], final["messages"][-2]["turn"])
         self.assertEqual(final["steps"][0]["draft"], {})
 
+    def test_retry_reuses_extraction_and_replaces_failed_reply(self):
+        partial = ProviderReply("text/event-stream", delta("Начало. ") + event({"error": {}}))
+        finished = ProviderReply("text/event-stream", delta("Теперь готово. ") + b"data: [DONE]\n\n")
+        with patch.object(self.model.opener, "open", side_effect=[self.analyze(), partial, finished]) as opener:
+            failed = self.stream_request()[-1][1]
+            self.assertNotIn("_guide_retry", failed)
+            self.payload = {"operation": uuid4().hex, "revision": failed["revision"], "stage": 0,
+                            "retry": failed["messages"][-1]["retry"]}
+            events = self.stream_request()
+        self.assertEqual(opener.call_count, 3)
+        self.assertTrue(events[0][1]["retry"])
+        project = events[-1][1]
+        self.assertEqual([m["role"] for m in project["messages"]], ["user", "tutor"])
+        self.assertEqual(project["steps"][0]["draft"]["purpose"], "Консультант по каталогу")
+        self.assertNotIn("_guide_retry", self.store.find(project["id"]))
+
     def test_source_markers_and_configured_key_never_reach_stream(self):
         self.payload["intent"] = "simple"
-        reply = ProviderReply("text/event-stream", delta("Материал [[") + delta("rag]] ") +
+        reply = ProviderReply("text/event-stream", delta("Материал [[") + delta("rag]] [[0]] ") +
                               delta("fixture-") + delta("key.") + b"data: [DONE]\n\n")
         with patch.object(self.model.opener, "open", side_effect=[self.analyze({"kind": "explain", "changes": []}), reply]):
             events = self.stream_request()
         raw = json.dumps(events, ensure_ascii=False)
         self.assertNotIn("[[rag]]", raw)
+        self.assertNotIn("[[0]]", raw)
         self.assertNotIn("fixture-key", raw)
 
     def test_stop_ends_upstream_iteration_and_keeps_message_for_retry(self):

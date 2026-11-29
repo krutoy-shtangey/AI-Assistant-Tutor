@@ -86,7 +86,7 @@ class Tutor:
         return project
 
     def view(self, project):
-        return {**{key: value for key, value in project.items() if key != "operations"},
+        return {**{key: value for key, value in project.items() if key not in {"operations", "_guide_retry"}},
                 "current": current(project), "completed": current(project) == len(STAGES),
                 "questions": [next_question(project, index) for index in range(len(STAGES))]}
 
@@ -318,6 +318,8 @@ class Tutor:
         messages = project["messages"]
         question = next_question(project, index)
         retry = payload.get("retry")
+        cached_analysis = None
+        replaced = None
         if retry:
             previous = next((m for m in reversed(messages) if m["stage"] == index and m.get("turn")), None)
             retryable = previous and (
@@ -328,6 +330,11 @@ class Tutor:
             user = next(m for m in reversed(messages)
                         if m["stage"] == index and m.get("turn") == retry and m["role"] == "user")
             text, intent, turn = user["text"], user.get("intent"), retry
+            cache = project.get("_guide_retry", {})
+            if cache.get("turn") == turn and cache.get("revision") == project["revision"]:
+                cached_analysis = cache.get("analysis")
+            if previous["role"] == "tutor":
+                replaced = previous
         else:
             intent = payload.get("intent")
             if intent is not None and (not isinstance(intent, str) or intent not in HELP):
@@ -364,6 +371,7 @@ class Tutor:
                     deliver("delta", {"text": content})
 
         plan = None
+        analysis = None
         live = False
         try:
             if not cancelled():
@@ -375,10 +383,14 @@ class Tutor:
                     if question and question["field"] == "inputs":
                         entry["question_field"] = "inputs"
                 else:
-                    analysis = self.model.analyze(project, index, text, question, intent)
-                    if (not isinstance(analysis, dict) or analysis.get("kind") not in KINDS
-                            or not isinstance(analysis.get("changes"), list) or len(analysis["changes"]) > 25):
+                    if not intent and question and re.fullmatch(r"не знаю[.!?]*", text, re.IGNORECASE):
+                        result = {"kind": "hint", "changes": []}
+                    else:
+                        result = cached_analysis if cached_analysis is not None else self.model.analyze(project, index, text, question, intent)
+                    if (not isinstance(result, dict) or result.get("kind") not in KINDS
+                            or not isinstance(result.get("changes"), list) or len(result["changes"]) > 25):
                         raise InvalidModelResponse("Не удалось разобрать ответ модели. Попробуй ещё раз.")
+                    analysis = self.redact(result)
                     explicit_help = re.match(r"^(?:а )?(?:что такое|что значит|зачем|объясни|как заполнить)\b", text, re.IGNORECASE)
                     if intent or (explicit_help and (not question or question["field"] not in {"queries", "test_query"})):
                         analysis = {**analysis, "kind": {"simple": "explain", "example": "example", "hint": "hint"}.get(intent, "question"), "changes": []}
@@ -445,6 +457,11 @@ class Tutor:
         entry["text"] = "".join(chunks).strip()
         if plan:
             entry["sources"] = source_links(identifiers, plan["materials"])
+        project.pop("_guide_retry", None)
+        if plan and entry.get("retry"):
+            project["_guide_retry"] = {"turn": turn, "revision": project["revision"] + 1, "analysis": analysis}
+        if replaced is not None:
+            messages.remove(replaced)
         messages.append(entry)
         self.save(project)
         if deliver and not stopped and not live and entry["text"]:

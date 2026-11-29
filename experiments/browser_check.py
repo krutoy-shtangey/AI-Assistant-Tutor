@@ -77,6 +77,7 @@ class StreamingFixture(RemoteModel):
 
     def __init__(self):
         super().__init__("fixture-key", "https://example.test/v1", "Проверка браузера", 0, 1)
+        self.interrupted_once = False
 
     def analyze(self, project, index, message, question, intent):
         if message in {"Расскажи подробнее", "Сбой во время ответа"}:
@@ -87,7 +88,8 @@ class StreamingFixture(RemoteModel):
         import json
         message = json.loads(user)["message"]
         yield "## Пример для проекта\n\n"
-        if message == "Сбой во время ответа":
+        if message == "Сбой во время ответа" and not self.interrupted_once:
+            self.interrupted_once = True
             raise ModelError("Соединение с поставщиком прервалось.")
         for index in range(34):
             if cancelled():
@@ -108,6 +110,7 @@ def verify_stream(page, expect):
     box.fill("Расскажи подробнее")
     send.click()
     expect(page.locator(".incoming .message-text li").first).to_be_attached()
+    expect(box).to_be_focused()
     expect(page.get_by_role("button", name="К последним сообщениям")).to_be_visible(timeout=5000)
     area.evaluate("el => el.scrollTop = 0")
     expect(page.get_by_role("button", name="Остановить ответ")).to_be_visible()
@@ -120,7 +123,14 @@ def verify_stream(page, expect):
     box.fill("Сбой во время ответа")
     send.click()
     expect(page.get_by_text("Соединение с поставщиком прервалось.", exact=True)).to_be_attached()
-    expect(page.get_by_role("button", name="Повторить запрос", exact=True)).to_be_attached()
+    retry = page.get_by_role("button", name="Повторить запрос", exact=True)
+    expect(retry).to_be_attached()
+    retry.click()
+    send.wait_for()
+    expect(retry).to_have_count(0)
+    expect(page.get_by_text("Сбой во время ответа", exact=True)).to_have_count(1)
+    expect(page.get_by_text("Соединение с поставщиком прервалось.", exact=True)).to_have_count(0)
+    expect(box).to_be_focused()
     box.fill("Расскажи подробнее")
     send.click()
     page.get_by_role("button", name="Остановить ответ").click()

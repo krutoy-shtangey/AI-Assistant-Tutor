@@ -1,0 +1,495 @@
+"""Операции над проектом и правила переходов."""
+
+from contextlib import closing
+from datetime import datetime, timezone
+from threading import Event, Lock
+import re
+from uuid import uuid4
+
+from app.learning.adaptive import EXTRA_FIELDS, clean_decision, contextual_question, draft_suggestions
+from app.learning.diagnostics import assess
+from app.learning.course import DIAGNOSTIC_QUESTIONS, DIAGNOSTIC_TASK, LEVELS, STAGES
+from app.learning.dialogue import KINDS, SOURCES, clarification, meaningless, plan_turn, source_links
+from app.learning.guidance import HELP, fields, next_question
+from app.learning.knowledge import for_stage
+from app.llm import RemoteModel, InvalidModelResponse, ModelError, StreamUnsupported, guarded_message, response_text, validate_review
+from app.validation import formal, review_result, text_field
+
+STATUS_TEXT = {"accepted": "Принято", "revise": "Требует доработки", "insufficient": "Недостаточно данных"}
+
+class Problem(Exception):
+    def __init__(self, status, message):
+        self.status, self.message = status, message
+
+def now():
+    return datetime.now(timezone.utc).isoformat()
+
+def current(project):
+    return next((i for i, step in enumerate(project["steps"]) if step["status"] != "accepted"), len(STAGES))
+
+def instruction(draft):
+    return "\n\n".join(f"{label}\n{draft.get(key, '')}" for key, label in STAGES[2]["fields"] if draft.get(key))
+
+class Tutor:
+    def __init__(self, store, model):
+        self.store, self.model = store, model
+        self.generations = {}
+        self.generation_lock = Lock()
+
+    def begin_generation(self, project_id, operation):
+        with self.generation_lock:
+            key = project_id, operation
+            if any(pid == project_id for pid, _ in self.generations):
+                raise Problem(409, "Наставник ещё отвечает в этом проекте. Попробуй чуть позже.")
+            self.generations[key] = Event()
+            return self.generations[key]
+
+    def end_generation(self, project_id, operation):
+        with self.generation_lock:
+            self.generations.pop((project_id, operation), None)
+
+    def stop_generation(self, project_id, operation):
+        with self.generation_lock:
+            active = self.generations.get((project_id, operation))
+            if active:
+                active.set()
+        return bool(active)
+
+    def redact(self, value):
+        if isinstance(value, str):
+            value = re.sub(r"(?:sk-(?:proj-|or-v1-)?[A-Za-z0-9_-]{12,}|(?<=Bearer )[A-Za-z0-9._-]{12,})", "[ключ скрыт]", value)
+            if hasattr(self.model, "key"):
+                value = value.replace(self.model.key, "[ключ скрыт]")
+        elif isinstance(value, dict):
+            value = {key: self.redact(item) for key, item in value.items()}
+        elif isinstance(value, list):
+            value = [self.redact(item) for item in value]
+        return value
+
+    def create(self, name, adaptive=False):
+        if not isinstance(name, str) or not 1 <= len(name.strip()) <= 100:
+            raise Problem(400, "Введите название проекта длиной до 100 символов.")
+        project = {"id": uuid4().hex, "name": self.redact(name.strip()), "idea": "", "level": None,
+                   "diagnostic": None, "created": now(), "updated": now(), "revision": 0,
+                   "steps": [{"draft": {}, "status": "new", "review": None, "history": [], "stage": stage["id"]}
+                             for stage in STAGES],
+                   "versions": [], "messages": [], "operations": []}
+        if adaptive is True:
+            project["adaptive"] = True
+        self.store.insert(project)
+        return project
+
+    def get(self, project_id):
+        project = self.store.find(project_id)
+        if project is None:
+            raise Problem(404, "Проект не найден.")
+        return project
+
+    def view(self, project):
+        return {**{key: value for key, value in project.items() if key != "operations"},
+                "current": current(project), "completed": current(project) == len(STAGES),
+                "questions": [next_question(project, index) for index in range(len(STAGES))]}
+
+    def save(self, project, op=None):
+        if op:
+            project["operations"] = (project["operations"] + [op])[-100:]
+        project["updated"] = now()
+        self.store.update(project)
+
+    def mutate(self, project_id, action, payload, deliver=None, cancelled=lambda: False):
+        project = self.get(project_id)
+        op = payload.get("operation")
+        rev = payload.get("revision")
+        if not isinstance(op, str) or not re.fullmatch(r"[a-zA-Z0-9-]{8,80}", op):
+            raise Problem(400, "Некорректный идентификатор операции.")
+        if op in project["operations"]:
+            return self.view(project)
+        if type(rev) is not int or rev != project["revision"]:
+            raise Problem(409, "Проект обновился. Откройте его заново и повторите действие.")
+        if action == "adapt":
+            if not project.get("adaptive"):
+                project["adaptive"] = True
+                scope = project["steps"][0]
+                if scope["status"] != "accepted":
+                    draft = scope["draft"]
+                    updated = dict(draft)
+                    for field in ("purpose", "audience", "problem", "inputs", "output"):
+                        value = draft.get(field)
+                        if value:
+                            updated[field] = "" if meaningless(value) else clean_decision(field, value) or ""
+                    if updated != draft:
+                        scope["draft_before_adaptation"] = draft
+                        self.save_draft(project, 0, updated)
+            self.save(project, op)
+            return self.view(project)
+        if action == "diagnostic":
+            self.diagnostic(project, payload)
+            self.save(project, op)
+            return self.view(project)
+        index = payload.get("stage")
+        if (project["level"] is None or type(index) is not int or index < 0 or
+                index >= len(STAGES) or index > current(project)):
+            raise Problem(409, "Этот этап откроется после завершения предыдущих заданий.")
+        if action in ("save", "review"):
+            if "draft" in payload or action == "save":
+                self.save_draft(project, index, self.redact(payload.get("draft")))
+            self.save(project, op)
+            if action == "review":
+                self.review(project, index)
+                if project.get("adaptive") and isinstance(self.model, RemoteModel) and current(project) == index + 1 < len(STAGES):
+                    following = project["steps"][index + 1]
+                    if next_question(project, index + 1) is not None and not following.get("mentor_question"):
+                        try:
+                            analysis = self.model.analyze(project, index + 1, "", None, None)
+                            candidate = analysis.get("next_question") if isinstance(analysis, dict) else None
+                            chosen = contextual_question(index + 1, following["draft"], self.redact(candidate), set())
+                            if chosen:
+                                following["mentor_question"] = chosen
+                        except ModelError:
+                            pass
+                self.save(project)
+        elif action == "chat":
+            self.chat(project, index, self.redact(payload.get("message")), op)
+        elif action == "guide":
+            self.guide(project, index, payload, op, deliver, cancelled)
+        elif action in ("edit", "confirm", "dismiss"):
+            self.update_answer(project, index, action, payload)
+            self.save(project, op)
+        else:
+            raise Problem(404, "Действие не найдено.")
+        return self.view(project)
+
+    def diagnostic(self, project, payload):
+        if project["level"]:
+            raise Problem(409, "Входная диагностика уже завершена.")
+        if "practice" in payload:
+            answers, practice = payload.get("answers"), payload.get("practice")
+            try:
+                level, score = assess(answers, practice)
+            except ValueError:
+                raise Problem(400, "Ответь на вопросы диагностики или выбери «Не знаю».") from None
+            project.update(level=LEVELS[level], diagnostic={
+                "answers": answers, "practice": self.redact(practice.strip()), "score": score,
+            })
+            return
+        answers = payload.get("answers")
+        idea = payload.get("idea")
+        source, action = payload.get("source"), payload.get("action")
+        keys = {key for key, _ in DIAGNOSTIC_QUESTIONS}
+        if (not isinstance(answers, dict) or set(answers) != keys or
+                any(type(answer) is not bool for answer in answers.values()) or
+                not text_field(idea) or len(idea) > 500 or source not in DIAGNOSTIC_TASK["sources"] or
+                action not in DIAGNOSTIC_TASK["actions"]):
+            raise Problem(400, "Ответьте на все вопросы и заполните описание идеи (до 500 символов).")
+        correct = int(source == DIAGNOSTIC_TASK["sources"][0]) + int(action == DIAGNOSTIC_TASK["actions"][0])
+        level = 0 if correct < 2 else (2 if sum(answers.values()) >= 3 else 1)
+        project.update(idea=self.redact(idea.strip()), level=LEVELS[level],
+                       diagnostic={"answers": answers, "source": source, "action": action, "score": correct})
+        if project.get("adaptive") and (purpose := clean_decision("purpose", project["idea"])):
+            self.save_draft(project, 0, {"purpose": purpose})
+
+    def save_draft(self, project, index, incoming):
+        if not isinstance(incoming, dict):
+            raise Problem(400, "Нужен объект с полями черновика.")
+        draft = {}
+        descriptors = [*STAGES[index]["fields"], ("reasoning", "Обоснование")]
+        if project.get("adaptive"):
+            descriptors.extend(EXTRA_FIELDS.get(index, {}).items())
+        for key, label, *options in descriptors:
+            field = incoming.get(key, [] if options and isinstance(options[0][0], tuple) else "")
+            if options and isinstance(options[0][0], tuple):
+                if not isinstance(field, list) or len(field) > 25:
+                    raise Problem(400, f"Поле «{label}» допускает до 25 записей.")
+                rows = []
+                for row in field:
+                    if not isinstance(row, dict):
+                        raise Problem(400, f"Некорректная строка в поле «{label}».")
+                    if any(not isinstance(row.get(part, ""), str) or len(row.get(part, "")) > 4000 for part, _ in options[0]):
+                        raise Problem(400, f"Проверьте длину и тип полей «{label}».")
+                    rows.append({part: row.get(part, "").strip() for part, _ in options[0]})
+                draft[key] = rows
+            else:
+                if not isinstance(field, str) or len(field) > 4000:
+                    raise Problem(400, f"Поле «{label}» должно быть текстом до 4000 символов.")
+                draft[key] = field.strip()
+        step = project["steps"][index]
+        if project.get("adaptive"):
+            previous = step.get("suggestions", {})
+            derived = {}
+            for key, value in draft_suggestions(project, index, draft).items():
+                if not draft.get(key) or (key in previous and draft.get(key) == previous[key]):
+                    draft[key] = value
+                    derived[key] = value
+            step["suggestions"] = derived
+        if step["draft"] == draft:
+            return
+        step.update(draft=draft, status="draft", review=None)
+        step.pop("proposal", None)
+        for later in project["steps"][index + 1:]:
+            later.pop("proposal", None)
+            if later["draft"]:
+                later["status"] = "stale"
+                later["review"] = None
+        if index <= 2:
+            for version in project["versions"]:
+                version["active"] = False
+
+    def review(self, project, index):
+        step = project["steps"][index]
+        # Уже принятый неизменённый материал сохраняет статус и версии.
+        if step["status"] == "accepted":
+            return
+        if project.get("adaptive"):
+            self.save_draft(project, index, step["draft"])
+        errors = formal(index, step["draft"], project)
+        if errors:
+            result = review_result("insufficient", "Для проверки нужно дополнить задание.",
+                                   remarks=errors, next_action="Исправьте указанные поля.")
+            origin = "formal"
+        else:
+            origin = self.model.mode
+            try:
+                result = validate_review(self.model.review(project, index), index)
+            except ModelError as error:
+                result = review_result("insufficient", str(error), next_action="Попробуйте проверить снова.")
+                origin = "model_error"
+        step["status"] = result["status"]
+        entry = {**self.redact(result), "origin": origin, "at": now()}
+        step["review"] = entry
+        step["history"].append(entry)
+        if step["status"] == "accepted" and index == 2:
+            final = instruction(step["draft"])
+            for version in project["versions"]:
+                version["active"] = False
+            project["versions"].append({"number": len(project["versions"]) + 1, "text": final,
+                                        "active": True, "at": now()})
+
+    def chat(self, project, index, message, op):
+        if not isinstance(message, str) or not 0 < len(message.strip()) <= 2000:
+            raise Problem(400, "Введите сообщение длиной от 1 до 2000 символов.")
+        message = message.strip()
+        project["messages"].append({"role": "user", "stage": index, "text": message, "at": now()})
+        self.save(project, op)
+        stored_message = project["messages"][-1]
+        sources = []
+        try:
+            reply = guarded_message(message)
+            if reply is None:
+                reply = self.model.chat(project, index, message)
+                sources = [{"title": item["title"], "url": item["url"]} for item in for_stage(index, message)]
+            error = False
+        except ModelError as exc:
+            reply, error = str(exc), True
+        project["messages"].append({"role": "tutor", "stage": index, "text": self.redact(reply),
+                                    "sources": sources, "error": error, "at": stored_message["at"]})
+        self.save(project)
+
+    def update_answer(self, project, index, action, payload):
+        step = project["steps"][index]
+        if action == "edit":
+            field = payload.get("field")
+            if not isinstance(field, str) or field not in fields(index):
+                raise Problem(400, "Выберите поле этого этапа.")
+            value = self.redact(payload.get("value"))
+            descriptor = fields(index)[field]
+            options = descriptor[1] if len(descriptor) == 2 else None
+            if options and isinstance(options[0], str) and value not in ("", *options):
+                raise Problem(400, "Выберите вариант из списка.")
+        else:
+            proposal = step.get("proposal")
+            if not proposal or payload.get("proposal") != proposal["id"]:
+                raise Problem(409, "Это предложение уже изменилось. Откройте текущий вопрос.")
+            if action == "dismiss":
+                step.pop("proposal")
+                return
+            changes = proposal.get("changes") or [
+                {"stage": index, "field": proposal.get("field"), "value": proposal.get("value")},
+            ]
+            patches = {}
+            for change in changes:
+                patches.setdefault(change["stage"], {})[change["field"]] = change["value"]
+            step.pop("proposal")
+            for target, patch in sorted(patches.items()):
+                self.save_draft(project, target, {**project["steps"][target]["draft"], **patch})
+            return
+        self.save_draft(project, index, {**step["draft"], field: value})
+
+    def guide(self, project, index, payload, op, deliver, cancelled):
+        messages = project["messages"]
+        question = next_question(project, index)
+        retry = payload.get("retry")
+        if retry:
+            previous = next((m for m in reversed(messages) if m["stage"] == index and m.get("turn")), None)
+            retryable = previous and (
+                previous.get("retry") == retry or (previous["role"] == "user" and previous["turn"] == retry)
+            )
+            if not isinstance(retry, str) or not retryable:
+                raise Problem(409, "Этот запрос уже обновился. Продолжи диалог.")
+            user = next(m for m in reversed(messages)
+                        if m["stage"] == index and m.get("turn") == retry and m["role"] == "user")
+            text, intent, turn = user["text"], user.get("intent"), retry
+        else:
+            intent = payload.get("intent")
+            if intent is not None and (not isinstance(intent, str) or intent not in HELP):
+                raise Problem(400, "Выбери доступное действие.")
+            text = HELP[intent] if intent else self.redact(payload.get("message"))
+            if not isinstance(text, str) or not 0 < len(text.strip()) <= 2000:
+                raise Problem(400, "Введи сообщение длиной от 1 до 2000 символов.")
+            text, turn = text.strip(), uuid4().hex
+            user = {"role": "user", "stage": index, "text": text, "intent": intent, "turn": turn, "at": now()}
+            last_prompt = next((m for m in reversed(messages) if m["stage"] == index and m.get("question_field")), {})
+            if question and (question["field"] != last_prompt.get("question_field") or
+                             question["prompt"] != last_prompt.get("prompt")):
+                user.update(prompt=question["prompt"], question_field=question["field"])
+            messages.append(user)
+        self.save(project, op)
+
+        if deliver:
+            deliver("started", {"user": user, "retry": bool(retry)})
+        entry = {"role": "tutor", "stage": index, "turn": turn, "message_id": uuid4().hex, "at": now()}
+        identifiers = set()
+        chunks = []
+
+        def filtered(part):
+            def remember(match):
+                identifiers.add(match[1])
+                return ""
+            return self.redact(SOURCES.sub(remember, part))
+
+        def append(part, live=False):
+            content = filtered(part)
+            if content:
+                chunks.append(content)
+                if live and deliver and not cancelled():
+                    deliver("delta", {"text": content})
+
+        plan = None
+        live = False
+        try:
+            if not cancelled():
+                guarded = guarded_message(text) if not intent else None
+                if guarded:
+                    append(guarded)
+                elif not intent and meaningless(text):
+                    append(clarification(question))
+                    if question and question["field"] == "inputs":
+                        entry["question_field"] = "inputs"
+                else:
+                    analysis = self.model.analyze(project, index, text, question, intent)
+                    if (not isinstance(analysis, dict) or analysis.get("kind") not in KINDS
+                            or not isinstance(analysis.get("changes"), list) or len(analysis["changes"]) > 25):
+                        raise InvalidModelResponse("Не удалось разобрать ответ модели. Попробуй ещё раз.")
+                    explicit_help = re.match(r"^(?:а )?(?:что такое|что значит|зачем|объясни|как заполнить)\b", text, re.IGNORECASE)
+                    if intent or (explicit_help and (not question or question["field"] not in {"queries", "test_query"})):
+                        analysis = {**analysis, "kind": {"simple": "explain", "example": "example", "hint": "hint"}.get(intent, "question"), "changes": []}
+                    if not intent and question and question["field"] == "audience" and clean_decision("audience", text) not in (None, text):
+                        if analysis["kind"] in {"answer", "incomplete", "uncertain"}:
+                            analysis = {**analysis, "kind": "answer", "changes": [
+                                *[change for change in analysis["changes"] if isinstance(change, dict) and change.get("field") != "audience"],
+                                {"stage": index, "field": "audience", "value": text},
+                            ]}
+                    plan = plan_turn(project, index, text, self.redact(analysis))
+                    if not cancelled():
+                        if plan["kind"] == "nonsense":
+                            append(clarification(question))
+                            if question and question["field"] == "inputs":
+                                entry["question_field"] = "inputs"
+                        elif isinstance(self.model, RemoteModel):
+                            system, prompt = self.model.dialogue_prompt(project, index, text, question, plan)
+                            if deliver:
+                                carry = ""
+                                try:
+                                    with closing(self.model.stream(system, prompt, cancelled)) as stream:
+                                        for delta in stream:
+                                            if cancelled():
+                                                break
+                                            live = True
+                                            carry += delta
+                                            if len(carry) > 5000 or sum(map(len, chunks)) + len(carry) > 18000:
+                                                raise ModelError("Ответ превысил допустимый объём.")
+                                            last = max(carry.rfind(" "), carry.rfind("\n"), carry.rfind("\t"))
+                                            if last >= 0:
+                                                append(carry[:last + 1], live=True)
+                                                carry = carry[last + 1:]
+                                        append(carry, live=True)
+                                except StreamUnsupported as fallback:
+                                    if live:
+                                        raise
+                                    if not cancelled():
+                                        append(fallback.buffered or self.model.send(system, prompt))
+                            else:
+                                append(self.model.send(system, prompt))
+                        else:
+                            append(self.model.dialogue_reply(project, index, text, question, plan))
+            silent_progress = self.model.mode == "demo" and plan and plan["progress"]
+            if not cancelled() and not silent_progress and not "".join(chunks).strip():
+                raise InvalidModelResponse("Модель не вернула текст ответа. Попробуй ещё раз.")
+        except ModelError as error:
+            if not cancelled():
+                entry.update(error=True, retry=turn, notice=str(error))
+
+        stopped = cancelled()
+        if stopped:
+            entry.update(stopped=True, retry=turn, notice="Ответ остановлен.")
+        elif not entry.get("error") and plan:
+            for target, patch in plan["patches"].items():
+                self.save_draft(project, target, {**project["steps"][target]["draft"], **patch})
+            if plan["proposal"]:
+                project["steps"][index]["proposal"] = plan["proposal"]
+            following = plan["next_question"]
+            if plan["contextual"]:
+                project["steps"][index]["mentor_question"] = following
+            if (plan["progress"] or plan["contextual"]) and following and following != question:
+                entry.update(prompt=following["prompt"], question_field=following["field"])
+
+        entry["text"] = "".join(chunks).strip()
+        if plan:
+            entry["sources"] = source_links(identifiers, plan["materials"])
+        messages.append(entry)
+        self.save(project)
+        if deliver and not stopped and not live and entry["text"]:
+            deliver("buffered", {"text": entry["text"]})
+
+    def export(self, project, kind):
+        if kind not in ("json", "md"):
+            raise Problem(404, "Поддерживаются Markdown и JSON.")
+        complete = current(project) == len(STAGES)
+        sections = []
+        for stage, step in zip(STAGES, project["steps"]):
+            fields = {field[1]: step["draft"][field[0]] for field in stage["fields"] if field[0] in step["draft"]}
+            sections.append({"id": stage["id"], "title": stage["title"], "status": step["status"], "fields": fields})
+        data = self.redact({
+            "title": project["name"], "status": "Завершён" if complete else "Черновик",
+            "sections": sections, "system_instruction": instruction(project["steps"][2]["draft"]),
+            "recommendations": [
+                "Перенесите системную инструкцию в настройки выбранной платформы.",
+                "Подключите актуальные источники в соответствии с планом. Сверьте шаги с документацией платформы.",
+                "Выполните тестовые запросы и сравните ответы с ожидаемым поведением.",
+            ],
+        })
+        if kind == "json":
+            return json_dump(data)
+        lines = [f'# {data["title"]}', "", f'Статус — {data["status"]}', ""]
+        for stage in sections:
+            state = STATUS_TEXT.get(stage["status"], {"new": "Не начат", "stale": "Требует актуализации",
+                                                       "draft": "Черновик"}.get(stage["status"], stage["status"]))
+            lines += [f'## {stage["title"]}', "", f"Статус этапа — {state}", ""]
+            descriptor = next(item for item in STAGES if item["id"] == stage["id"])
+            for key, label, *options in descriptor["fields"]:
+                if label not in stage["fields"]:
+                    continue
+                value = stage["fields"][label]
+                lines.extend([f"### {label}", ""])
+                if isinstance(value, list):
+                    for row in value:
+                        lines.extend(f"- {part_label} — {row.get(part, '')}" for part, part_label in options[0])
+                        lines.append("")
+                else:
+                    lines += [value, ""]
+        if data["system_instruction"]:
+            lines += ["## Системная инструкция для копирования", "", data["system_instruction"], ""]
+        return "\n".join([*lines, "## Настройка на платформе", "", *["- " + item for item in data["recommendations"]], ""])
+
+def json_dump(value):
+    import json
+    return json.dumps(value, ensure_ascii=False, indent=2) + "\n"

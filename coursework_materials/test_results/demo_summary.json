@@ -1,0 +1,13 @@
+{
+  "case_status": {
+    "passed": 25
+  },
+  "valid_transitions": 25,
+  "completed_projects": 3,
+  "recovered_projects": 3,
+  "project_count": 3,
+  "stable_status_groups": 5,
+  "repeat_groups": 5,
+  "useful_review_examples": 16,
+  "expected_negative_reviews": 16
+}

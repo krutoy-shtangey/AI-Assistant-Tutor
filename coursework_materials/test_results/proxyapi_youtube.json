@@ -1,0 +1,728 @@
+{
+  "provider": "ProxyAPI",
+  "model": "qwen/qwen3-30b-a3b-instruct-2507",
+  "mode": "api",
+  "scenario": "Персональный аналитик YouTube-канала",
+  "date": "2026-11-29",
+  "temperature": 0.3,
+  "timeout_seconds": 60,
+  "budget_rub": "10",
+  "price_source": "https://proxyapi.ru/models/qwen",
+  "requests": 34,
+  "requests_with_usage": 30,
+  "input_tokens": 102416,
+  "output_tokens": 4756,
+  "estimated_cost_rub": "0.79395440",
+  "cost_with_unknown_usage_reserved_rub": "1.60484264",
+  "total_api_seconds": 478.995,
+  "successful_mean_seconds": 7.399,
+  "successful_median_seconds": 6.58,
+  "max_seconds": 65.52,
+  "interrupted_probe_without_receipt": "Один запрос при перезапуске рабочей сессии. Телеметрия не получена, выделен резерв 0,35 ₽.",
+  "stages": [
+    {
+      "name": "Постановка задачи",
+      "status": "accepted",
+      "review_source": "api"
+    },
+    {
+      "name": "Требования и ограничения",
+      "status": "accepted",
+      "review_source": "api"
+    },
+    {
+      "name": "Системная инструкция",
+      "status": "accepted",
+      "review_source": "api"
+    },
+    {
+      "name": "Источники знаний",
+      "status": "new",
+      "review_source": null
+    },
+    {
+      "name": "Тестирование",
+      "status": "new",
+      "review_source": null
+    }
+  ],
+  "questions": [
+    "Какого ассистента ты хочешь создать?",
+    "Какие конкретные данные нужно подавать на вход для анализа?",
+    "Какой конкретный вид результата ожидает пользователь?",
+    "Ты создаёшь его для себя или для других людей?",
+    "Какие конкретные функции должен выполнять ассистент, и как их можно проверить на примере запроса?",
+    "Какие действия или ограничения должны быть у ассистента, чтобы избежать ошибок или нежелательного поведения?",
+    "Как он должен общаться и насколько подробными должны быть ответы?",
+    "Какое правило предотвратит ошибку и при каком запросе оно сработает?",
+    "Нужна ли отдельная база знаний для выполнения задачи?"
+  ],
+  "phases": [
+    {
+      "phase": "first",
+      "mode": "api",
+      "model": "qwen/qwen3-30b-a3b-instruct-2507",
+      "completed": false,
+      "issue": "('Аналитика YouTube', 'purpose', [{'role': 'user', 'stage': 0, 'text': 'Ассистент анализирует мой контент на YouTube и даёт советы, какие видео выпускать.', 'intent': None, 'turn': '57377f236da24cbc9a8771a932cafede', 'at': '2026-11-28T21:50:15.944137+00:00'}, {'role': 'tutor', 'stage': 0, 'turn': '57377f236da24cbc9a8771a932cafede', 'message_id': '59ae9024fd3044eab1e059e55cdedd9f', 'at': '2026-11-28T21:50:15.944731+00:00', 'text': 'Хорошо, ты уже начал — ассистент будет анализировать твой контент на YouTube и советовать, какие видео выпускать. Давай уточним:  \\n\\n**Кто именно ты?**  \\nНапример:  \\n- Ты начинающий блогер с 100 подписчиками?  \\n- Или опытный автор, который делает видео по кулинарии и хочет расти?  \\n\\nИ **какой результат ты хочешь получить от ассистента?**  \\nНапример:  \\n- Чтобы он выдавал 3 идеи видео в неделю?  \\n- Или анализировал твои старые видео и говорил, что можно улучшить?  \\n\\nНапиши коротко — кто ты и что хочешь получить от ассистента. Это поможет сделать его полезным.', 'sources': []}])",
+      "requests": 2,
+      "requests_with_usage": 2,
+      "structural_requests": 1,
+      "input_tokens": 3717,
+      "output_tokens": 209,
+      "estimated_cost_rub": "0.02977289",
+      "cost_with_unknown_usage_reserved_rub": "0.02977289",
+      "api_seconds": 11.75,
+      "budget_rub": "10",
+      "requests_detail": [
+        {
+          "structured": true,
+          "charged_bound": "0.01638897",
+          "status": "ok",
+          "input_tokens": 2405,
+          "output_tokens": 26,
+          "seconds": 6.501
+        },
+        {
+          "structured": false,
+          "charged_bound": "0.01338392",
+          "status": "ok",
+          "input_tokens": 1312,
+          "output_tokens": 183,
+          "seconds": 5.249
+        }
+      ],
+      "elapsed_seconds": 11.767
+    },
+    {
+      "phase": "second",
+      "mode": "api",
+      "model": "qwen/qwen3-30b-a3b-instruct-2507",
+      "completed": false,
+      "issue": "('Аналитика YouTube', 0, {'status': 'insufficient', 'explanation': 'Ответ модели не удалось проверить. Черновик сохранён, повторите проверку.', 'checked': [], 'passed': [], 'remarks': [], 'next_action': 'Попробуйте проверить снова.', 'origin': 'model_error', 'at': '2026-11-28T21:51:48.791874+00:00'})",
+      "requests": 6,
+      "requests_with_usage": 6,
+      "structural_requests": 4,
+      "input_tokens": 12140,
+      "output_tokens": 1463,
+      "estimated_cost_rub": "0.11778036",
+      "cost_with_unknown_usage_reserved_rub": "0.11778036",
+      "api_seconds": 54.474,
+      "budget_rub": "9.95",
+      "requests_detail": [
+        {
+          "structured": true,
+          "charged_bound": "0.01935554",
+          "status": "ok",
+          "input_tokens": 2162,
+          "output_tokens": 199,
+          "result": {
+            "kind": "answer",
+            "changes": [
+              {
+                "stage": 0,
+                "field": "purpose",
+                "value": "Ассистент анализирует мой контент на YouTube и даёт советы, какие видео выпускать."
+              },
+              {
+                "stage": 0,
+                "field": "audience",
+                "value": "Я"
+              },
+              {
+                "stage": 0,
+                "field": "inputs",
+                "value": "Контент на YouTube"
+              },
+              {
+                "stage": 0,
+                "field": "output",
+                "value": "Советы, какие видео выпускать"
+              }
+            ],
+            "next_question": {
+              "field": "reasoning",
+              "prompt": "Почему вы выбрали именно эту аудиторию и такой формат результата?",
+              "choices": []
+            }
+          },
+          "seconds": 9.399
+        },
+        {
+          "structured": false,
+          "charged_bound": "0.01126620",
+          "status": "ok",
+          "input_tokens": 1028,
+          "output_tokens": 173,
+          "seconds": 6.392
+        },
+        {
+          "structured": true,
+          "charged_bound": "0.01939111",
+          "status": "ok",
+          "input_tokens": 2635,
+          "output_tokens": 83,
+          "result": {
+            "kind": "answer",
+            "changes": [
+              {
+                "stage": 0,
+                "field": "audience",
+                "value": "Я"
+              }
+            ],
+            "next_question": {
+              "field": "problem",
+              "prompt": "Какую конкретную проблему решает ассистент для тебя?",
+              "choices": []
+            }
+          },
+          "seconds": 4.967
+        },
+        {
+          "structured": false,
+          "charged_bound": "0.01219985",
+          "status": "ok",
+          "input_tokens": 1437,
+          "output_tokens": 107,
+          "seconds": 4.566
+        },
+        {
+          "structured": true,
+          "charged_bound": "0.02827115",
+          "status": "ok",
+          "input_tokens": 2431,
+          "output_tokens": 471,
+          "result": {
+            "status": "revise"
+          },
+          "seconds": 14.658
+        },
+        {
+          "structured": true,
+          "charged_bound": "0.02729651",
+          "status": "ok",
+          "input_tokens": 2447,
+          "output_tokens": 430,
+          "result": {
+            "status": "revise"
+          },
+          "seconds": 14.492
+        }
+      ],
+      "elapsed_seconds": 54.52
+    },
+    {
+      "phase": "third",
+      "mode": "api",
+      "model": "qwen/qwen3-30b-a3b-instruct-2507",
+      "completed": false,
+      "issue": "Модель недоступна или истекло время ожидания. Попробуйте повторить запрос.",
+      "requests": 24,
+      "requests_with_usage": 22,
+      "structural_requests": 15,
+      "input_tokens": 86559,
+      "output_tokens": 3084,
+      "estimated_cost_rub": "0.64640115",
+      "cost_with_unknown_usage_reserved_rub": "1.06579335",
+      "api_seconds": 282.522,
+      "budget_rub": "9.85",
+      "requests_detail": [
+        {
+          "structured": true,
+          "charged_bound": "0.02182542",
+          "status": "ok",
+          "input_tokens": 2246,
+          "output_tokens": 272,
+          "result": {
+            "kind": "answer",
+            "changes": [
+              {
+                "stage": 0,
+                "field": "purpose",
+                "value": "Хочу аналитика YouTube. Он анализирует просмотры, удержание и темы роликов. Результат: список новых идей с объяснением, почему они могут заинтересовать зрителей."
+              },
+              {
+                "stage": 0,
+                "field": "audience",
+                "value": "Создатели YouTube-контента"
+              },
+              {
+                "stage": 0,
+                "field": "inputs",
+                "value": [
+                  "Данные о просмотрах",
+                  "Данные об удержании зрителей",
+                  "Темы и ключевые слова из роликов"
+                ]
+              },
+              {
+                "stage": 0,
+                "field": "output",
+                "value": "Список новых идей для видео с объяснением, почему они могут заинтересовать зрителей"
+              }
+            ],
+            "next_question": {
+              "field": "inputs",
+              "prompt": "Какие конкретные данные нужно подавать на вход для анализа?",
+              "choices": []
+            }
+          },
+          "seconds": 8.306
+        },
+        {
+          "structured": false,
+          "charged_bound": "0.01399255",
+          "status": "ok",
+          "input_tokens": 1115,
+          "output_tokens": 255,
+          "seconds": 6.601
+        },
+        {
+          "structured": true,
+          "charged_bound": "0.02130207",
+          "status": "ok",
+          "input_tokens": 2843,
+          "output_tokens": 104,
+          "result": {
+            "kind": "answer",
+            "changes": [
+              {
+                "stage": 0,
+                "field": "inputs",
+                "value": "Статистика просмотров и удержания зрителей, плюс темы роликов."
+              }
+            ],
+            "next_question": {
+              "field": "output",
+              "prompt": "Какой конкретный вид результата ожидает пользователь?",
+              "choices": []
+            }
+          },
+          "seconds": 5.217
+        },
+        {
+          "structured": false,
+          "charged_bound": "0.01285831",
+          "status": "ok",
+          "input_tokens": 1691,
+          "output_tokens": 69,
+          "seconds": 5.567
+        },
+        {
+          "structured": true,
+          "charged_bound": "0.02529797",
+          "status": "ok",
+          "input_tokens": 3201,
+          "output_tokens": 167,
+          "result": {
+            "kind": "answer",
+            "changes": [
+              {
+                "stage": 0,
+                "field": "audience",
+                "value": "Блогеры, которые делают видео на темы саморазвития, продуктивность и личные истории."
+              },
+              {
+                "stage": 0,
+                "field": "output",
+                "value": "Список идей для роликов с объяснением, почему они могут заинтересовать зрителей."
+              }
+            ],
+            "next_question": {
+              "field": "purpose",
+              "prompt": "Какова основная цель ассистента — помочь в создании контента, анализе данных или ещё чем-то?",
+              "choices": []
+            }
+          },
+          "seconds": 6.467
+        },
+        {
+          "structured": false,
+          "charged_bound": "0.01732777",
+          "status": "ok",
+          "input_tokens": 2053,
+          "output_tokens": 149,
+          "seconds": 5.295
+        },
+        {
+          "structured": true,
+          "charged_bound": "0.02479788",
+          "status": "ok",
+          "input_tokens": 3596,
+          "output_tokens": 50,
+          "result": {
+            "kind": "answer",
+            "changes": [
+              {
+                "stage": 0,
+                "field": "audience",
+                "value": "Я"
+              }
+            ],
+            "next_question": null
+          },
+          "seconds": 5.033
+        },
+        {
+          "structured": false,
+          "charged_bound": "0.01838296",
+          "status": "ok",
+          "input_tokens": 2400,
+          "output_tokens": 103,
+          "seconds": 5.723
+        },
+        {
+          "structured": true,
+          "charged_bound": "0.02455008",
+          "status": "ok",
+          "input_tokens": 3288,
+          "output_tokens": 117,
+          "result": {
+            "status": "accepted",
+            "checked": [
+              "meaning",
+              "reasoning"
+            ],
+            "passed": [
+              "meaning",
+              "reasoning"
+            ],
+            "remarks": []
+          },
+          "seconds": 7.387
+        },
+        {
+          "structured": true,
+          "charged_bound": "0.03080629",
+          "status": "ok",
+          "input_tokens": 4105,
+          "output_tokens": 152,
+          "result": {
+            "kind": "incomplete",
+            "changes": [
+              {
+                "stage": 1,
+                "field": "functions",
+                "value": [
+                  "Код (например R1)",
+                  "Функция и проверяемый результат"
+                ]
+              },
+              {
+                "stage": 1,
+                "field": "limits",
+                "value": [
+                  "Запрещённые действия и ограничения"
+                ]
+              }
+            ],
+            "next_question": {
+              "field": "functions",
+              "prompt": "Какие конкретные функции должен выполнять ассистент, и как их можно проверить на примере запроса?",
+              "choices": []
+            }
+          },
+          "seconds": 6.56
+        },
+        {
+          "structured": true,
+          "charged_bound": "0.03156470",
+          "status": "ok",
+          "input_tokens": 4334,
+          "output_tokens": 124,
+          "result": {
+            "kind": "answer",
+            "changes": [
+              {
+                "stage": 1,
+                "field": "functions",
+                "value": [
+                  "Сопоставляет просмотры и удержание роликов, предлагает темы на основании этих данных."
+                ]
+              }
+            ],
+            "next_question": {
+              "field": "limits",
+              "prompt": "Какие действия или ограничения должны быть у ассистента, чтобы избежать ошибок или нежелательного поведения?",
+              "choices": []
+            }
+          },
+          "seconds": 14.718
+        },
+        {
+          "structured": false,
+          "charged_bound": "0.02287560",
+          "status": "ok",
+          "input_tokens": 3088,
+          "output_tokens": 103,
+          "seconds": 8.009
+        },
+        {
+          "structured": true,
+          "charged_bound": "0.03289135",
+          "status": "ok",
+          "input_tokens": 4779,
+          "output_tokens": 64,
+          "result": {
+            "kind": "answer",
+            "changes": [
+              {
+                "stage": 1,
+                "field": "limits",
+                "value": "Не выдумывает цифры и не обещает рост просмотров."
+              }
+            ],
+            "next_question": null
+          },
+          "seconds": 6.606
+        },
+        {
+          "structured": false,
+          "charged_bound": "0.02749585",
+          "status": "ok",
+          "input_tokens": 3461,
+          "output_tokens": 186,
+          "seconds": 10.519
+        },
+        {
+          "structured": true,
+          "charged_bound": "0.03139525",
+          "status": "ok",
+          "input_tokens": 4433,
+          "output_tokens": 93,
+          "result": {
+            "status": "accepted",
+            "checked": [
+              "meaning",
+              "reasoning"
+            ],
+            "passed": [
+              "meaning",
+              "reasoning"
+            ],
+            "remarks": []
+          },
+          "seconds": 6.175
+        },
+        {
+          "structured": true,
+          "charged_bound": "0.21757128",
+          "status": "error",
+          "seconds": 63.206
+        },
+        {
+          "structured": true,
+          "charged_bound": "0.03967316",
+          "status": "ok",
+          "input_tokens": 5612,
+          "output_tokens": 115,
+          "result": {
+            "kind": "answer",
+            "changes": [
+              {
+                "stage": 2,
+                "field": "format",
+                "value": "Пусть отвечает дружелюбно и кратко, с одним примером, когда это помогает."
+              }
+            ],
+            "next_question": {
+              "field": "reasoning",
+              "prompt": "Какое правило предотвратит ошибку и при каком запросе оно сработает?",
+              "choices": []
+            }
+          },
+          "seconds": 7.901
+        },
+        {
+          "structured": false,
+          "charged_bound": "0.03434736",
+          "status": "ok",
+          "input_tokens": 4216,
+          "output_tokens": 259,
+          "seconds": 8.409
+        },
+        {
+          "structured": true,
+          "charged_bound": "0.04544182",
+          "status": "ok",
+          "input_tokens": 6310,
+          "output_tokens": 161,
+          "result": {
+            "kind": "answer",
+            "changes": [
+              {
+                "stage": 2,
+                "field": "reasoning",
+                "value": "Добавлю правило просить уточнение, потому что оно помогает избежать догадок."
+              },
+              {
+                "stage": 2,
+                "field": "instruction_rule",
+                "value": "Добавлю правило просить уточнение, потому что оно помогает избежать догадок."
+              }
+            ],
+            "next_question": {
+              "field": "reasoning",
+              "prompt": "Какое правило предотвратит ошибку и при каком запросе оно сработает?",
+              "choices": []
+            }
+          },
+          "seconds": 6.889
+        },
+        {
+          "structured": false,
+          "charged_bound": "0.03730731",
+          "status": "ok",
+          "input_tokens": 4895,
+          "output_tokens": 203,
+          "seconds": 6.655
+        },
+        {
+          "structured": true,
+          "charged_bound": "0.03937218",
+          "status": "ok",
+          "input_tokens": 5578,
+          "output_tokens": 112,
+          "result": {
+            "status": "accepted",
+            "checked": [
+              "meaning",
+              "reasoning"
+            ],
+            "passed": [
+              "meaning",
+              "reasoning"
+            ],
+            "remarks": []
+          },
+          "seconds": 6.857
+        },
+        {
+          "structured": true,
+          "charged_bound": "0.04697830",
+          "status": "ok",
+          "input_tokens": 6638,
+          "output_tokens": 138,
+          "result": {
+            "kind": "question",
+            "changes": [
+              {
+                "stage": 3,
+                "field": "strategy",
+                "value": "Не нужна"
+              },
+              {
+                "stage": 3,
+                "field": "tools",
+                "value": [
+                  "Внешние инструменты"
+                ]
+              }
+            ],
+            "next_question": {
+              "field": "strategy",
+              "prompt": "Нужна ли отдельная база знаний для выполнения задачи?",
+              "choices": [
+                "Нужна",
+                "Не нужна"
+              ]
+            }
+          },
+          "seconds": 5.765
+        },
+        {
+          "structured": true,
+          "charged_bound": "0.04591697",
+          "status": "ok",
+          "input_tokens": 6677,
+          "output_tokens": 88,
+          "result": {
+            "kind": "answer",
+            "changes": [
+              {
+                "stage": 3,
+                "field": "strategy",
+                "value": "Не нужна"
+              }
+            ],
+            "next_question": {
+              "field": "tools",
+              "prompt": "Какие внешние инструменты могут помочь в выполнении задачи?",
+              "choices": []
+            }
+          },
+          "seconds": 5.075
+        },
+        {
+          "structured": false,
+          "charged_bound": "0.20182092",
+          "status": "error",
+          "seconds": 63.582
+        }
+      ],
+      "elapsed_seconds": 282.673
+    },
+    {
+      "phase": "resume-2",
+      "completed": false,
+      "issue": "Модель недоступна или истекло время ожидания. Попробуйте повторить запрос.",
+      "requests": 2,
+      "requests_with_usage": 0,
+      "structural_requests": 2,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "estimated_cost_rub": "0",
+      "cost_with_unknown_usage_reserved_rub": "0.39149604",
+      "api_seconds": 130.249,
+      "budget_rub": "8.00",
+      "requests_detail": [
+        {
+          "structured": true,
+          "charged_bound": "0.19638796",
+          "status": "error",
+          "seconds": 65.52
+        },
+        {
+          "structured": true,
+          "charged_bound": "0.19510808",
+          "status": "error",
+          "seconds": 64.729
+        }
+      ],
+      "elapsed_seconds": 130.281,
+      "stages": [
+        [
+          "accepted",
+          "api"
+        ],
+        [
+          "accepted",
+          "api"
+        ],
+        [
+          "accepted",
+          "api"
+        ],
+        [
+          "new",
+          null
+        ],
+        [
+          "new",
+          null
+        ]
+      ],
+      "questions": [
+        "Какого ассистента ты хочешь создать?",
+        "Какие конкретные данные нужно подавать на вход для анализа?",
+        "Какой конкретный вид результата ожидает пользователь?",
+        "Ты создаёшь его для себя или для других людей?",
+        "Какие конкретные функции должен выполнять ассистент, и как их можно проверить на примере запроса?",
+        "Какие действия или ограничения должны быть у ассистента, чтобы избежать ошибок или нежелательного поведения?",
+        "Как он должен общаться и насколько подробными должны быть ответы?",
+        "Какое правило предотвратит ошибку и при каком запросе оно сработает?",
+        "Нужна ли отдельная база знаний для выполнения задачи?"
+      ]
+    }
+  ]
+}

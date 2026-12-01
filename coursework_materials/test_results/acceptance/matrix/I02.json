@@ -1,0 +1,145 @@
+{
+  "id": "I02",
+  "expected": "Прежняя цель сохраняется до подтверждения. Есть предложение правки назначения, основанное на реплике.",
+  "input": "Поменяй назначение: он будет составлять маршрут по историческим вывескам.",
+  "before": {
+    "id": "86d94f1d67f14029b8b85d9ab95a807c",
+    "name": "Архив городских вывесок",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Пробовал",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй, почему так правильно.",
+      "score": 2
+    },
+    "created": "2026-12-01T14:24:36.318796+00:00",
+    "updated": "2026-12-01T14:24:36.322621+00:00",
+    "revision": 2,
+    "steps": [
+      {
+        "draft": {
+          "purpose": "описывать вывески по фотографиям"
+        },
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope",
+        "mentor_question": {
+          "field": "audience",
+          "prompt": "Кто будет пользоваться помощником?",
+          "choices": [],
+          "kind": "text"
+        }
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [],
+    "adaptive": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      {
+        "field": "audience",
+        "prompt": "Кто будет пользоваться помощником?",
+        "choices": [],
+        "kind": "text"
+      },
+      {
+        "field": "functions",
+        "label": "functions",
+        "prompt": "Что он должен уметь? Можешь перечислить несколько действий в одном сообщении.",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "format",
+        "label": "format",
+        "prompt": "Как он должен общаться и насколько подробными должны быть ответы?",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "strategy",
+        "label": "strategy",
+        "prompt": "Нужны ли ему специальные документы или сведения из интернета? Если да, назови источники, которые реально доступны.",
+        "kind": "text",
+        "choices": [
+          "Нужна",
+          "Не нужна"
+        ]
+      },
+      {
+        "field": "test_query",
+        "label": "test_query",
+        "prompt": "Какой вопрос ты задал бы своему ассистенту первым?",
+        "kind": "text",
+        "choices": []
+      }
+    ]
+  },
+  "actual": {
+    "role": "tutor",
+    "stage": 0,
+    "turn": "7df86b49b8b8452da5188a9d0e7d54de",
+    "message_id": "aac07c0f4cc946509270e10e883a35d9",
+    "at": "2026-12-01T14:24:36.329110+00:00",
+    "text": "Предлагаемое изменение касается полей «Назначение». Проверь и подтверди его, если оно отражает твоё решение.",
+    "sources": []
+  },
+  "draft_after": {
+    "purpose": "описывать вывески по фотографиям"
+  },
+  "proposal": {
+    "id": "55e728128b9343f5afd2173d06af6b11",
+    "changes": [
+      {
+        "stage": 0,
+        "field": "purpose",
+        "value": "составлять маршрут по историческим вывескам"
+      }
+    ],
+    "kind": "correction"
+  },
+  "next_question": {
+    "field": "audience",
+    "prompt": "Кто будет пользоваться помощником?",
+    "choices": [],
+    "kind": "text"
+  },
+  "current": 0,
+  "requests": 1,
+  "origin": "api",
+  "status": "audit"
+}

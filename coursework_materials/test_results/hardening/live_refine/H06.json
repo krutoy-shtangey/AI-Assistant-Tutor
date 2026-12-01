@@ -1,0 +1,68 @@
+{
+  "draft": {
+    "name": "",
+    "audience": "",
+    "problem": "",
+    "purpose": "Хочу помощника для анализа таблиц.",
+    "queries": "",
+    "inputs": "Он получает CSV с продажами и возвратами.",
+    "output": "Результат: сводка и оговорки по данным.",
+    "reasoning": ""
+  },
+  "checks": {
+    "purpose": true,
+    "inputs": true,
+    "output": true
+  },
+  "question": {
+    "field": "audience",
+    "label": "audience",
+    "kind": "text",
+    "prompt": "Кто будет использовать этого ассистента?",
+    "choices": []
+  },
+  "actual": {
+    "role": "tutor",
+    "stage": 0,
+    "turn": "5cf65f0ce0eb410c8ddcefc8e9a11767",
+    "message_id": "633a791ca39844389a66bd54bfbb4120",
+    "at": "2026-12-01T14:01:03.578613+00:00",
+    "prompt": "Кто будет использовать этого ассистента?",
+    "question_field": "audience",
+    "text": "Из твоего описания уже понятны назначение, входные данные и ожидаемый результат. Продолжим с открытым решением ниже.",
+    "sources": []
+  },
+  "status": "audit",
+  "id": "H06",
+  "trace": [
+    {
+      "operation": "analysis",
+      "response": {
+        "kind": "answer",
+        "changes": [
+          {
+            "stage": 0,
+            "field": "purpose",
+            "value": "Хочу помощника для анализа таблиц."
+          },
+          {
+            "stage": 0,
+            "field": "inputs",
+            "value": "Он получает CSV с продажами и возвратами."
+          },
+          {
+            "stage": 0,
+            "field": "output",
+            "value": "Результат: сводка и оговорки по данным."
+          }
+        ],
+        "next_question": {
+          "field": "audience",
+          "prompt": "Кто будет использовать этого ассистента?",
+          "choices": []
+        }
+      }
+    }
+  ],
+  "requests": 1
+}

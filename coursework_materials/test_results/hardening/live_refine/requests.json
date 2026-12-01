@@ -1,0 +1,62 @@
+[
+  {
+    "test": "D07",
+    "structured": true,
+    "bytes": 14413,
+    "status": "ok",
+    "reserve_rub": "0.01953564",
+    "seconds": 6.438,
+    "phase": null,
+    "input_tokens": 2508,
+    "output_tokens": 120,
+    "estimated_rub": "0.01953564"
+  },
+  {
+    "test": "D07",
+    "structured": true,
+    "bytes": 4604,
+    "status": "ok",
+    "reserve_rub": "0.00738617",
+    "seconds": 1.682,
+    "phase": null,
+    "input_tokens": 853,
+    "output_tokens": 69,
+    "estimated_rub": "0.00738617"
+  },
+  {
+    "test": "D08",
+    "structured": true,
+    "bytes": 13232,
+    "status": "error",
+    "reserve_rub": "0.01661939",
+    "seconds": 1.802,
+    "phase": null,
+    "input_tokens": 2271,
+    "output_tokens": 68,
+    "estimated_rub": "0.01661939"
+  },
+  {
+    "test": "H05",
+    "structured": true,
+    "bytes": 12630,
+    "status": "ok",
+    "reserve_rub": "0.01949267",
+    "seconds": 3.915,
+    "phase": null,
+    "input_tokens": 2183,
+    "output_tokens": 199,
+    "estimated_rub": "0.01949267"
+  },
+  {
+    "test": "H06",
+    "structured": true,
+    "bytes": 12614,
+    "status": "ok",
+    "reserve_rub": "0.01847945",
+    "seconds": 3.846,
+    "phase": null,
+    "input_tokens": 2181,
+    "output_tokens": 161,
+    "estimated_rub": "0.01847945"
+  }
+]

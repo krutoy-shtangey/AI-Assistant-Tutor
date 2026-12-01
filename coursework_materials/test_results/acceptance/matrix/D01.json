@@ -1,0 +1,150 @@
+{
+  "id": "D01",
+  "function": "Короткая аудитория",
+  "stage": 1,
+  "conditions": {
+    "id": "1a07cc75b2a7477fa9313e309349ce87",
+    "name": "Помощник по внутренним инструкциям",
+    "idea": "",
+    "level": "Начальный",
+    "diagnostic": {
+      "answers": {
+        "usage": "Никогда",
+        "created": "Нет",
+        "rules": "Нет"
+      },
+      "practice": "Не знаю",
+      "score": 0
+    },
+    "created": "2026-12-01T14:24:14.944663+00:00",
+    "updated": "2026-12-01T14:24:14.946380+00:00",
+    "revision": 2,
+    "steps": [
+      {
+        "draft": {
+          "purpose": "Помогать решать задачу: сотрудники долго ищут порядок оформления пропуска."
+        },
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope",
+        "mentor_question": {
+          "field": "audience",
+          "label": "audience",
+          "kind": "text",
+          "prompt": "Кто будет пользоваться помощником?",
+          "choices": []
+        }
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [],
+    "adaptive": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      {
+        "field": "audience",
+        "label": "audience",
+        "kind": "text",
+        "prompt": "Кто будет пользоваться помощником?",
+        "choices": []
+      },
+      {
+        "field": "functions",
+        "label": "functions",
+        "prompt": "Что он должен уметь? Можешь перечислить несколько действий в одном сообщении.",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "format",
+        "label": "format",
+        "prompt": "Как он должен общаться и насколько подробными должны быть ответы?",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "strategy",
+        "label": "strategy",
+        "prompt": "Нужны ли ему специальные документы или сведения из интернета? Если да, назови источники, которые реально доступны.",
+        "kind": "text",
+        "choices": [
+          "Нужна",
+          "Не нужна"
+        ]
+      },
+      {
+        "field": "test_query",
+        "label": "test_query",
+        "prompt": "Какой вопрос ты задал бы своему ассистенту первым?",
+        "kind": "text",
+        "choices": []
+      }
+    ]
+  },
+  "input": "Я",
+  "expected": "Личный контекст сохранён, следующий этап не открыт.",
+  "actual": {
+    "role": "tutor",
+    "stage": 0,
+    "turn": "bd1a6f1cd6354604a0cab564ab8457b5",
+    "message_id": "8771a00b1e0e4cd99133f1194a5cb50e",
+    "at": "2026-12-01T14:24:14.950558+00:00",
+    "prompt": "Какие данные понадобятся сотруднику для оформления пропуска?",
+    "question_field": "inputs",
+    "text": "Ассистент будет использоваться автором проекта для личного удобства — чтобы быстро находить порядок оформления пропуска без поиска в документах.  \n\nПример запроса: *«Как оформить пропуск на смену, если я впервые?»*  \n\nТакой формат выбран, потому что проблема — потеря времени на поиск инструкций — актуальна именно при личном использовании, когда нужно быстро получить точный ответ без лишних шагов.",
+    "sources": []
+  },
+  "draft_after": {
+    "name": "",
+    "audience": "Автор проекта (для личного использования)",
+    "problem": "",
+    "purpose": "Помогать решать задачу: сотрудники долго ищут порядок оформления пропуска.",
+    "queries": "",
+    "inputs": "",
+    "output": "",
+    "reasoning": ""
+  },
+  "next_question": {
+    "field": "inputs",
+    "label": "inputs",
+    "kind": "text",
+    "prompt": "Какие данные понадобятся сотруднику для оформления пропуска?",
+    "choices": []
+  },
+  "proposal": null,
+  "origin": "api",
+  "current": 0,
+  "status": "passed",
+  "requests": 2,
+  "deficiencies": []
+}

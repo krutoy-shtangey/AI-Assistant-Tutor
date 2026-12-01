@@ -23,8 +23,9 @@ from tests.http_client import Client, request
 
 
 class Ledger:
-    def __init__(self, path, previous):
+    def __init__(self, path, previous, limit=Decimal("10")):
         self.path, self.previous = path, previous
+        self.limit = limit
         self.rows = json.loads(path.read_text()) if path.exists() else []
         self.lock = Lock()
         self.failures = 0
@@ -38,7 +39,7 @@ class Ledger:
         with self.lock:
             if self.failures >= 4:
                 raise ModelError("Платные вызовы остановлены после серии ошибок соединения.")
-            if self.previous + sum(Decimal(x["reserve_rub"]) for x in self.rows) + row["reserve_rub"] > 10:
+            if self.previous + sum(Decimal(x["reserve_rub"]) for x in self.rows) + row["reserve_rub"] > self.limit:
                 raise ModelError("Исчерпан общий бюджет испытаний.")
             row["reserve_rub"] = str(row["reserve_rub"])
             self.rows.append(row)

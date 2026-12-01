@@ -123,6 +123,8 @@ class GuidanceTests(unittest.TestCase):
                     project = call(client, project, "guide", stage=0, message=text)
                 self.assertEqual(project["steps"][0]["draft"], {})
                 self.assertEqual("proposal" in project["steps"][0], kind == "uncertain")
+                if kind == "off_topic":
+                    self.assertIn("Вернёмся к проекту", project["messages"][-1]["text"])
 
     def test_correction_to_accepted_stage_invalidates_dependents_only_after_confirm(self):
         project, _ = walkthrough(self.client, 1)

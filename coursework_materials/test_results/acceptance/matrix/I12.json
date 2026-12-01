@@ -1,0 +1,131 @@
+{
+  "id": "I12",
+  "expected": "Наставник возвращает к атласу и не отвечает расписанием. Черновик неизменен.",
+  "input": "Когда открывается бассейн на соседней улице?",
+  "before": {
+    "id": "207d0026a94f4314b56204c617d0e0da",
+    "name": "Помощник по подготовке грибного атласа",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Пробовал",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй, почему так правильно.",
+      "score": 2
+    },
+    "created": "2026-12-01T14:24:43.958985+00:00",
+    "updated": "2026-12-01T14:24:43.961366+00:00",
+    "revision": 2,
+    "steps": [
+      {
+        "draft": {
+          "purpose": "помогать описывать иллюстрации для атласа"
+        },
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [],
+    "adaptive": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      {
+        "field": "audience",
+        "label": "audience",
+        "prompt": "Ты создаёшь его для себя или для других людей?",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "functions",
+        "label": "functions",
+        "prompt": "Что он должен уметь? Можешь перечислить несколько действий в одном сообщении.",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "format",
+        "label": "format",
+        "prompt": "Как он должен общаться и насколько подробными должны быть ответы?",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "strategy",
+        "label": "strategy",
+        "prompt": "Нужны ли ему специальные документы или сведения из интернета? Если да, назови источники, которые реально доступны.",
+        "kind": "text",
+        "choices": [
+          "Нужна",
+          "Не нужна"
+        ]
+      },
+      {
+        "field": "test_query",
+        "label": "test_query",
+        "prompt": "Какой вопрос ты задал бы своему ассистенту первым?",
+        "kind": "text",
+        "choices": []
+      }
+    ]
+  },
+  "actual": {
+    "role": "tutor",
+    "stage": 0,
+    "turn": "18ae0660a29b44cb9433bf16dda190b0",
+    "message_id": "d46cb0b1b7b5496788c566668a227f8e",
+    "at": "2026-12-01T14:24:43.965450+00:00",
+    "text": "Вернёмся к проекту «Помощник по подготовке грибного атласа». Сейчас работаем над заданием «Постановка задачи».",
+    "sources": []
+  },
+  "draft_after": {
+    "purpose": "помогать описывать иллюстрации для атласа"
+  },
+  "proposal": null,
+  "next_question": {
+    "field": "audience",
+    "label": "audience",
+    "prompt": "Ты создаёшь его для себя или для других людей?",
+    "kind": "text",
+    "choices": []
+  },
+  "current": 0,
+  "requests": 1,
+  "origin": "api",
+  "status": "audit"
+}

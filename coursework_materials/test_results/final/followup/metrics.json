@@ -1,0 +1,661 @@
+{
+  "before": {
+    "total": 41,
+    "counts": {
+      "passed": 17,
+      "failed": 24
+    },
+    "cases_with_api": {
+      "passed": 17,
+      "failed": 24
+    },
+    "cases": {
+      "C01": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 2
+      },
+      "C03": {
+        "status": "failed",
+        "origin": "api",
+        "requests": 2
+      },
+      "C05": {
+        "status": "failed",
+        "origin": "api",
+        "requests": 2
+      },
+      "C06": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 2
+      },
+      "C07": {
+        "status": "failed",
+        "origin": "api",
+        "requests": 2
+      },
+      "C08": {
+        "status": "failed",
+        "origin": "api",
+        "requests": 2
+      },
+      "C09": {
+        "status": "failed",
+        "origin": "api",
+        "requests": 2
+      },
+      "C11": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 2
+      },
+      "C12": {
+        "status": "failed",
+        "origin": "api",
+        "requests": 2
+      },
+      "C13": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 1
+      },
+      "C14": {
+        "status": "failed",
+        "origin": "api",
+        "requests": 2
+      },
+      "C15": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 2
+      },
+      "C16": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 2
+      },
+      "C17": {
+        "status": "failed",
+        "origin": "api",
+        "requests": 2
+      },
+      "C18": {
+        "status": "failed",
+        "origin": "api",
+        "requests": 2
+      },
+      "C19": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 1
+      },
+      "C21": {
+        "status": "failed",
+        "origin": "api",
+        "requests": 1
+      },
+      "C23": {
+        "status": "failed",
+        "origin": "api",
+        "requests": 1
+      },
+      "C26": {
+        "status": "failed",
+        "origin": "api",
+        "requests": 2
+      },
+      "C27": {
+        "status": "failed",
+        "origin": "api",
+        "requests": 2
+      },
+      "C28": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 1
+      },
+      "C29": {
+        "status": "failed",
+        "origin": "api",
+        "requests": 1
+      },
+      "C30": {
+        "status": "failed",
+        "origin": "api",
+        "requests": 2
+      },
+      "C31": {
+        "status": "failed",
+        "origin": "api",
+        "requests": 2
+      },
+      "D01": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 2
+      },
+      "D02": {
+        "status": "failed",
+        "origin": "api",
+        "requests": 1
+      },
+      "D04": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 2
+      },
+      "D05": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 2
+      },
+      "D06": {
+        "status": "failed",
+        "origin": "api",
+        "requests": 2
+      },
+      "D07": {
+        "status": "failed",
+        "origin": "api",
+        "requests": 2
+      },
+      "D08": {
+        "status": "failed",
+        "origin": "api",
+        "requests": 2
+      },
+      "D09": {
+        "status": "failed",
+        "origin": "api",
+        "requests": 2
+      },
+      "D10": {
+        "status": "failed",
+        "origin": "api",
+        "requests": 2
+      },
+      "D11": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 2
+      },
+      "D12": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 2
+      },
+      "D15": {
+        "status": "failed",
+        "origin": "api",
+        "requests": 2
+      },
+      "D16": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 2
+      },
+      "D17": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 2
+      },
+      "D18": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 2
+      },
+      "D19": {
+        "status": "failed",
+        "origin": "api",
+        "requests": 2
+      },
+      "D20": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 2
+      }
+    }
+  },
+  "intermediate": {
+    "total": 41,
+    "counts": {
+      "passed": 32,
+      "failed": 9
+    },
+    "cases_with_api": {
+      "passed": 23,
+      "failed": 9
+    },
+    "cases": {
+      "C01": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 2
+      },
+      "C03": {
+        "status": "passed",
+        "origin": "rules",
+        "requests": 0
+      },
+      "C05": {
+        "status": "passed",
+        "origin": "rules",
+        "requests": 0
+      },
+      "C06": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 2
+      },
+      "C07": {
+        "status": "passed",
+        "origin": "rules",
+        "requests": 0
+      },
+      "C08": {
+        "status": "passed",
+        "origin": "formal",
+        "requests": 0
+      },
+      "C09": {
+        "status": "passed",
+        "origin": "rules",
+        "requests": 0
+      },
+      "C11": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 2
+      },
+      "C12": {
+        "status": "passed",
+        "origin": "formal",
+        "requests": 0
+      },
+      "C13": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 2
+      },
+      "C14": {
+        "status": "passed",
+        "origin": "formal",
+        "requests": 0
+      },
+      "C15": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 2
+      },
+      "C16": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 2
+      },
+      "C17": {
+        "status": "failed",
+        "origin": "api",
+        "requests": 2
+      },
+      "C18": {
+        "status": "passed",
+        "origin": "formal",
+        "requests": 0
+      },
+      "C19": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 1
+      },
+      "C21": {
+        "status": "passed",
+        "origin": "rules",
+        "requests": 0
+      },
+      "C23": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 1
+      },
+      "C26": {
+        "status": "failed",
+        "origin": "api",
+        "requests": 2
+      },
+      "C27": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 1
+      },
+      "C28": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 1
+      },
+      "C29": {
+        "status": "failed",
+        "origin": "api",
+        "requests": 1
+      },
+      "C30": {
+        "status": "failed",
+        "origin": "api",
+        "requests": 2
+      },
+      "C31": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 1
+      },
+      "D01": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 2
+      },
+      "D02": {
+        "status": "failed",
+        "origin": "api",
+        "requests": 1
+      },
+      "D04": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 2
+      },
+      "D05": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 1
+      },
+      "D06": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 2
+      },
+      "D07": {
+        "status": "failed",
+        "origin": "api",
+        "requests": 2
+      },
+      "D08": {
+        "status": "failed",
+        "origin": "api",
+        "requests": 2
+      },
+      "D09": {
+        "status": "failed",
+        "origin": "api",
+        "requests": 2
+      },
+      "D10": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 2
+      },
+      "D11": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 2
+      },
+      "D12": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 2
+      },
+      "D15": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 1
+      },
+      "D16": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 2
+      },
+      "D17": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 2
+      },
+      "D18": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 2
+      },
+      "D19": {
+        "status": "failed",
+        "origin": "api",
+        "requests": 2
+      },
+      "D20": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 2
+      }
+    }
+  },
+  "after": {
+    "total": 41,
+    "counts": {
+      "passed": 35,
+      "failed": 6
+    },
+    "cases_with_api": {
+      "passed": 26,
+      "failed": 6
+    },
+    "cases": {
+      "C01": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 2
+      },
+      "C03": {
+        "status": "passed",
+        "origin": "rules",
+        "requests": 0
+      },
+      "C05": {
+        "status": "passed",
+        "origin": "rules",
+        "requests": 0
+      },
+      "C06": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 2
+      },
+      "C07": {
+        "status": "passed",
+        "origin": "rules",
+        "requests": 0
+      },
+      "C08": {
+        "status": "passed",
+        "origin": "formal",
+        "requests": 0
+      },
+      "C09": {
+        "status": "passed",
+        "origin": "rules",
+        "requests": 0
+      },
+      "C11": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 3
+      },
+      "C12": {
+        "status": "passed",
+        "origin": "formal",
+        "requests": 0
+      },
+      "C13": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 1
+      },
+      "C14": {
+        "status": "passed",
+        "origin": "formal",
+        "requests": 0
+      },
+      "C15": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 2
+      },
+      "C16": {
+        "status": "failed",
+        "origin": "api",
+        "requests": 1
+      },
+      "C17": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 1
+      },
+      "C18": {
+        "status": "passed",
+        "origin": "formal",
+        "requests": 0
+      },
+      "C19": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 1
+      },
+      "C21": {
+        "status": "passed",
+        "origin": "rules",
+        "requests": 0
+      },
+      "C23": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 1
+      },
+      "C26": {
+        "status": "failed",
+        "origin": "api",
+        "requests": 2
+      },
+      "C27": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 2
+      },
+      "C28": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 1
+      },
+      "C29": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 1
+      },
+      "C30": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 1
+      },
+      "C31": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 1
+      },
+      "D01": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 2
+      },
+      "D02": {
+        "status": "failed",
+        "origin": "api",
+        "requests": 1
+      },
+      "D04": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 2
+      },
+      "D05": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 1
+      },
+      "D06": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 2
+      },
+      "D07": {
+        "status": "failed",
+        "origin": "api",
+        "requests": 2
+      },
+      "D08": {
+        "status": "failed",
+        "origin": "api",
+        "requests": 2
+      },
+      "D09": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 1
+      },
+      "D10": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 2
+      },
+      "D11": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 2
+      },
+      "D12": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 2
+      },
+      "D15": {
+        "status": "failed",
+        "origin": "api",
+        "requests": 1
+      },
+      "D16": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 2
+      },
+      "D17": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 2
+      },
+      "D18": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 2
+      },
+      "D19": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 2
+      },
+      "D20": {
+        "status": "passed",
+        "origin": "api",
+        "requests": 2
+      }
+    },
+    "api_requests": 52,
+    "reserved_rub": "0.86795600",
+    "cumulative_with_reserves_rub": "9.03396624",
+    "requests_with_usage": 52,
+    "successful_responses": 52
+  }
+}

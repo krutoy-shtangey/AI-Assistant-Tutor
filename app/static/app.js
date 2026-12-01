@@ -415,9 +415,16 @@ function showDrawer(index) {
 function refreshDrawer() {
   if (!drawer.open) return;
   const open = [...drawer.querySelectorAll("details[data-details][open]")].map(item => item.dataset.details);
+  const active = drawer.contains(document.activeElement) ? document.activeElement : null;
+  const section = active?.closest("details[data-details]")?.dataset.details;
   const top = drawer.scrollTop;
   renderDrawer(open);
   drawer.scrollTop = top;
+  if (active) {
+    const target = section ? drawer.querySelector(`details[data-details="${section}"] > summary`) :
+      drawer.querySelector('[data-action="close-drawer"]');
+    target?.focus({preventScroll: true});
+  }
 }
 function showModal(markup) {
   modal.innerHTML = markup;
@@ -876,6 +883,7 @@ document.addEventListener("click", async event => {
   }
   if (action === "chat-bottom") { state.viewport?.jumpToEnd(); return; }
   if (action === "stop-guide") { stopGuide(); return; }
+  if (action === "open-drawer") { showDrawer(); return; }
   if (action === "close-drawer") { drawer.close(); return; }
   if (action === "close-modal") { modal.close(); return; }
   if (action === "reload") { navigate(); return; }
@@ -884,7 +892,6 @@ document.addEventListener("click", async event => {
   switch (action) {
     case "new": showNewProject(); break;
     case "settings": settings(); break;
-    case "open-drawer": showDrawer(); break;
     case "exports": exportsDialog(); break;
     case "final": setStage(state.course.stages.length); break;
     case "start-route": setStage(0); break;

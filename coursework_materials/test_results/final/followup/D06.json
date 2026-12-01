@@ -1,0 +1,141 @@
+{
+  "id": "D06",
+  "function": "Несколько решений и следующий вопрос",
+  "stage": 1,
+  "conditions": {
+    "id": "5ce0392a5d0b4f0695dfac0eb5a30054",
+    "name": "Помощник по внутренним инструкциям",
+    "idea": "",
+    "level": "Начальный",
+    "diagnostic": {
+      "answers": {
+        "usage": "Никогда",
+        "created": "Нет",
+        "rules": "Нет"
+      },
+      "practice": "Не знаю",
+      "score": 0
+    },
+    "created": "2026-12-01T11:59:26.965572+00:00",
+    "updated": "2026-12-01T11:59:26.967283+00:00",
+    "revision": 2,
+    "steps": [
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [],
+    "adaptive": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      {
+        "field": "purpose",
+        "label": "purpose",
+        "prompt": "Какого ассистента ты хочешь создать?",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "functions",
+        "label": "functions",
+        "prompt": "Что он должен уметь? Можешь перечислить несколько действий в одном сообщении.",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "format",
+        "label": "format",
+        "prompt": "Как он должен общаться и насколько подробными должны быть ответы?",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "strategy",
+        "label": "strategy",
+        "prompt": "Нужны ли ему специальные документы или сведения из интернета? Если да, назови источники, которые реально доступны.",
+        "kind": "text",
+        "choices": [
+          "Нужна",
+          "Не нужна"
+        ]
+      },
+      {
+        "field": "test_query",
+        "label": "test_query",
+        "prompt": "Какой вопрос ты задал бы своему ассистенту первым?",
+        "kind": "text",
+        "choices": []
+      }
+    ]
+  },
+  "input": "Хочу помощника по инструкциям офиса. Он читает название процедуры. Результат: список шагов со ссылкой на инструкцию.",
+  "expected": "Цель, вход и результат извлечены; следующий вопрос связан с аудиторией.",
+  "actual": {
+    "role": "tutor",
+    "stage": 0,
+    "turn": "dfab8b493c564e5aa9c5c767d2c50895",
+    "message_id": "cd85fd26b5d6475ba591679037baf92d",
+    "at": "2026-12-01T11:59:26.971113+00:00",
+    "prompt": "Кто будет использовать этого помощника?",
+    "question_field": "audience",
+    "text": "Ассистент поможет сотрудникам офиса, которые сталкиваются с необходимостью быстро найти и выполнить стандартные процедуры. Например, пользователь вводит: «Как оформить командировку?» — и получает пошаговый список с прямой ссылкой на актуальную инструкцию. Это ускоряет работу и снижает ошибки при выполнении рутинных задач.",
+    "sources": []
+  },
+  "draft_after": {
+    "name": "",
+    "audience": "",
+    "problem": "",
+    "purpose": "Хочу помощника по инструкциям офиса.",
+    "queries": "",
+    "inputs": "Он читает название процедуры.",
+    "output": "Результат: список шагов со ссылкой на инструкцию.",
+    "reasoning": ""
+  },
+  "next_question": {
+    "field": "audience",
+    "label": "audience",
+    "kind": "text",
+    "prompt": "Кто будет использовать этого помощника?",
+    "choices": []
+  },
+  "proposal": null,
+  "origin": "api",
+  "current": 0,
+  "status": "audit",
+  "requests": 2,
+  "deficiencies": []
+}

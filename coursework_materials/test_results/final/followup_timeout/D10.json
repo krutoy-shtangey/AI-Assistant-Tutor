@@ -1,0 +1,134 @@
+{
+  "id": "D10",
+  "function": "Уместность вопроса наставника",
+  "stage": 1,
+  "conditions": {
+    "id": "dd76c0df728548c082b5075f0be9f237",
+    "name": "Помощник по планированию мероприятий",
+    "idea": "",
+    "level": "Продвинутый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Регулярно",
+        "created": "Да, уже есть опыт",
+        "rules": "Да, знаю"
+      },
+      "practice": "Укажи ошибку, исправь её и объясни правило на примере.",
+      "score": 2
+    },
+    "created": "2026-12-01T11:57:50.587422+00:00",
+    "updated": "2026-12-01T11:57:50.590137+00:00",
+    "revision": 2,
+    "steps": [
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [],
+    "adaptive": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      {
+        "field": "purpose",
+        "label": "purpose",
+        "prompt": "Какого ассистента ты хочешь создать?",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "functions",
+        "label": "functions",
+        "prompt": "Что он должен уметь? Можешь перечислить несколько действий в одном сообщении.",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "format",
+        "label": "format",
+        "prompt": "Как он должен общаться и насколько подробными должны быть ответы?",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "strategy",
+        "label": "strategy",
+        "prompt": "Нужны ли ему специальные документы или сведения из интернета? Если да, назови источники, которые реально доступны.",
+        "kind": "text",
+        "choices": [
+          "Нужна",
+          "Не нужна"
+        ]
+      },
+      {
+        "field": "test_query",
+        "label": "test_query",
+        "prompt": "Какой вопрос ты задал бы своему ассистенту первым?",
+        "kind": "text",
+        "choices": []
+      }
+    ]
+  },
+  "input": "Хочу помощника для организации встречи. Он получает дату и число участников. Результат: список задач со сроками.",
+  "expected": "Нет вопроса о цене или каталоге, уже данные вход и результат не спрашиваются.",
+  "actual": {
+    "role": "tutor",
+    "stage": 0,
+    "turn": "f415dfcb1ea04e66806aa34b66a76371",
+    "message_id": "07eaf074f2b543ed981c63ab9362396d",
+    "at": "2026-12-01T11:57:50.595417+00:00",
+    "error": true,
+    "retry": "f415dfcb1ea04e66806aa34b66a76371",
+    "notice": "Платные вызовы остановлены после серии ошибок соединения.",
+    "text": ""
+  },
+  "draft_after": {},
+  "next_question": {
+    "field": "purpose",
+    "label": "purpose",
+    "prompt": "Какого ассистента ты хочешь создать?",
+    "kind": "text",
+    "choices": []
+  },
+  "proposal": null,
+  "origin": "local",
+  "current": 0,
+  "status": "blocked",
+  "requests": 0,
+  "deficiencies": [
+    "Состояние или решение не соответствует зафиксированному критерию."
+  ]
+}

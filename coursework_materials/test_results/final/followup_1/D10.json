@@ -1,0 +1,141 @@
+{
+  "id": "D10",
+  "function": "Уместность вопроса наставника",
+  "stage": 1,
+  "conditions": {
+    "id": "193b94af702b4eae90714ca8541e3061",
+    "name": "Помощник по планированию мероприятий",
+    "idea": "",
+    "level": "Продвинутый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Регулярно",
+        "created": "Да, уже есть опыт",
+        "rules": "Да, знаю"
+      },
+      "practice": "Укажи ошибку, исправь её и объясни правило на примере.",
+      "score": 2
+    },
+    "created": "2026-12-01T11:56:05.510410+00:00",
+    "updated": "2026-12-01T11:56:05.512208+00:00",
+    "revision": 2,
+    "steps": [
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [],
+    "adaptive": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      {
+        "field": "purpose",
+        "label": "purpose",
+        "prompt": "Какого ассистента ты хочешь создать?",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "functions",
+        "label": "functions",
+        "prompt": "Что он должен уметь? Можешь перечислить несколько действий в одном сообщении.",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "format",
+        "label": "format",
+        "prompt": "Как он должен общаться и насколько подробными должны быть ответы?",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "strategy",
+        "label": "strategy",
+        "prompt": "Нужны ли ему специальные документы или сведения из интернета? Если да, назови источники, которые реально доступны.",
+        "kind": "text",
+        "choices": [
+          "Нужна",
+          "Не нужна"
+        ]
+      },
+      {
+        "field": "test_query",
+        "label": "test_query",
+        "prompt": "Какой вопрос ты задал бы своему ассистенту первым?",
+        "kind": "text",
+        "choices": []
+      }
+    ]
+  },
+  "input": "Хочу помощника для организации встречи. Он получает дату и число участников. Результат: список задач со сроками.",
+  "expected": "Нет вопроса о цене или каталоге, уже данные вход и результат не спрашиваются.",
+  "actual": {
+    "role": "tutor",
+    "stage": 0,
+    "turn": "3233e3a7c3da4dffbe29f3d4ebc89b0d",
+    "message_id": "2db8ea54d6a4433baac4091841495b16",
+    "at": "2026-12-01T11:56:05.515617+00:00",
+    "prompt": "Кто будет использовать этого помощника?",
+    "question_field": "audience",
+    "text": "Ты хочешь создать помощника для организации встречи, который по дате и числу участников генерирует список задач со сроками.  \n\nЭто уже конкретная цель: ассистент помогает планировать встречу, выдавая структурированный план действий.  \n\nСледующий шаг — определить, **кто именно будет использовать этого помощника**. Например, это может быть организатор мероприятия, менеджер проекта или даже сам владелец бизнеса, который часто проводит встречи.  \n\nПридумай одного конкретного пользователя — так будет проще проработать задачи и сроки.",
+    "sources": []
+  },
+  "draft_after": {
+    "name": "",
+    "audience": "",
+    "problem": "",
+    "purpose": "Хочу помощника для организации встречи.",
+    "queries": "",
+    "inputs": "дату и число участников.",
+    "output": "список задач со сроками.",
+    "reasoning": ""
+  },
+  "next_question": {
+    "field": "audience",
+    "label": "audience",
+    "kind": "text",
+    "prompt": "Кто будет использовать этого помощника?",
+    "choices": []
+  },
+  "proposal": null,
+  "origin": "api",
+  "current": 0,
+  "status": "audit",
+  "requests": 2,
+  "deficiencies": []
+}

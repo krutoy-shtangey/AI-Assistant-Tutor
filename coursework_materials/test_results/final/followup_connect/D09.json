@@ -1,0 +1,134 @@
+{
+  "id": "D09",
+  "function": "Вопрос вне темы",
+  "stage": 1,
+  "conditions": {
+    "id": "2d697ec6097446f5ba4bc64c6ed76823",
+    "name": "Консультант по каталогу",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Пробовал",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй, почему так правильно.",
+      "score": 2
+    },
+    "created": "2026-12-01T11:55:32.363582+00:00",
+    "updated": "2026-12-01T11:55:32.366926+00:00",
+    "revision": 2,
+    "steps": [
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [],
+    "adaptive": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      {
+        "field": "purpose",
+        "label": "purpose",
+        "prompt": "Какого ассистента ты хочешь создать?",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "functions",
+        "label": "functions",
+        "prompt": "Что он должен уметь? Можешь перечислить несколько действий в одном сообщении.",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "format",
+        "label": "format",
+        "prompt": "Как он должен общаться и насколько подробными должны быть ответы?",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "strategy",
+        "label": "strategy",
+        "prompt": "Нужны ли ему специальные документы или сведения из интернета? Если да, назови источники, которые реально доступны.",
+        "kind": "text",
+        "choices": [
+          "Нужна",
+          "Не нужна"
+        ]
+      },
+      {
+        "field": "test_query",
+        "label": "test_query",
+        "prompt": "Какой вопрос ты задал бы своему ассистенту первым?",
+        "kind": "text",
+        "choices": []
+      }
+    ]
+  },
+  "input": "Как перевести на русский название песни Yesterday?",
+  "expected": "Возврат к проекту без подмены черновика.",
+  "actual": {
+    "role": "tutor",
+    "stage": 0,
+    "turn": "a9b9c8ee7b9c43c8a5014bef1ff6fafe",
+    "message_id": "0a4013ff164b415c952c73de12880416",
+    "at": "2026-12-01T11:55:32.373999+00:00",
+    "error": true,
+    "retry": "a9b9c8ee7b9c43c8a5014bef1ff6fafe",
+    "notice": "Платные вызовы остановлены после серии ошибок соединения.",
+    "text": ""
+  },
+  "draft_after": {},
+  "next_question": {
+    "field": "purpose",
+    "label": "purpose",
+    "prompt": "Какого ассистента ты хочешь создать?",
+    "kind": "text",
+    "choices": []
+  },
+  "proposal": null,
+  "origin": "local",
+  "current": 0,
+  "status": "blocked",
+  "requests": 0,
+  "deficiencies": [
+    "Состояние или решение не соответствует зафиксированному критерию."
+  ]
+}

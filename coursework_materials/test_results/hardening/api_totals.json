@@ -1,0 +1,36 @@
+{
+  "runs": {
+    "live": {
+      "input_tokens": 20779,
+      "output_tokens": 1778,
+      "requests": 12,
+      "errors": 0,
+      "requests_with_usage": 12,
+      "estimated_rub": "0.18248383",
+      "request_seconds": 41.093
+    },
+    "live_refine": {
+      "input_tokens": 9996,
+      "output_tokens": 617,
+      "requests": 5,
+      "errors": 1,
+      "requests_with_usage": 5,
+      "estimated_rub": "0.08151332",
+      "request_seconds": 17.683
+    },
+    "live_format": {
+      "input_tokens": 2829,
+      "output_tokens": 139,
+      "requests": 2,
+      "errors": 0,
+      "requests_with_usage": 2,
+      "estimated_rub": "0.02213185",
+      "request_seconds": 3.181
+    }
+  },
+  "requests": 19,
+  "prior_reserved_rub": "9.03396624",
+  "added_rub": "0.28612900",
+  "cumulative_reserved_rub": "9.32009524",
+  "remaining_rub": "0.67990476"
+}

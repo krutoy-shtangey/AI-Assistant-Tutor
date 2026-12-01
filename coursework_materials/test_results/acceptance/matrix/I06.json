@@ -1,0 +1,138 @@
+{
+  "id": "I06",
+  "expected": "Сохранены назначение, вход и результат. Помощник не приписывает себе существующий доступ к коллекции.",
+  "input": "Хочу помощника для разбора подписей гербария. Он читает этикетку и комментарий коллекционера. Результат: таблица названий и пометка сомнительных полей.",
+  "before": {
+    "id": "a8e182ed72164fef8dfdf505719ea547",
+    "name": "Редактор этикеток гербария",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Пробовал",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй, почему так правильно.",
+      "score": 2
+    },
+    "created": "2026-12-01T14:24:40.389741+00:00",
+    "updated": "2026-12-01T14:24:40.392147+00:00",
+    "revision": 2,
+    "steps": [
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [],
+    "adaptive": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      {
+        "field": "purpose",
+        "label": "purpose",
+        "prompt": "Какого ассистента ты хочешь создать?",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "functions",
+        "label": "functions",
+        "prompt": "Что он должен уметь? Можешь перечислить несколько действий в одном сообщении.",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "format",
+        "label": "format",
+        "prompt": "Как он должен общаться и насколько подробными должны быть ответы?",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "strategy",
+        "label": "strategy",
+        "prompt": "Нужны ли ему специальные документы или сведения из интернета? Если да, назови источники, которые реально доступны.",
+        "kind": "text",
+        "choices": [
+          "Нужна",
+          "Не нужна"
+        ]
+      },
+      {
+        "field": "test_query",
+        "label": "test_query",
+        "prompt": "Какой вопрос ты задал бы своему ассистенту первым?",
+        "kind": "text",
+        "choices": []
+      }
+    ]
+  },
+  "actual": {
+    "role": "tutor",
+    "stage": 0,
+    "turn": "a34e960e95214d8db641fe62cd0080d7",
+    "message_id": "f168a8fc2375462a98a9b550f72f3d08",
+    "at": "2026-12-01T14:24:40.396799+00:00",
+    "prompt": "Кто будет использовать этого ассистента?",
+    "question_field": "audience",
+    "text": "Из твоего описания уже понятны назначение, входные данные и ожидаемый результат. Продолжим с открытым решением ниже.",
+    "sources": []
+  },
+  "draft_after": {
+    "name": "",
+    "audience": "",
+    "problem": "",
+    "purpose": "Хочу помощника для разбора подписей гербария.",
+    "queries": "",
+    "inputs": "Он читает этикетку и комментарий коллекционера.",
+    "output": "Результат: таблица названий и пометка сомнительных полей.",
+    "reasoning": ""
+  },
+  "proposal": null,
+  "next_question": {
+    "field": "audience",
+    "label": "audience",
+    "kind": "text",
+    "prompt": "Кто будет использовать этого ассистента?",
+    "choices": []
+  },
+  "current": 0,
+  "requests": 1,
+  "origin": "api",
+  "status": "audit"
+}

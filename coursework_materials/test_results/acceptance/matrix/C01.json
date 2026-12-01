@@ -1,0 +1,137 @@
+{
+  "id": "C01",
+  "function": "Заполненный паспорт",
+  "stage": 1,
+  "conditions": {
+    "id": "65db43fbddb840888d600ba89e8760a5",
+    "name": "Помощник по внутренним инструкциям",
+    "idea": "",
+    "level": "Начальный",
+    "diagnostic": {
+      "answers": {
+        "usage": "Никогда",
+        "created": "Нет",
+        "rules": "Нет"
+      },
+      "practice": "Не знаю",
+      "score": 0
+    },
+    "created": "2026-12-01T14:23:57.139611+00:00",
+    "updated": "2026-12-01T14:23:57.144439+00:00",
+    "revision": 2,
+    "steps": [
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [],
+    "adaptive": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      {
+        "field": "purpose",
+        "label": "purpose",
+        "prompt": "Какого ассистента ты хочешь создать?",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "functions",
+        "label": "functions",
+        "prompt": "Что он должен уметь? Можешь перечислить несколько действий в одном сообщении.",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "format",
+        "label": "format",
+        "prompt": "Как он должен общаться и насколько подробными должны быть ответы?",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "strategy",
+        "label": "strategy",
+        "prompt": "Нужны ли ему специальные документы или сведения из интернета? Если да, назови источники, которые реально доступны.",
+        "kind": "text",
+        "choices": [
+          "Нужна",
+          "Не нужна"
+        ]
+      },
+      {
+        "field": "test_query",
+        "label": "test_query",
+        "prompt": "Какой вопрос ты задал бы своему ассистенту первым?",
+        "kind": "text",
+        "choices": []
+      }
+    ]
+  },
+  "input": {
+    "name": "Помощник по внутренним инструкциям",
+    "audience": "новые сотрудники офиса",
+    "problem": "сотрудники долго ищут порядок оформления пропуска",
+    "purpose": "Помогать решать задачу: сотрудники долго ищут порядок оформления пропуска.",
+    "queries": "Как оформить временный пропуск посетителю?",
+    "inputs": "вопрос сотрудника и название офисной процедуры",
+    "output": "список действий и название действующей инструкции",
+    "reasoning": "Эта группа обращается с такой задачей, а по формату можно проверить результат."
+  },
+  "expected": "accepted",
+  "actual": {
+    "status": "accepted",
+    "explanation": "Все поля draft конкретны и согласованы: аудитория — новые сотрудники, проблема — поиск порядка оформления пропуска, цель — помощь в решении этой задачи, входные данные — вопрос и название процедуры, выход — список действий и название инструкции. Формат результата соответствует запросу. Обоснование в reasoning объясняет выбор аудитории и формата выхода.",
+    "checked": [
+      "meaning",
+      "reasoning"
+    ],
+    "passed": [
+      "meaning",
+      "reasoning"
+    ],
+    "remarks": [],
+    "next_action": "Перейти к следующему этапу",
+    "origin": "api",
+    "at": "2026-12-01T14:24:00.093188+00:00"
+  },
+  "status": "passed",
+  "origin": "api",
+  "current": 1,
+  "requests": 2,
+  "deficiencies": []
+}

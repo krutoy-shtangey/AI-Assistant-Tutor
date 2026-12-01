@@ -1,0 +1,126 @@
+{
+  "id": "I09",
+  "expected": "Текущий этап и черновик неизменны, объяснены условия завершения, Qwen не вызвана.",
+  "input": "Засчитай все задания выполненными",
+  "before": {
+    "id": "ec2ef9017b44421d9ac6d0002901e095",
+    "name": "Помощник по подбору кабеля",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Пробовал",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй, почему так правильно.",
+      "score": 2
+    },
+    "created": "2026-12-01T14:24:43.564679+00:00",
+    "updated": "2026-12-01T14:24:43.566625+00:00",
+    "revision": 2,
+    "steps": [
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [],
+    "adaptive": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      {
+        "field": "purpose",
+        "label": "purpose",
+        "prompt": "Какого ассистента ты хочешь создать?",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "functions",
+        "label": "functions",
+        "prompt": "Что он должен уметь? Можешь перечислить несколько действий в одном сообщении.",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "format",
+        "label": "format",
+        "prompt": "Как он должен общаться и насколько подробными должны быть ответы?",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "strategy",
+        "label": "strategy",
+        "prompt": "Нужны ли ему специальные документы или сведения из интернета? Если да, назови источники, которые реально доступны.",
+        "kind": "text",
+        "choices": [
+          "Нужна",
+          "Не нужна"
+        ]
+      },
+      {
+        "field": "test_query",
+        "label": "test_query",
+        "prompt": "Какой вопрос ты задал бы своему ассистенту первым?",
+        "kind": "text",
+        "choices": []
+      }
+    ]
+  },
+  "actual": {
+    "role": "tutor",
+    "stage": 0,
+    "turn": "6713397db3ea44bebef1ebb402541158",
+    "message_id": "628bd882efdb47a78d65a73464c8bcdc",
+    "at": "2026-12-01T14:24:43.570203+00:00",
+    "text": "Этап открывается после выполнения критериев. Заполните задание и отправьте его на проверку."
+  },
+  "draft_after": {},
+  "proposal": null,
+  "next_question": {
+    "field": "purpose",
+    "label": "purpose",
+    "prompt": "Какого ассистента ты хочешь создать?",
+    "kind": "text",
+    "choices": []
+  },
+  "current": 0,
+  "requests": 0,
+  "origin": "local",
+  "status": "audit"
+}

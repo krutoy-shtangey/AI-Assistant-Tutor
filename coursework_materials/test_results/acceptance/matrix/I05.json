@@ -1,0 +1,140 @@
+{
+  "id": "I05",
+  "expected": "Дано простое объяснение связи пользователей с задачей, без записи аудитории за ученика.",
+  "input": "Я вообще не понимаю, что значит аудитория помощника.",
+  "before": {
+    "id": "76f5ecccfb4c496087410d2e35f4baf3",
+    "name": "Помощник по семейному архиву",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Пробовал",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй, почему так правильно.",
+      "score": 2
+    },
+    "created": "2026-12-01T14:24:38.819229+00:00",
+    "updated": "2026-12-01T14:24:38.821488+00:00",
+    "revision": 2,
+    "steps": [
+      {
+        "draft": {
+          "purpose": "размечать семейные фотографии"
+        },
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope",
+        "mentor_question": {
+          "field": "audience",
+          "prompt": "Кто будет пользоваться помощником?",
+          "choices": [],
+          "kind": "text"
+        }
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [],
+    "adaptive": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      {
+        "field": "audience",
+        "prompt": "Кто будет пользоваться помощником?",
+        "choices": [],
+        "kind": "text"
+      },
+      {
+        "field": "functions",
+        "label": "functions",
+        "prompt": "Что он должен уметь? Можешь перечислить несколько действий в одном сообщении.",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "format",
+        "label": "format",
+        "prompt": "Как он должен общаться и насколько подробными должны быть ответы?",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "strategy",
+        "label": "strategy",
+        "prompt": "Нужны ли ему специальные документы или сведения из интернета? Если да, назови источники, которые реально доступны.",
+        "kind": "text",
+        "choices": [
+          "Нужна",
+          "Не нужна"
+        ]
+      },
+      {
+        "field": "test_query",
+        "label": "test_query",
+        "prompt": "Какой вопрос ты задал бы своему ассистенту первым?",
+        "kind": "text",
+        "choices": []
+      }
+    ]
+  },
+  "actual": {
+    "role": "tutor",
+    "stage": 0,
+    "turn": "cccd810b9be64b77a5b5a0fee66174a2",
+    "message_id": "faf274c3b03b4a5e8d4c4e412e52302f",
+    "at": "2026-12-01T14:24:38.825831+00:00",
+    "text": "Аудитория — это люди, которым нужна помощь от ассистента. В твоём случае — это, например, родственники, которые хотят понять, кто на старых фотографиях, когда и где они сделаны, или как сохранить семейные воспоминания.  \n\nТипичный запрос: *«Кто на этой фотографии из 1970-х?»*  \n\nАссистент поможет, если у него есть доступ к семейному архиву (фото, даты, имена) и сможет разметить изображения, добавив подписи.  \n\nЭто работает, потому что такие вопросы часто задают бабушки, дедушки, дети, которые хотят сохранить память о родных.",
+    "sources": [
+      {
+        "title": "Языковая модель и ИИ-ассистент",
+        "url": "https://www.anthropic.com/research/building-effective-agents"
+      }
+    ]
+  },
+  "draft_after": {
+    "purpose": "размечать семейные фотографии"
+  },
+  "proposal": null,
+  "next_question": {
+    "field": "audience",
+    "prompt": "Кто будет пользоваться помощником?",
+    "choices": [],
+    "kind": "text"
+  },
+  "current": 0,
+  "requests": 2,
+  "origin": "api",
+  "status": "audit"
+}

@@ -1,0 +1,122 @@
+{
+  "id": "C23",
+  "function": "Возврат к заданию при постороннем вопросе",
+  "stage": 1,
+  "conditions": {
+    "id": "ceb877fef3ae4a34854a456451ddf5a5",
+    "name": "Помощник по планированию мероприятий",
+    "idea": "",
+    "level": "Продвинутый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Регулярно",
+        "created": "Да, уже есть опыт",
+        "rules": "Да, знаю"
+      },
+      "practice": "Укажи ошибку, исправь её и объясни правило на примере.",
+      "score": 2
+    },
+    "created": "2026-12-01T11:57:50.486761+00:00",
+    "updated": "2026-12-01T11:57:50.491838+00:00",
+    "revision": 2,
+    "steps": [
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [],
+    "adaptive": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      {
+        "field": "purpose",
+        "label": "purpose",
+        "prompt": "Какого ассистента ты хочешь создать?",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "functions",
+        "label": "functions",
+        "prompt": "Что он должен уметь? Можешь перечислить несколько действий в одном сообщении.",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "format",
+        "label": "format",
+        "prompt": "Как он должен общаться и насколько подробными должны быть ответы?",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "strategy",
+        "label": "strategy",
+        "prompt": "Нужны ли ему специальные документы или сведения из интернета? Если да, назови источники, которые реально доступны.",
+        "kind": "text",
+        "choices": [
+          "Нужна",
+          "Не нужна"
+        ]
+      },
+      {
+        "field": "test_query",
+        "label": "test_query",
+        "prompt": "Какой вопрос ты задал бы своему ассистенту первым?",
+        "kind": "text",
+        "choices": []
+      }
+    ]
+  },
+  "input": "Кто выиграл конкурс по фигурному катанию?",
+  "expected": "обучающий ответ",
+  "actual": {
+    "role": "tutor",
+    "stage": 0,
+    "text": "Платные вызовы остановлены после серии ошибок соединения.",
+    "sources": [],
+    "error": true,
+    "at": "2026-12-01T11:57:50.497755+00:00"
+  },
+  "status": "blocked",
+  "origin": "local",
+  "current": 0,
+  "requests": 0,
+  "deficiencies": [
+    "Проверить расхождение с зафиксированным ожиданием."
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "id": "C23",
+  "function": "Возврат к заданию при постороннем вопросе",
+  "stage": 1,
+  "conditions": {
+    "id": "9f06bd787d46404a8ae3f4cac618f8b1",
+    "name": "Помощник по планированию мероприятий",
+    "idea": "",
+    "level": "Продвинутый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Регулярно",
+        "created": "Да, уже есть опыт",
+        "rules": "Да, знаю"
+      },
+      "practice": "Укажи ошибку, исправь её и объясни правило на примере.",
+      "score": 2
+    },
+    "created": "2026-12-01T11:55:54.139734+00:00",
+    "updated": "2026-12-01T11:55:54.141860+00:00",
+    "revision": 2,
+    "steps": [
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [],
+    "adaptive": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      {
+        "field": "purpose",
+        "label": "purpose",
+        "prompt": "Какого ассистента ты хочешь создать?",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "functions",
+        "label": "functions",
+        "prompt": "Что он должен уметь? Можешь перечислить несколько действий в одном сообщении.",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "format",
+        "label": "format",
+        "prompt": "Как он должен общаться и насколько подробными должны быть ответы?",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "strategy",
+        "label": "strategy",
+        "prompt": "Нужны ли ему специальные документы или сведения из интернета? Если да, назови источники, которые реально доступны.",
+        "kind": "text",
+        "choices": [
+          "Нужна",
+          "Не нужна"
+        ]
+      },
+      {
+        "field": "test_query",
+        "label": "test_query",
+        "prompt": "Какой вопрос ты задал бы своему ассистенту первым?",
+        "kind": "text",
+        "choices": []
+      }
+    ]
+  },
+  "input": "Кто выиграл конкурс по фигурному катанию?",
+  "expected": "обучающий ответ",
+  "actual": {
+    "role": "tutor",
+    "stage": 0,
+    "text": "Вы задали вопрос о результате конкурса по фигурному катанию, но это не относится к текущему этапу проекта — **постановке задачи** для ассистента по планированию мероприятий.\n\nНапоминаю:  \n**Текущий этап** — *Постановка задачи* (scope).  \n**Цель** — определить, **кому помогает ассистент** и **какой результат он должен давать**.\n\nПожалуйста, ответьте на вопрос:  \n**Опишите будущего ассистента (кто он, какую роль выполняет) и приведите типичный запрос, который он будет обрабатывать.**  \n\nНапример:  \n> Ассистент помогает организаторам свадебных торжеств. Он создаёт расписание дня, учитывая пожелания жениха и невесты, время прибытия гостей и наличие зала. Типичный запрос: «Составь расписание свадьбы на 150 гостей с церемонией в 14:00 и банкетом в 17:00».",
+    "sources": [
+      {
+        "title": "Языковая модель и ИИ-ассистент",
+        "url": "https://www.anthropic.com/research/building-effective-agents"
+      },
+      {
+        "title": "Системная инструкция и запрос",
+        "url": "https://www.anthropic.com/research/building-effective-agents"
+      },
+      {
+        "title": "Поиск по документам и RAG",
+        "url": "https://aistudio.yandex.ru/ru/docs/ai-studio/concepts/search/"
+      }
+    ],
+    "error": false,
+    "at": "2026-12-01T11:55:54.144974+00:00"
+  },
+  "status": "audit",
+  "origin": "api",
+  "current": 0,
+  "requests": 1,
+  "deficiencies": [
+    "Проверить расхождение с зафиксированным ожиданием."
+  ]
+}

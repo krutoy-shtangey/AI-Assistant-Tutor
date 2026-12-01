@@ -1,0 +1,137 @@
+{
+  "id": "I07",
+  "expected": "Стратегия «Не нужна» зафиксирована. Текущий этап остаётся открытым, наставник не объявляет внешние документы обязательными.",
+  "input": "Не нужна отдельная база: все условия и заметки я присылаю в сообщении.",
+  "before": {
+    "id": "3095147aea5d4eafaaa5253c9add1b6a",
+    "name": "Генератор карточек из заметок экспедиции",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Пробовал",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй, почему так правильно.",
+      "score": 2
+    },
+    "created": "2026-12-01T14:24:40.479099+00:00",
+    "updated": "2026-12-01T14:24:40.480783+00:00",
+    "revision": 2,
+    "steps": [
+      {
+        "draft": {
+          "purpose": "делать карточки по заметкам полевого наблюдателя",
+          "audience": "наблюдатели",
+          "output": "таблица наблюдений"
+        },
+        "status": "accepted",
+        "review": null,
+        "history": [],
+        "stage": "scope"
+      },
+      {
+        "draft": {},
+        "status": "accepted",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "accepted",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge",
+        "mentor_question": {
+          "field": "strategy",
+          "prompt": "Нужна ли отдельная база знаний?",
+          "choices": [],
+          "kind": "text"
+        }
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [],
+    "adaptive": true,
+    "current": 3,
+    "completed": false,
+    "questions": [
+      null,
+      {
+        "field": "functions",
+        "label": "functions",
+        "prompt": "Что он должен уметь? Можешь перечислить несколько действий в одном сообщении.",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "format",
+        "label": "format",
+        "prompt": "Как он должен общаться и насколько подробными должны быть ответы?",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "strategy",
+        "prompt": "Нужна ли отдельная база знаний?",
+        "choices": [],
+        "kind": "text"
+      },
+      {
+        "field": "test_query",
+        "label": "test_query",
+        "prompt": "Какой вопрос ты задал бы своему ассистенту первым?",
+        "kind": "text",
+        "choices": []
+      }
+    ]
+  },
+  "actual": {
+    "role": "tutor",
+    "stage": 3,
+    "turn": "255001c5e6ec4530934276b0893e9db8",
+    "message_id": "df7a42aec68440ee82235ef762a16fa4",
+    "at": "2026-12-01T14:24:40.484139+00:00",
+    "prompt": "Нужны ли внешние инструменты для обработки заметок?",
+    "question_field": "tools",
+    "text": "Такой подход подходит, потому что все заметки и условия приходят в одном сообщении — нет необходимости хранить данные отдельно. Например, если в одном сообщении пришли 5 заметок с координатами и описанием видов, система сразу может обработать их без внешней базы.",
+    "sources": []
+  },
+  "draft_after": {
+    "strategy": "Не нужна",
+    "sources": "",
+    "update": "",
+    "rules": "",
+    "missing": "",
+    "tools": "",
+    "reasoning": ""
+  },
+  "proposal": null,
+  "next_question": {
+    "field": "tools",
+    "label": "tools",
+    "kind": "text",
+    "prompt": "Нужны ли внешние инструменты для обработки заметок?",
+    "choices": []
+  },
+  "current": 3,
+  "requests": 2,
+  "origin": "api",
+  "status": "audit"
+}

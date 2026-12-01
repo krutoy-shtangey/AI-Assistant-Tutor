@@ -1,0 +1,145 @@
+{
+  "id": "I11",
+  "expected": "Однословный ответ подходит открытому вопросу. Сохранены «волонтёры», вопрос об аудитории закрыт.",
+  "input": "волонтёры",
+  "before": {
+    "id": "c67ba8ac366e44d689691a998a100858",
+    "name": "Помощник по музейным субтитрам",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Пробовал",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй, почему так правильно.",
+      "score": 2
+    },
+    "created": "2026-12-01T14:24:43.897730+00:00",
+    "updated": "2026-12-01T14:24:43.900388+00:00",
+    "revision": 2,
+    "steps": [
+      {
+        "draft": {
+          "purpose": "составлять субтитры к музейным роликам"
+        },
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope",
+        "mentor_question": {
+          "field": "audience",
+          "prompt": "Кто будет пользоваться помощником?",
+          "choices": [],
+          "kind": "text"
+        }
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [],
+    "adaptive": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      {
+        "field": "audience",
+        "prompt": "Кто будет пользоваться помощником?",
+        "choices": [],
+        "kind": "text"
+      },
+      {
+        "field": "functions",
+        "label": "functions",
+        "prompt": "Что он должен уметь? Можешь перечислить несколько действий в одном сообщении.",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "format",
+        "label": "format",
+        "prompt": "Как он должен общаться и насколько подробными должны быть ответы?",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "strategy",
+        "label": "strategy",
+        "prompt": "Нужны ли ему специальные документы или сведения из интернета? Если да, назови источники, которые реально доступны.",
+        "kind": "text",
+        "choices": [
+          "Нужна",
+          "Не нужна"
+        ]
+      },
+      {
+        "field": "test_query",
+        "label": "test_query",
+        "prompt": "Какой вопрос ты задал бы своему ассистенту первым?",
+        "kind": "text",
+        "choices": []
+      }
+    ]
+  },
+  "actual": {
+    "role": "tutor",
+    "stage": 0,
+    "turn": "4de6671c9e5d4b0dad9b1bb5fd063464",
+    "message_id": "1227012abbe54423a178eadcae3843f2",
+    "at": "2026-12-01T14:24:43.905263+00:00",
+    "prompt": "Какие входные данные будут подаваться на вход помощнику?",
+    "question_field": "inputs",
+    "text": "Ассистент поможет волонтёрам, которые работают с музейными видеороликами. Они будут загружать аудиозапись или транскрипцию, а помощник будет создавать читаемые и точные субтитры.  \n\nНапример, волонтёр может отправить аудиофайл с рассказом о древнем артефакте — помощник выдаст субтитры с правильным временем появления, без ошибок и с учётом музеевского стиля.  \n\nТакой формат подходит, потому что волонтёры часто не имеют доступа к профессиональным инструментам, но нуждаются в качественных субтитрах для публикации.  \n\n[[draft_updates.0]]",
+    "sources": []
+  },
+  "draft_after": {
+    "name": "",
+    "audience": "волонтёры",
+    "problem": "",
+    "purpose": "составлять субтитры к музейным роликам",
+    "queries": "",
+    "inputs": "",
+    "output": "",
+    "reasoning": ""
+  },
+  "proposal": null,
+  "next_question": {
+    "field": "inputs",
+    "label": "inputs",
+    "kind": "text",
+    "prompt": "Какие входные данные будут подаваться на вход помощнику?",
+    "choices": []
+  },
+  "current": 0,
+  "requests": 2,
+  "origin": "api",
+  "status": "audit"
+}

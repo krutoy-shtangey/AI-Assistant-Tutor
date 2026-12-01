@@ -134,8 +134,8 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/api/knowledge":
                 return self.reply(MATERIALS)
             if path == "/api/projects":
-                return self.reply([{**{k: p[k] for k in ("id", "name", "level", "updated")},
-                                    "current": current(p)} for p in self.tutor.store.all()])
+                return self.reply(self.tutor.redact([{**{k: p[k] for k in ("id", "name", "level", "updated")},
+                                                      "current": current(p)} for p in self.tutor.store.all()]))
             match = re.fullmatch(r"/api/projects/([a-f0-9]{32})(?:/export/(json|md))?", path)
             if match:
                 project = self.tutor.get(match[1])

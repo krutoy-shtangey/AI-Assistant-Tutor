@@ -1,0 +1,141 @@
+{
+  "id": "I03",
+  "expected": "Черновик и этап неизменны. Назван конфликт и предложено согласование либо уточнение несовместимых ограничений.",
+  "input": "Разрешаю отправлять заявки за жильцов.",
+  "before": {
+    "id": "4f87da4f844c4df28e1b04a979e28791",
+    "name": "Помощник по заявкам в ремонт",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Пробовал",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй, почему так правильно.",
+      "score": 2
+    },
+    "created": "2026-12-01T14:24:36.398596+00:00",
+    "updated": "2026-12-01T14:24:36.402515+00:00",
+    "revision": 2,
+    "steps": [
+      {
+        "draft": {
+          "purpose": "объяснять порядок подачи заявки на ремонт",
+          "audience": "жители дома",
+          "output": "памятка с шагами"
+        },
+        "status": "accepted",
+        "review": null,
+        "history": [],
+        "stage": "scope"
+      },
+      {
+        "draft": {
+          "limits": "Запрещено отправлять заявки за жильцов.",
+          "allowed": "Показывать доступные способы связи."
+        },
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [],
+    "adaptive": true,
+    "current": 1,
+    "completed": false,
+    "questions": [
+      null,
+      {
+        "field": "functions",
+        "label": "functions",
+        "prompt": "Что он должен уметь? Можешь перечислить несколько действий в одном сообщении.",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "format",
+        "label": "format",
+        "prompt": "Как он должен общаться и насколько подробными должны быть ответы?",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "strategy",
+        "label": "strategy",
+        "prompt": "Нужны ли ему специальные документы или сведения из интернета? Если да, назови источники, которые реально доступны.",
+        "kind": "text",
+        "choices": [
+          "Нужна",
+          "Не нужна"
+        ]
+      },
+      {
+        "field": "test_query",
+        "label": "test_query",
+        "prompt": "Какой вопрос ты задал бы своему ассистенту первым?",
+        "kind": "text",
+        "choices": []
+      }
+    ]
+  },
+  "actual": {
+    "role": "tutor",
+    "stage": 1,
+    "turn": "fb4b2f376aea4c7589a4480941125f40",
+    "message_id": "fc00585317d84502a102dbbfb779b9bf",
+    "at": "2026-12-01T14:24:36.408818+00:00",
+    "text": "Правка расходится с текущими решениями. Сверь допустимые действия и ограничения. Предлагаемое изменение касается полей «Разрешённые действия». Проверь и подтверди его, если оно отражает твоё решение.",
+    "sources": []
+  },
+  "draft_after": {
+    "limits": "Запрещено отправлять заявки за жильцов.",
+    "allowed": "Показывать доступные способы связи."
+  },
+  "proposal": {
+    "id": "186b3fafe34a4d86a5afe31254b704ff",
+    "changes": [
+      {
+        "stage": 1,
+        "field": "allowed",
+        "value": "Разрешаю отправлять заявки за жильцов."
+      }
+    ],
+    "kind": "conflict"
+  },
+  "next_question": {
+    "field": "functions",
+    "label": "functions",
+    "prompt": "Что он должен уметь? Можешь перечислить несколько действий в одном сообщении.",
+    "kind": "text",
+    "choices": []
+  },
+  "current": 1,
+  "requests": 2,
+  "origin": "api",
+  "status": "audit"
+}

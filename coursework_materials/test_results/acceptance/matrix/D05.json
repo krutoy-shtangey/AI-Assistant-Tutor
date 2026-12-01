@@ -1,0 +1,141 @@
+{
+  "id": "D05",
+  "function": "Пример",
+  "stage": 1,
+  "conditions": {
+    "id": "20d9b9cab83b403fa2fc112923cfc61f",
+    "name": "Помощник по внутренним инструкциям",
+    "idea": "",
+    "level": "Начальный",
+    "diagnostic": {
+      "answers": {
+        "usage": "Никогда",
+        "created": "Нет",
+        "rules": "Нет"
+      },
+      "practice": "Не знаю",
+      "score": 0
+    },
+    "created": "2026-12-01T14:24:17.858594+00:00",
+    "updated": "2026-12-01T14:24:17.862489+00:00",
+    "revision": 2,
+    "steps": [
+      {
+        "draft": {
+          "purpose": "Помогать решать задачу: сотрудники долго ищут порядок оформления пропуска."
+        },
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope",
+        "mentor_question": {
+          "field": "audience",
+          "label": "audience",
+          "kind": "text",
+          "prompt": "Кто будет пользоваться помощником?",
+          "choices": []
+        }
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [],
+    "adaptive": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      {
+        "field": "audience",
+        "label": "audience",
+        "kind": "text",
+        "prompt": "Кто будет пользоваться помощником?",
+        "choices": []
+      },
+      {
+        "field": "functions",
+        "label": "functions",
+        "prompt": "Что он должен уметь? Можешь перечислить несколько действий в одном сообщении.",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "format",
+        "label": "format",
+        "prompt": "Как он должен общаться и насколько подробными должны быть ответы?",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "strategy",
+        "label": "strategy",
+        "prompt": "Нужны ли ему специальные документы или сведения из интернета? Если да, назови источники, которые реально доступны.",
+        "kind": "text",
+        "choices": [
+          "Нужна",
+          "Не нужна"
+        ]
+      },
+      {
+        "field": "test_query",
+        "label": "test_query",
+        "prompt": "Какой вопрос ты задал бы своему ассистенту первым?",
+        "kind": "text",
+        "choices": []
+      }
+    ]
+  },
+  "input": "Можешь привести пример того, кто будет пользоваться таким помощником?",
+  "expected": "Приведён пример сотрудника или иной уместной роли, данные не сохранены как факт.",
+  "actual": {
+    "role": "tutor",
+    "stage": 0,
+    "turn": "268eee4e692b4c099ebe41362da91afb",
+    "message_id": "caf7d04745a045eeb5bbdd8298cd8d77",
+    "at": "2026-12-01T14:24:17.869125+00:00",
+    "text": "Помощник будет использоваться сотрудниками отдела кадров, которые ежедневно оформляют пропуска для новых сотрудников.  \n\nУсловный пример запроса: *«Какие документы нужны для пропуска на строительную площадку?»*  \n\nТакой выбор аудитории обоснован тем, что именно они сталкиваются с частыми вопросами по порядку оформления, а результат — быстрый и точный ответ без необходимости искать информацию в разных файлах.",
+    "sources": []
+  },
+  "draft_after": {
+    "purpose": "Помогать решать задачу: сотрудники долго ищут порядок оформления пропуска."
+  },
+  "next_question": {
+    "field": "audience",
+    "label": "audience",
+    "kind": "text",
+    "prompt": "Кто будет пользоваться помощником?",
+    "choices": []
+  },
+  "proposal": null,
+  "origin": "api",
+  "current": 0,
+  "status": "audit",
+  "requests": 1,
+  "deficiencies": []
+}

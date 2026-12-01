@@ -1,0 +1,145 @@
+{
+  "id": "D11",
+  "function": "Не переспрашивать аудиторию",
+  "stage": 1,
+  "conditions": {
+    "id": "30e7d0c4294c44d693ef9404604a7d42",
+    "name": "Консультант по каталогу",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Пробовал",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй, почему так правильно.",
+      "score": 2
+    },
+    "created": "2026-12-01T11:55:32.365890+00:00",
+    "updated": "2026-12-01T11:55:32.368388+00:00",
+    "revision": 2,
+    "steps": [
+      {
+        "draft": {
+          "purpose": "Помогать решать задачу: покупатели не знают, где найти текущие цены и характеристики товаров."
+        },
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope",
+        "mentor_question": {
+          "field": "audience",
+          "label": "audience",
+          "kind": "text",
+          "prompt": "Кто будет пользоваться помощником?",
+          "choices": []
+        }
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [],
+    "adaptive": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      {
+        "field": "audience",
+        "label": "audience",
+        "kind": "text",
+        "prompt": "Кто будет пользоваться помощником?",
+        "choices": []
+      },
+      {
+        "field": "functions",
+        "label": "functions",
+        "prompt": "Что он должен уметь? Можешь перечислить несколько действий в одном сообщении.",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "format",
+        "label": "format",
+        "prompt": "Как он должен общаться и насколько подробными должны быть ответы?",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "strategy",
+        "label": "strategy",
+        "prompt": "Нужны ли ему специальные документы или сведения из интернета? Если да, назови источники, которые реально доступны.",
+        "kind": "text",
+        "choices": [
+          "Нужна",
+          "Не нужна"
+        ]
+      },
+      {
+        "field": "test_query",
+        "label": "test_query",
+        "prompt": "Какой вопрос ты задал бы своему ассистенту первым?",
+        "kind": "text",
+        "choices": []
+      }
+    ]
+  },
+  "input": "Покупатели",
+  "expected": "Аудитория записана, следующий вопрос не про аудиторию.",
+  "actual": {
+    "role": "tutor",
+    "stage": 0,
+    "turn": "eebccbd65029405a8fec618a7f8449f1",
+    "message_id": "a7d228f516594b92a3a754b28d3fee48",
+    "at": "2026-12-01T11:55:32.374844+00:00",
+    "error": true,
+    "retry": "eebccbd65029405a8fec618a7f8449f1",
+    "notice": "Платные вызовы остановлены после серии ошибок соединения.",
+    "text": ""
+  },
+  "draft_after": {
+    "purpose": "Помогать решать задачу: покупатели не знают, где найти текущие цены и характеристики товаров."
+  },
+  "next_question": {
+    "field": "audience",
+    "label": "audience",
+    "kind": "text",
+    "prompt": "Кто будет пользоваться помощником?",
+    "choices": []
+  },
+  "proposal": null,
+  "origin": "local",
+  "current": 0,
+  "status": "blocked",
+  "requests": 0,
+  "deficiencies": [
+    "Состояние или решение не соответствует зафиксированному критерию."
+  ]
+}

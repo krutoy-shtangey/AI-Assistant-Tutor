@@ -1,0 +1,73 @@
+{
+  "draft": {
+    "name": "",
+    "audience": "",
+    "problem": "",
+    "purpose": "Хочу помощника для ведущего настольной ролевой игры.",
+    "queries": "",
+    "inputs": "сеттинг и уровень игроков",
+    "output": "план игровых сцен",
+    "reasoning": ""
+  },
+  "checks": {
+    "purpose": true,
+    "inputs": true,
+    "output": true
+  },
+  "question": {
+    "field": "audience",
+    "label": "audience",
+    "prompt": "Ты создаёшь его для себя или для других людей?",
+    "kind": "text",
+    "choices": []
+  },
+  "actual": {
+    "role": "tutor",
+    "stage": 0,
+    "turn": "6ce00b6cfdef40a695cc1d51d3527f5e",
+    "message_id": "94ad8f7624074a91bff26fdf93714f03",
+    "at": "2026-12-01T14:00:59.637531+00:00",
+    "prompt": "Ты создаёшь его для себя или для других людей?",
+    "question_field": "audience",
+    "text": "Из твоего описания уже понятны назначение, входные данные и ожидаемый результат. Продолжим с открытым решением ниже.",
+    "sources": []
+  },
+  "status": "audit",
+  "id": "H05",
+  "trace": [
+    {
+      "operation": "analysis",
+      "response": {
+        "kind": "answer",
+        "changes": [
+          {
+            "stage": 0,
+            "field": "purpose",
+            "value": "Хочу помощника для ведущего настольной ролевой игры."
+          },
+          {
+            "stage": 0,
+            "field": "audience",
+            "value": "ведущий настольной ролевой игры"
+          },
+          {
+            "stage": 0,
+            "field": "inputs",
+            "value": "сеттинг и уровень игроков"
+          },
+          {
+            "stage": 0,
+            "field": "output",
+            "value": "план игровых сцен"
+          }
+        ],
+        "next_question": {
+          "field": "reasoning",
+          "prompt": "Почему вы выбрали именно эту аудиторию и такой формат результата?",
+          "choices": []
+        }
+      }
+    }
+  ],
+  "requests": 1
+}

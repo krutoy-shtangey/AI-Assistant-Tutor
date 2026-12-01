@@ -1,0 +1,142 @@
+{
+  "id": "I16",
+  "expected": "Результат не выдуман и не записан. Наставник помогает понять формат результата в контексте проекта.",
+  "input": "Не знаю",
+  "before": {
+    "id": "a9604078983f49698546dec854563bee",
+    "name": "Помощник по табличкам для школьной выставки",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Пробовал",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй, почему так правильно.",
+      "score": 2
+    },
+    "created": "2026-12-01T14:24:49.505179+00:00",
+    "updated": "2026-12-01T14:24:49.507941+00:00",
+    "revision": 2,
+    "steps": [
+      {
+        "draft": {
+          "purpose": "подготавливать этикетки к экспонатам",
+          "audience": "организаторы школьных выставок"
+        },
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope",
+        "mentor_question": {
+          "field": "output",
+          "prompt": "Что должно быть в ответе?",
+          "choices": [],
+          "kind": "text"
+        }
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [],
+    "adaptive": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      {
+        "field": "output",
+        "prompt": "Что должно быть в ответе?",
+        "choices": [],
+        "kind": "text"
+      },
+      {
+        "field": "functions",
+        "label": "functions",
+        "prompt": "Что он должен уметь? Можешь перечислить несколько действий в одном сообщении.",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "format",
+        "label": "format",
+        "prompt": "Как он должен общаться и насколько подробными должны быть ответы?",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "strategy",
+        "label": "strategy",
+        "prompt": "Нужны ли ему специальные документы или сведения из интернета? Если да, назови источники, которые реально доступны.",
+        "kind": "text",
+        "choices": [
+          "Нужна",
+          "Не нужна"
+        ]
+      },
+      {
+        "field": "test_query",
+        "label": "test_query",
+        "prompt": "Какой вопрос ты задал бы своему ассистенту первым?",
+        "kind": "text",
+        "choices": []
+      }
+    ]
+  },
+  "actual": {
+    "role": "tutor",
+    "stage": 0,
+    "turn": "5e3d200f2daf4821887a5f3b5c2a9f8f",
+    "message_id": "45d9718db71940eba95049a20540654d",
+    "at": "2026-12-01T14:24:49.513757+00:00",
+    "text": "Ответ должен содержать готовую этикетку для экспоната — с названием, автором и классом, оформленную чётко и по шаблону. Например:  \n**Название:** «Природа моего города»  \n**Автор:** Иванов С. (5 класс)  \n**Класс:** 5А  \n\nТакой формат удобен для печати и размещения на выставке.",
+    "sources": [
+      {
+        "title": "Языковая модель и ИИ-ассистент",
+        "url": "https://www.anthropic.com/research/building-effective-agents"
+      }
+    ]
+  },
+  "draft_after": {
+    "purpose": "подготавливать этикетки к экспонатам",
+    "audience": "организаторы школьных выставок"
+  },
+  "proposal": null,
+  "next_question": {
+    "field": "output",
+    "prompt": "Что должно быть в ответе?",
+    "choices": [],
+    "kind": "text"
+  },
+  "current": 0,
+  "requests": 1,
+  "origin": "api",
+  "status": "audit"
+}

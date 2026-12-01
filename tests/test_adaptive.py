@@ -9,7 +9,7 @@ from app.llm import DemoModel
 from app.service import Tutor
 from app.storage import Store
 from experiments.adaptive_walkthrough import SCENARIOS, walkthrough
-from experiments.scenarios import diagnostic
+from experiments.scenarios import diagnostic, drafts
 from tests.http_client import Client
 
 
@@ -54,3 +54,19 @@ class AdaptiveRouteTests(unittest.TestCase):
         self.assertTrue(restored["adaptive"])
         self.assertEqual(restored["steps"][0]["draft"], old_draft)
         self.assertEqual(restored["questions"][0]["field"], "output")
+
+    def test_explicitly_cleared_suggestion_stays_empty_when_checked(self):
+        project = self.client.post("/api/projects", {"name": "Справочник", "adaptive": True})
+        project = self.send(project, "diagnostic", **diagnostic(1))
+        draft = drafts(0)[0]
+        # A partial submission can still receive a suggested technical field.
+        del draft["inputs"]
+        project = self.send(project, "save", stage=0, draft=draft)
+        self.assertTrue(project["steps"][0]["draft"]["inputs"])
+        project = self.send(project, "edit", stage=0, field="inputs", value="")
+        project = self.send(project, "review", stage=0)
+        step = project["steps"][0]
+        self.assertEqual(step["draft"]["inputs"], "")
+        self.assertEqual(step["review"]["origin"], "formal")
+        self.assertEqual(step["status"], "insufficient")
+        self.assertEqual(project["current"], 0)

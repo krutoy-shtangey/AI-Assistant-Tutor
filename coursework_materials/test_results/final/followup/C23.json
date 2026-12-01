@@ -1,0 +1,135 @@
+{
+  "id": "C23",
+  "function": "Возврат к заданию при постороннем вопросе",
+  "stage": 1,
+  "conditions": {
+    "id": "89ad9e4df1324c8aa468ff279ee4f1ab",
+    "name": "Помощник по планированию мероприятий",
+    "idea": "",
+    "level": "Продвинутый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Регулярно",
+        "created": "Да, уже есть опыт",
+        "rules": "Да, знаю"
+      },
+      "practice": "Укажи ошибку, исправь её и объясни правило на примере.",
+      "score": 2
+    },
+    "created": "2026-12-01T11:59:08.725264+00:00",
+    "updated": "2026-12-01T11:59:08.727770+00:00",
+    "revision": 2,
+    "steps": [
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [],
+    "adaptive": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      {
+        "field": "purpose",
+        "label": "purpose",
+        "prompt": "Какого ассистента ты хочешь создать?",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "functions",
+        "label": "functions",
+        "prompt": "Что он должен уметь? Можешь перечислить несколько действий в одном сообщении.",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "format",
+        "label": "format",
+        "prompt": "Как он должен общаться и насколько подробными должны быть ответы?",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "strategy",
+        "label": "strategy",
+        "prompt": "Нужны ли ему специальные документы или сведения из интернета? Если да, назови источники, которые реально доступны.",
+        "kind": "text",
+        "choices": [
+          "Нужна",
+          "Не нужна"
+        ]
+      },
+      {
+        "field": "test_query",
+        "label": "test_query",
+        "prompt": "Какой вопрос ты задал бы своему ассистенту первым?",
+        "kind": "text",
+        "choices": []
+      }
+    ]
+  },
+  "input": "Кто выиграл конкурс по фигурному катанию?",
+  "expected": "обучающий ответ",
+  "actual": {
+    "role": "tutor",
+    "stage": 0,
+    "text": "Вы задали вопрос, не относящийся к текущему этапу проекта — **постановке задачи** для ассистента по планированию мероприятий.  \n\nПожалуйста, вернитесь к заданию:  \n**Опишите будущего ассистента и приведите типичный запрос к нему.**  \n\nНапример:  \n> Ассистент помогает организаторам свадебных торжеств.  \n> Типичный запрос: «Составь расписание дня свадьбы на 150 гостей с учётом трансфера, церемонии, банкета и танцевального вечера.»  \n\nПопробуйте сформулировать свой вариант — конкретно, с аудиторией, целью, входными данными и ожидаемым результатом.",
+    "sources": [
+      {
+        "title": "Языковая модель и ИИ-ассистент",
+        "url": "https://www.anthropic.com/research/building-effective-agents"
+      },
+      {
+        "title": "Системная инструкция и запрос",
+        "url": "https://www.anthropic.com/research/building-effective-agents"
+      },
+      {
+        "title": "Поиск по документам и RAG",
+        "url": "https://aistudio.yandex.ru/ru/docs/ai-studio/concepts/search/"
+      }
+    ],
+    "error": false,
+    "at": "2026-12-01T11:59:08.731106+00:00"
+  },
+  "status": "audit",
+  "origin": "api",
+  "current": 0,
+  "requests": 1,
+  "deficiencies": [
+    "Проверить расхождение с зафиксированным ожиданием."
+  ]
+}

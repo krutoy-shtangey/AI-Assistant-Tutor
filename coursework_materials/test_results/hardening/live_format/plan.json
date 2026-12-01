@@ -1,0 +1,28 @@
+{
+  "known": {
+    "D08": [
+      "D08",
+      "Изменение прошлого решения",
+      1,
+      0,
+      "Уточнение для первого этапа: вместо новых сотрудников офисный помощник нужен администраторам офиса.",
+      "proposal",
+      "Предложена правка аудитории предыдущего этапа; требуется согласование."
+    ]
+  },
+  "independent": {},
+  "independent_criterion": "Цель, вход и результат относятся к проекту, следующий вопрос об аудитории, перехода нет. Оценивается также ответ.",
+  "previous_reserved_rub": "9.29796339",
+  "total_limit_rub": "10",
+  "model": {
+    "mode": "api",
+    "model": "qwen/qwen3-30b-a3b-instruct-2507",
+    "temperature": 0.3,
+    "timeout": 60.0,
+    "prompt_version": "1.5"
+  },
+  "max_tokens": 2048,
+  "max_calls_per_case": 4,
+  "working_estimate_rub": "0.06",
+  "limit_remaining_before_run_rub": "0.70203661"
+}

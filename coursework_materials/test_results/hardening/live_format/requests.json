@@ -1,0 +1,26 @@
+[
+  {
+    "test": "D08",
+    "structured": true,
+    "bytes": 13232,
+    "status": "ok",
+    "reserve_rub": "0.01740899",
+    "seconds": 2.089,
+    "phase": null,
+    "input_tokens": 2271,
+    "output_tokens": 98,
+    "estimated_rub": "0.01740899"
+  },
+  {
+    "test": "D08",
+    "structured": true,
+    "bytes": 3128,
+    "status": "ok",
+    "reserve_rub": "0.00472286",
+    "seconds": 1.092,
+    "phase": null,
+    "input_tokens": 558,
+    "output_tokens": 41,
+    "estimated_rub": "0.00472286"
+  }
+]

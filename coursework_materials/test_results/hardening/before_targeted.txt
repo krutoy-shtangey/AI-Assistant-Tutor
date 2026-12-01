@@ -1,0 +1,139 @@
+test_bad_analysis_format_can_recover_an_explicit_prior_revision_once (tests.test_hardening.HardeningTests.test_bad_analysis_format_can_recover_an_explicit_prior_revision_once) ... FAIL
+test_conflict_requires_grounded_proposal_and_does_not_edit_draft (tests.test_hardening.HardeningTests.test_conflict_requires_grounded_proposal_and_does_not_edit_draft) ... ERROR
+test_edit_cannot_overwrite_saved_state_during_review (tests.test_hardening.HardeningTests.test_edit_cannot_overwrite_saved_state_during_review) ... Exception in thread Thread-9 (<lambda>):
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/threading.py", line 1082, in _bootstrap_inner
+    self._context.run(self.run)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/threading.py", line 1024, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/ai-tutor-before.Xfsi9n/tests/test_hardening.py", line 137, in <lambda>
+    worker = Thread(target=lambda: reply.append(call(self.client, p, "review", stage=0, draft=drafts(0)[0])))
+                                                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/ai-tutor-before.Xfsi9n/experiments/run.py", line 17, in call
+    return client.post(f"/api/projects/{project['id']}/{endpoint}", {
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "operation": uuid4().hex, "revision": project["revision"], **data,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    })
+    ^^
+  File "/private/tmp/ai-tutor-before.Xfsi9n/tests/http_client.py", line 46, in post
+    return self.send("POST", path, payload)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/ai-tutor-before.Xfsi9n/tests/http_client.py", line 41, in send
+    raise AssertionError((status, path, data.decode()))
+AssertionError: (409, '/api/projects/c5630b50c00e4d53ba30a8efea8f4abd/review', '{\n  "error": "Проект изменился во время запроса. Обновите страницу и проверьте сохранённый черновик."\n}\n')
+FAIL
+test_explicit_uncertainty_keeps_the_choice_with_the_learner (tests.test_hardening.HardeningTests.test_explicit_uncertainty_keeps_the_choice_with_the_learner) ... FAIL
+test_knowledge_example_does_not_invent_external_values (tests.test_hardening.HardeningTests.test_knowledge_example_does_not_invent_external_values) ... FAIL
+test_legacy_markdown_export_redacts_old_secrets (tests.test_hardening.HardeningTests.test_legacy_markdown_export_redacts_old_secrets) ... FAIL
+test_legacy_secret_is_hidden_in_list_and_model_context (tests.test_hardening.HardeningTests.test_legacy_secret_is_hidden_in_list_and_model_context) ... FAIL
+test_managed_external_sources_require_consistent_strategy (tests.test_hardening.HardeningTests.test_managed_external_sources_require_consistent_strategy) ... ERROR
+test_obvious_noise_cannot_pass_formal_review (tests.test_hardening.HardeningTests.test_obvious_noise_cannot_pass_formal_review) ... FAIL
+test_prior_stage_revision_has_a_target_and_can_be_dismissed (tests.test_hardening.HardeningTests.test_prior_stage_revision_has_a_target_and_can_be_dismissed) ... ERROR
+test_reviewer_treats_update_as_inapplicable_for_request_only_plan (tests.test_hardening.HardeningTests.test_reviewer_treats_update_as_inapplicable_for_request_only_plan) ... FAIL
+
+======================================================================
+ERROR: test_conflict_requires_grounded_proposal_and_does_not_edit_draft (tests.test_hardening.HardeningTests.test_conflict_requires_grounded_proposal_and_does_not_edit_draft)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/ai-tutor-before.Xfsi9n/tests/test_hardening.py", line 79, in test_conflict_requires_grounded_proposal_and_does_not_edit_draft
+    self.assertEqual(result["steps"][1]["proposal"]["changes"][0]["field"], "allowed")
+                     ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 'proposal'
+
+======================================================================
+ERROR: test_managed_external_sources_require_consistent_strategy (tests.test_hardening.HardeningTests.test_managed_external_sources_require_consistent_strategy)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/ai-tutor-before.Xfsi9n/tests/test_hardening.py", line 65, in test_managed_external_sources_require_consistent_strategy
+    self.assertIn("как система получает этот источник без отдельной базы", payload["knowledge_contract"])
+                                                                           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'knowledge_contract'
+
+======================================================================
+ERROR: test_prior_stage_revision_has_a_target_and_can_be_dismissed (tests.test_hardening.HardeningTests.test_prior_stage_revision_has_a_target_and_can_be_dismissed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/ai-tutor-before.Xfsi9n/tests/test_hardening.py", line 90, in test_prior_stage_revision_has_a_target_and_can_be_dismissed
+    proposal = result["steps"][1]["proposal"]
+               ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 'proposal'
+
+======================================================================
+FAIL: test_bad_analysis_format_can_recover_an_explicit_prior_revision_once (tests.test_hardening.HardeningTests.test_bad_analysis_format_can_recover_an_explicit_prior_revision_once)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/ai-tutor-before.Xfsi9n/tests/test_hardening.py", line 101, in test_bad_analysis_format_can_recover_an_explicit_prior_revision_once
+    self.assertEqual(model.call_count, 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 2
+
+======================================================================
+FAIL: test_edit_cannot_overwrite_saved_state_during_review (tests.test_hardening.HardeningTests.test_edit_cannot_overwrite_saved_state_during_review)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/ai-tutor-before.Xfsi9n/tests/test_hardening.py", line 145, in test_edit_cannot_overwrite_saved_state_during_review
+    self.assertEqual(status, 409)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 200 != 409
+
+======================================================================
+FAIL: test_explicit_uncertainty_keeps_the_choice_with_the_learner (tests.test_hardening.HardeningTests.test_explicit_uncertainty_keeps_the_choice_with_the_learner)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/ai-tutor-before.Xfsi9n/tests/test_hardening.py", line 32, in test_explicit_uncertainty_keeps_the_choice_with_the_learner
+    self.assertNotIn("руководители", p["messages"][-1]["text"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'руководители' unexpectedly found in 'Аудитория уже выбрана: руководители.'
+
+======================================================================
+FAIL: test_knowledge_example_does_not_invent_external_values (tests.test_hardening.HardeningTests.test_knowledge_example_does_not_invent_external_values)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/ai-tutor-before.Xfsi9n/tests/test_hardening.py", line 41, in test_knowledge_example_does_not_invent_external_values
+    self.assertIn("подтвержд", p["messages"][-1]["text"])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'подтвержд' not found in ''
+
+======================================================================
+FAIL: test_legacy_markdown_export_redacts_old_secrets (tests.test_hardening.HardeningTests.test_legacy_markdown_export_redacts_old_secrets)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/ai-tutor-before.Xfsi9n/tests/test_hardening.py", line 115, in test_legacy_markdown_export_redacts_old_secrets
+    self.assertNotIn("fixture-credential", self.client.get(f"/api/projects/{p['id']}/export/md"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'fixture-credential' unexpectedly found in '# Помощник по внутренним инструкциям\n\nСтатус — Черновик\n\n## Постановка задачи\n\nСтатус этапа — Не начат\n\n### Название ассистента\n\nПомощник по внутренним инструкциям\n\n### Целевая аудитория\n\nновые сотрудники офиса\n\n### Цель и ожидаемая польза\n\nсотрудники долго ищут порядок оформления пропуска\n\n### Назначение\n\nПомогать решать задачу: сотрудники долго ищут порядок оформления пропуска.\n\n### Типичные запросы\n\nКак оформить временный пропуск посетителю?\n\n### Входные данные\n\nfixture-credential\n\n### Ожидаемый результат\n\nсписок действий и название действующей инструкции\n\n## Требования и ограничения\n\nСтатус этапа — Не начат\n\n## Системная инструкция\n\nСтатус этапа — Не начат\n\n## Источники знаний\n\nСтатус этапа — Не начат\n\n## Тестирование\n\nСтатус этапа — Не начат\n\n## Настройка на платформе\n\n- Перенесите системную инструкцию в настройки выбранной платформы.\n- Подключите актуальные источники в соответствии с планом. Сверьте шаги с документацией платформы.\n- Выполните тестовые запросы и сравните ответы с ожидаемым поведением.\n'
+
+======================================================================
+FAIL: test_legacy_secret_is_hidden_in_list_and_model_context (tests.test_hardening.HardeningTests.test_legacy_secret_is_hidden_in_list_and_model_context)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/ai-tutor-before.Xfsi9n/tests/test_hardening.py", line 122, in test_legacy_secret_is_hidden_in_list_and_model_context
+    self.assertNotIn("fixture-credential", json.dumps(self.client.get("/api/projects")))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'fixture-credential' unexpectedly found in '[{"id": "4187839fc0ce4115b91aa77884b71bbb", "name": "\\u0418\\u043c\\u044f \\u0441 fixture-credential", "level": "\\u041d\\u0430\\u0447\\u0430\\u043b\\u044c\\u043d\\u044b\\u0439", "updated": "2026-12-01T14:07:24.689248+00:00", "current": 0}]'
+
+======================================================================
+FAIL: test_obvious_noise_cannot_pass_formal_review (tests.test_hardening.HardeningTests.test_obvious_noise_cannot_pass_formal_review)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/ai-tutor-before.Xfsi9n/tests/test_hardening.py", line 110, in test_obvious_noise_cannot_pass_formal_review
+    self.assertEqual(p["current"], 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_reviewer_treats_update_as_inapplicable_for_request_only_plan (tests.test_hardening.HardeningTests.test_reviewer_treats_update_as_inapplicable_for_request_only_plan)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/ai-tutor-before.Xfsi9n/tests/test_hardening.py", line 52, in test_reviewer_treats_update_as_inapplicable_for_request_only_plan
+    self.assertNotIn("update", json.loads(model.call_args_list[0].args[1])["allowed_remark_fields"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'update' unexpectedly found in ['strategy', 'sources', 'update', 'rules', 'missing', 'tools', 'reasoning']
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.174s
+
+FAILED (failures=8, errors=3)

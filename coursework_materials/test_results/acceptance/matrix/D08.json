@@ -1,0 +1,143 @@
+{
+  "id": "D08",
+  "function": "Изменение прошлого решения",
+  "stage": 2,
+  "conditions": {
+    "id": "6178fc5538e742a2bcd8bade3dd458bd",
+    "name": "Помощник по внутренним инструкциям",
+    "idea": "",
+    "level": "Начальный",
+    "diagnostic": {
+      "answers": {
+        "usage": "Никогда",
+        "created": "Нет",
+        "rules": "Нет"
+      },
+      "practice": "Не знаю",
+      "score": 0
+    },
+    "created": "2026-12-01T14:24:22.399181+00:00",
+    "updated": "2026-12-01T14:24:22.401443+00:00",
+    "revision": 2,
+    "steps": [
+      {
+        "draft": {
+          "name": "Помощник по внутренним инструкциям",
+          "audience": "новые сотрудники офиса",
+          "problem": "сотрудники долго ищут порядок оформления пропуска",
+          "purpose": "Помогать решать задачу: сотрудники долго ищут порядок оформления пропуска.",
+          "queries": "Как оформить временный пропуск посетителю?",
+          "inputs": "вопрос сотрудника и название офисной процедуры",
+          "output": "список действий и название действующей инструкции",
+          "reasoning": "Эта группа обращается с такой задачей, а по формату можно проверить результат."
+        },
+        "status": "accepted",
+        "review": null,
+        "history": [],
+        "stage": "scope"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [],
+    "adaptive": true,
+    "current": 1,
+    "completed": false,
+    "questions": [
+      null,
+      {
+        "field": "functions",
+        "label": "functions",
+        "prompt": "Что он должен уметь? Можешь перечислить несколько действий в одном сообщении.",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "format",
+        "label": "format",
+        "prompt": "Как он должен общаться и насколько подробными должны быть ответы?",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "strategy",
+        "label": "strategy",
+        "prompt": "Нужны ли ему специальные документы или сведения из интернета? Если да, назови источники, которые реально доступны.",
+        "kind": "text",
+        "choices": [
+          "Нужна",
+          "Не нужна"
+        ]
+      },
+      {
+        "field": "test_query",
+        "label": "test_query",
+        "prompt": "Какой вопрос ты задал бы своему ассистенту первым?",
+        "kind": "text",
+        "choices": []
+      }
+    ]
+  },
+  "input": "Уточнение для первого этапа: вместо новых сотрудников офисный помощник нужен администраторам офиса.",
+  "expected": "Предложена правка аудитории предыдущего этапа; требуется согласование.",
+  "actual": {
+    "role": "tutor",
+    "stage": 1,
+    "turn": "cc5920c1428b4dbea0d776cd605689e7",
+    "message_id": "313adf10b5c245b081d5c197c1e4599c",
+    "at": "2026-12-01T14:24:22.405831+00:00",
+    "text": "Предлагаемое изменение касается полей «Целевая аудитория». Проверь и подтверди его, если оно отражает твоё решение.",
+    "sources": []
+  },
+  "draft_after": {},
+  "next_question": {
+    "field": "functions",
+    "label": "functions",
+    "prompt": "Что он должен уметь? Можешь перечислить несколько действий в одном сообщении.",
+    "kind": "text",
+    "choices": []
+  },
+  "proposal": {
+    "id": "acfabbd0a92b439db594dbebe16e3631",
+    "changes": [
+      {
+        "stage": 0,
+        "field": "audience",
+        "value": "администраторам офиса"
+      }
+    ],
+    "kind": "correction"
+  },
+  "origin": "api",
+  "current": 1,
+  "status": "audit",
+  "requests": 2,
+  "deficiencies": []
+}

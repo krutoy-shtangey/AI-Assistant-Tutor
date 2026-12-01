@@ -1,0 +1,70 @@
+Traceback (most recent call last):
+  File "/private/tmp/ai-tutor-browser-run.py", line 7, in <module>
+    main()
+    ~~~~^^
+  File "/Users/lagestuser/Desktop/AI-Assistant-Tutor/experiments/browser_check.py", line 169, in main
+    check_views(page, expect, shot)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/Users/lagestuser/Desktop/AI-Assistant-Tutor/experiments/browser_check.py", line 59, in check_views
+    page.get_by_role("button", name="Открыть маршрут").click()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/private/tmp/ai-tutor-browser-deps/playwright/sync_api/_generated.py", line 11045, in click
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.click(
+        ^^^^^^^^^^^^^^^^^^^^^
+    ...<11 lines>...
+        )
+        ^
+    )
+    ^
+  File "/private/tmp/ai-tutor-browser-deps/playwright/_impl/_sync_base.py", line 124, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "/private/tmp/ai-tutor-browser-deps/playwright/_impl/locator.py", line 222, in click
+    return await self._frame.click(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<13 lines>...
+    )
+    ^
+  File "/private/tmp/ai-tutor-browser-deps/playwright/_impl/frame.py", line 587, in click
+    return await self._channel.click(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<13 lines>...
+    )
+    ^
+  File "/private/tmp/ai-tutor-browser-deps/playwright/_impl/channel_owner.py", line 387, in finish
+    raise e from None
+  File "/private/tmp/ai-tutor-browser-deps/playwright/_impl/channel_owner.py", line 352, in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/ai-tutor-browser-deps/playwright/_impl/utils/zones.py", line 58, in run_async
+    return await func()
+           ^^^^^^^^^^^^
+playwright._impl._errors.TimeoutError: Locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for get_by_role("button", name="Открыть маршрут")
+    - locator resolved to <button type="button" title="Открыть маршрут" class="icon-button nav-open" data-action="toggle-sidebar" aria-label="Открыть маршрут">…</button>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - element is outside of the viewport
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - element is outside of the viewport
+    - retrying click action
+      - waiting 100ms
+    58 × waiting for element to be visible, enabled and stable
+       - element is visible, enabled and stable
+       - scrolling into view if needed
+       - done scrolling
+       - element is outside of the viewport
+     - retrying click action
+       - waiting 500ms
+

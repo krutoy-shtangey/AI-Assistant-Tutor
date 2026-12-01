@@ -116,7 +116,7 @@ progress::-moz-progress-bar { background: var(--green); border-radius: 12px; }
 .sidebar-foot .button { justify-content: start; }
 .sidebar-foot .mode-note { padding-left: 12px; }
 .sidebar-scrim { display: none; }
-.workspace { min-width: 0; min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+.workspace { grid-column: 2; min-width: 0; min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
 .workspace-header {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   min-height: 84px; padding: 13px 26px; border-bottom: 1px solid var(--line);
@@ -220,6 +220,7 @@ dialog::backdrop { background: #060807AA; }
 
 @media (max-width: 850px) {
   .shell, .shell.collapsed { grid-template-columns: minmax(0, 1fr); }
+  .workspace { grid-column: 1; }
   .sidebar { position: fixed; z-index: 3; inset: 0 auto 0 0; width: min(248px, 83vw); }
   .sidebar-scrim { display: block; position: fixed; inset: 0; z-index: 2; background: #060807AA; border: 0; width: 100%; }
   .workspace-header { padding-inline: 15px; }

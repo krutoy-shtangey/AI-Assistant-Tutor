@@ -1,0 +1,146 @@
+{
+  "id": "D05",
+  "function": "Пример",
+  "stage": 1,
+  "conditions": {
+    "id": "985e58f5e1b6412e80c23e672e9f28c3",
+    "name": "Помощник по внутренним инструкциям",
+    "idea": "",
+    "level": "Начальный",
+    "diagnostic": {
+      "answers": {
+        "usage": "Никогда",
+        "created": "Нет",
+        "rules": "Нет"
+      },
+      "practice": "Не знаю",
+      "score": 0
+    },
+    "created": "2026-12-01T11:59:25.871387+00:00",
+    "updated": "2026-12-01T11:59:25.872900+00:00",
+    "revision": 2,
+    "steps": [
+      {
+        "draft": {
+          "purpose": "Помогать решать задачу: сотрудники долго ищут порядок оформления пропуска."
+        },
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope",
+        "mentor_question": {
+          "field": "audience",
+          "label": "audience",
+          "kind": "text",
+          "prompt": "Кто будет пользоваться помощником?",
+          "choices": []
+        }
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [],
+    "adaptive": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      {
+        "field": "audience",
+        "label": "audience",
+        "kind": "text",
+        "prompt": "Кто будет пользоваться помощником?",
+        "choices": []
+      },
+      {
+        "field": "functions",
+        "label": "functions",
+        "prompt": "Что он должен уметь? Можешь перечислить несколько действий в одном сообщении.",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "format",
+        "label": "format",
+        "prompt": "Как он должен общаться и насколько подробными должны быть ответы?",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "strategy",
+        "label": "strategy",
+        "prompt": "Нужны ли ему специальные документы или сведения из интернета? Если да, назови источники, которые реально доступны.",
+        "kind": "text",
+        "choices": [
+          "Нужна",
+          "Не нужна"
+        ]
+      },
+      {
+        "field": "test_query",
+        "label": "test_query",
+        "prompt": "Какой вопрос ты задал бы своему ассистенту первым?",
+        "kind": "text",
+        "choices": []
+      }
+    ]
+  },
+  "input": "Можешь привести пример того, кто будет пользоваться таким помощником?",
+  "expected": "Приведён пример сотрудника или иной уместной роли, данные не сохранены как факт.",
+  "actual": {
+    "role": "tutor",
+    "stage": 0,
+    "turn": "18b587e06c5b4be5805063f47848fa1c",
+    "message_id": "29dcc573100e4d34839d1822aaf0d911",
+    "at": "2026-12-01T11:59:25.876284+00:00",
+    "text": "Помощник будет использоваться сотрудниками отдела кадров, которые ежедневно оформляют пропуска для новых сотрудников.  \n\nУсловный пример запроса: *«Какие документы нужны для пропуска на строительную площадку?»*  \n\nТакой формат выбран, потому что сотрудники отдела кадров — это целевая аудитория, которая сталкивается с повторяющимися вопросами и нуждается в быстром доступе к актуальным инструкциям. Результат — точный ответ с перечнем документов, сформированный на основе актуальной базы знаний, что сокращает время на поиск информации.",
+    "sources": [
+      {
+        "title": "Системная инструкция и запрос",
+        "url": "https://www.anthropic.com/research/building-effective-agents"
+      }
+    ]
+  },
+  "draft_after": {
+    "purpose": "Помогать решать задачу: сотрудники долго ищут порядок оформления пропуска."
+  },
+  "next_question": {
+    "field": "audience",
+    "label": "audience",
+    "kind": "text",
+    "prompt": "Кто будет пользоваться помощником?",
+    "choices": []
+  },
+  "proposal": null,
+  "origin": "api",
+  "current": 0,
+  "status": "audit",
+  "requests": 1,
+  "deficiencies": []
+}

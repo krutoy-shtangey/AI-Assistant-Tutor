@@ -1,0 +1,50 @@
+{
+  "prior_with_reserves_rub": "9.32009524",
+  "total_requests": 93,
+  "measured_rub": "1.48390802",
+  "added_including_reserves_rub": "2.11768128",
+  "cumulative_with_reserves_rub": "11.43777652",
+  "remaining_rub": "3.56222348",
+  "breakdown": {
+    "исходный набор": {
+      "requests": 48,
+      "with_usage": 48,
+      "pending": 0,
+      "not_ok": 0,
+      "input_tokens": 91663,
+      "output_tokens": 7706,
+      "charged_estimate_rub": "0.80138131",
+      "new_reserves_rub": "0"
+    },
+    "независимый набор": {
+      "requests": 24,
+      "with_usage": 24,
+      "pending": 0,
+      "not_ok": 0,
+      "input_tokens": 41723,
+      "output_tokens": 3003,
+      "charged_estimate_rub": "0.35149015",
+      "new_reserves_rub": "0"
+    },
+    "Chrome: подготовительные попытки": {
+      "requests": 3,
+      "with_usage": 2,
+      "pending": 1,
+      "not_ok": 1,
+      "input_tokens": 4612,
+      "output_tokens": 474,
+      "charged_estimate_rub": "0.04259204",
+      "new_reserves_rub": "0.14632898"
+    },
+    "Chrome: завершённый маршрут": {
+      "requests": 18,
+      "with_usage": 14,
+      "pending": 0,
+      "not_ok": 0,
+      "input_tokens": 35196,
+      "output_tokens": 2227,
+      "charged_estimate_rub": "0.28844452",
+      "new_reserves_rub": "0.48744428"
+    }
+  }
+}

@@ -37,6 +37,24 @@ def clarification(question):
         return ("Не совсем понял ответ. Какие сведения будет получать твой ассистент перед тем, как ответить или выполнить действие?")
     return "Не совсем понял ответ. Попробуй сформулировать его своими словами."
 
+def learning_hint(project, index, question, kind):
+    help_kinds = {"question", "explain", "example", "hint"}
+    if index == 3 and kind in help_kinds:
+        scope = project["steps"][0]["draft"]
+        inputs = scope.get("inputs", "").strip()
+        context = f"Входные данные твоего проекта сейчас описаны так: «{inputs}». " if inputs else ""
+        if project["level"] == "Продвинутый" and kind != "explain":
+            return context + ("Укажи источник, кто подтверждает актуальность и что делать, если данные не подтверждены. "
+                              "Если нужен внешний поиск, опиши, как его предстоит подключить.")
+        return context + ("Например, для постоянно меняющихся сведений подходит утверждённый источник с датой и ответственным. "
+                          "Если подтверждённых данных нет, ассистент сообщает об этом и предлагает уточнить запрос. "
+                          "Если сведений из запроса хватает, отдельная база может не понадобиться. "
+                          "Для обращения к внешнему сервису заранее нужен подключённый инструмент.")
+    if kind == "hint" and question and question["field"] == "audience":
+        return ("Представь одну ситуацию, в которой ассистент пригодится. Кто будет пользоваться им в этот момент: "
+                "ты, знакомая тебе группа или люди с определённой задачей? Выбор остаётся за тобой.")
+    return None
+
 def source_links(ids, materials):
     return [{"title": material["title"], "url": material["url"]} for material in materials if material["id"] in ids]
 
@@ -49,6 +67,22 @@ def _reading_value(value, options, text):
     if options:
         return next((option for option in options if value.casefold() == option.casefold()), None)
     return value
+
+def _append_conflict_value(value, old, text):
+    """Keep the saved prefix and validate the user's proposed addition separately."""
+    if not isinstance(value, str) or not isinstance(old, str) or not old:
+        return None
+    prefix = old.rstrip(".!?; ")
+    if not value.casefold().startswith(prefix.casefold()):
+        return None
+    remainder = value[len(prefix):]
+    if not remainder or remainder[0] not in ".;\n":
+        return None
+    addition = _reading_value(remainder.lstrip(".; \n"), None, text)
+    if addition:
+        combined = old.rstrip(".; ") + "; " + addition
+        return combined if text_field(combined) else None
+    return None
 
 def _reading_rows(value, columns, text, previous):
     if not isinstance(value, list) or not 1 <= len(value) <= 25:
@@ -78,7 +112,8 @@ def plan_turn(project, index, text, analysis):
     seen = set()
     draft = project["steps"][index]["draft"]
     history = [entry for entry in project["messages"] if entry.get("stage") == index]
-    evidence = [text, *(entry["text"] for entry in reversed(history[-16:]) if entry["role"] == "user")]
+    evidence = [text, *(entry["text"] for entry in reversed(history[-16:])
+                        if entry["role"] == "user" and entry.get("decision_evidence", True))]
     for change in analysis["changes"] if kind in WRITING_KINDS else ():
         if not isinstance(change, dict):
             continue
@@ -126,7 +161,10 @@ def plan_turn(project, index, text, analysis):
                 if not text_field(value):
                     value = None
             else:
-                value = next((match for excerpt in excerpts if (match := _reading_value(value, variants, excerpt))), None)
+                candidate = value
+                value = next((match for excerpt in excerpts if (match := _reading_value(candidate, variants, excerpt))), None)
+                if value is None and kind == "conflict" and not variants:
+                    value = _append_conflict_value(candidate, old, text)
         if project.get("adaptive") and isinstance(value, str):
             value = clean_decision(field, value)
         if value is not None and value != old:

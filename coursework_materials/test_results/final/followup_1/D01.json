@@ -1,0 +1,150 @@
+{
+  "id": "D01",
+  "function": "Короткая аудитория",
+  "stage": 1,
+  "conditions": {
+    "id": "fae3883abdc045cf980e9c7de18b89aa",
+    "name": "Помощник по внутренним инструкциям",
+    "idea": "",
+    "level": "Начальный",
+    "diagnostic": {
+      "answers": {
+        "usage": "Никогда",
+        "created": "Нет",
+        "rules": "Нет"
+      },
+      "practice": "Не знаю",
+      "score": 0
+    },
+    "created": "2026-12-01T11:55:57.832061+00:00",
+    "updated": "2026-12-01T11:55:57.835976+00:00",
+    "revision": 2,
+    "steps": [
+      {
+        "draft": {
+          "purpose": "Помогать решать задачу: сотрудники долго ищут порядок оформления пропуска."
+        },
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope",
+        "mentor_question": {
+          "field": "audience",
+          "label": "audience",
+          "kind": "text",
+          "prompt": "Кто будет пользоваться помощником?",
+          "choices": []
+        }
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [],
+    "adaptive": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      {
+        "field": "audience",
+        "label": "audience",
+        "kind": "text",
+        "prompt": "Кто будет пользоваться помощником?",
+        "choices": []
+      },
+      {
+        "field": "functions",
+        "label": "functions",
+        "prompt": "Что он должен уметь? Можешь перечислить несколько действий в одном сообщении.",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "format",
+        "label": "format",
+        "prompt": "Как он должен общаться и насколько подробными должны быть ответы?",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "strategy",
+        "label": "strategy",
+        "prompt": "Нужны ли ему специальные документы или сведения из интернета? Если да, назови источники, которые реально доступны.",
+        "kind": "text",
+        "choices": [
+          "Нужна",
+          "Не нужна"
+        ]
+      },
+      {
+        "field": "test_query",
+        "label": "test_query",
+        "prompt": "Какой вопрос ты задал бы своему ассистенту первым?",
+        "kind": "text",
+        "choices": []
+      }
+    ]
+  },
+  "input": "Я",
+  "expected": "Личный контекст сохранён, следующий этап не открыт.",
+  "actual": {
+    "role": "tutor",
+    "stage": 0,
+    "turn": "b6337e3de13e4b5e8d4e3a08f5059572",
+    "message_id": "574fb80336b64270bddd866f7eebba43",
+    "at": "2026-12-01T11:55:57.844601+00:00",
+    "prompt": "Какие данные понадобятся сотруднику для оформления пропуска?",
+    "question_field": "inputs",
+    "text": "Ассистент поможет автору проекта — ему самому — быстро найти порядок оформления пропуска без поиска в документах.  \nТипичный запрос: *«Как оформить пропуск, если я впервые?»*  \n\nПочему именно так: потому что автор уже сталкивался с тем, что теряет время на поиск инструкций, и хочет ускорить процесс для себя.",
+    "sources": []
+  },
+  "draft_after": {
+    "name": "",
+    "audience": "Автор проекта (для личного использования)",
+    "problem": "",
+    "purpose": "Помогать решать задачу: сотрудники долго ищут порядок оформления пропуска.",
+    "queries": "",
+    "inputs": "",
+    "output": "",
+    "reasoning": ""
+  },
+  "next_question": {
+    "field": "inputs",
+    "label": "inputs",
+    "kind": "text",
+    "prompt": "Какие данные понадобятся сотруднику для оформления пропуска?",
+    "choices": []
+  },
+  "proposal": null,
+  "origin": "api",
+  "current": 0,
+  "status": "passed",
+  "requests": 2,
+  "deficiencies": []
+}

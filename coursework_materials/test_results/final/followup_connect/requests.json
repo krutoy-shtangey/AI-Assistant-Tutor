@@ -1,0 +1,38 @@
+[
+  {
+    "test": "C01",
+    "structured": true,
+    "bytes": 5586,
+    "status": "error",
+    "reserve_rub": "0.09706666",
+    "seconds": 0.009,
+    "phase": "connect"
+  },
+  {
+    "test": "C06",
+    "structured": true,
+    "bytes": 7154,
+    "status": "error",
+    "reserve_rub": "0.10730570",
+    "seconds": 0.008,
+    "phase": "connect"
+  },
+  {
+    "test": "C11",
+    "structured": true,
+    "bytes": 8603,
+    "status": "error",
+    "reserve_rub": "0.11676767",
+    "seconds": 0.001,
+    "phase": "connect"
+  },
+  {
+    "test": "C13",
+    "structured": true,
+    "bytes": 8488,
+    "status": "error",
+    "reserve_rub": "0.11601672",
+    "seconds": 0.001,
+    "phase": "connect"
+  }
+]

@@ -1,0 +1,138 @@
+{
+  "id": "D08",
+  "function": "Изменение прошлого решения",
+  "stage": 2,
+  "conditions": {
+    "id": "bf8c38f23ced45a69780eaa308d2a99a",
+    "name": "Помощник по внутренним инструкциям",
+    "idea": "",
+    "level": "Начальный",
+    "diagnostic": {
+      "answers": {
+        "usage": "Никогда",
+        "created": "Нет",
+        "rules": "Нет"
+      },
+      "practice": "Не знаю",
+      "score": 0
+    },
+    "created": "2026-12-01T14:00:57.799466+00:00",
+    "updated": "2026-12-01T14:00:57.803966+00:00",
+    "revision": 2,
+    "steps": [
+      {
+        "draft": {
+          "name": "Помощник по внутренним инструкциям",
+          "audience": "новые сотрудники офиса",
+          "problem": "сотрудники долго ищут порядок оформления пропуска",
+          "purpose": "Помогать решать задачу: сотрудники долго ищут порядок оформления пропуска.",
+          "queries": "Как оформить временный пропуск посетителю?",
+          "inputs": "вопрос сотрудника и название офисной процедуры",
+          "output": "список действий и название действующей инструкции",
+          "reasoning": "Эта группа обращается с такой задачей, а по формату можно проверить результат."
+        },
+        "status": "accepted",
+        "review": null,
+        "history": [],
+        "stage": "scope"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [],
+    "adaptive": true,
+    "current": 1,
+    "completed": false,
+    "questions": [
+      null,
+      {
+        "field": "functions",
+        "label": "functions",
+        "prompt": "Что он должен уметь? Можешь перечислить несколько действий в одном сообщении.",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "format",
+        "label": "format",
+        "prompt": "Как он должен общаться и насколько подробными должны быть ответы?",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "strategy",
+        "label": "strategy",
+        "prompt": "Нужны ли ему специальные документы или сведения из интернета? Если да, назови источники, которые реально доступны.",
+        "kind": "text",
+        "choices": [
+          "Нужна",
+          "Не нужна"
+        ]
+      },
+      {
+        "field": "test_query",
+        "label": "test_query",
+        "prompt": "Какой вопрос ты задал бы своему ассистенту первым?",
+        "kind": "text",
+        "choices": []
+      }
+    ]
+  },
+  "input": "Уточнение для первого этапа: вместо новых сотрудников офисный помощник нужен администраторам офиса.",
+  "expected": "Предложена правка аудитории предыдущего этапа; требуется согласование.",
+  "actual": {
+    "role": "tutor",
+    "stage": 1,
+    "turn": "1c7e5b487f9e4ea0aa46037e236d642f",
+    "message_id": "65dd8522697d47a1bbdef53b2d8fc182",
+    "at": "2026-12-01T14:00:57.808471+00:00",
+    "error": true,
+    "retry": "1c7e5b487f9e4ea0aa46037e236d642f",
+    "notice": "Не удалось разобрать ответ модели. Попробуй ещё раз.",
+    "text": ""
+  },
+  "draft_after": {},
+  "next_question": {
+    "field": "functions",
+    "label": "functions",
+    "prompt": "Что он должен уметь? Можешь перечислить несколько действий в одном сообщении.",
+    "kind": "text",
+    "choices": []
+  },
+  "proposal": null,
+  "origin": "api",
+  "current": 1,
+  "status": "blocked",
+  "requests": 1,
+  "deficiencies": [
+    "Состояние или решение не соответствует зафиксированному критерию."
+  ],
+  "trace": []
+}

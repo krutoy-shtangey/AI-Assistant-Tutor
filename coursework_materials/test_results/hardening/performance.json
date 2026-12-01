@@ -1,0 +1,38 @@
+[
+  {
+    "turns": 1,
+    "messages": 2,
+    "sqlite_bytes": 12288,
+    "state_json_bytes": 3098,
+    "context_json_bytes": 2002,
+    "chat_post_median_ms": 2.95,
+    "project_get_median_ms": 0.75
+  },
+  {
+    "turns": 25,
+    "messages": 50,
+    "sqlite_bytes": 118784,
+    "state_json_bytes": 54882,
+    "context_json_bytes": 10480,
+    "chat_post_median_ms": 3.3,
+    "project_get_median_ms": 1.88
+  },
+  {
+    "turns": 100,
+    "messages": 200,
+    "sqlite_bytes": 438272,
+    "state_json_bytes": 216697,
+    "context_json_bytes": 10480,
+    "chat_post_median_ms": 7.47,
+    "project_get_median_ms": 5.4
+  },
+  {
+    "turns": 250,
+    "messages": 500,
+    "sqlite_bytes": 1077248,
+    "state_json_bytes": 535147,
+    "context_json_bytes": 10488,
+    "chat_post_median_ms": 16.2,
+    "project_get_median_ms": 12.67
+  }
+]

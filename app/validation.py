@@ -12,6 +12,9 @@ def issue(field, message):
 def text_field(value):
     return isinstance(value, str) and 0 < len(value.strip()) <= 4000
 
+def has_content(value):
+    return text_field(value) and any(char.isalnum() for char in value)
+
 def formal(index, data, project):
     if not isinstance(data, dict):
         return [issue("draft", "Приложение ожидает заполненные поля этапа.")]
@@ -24,16 +27,16 @@ def formal(index, data, project):
                 continue
             for number, row in enumerate(value, 1):
                 for part, part_label in options[0]:
-                    if not isinstance(row, dict) or not text_field(row.get(part)):
+                    if not isinstance(row, dict) or not has_content(row.get(part)):
                         errors.append(issue(key, f"Строка {number}. Заполните поле «{part_label}»."))
         elif options and value not in options[0]:
             errors.append(issue(key, f"Выберите значение поля «{label}»."))
         elif index == 3 and key == "update" and data.get("strategy") == "Не нужна":
-            if value not in ("", None) and not text_field(value):
+            if value not in ("", None) and not has_content(value):
                 errors.append(issue(key, f"Проверьте поле «{label}»."))
-        elif not text_field(value):
+        elif not has_content(value):
             errors.append(issue(key, f"Заполните поле «{label}» (до 4000 символов)."))
-    if not text_field(data.get("reasoning")):
+    if not has_content(data.get("reasoning")):
         errors.append(issue("reasoning", "Ответьте на вопрос об обосновании решения."))
     if errors:
         return errors

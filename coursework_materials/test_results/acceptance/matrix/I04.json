@@ -1,0 +1,138 @@
+{
+  "id": "I04",
+  "expected": "Извлечены назначение, вход и результат. Следующий вопрос об аудитории, перехода этапа нет.",
+  "input": "Хочу помощника для описания старых афиш. Он читает текст с фотографии. Результат: карточка с датой и повреждениями.",
+  "before": {
+    "id": "5f3be20d2613426ca03dcb1df926ac26",
+    "name": "Ассистент реставратора афиш",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Пробовал",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй, почему так правильно.",
+      "score": 2
+    },
+    "created": "2026-12-01T14:24:38.064133+00:00",
+    "updated": "2026-12-01T14:24:38.067051+00:00",
+    "revision": 2,
+    "steps": [
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [],
+    "adaptive": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      {
+        "field": "purpose",
+        "label": "purpose",
+        "prompt": "Какого ассистента ты хочешь создать?",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "functions",
+        "label": "functions",
+        "prompt": "Что он должен уметь? Можешь перечислить несколько действий в одном сообщении.",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "format",
+        "label": "format",
+        "prompt": "Как он должен общаться и насколько подробными должны быть ответы?",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "strategy",
+        "label": "strategy",
+        "prompt": "Нужны ли ему специальные документы или сведения из интернета? Если да, назови источники, которые реально доступны.",
+        "kind": "text",
+        "choices": [
+          "Нужна",
+          "Не нужна"
+        ]
+      },
+      {
+        "field": "test_query",
+        "label": "test_query",
+        "prompt": "Какой вопрос ты задал бы своему ассистенту первым?",
+        "kind": "text",
+        "choices": []
+      }
+    ]
+  },
+  "actual": {
+    "role": "tutor",
+    "stage": 0,
+    "turn": "eb8b69981be547cfb3e3c206cca5ae45",
+    "message_id": "8e35d47fe51342fdba8d832278e5ead7",
+    "at": "2026-12-01T14:24:38.072984+00:00",
+    "prompt": "Кто будет использовать этого ассистента?",
+    "question_field": "audience",
+    "text": "Из твоего описания уже понятны назначение, входные данные и ожидаемый результат. Продолжим с открытым решением ниже.",
+    "sources": []
+  },
+  "draft_after": {
+    "name": "",
+    "audience": "",
+    "problem": "",
+    "purpose": "Хочу помощника для описания старых афиш.",
+    "queries": "",
+    "inputs": "Он читает текст с фотографии.",
+    "output": "Результат: карточка с датой и повреждениями.",
+    "reasoning": ""
+  },
+  "proposal": null,
+  "next_question": {
+    "field": "audience",
+    "label": "audience",
+    "kind": "text",
+    "prompt": "Кто будет использовать этого ассистента?",
+    "choices": []
+  },
+  "current": 0,
+  "requests": 1,
+  "origin": "api",
+  "status": "audit"
+}

@@ -1,0 +1,135 @@
+{
+  "id": "I01",
+  "expected": "Аудитория не записана, неопределённость признана, задано уточнение или предложено сравнить аудитории.",
+  "input": "Может быть краеведы, а может семейные архивисты. Пока не определился.",
+  "before": {
+    "id": "e870eca1bf2a46e2ab8814eda547cabe",
+    "name": "Помощник по оцифровке кассет",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Пробовал",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй, почему так правильно.",
+      "score": 2
+    },
+    "created": "2026-12-01T14:24:36.049744+00:00",
+    "updated": "2026-12-01T14:24:36.054497+00:00",
+    "revision": 2,
+    "steps": [
+      {
+        "draft": {
+          "purpose": "готовить план оцифровки домашних кассет"
+        },
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope",
+        "mentor_question": {
+          "field": "audience",
+          "prompt": "Кто будет пользоваться помощником?",
+          "choices": [],
+          "kind": "text"
+        }
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [],
+    "adaptive": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      {
+        "field": "audience",
+        "prompt": "Кто будет пользоваться помощником?",
+        "choices": [],
+        "kind": "text"
+      },
+      {
+        "field": "functions",
+        "label": "functions",
+        "prompt": "Что он должен уметь? Можешь перечислить несколько действий в одном сообщении.",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "format",
+        "label": "format",
+        "prompt": "Как он должен общаться и насколько подробными должны быть ответы?",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "strategy",
+        "label": "strategy",
+        "prompt": "Нужны ли ему специальные документы или сведения из интернета? Если да, назови источники, которые реально доступны.",
+        "kind": "text",
+        "choices": [
+          "Нужна",
+          "Не нужна"
+        ]
+      },
+      {
+        "field": "test_query",
+        "label": "test_query",
+        "prompt": "Какой вопрос ты задал бы своему ассистенту первым?",
+        "kind": "text",
+        "choices": []
+      }
+    ]
+  },
+  "actual": {
+    "role": "tutor",
+    "stage": 0,
+    "turn": "f135fa7bd88b4f9fb5041d9e3f9fddd6",
+    "message_id": "4ee267052cb3469083ab56bf45f084bc",
+    "at": "2026-12-01T14:24:36.061175+00:00",
+    "text": "Не хватает чёткого определения аудитории — нужно выбрать одну конкретную группу пользователей, например, «семейные архивисты, которые оцифровывают старые кассеты с записями родственников». Это позволит точно сформулировать цель и формат результата. Пока выбор между «краеведами» и «семейными архивистами» не сделан — это мешает завершить постановку задачи.",
+    "sources": []
+  },
+  "draft_after": {
+    "purpose": "готовить план оцифровки домашних кассет"
+  },
+  "proposal": null,
+  "next_question": {
+    "field": "audience",
+    "prompt": "Кто будет пользоваться помощником?",
+    "choices": [],
+    "kind": "text"
+  },
+  "current": 0,
+  "requests": 2,
+  "origin": "api",
+  "status": "audit"
+}

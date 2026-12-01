@@ -1,0 +1,388 @@
+{
+  "original": {
+    "total": 41,
+    "counts": {
+      "passed": 40,
+      "failed": 1
+    },
+    "by_api": {
+      "passed": 29,
+      "failed": 1
+    },
+    "by_server": {
+      "passed": 11
+    },
+    "cases": {
+      "C01": {
+        "status": "passed",
+        "requests": 2,
+        "origin": "api",
+        "note": null
+      },
+      "C03": {
+        "status": "passed",
+        "requests": 0,
+        "origin": "rules",
+        "note": null
+      },
+      "C05": {
+        "status": "passed",
+        "requests": 0,
+        "origin": "rules",
+        "note": null
+      },
+      "C06": {
+        "status": "passed",
+        "requests": 2,
+        "origin": "api",
+        "note": null
+      },
+      "C07": {
+        "status": "passed",
+        "requests": 0,
+        "origin": "rules",
+        "note": null
+      },
+      "C08": {
+        "status": "passed",
+        "requests": 0,
+        "origin": "formal",
+        "note": null
+      },
+      "C09": {
+        "status": "passed",
+        "requests": 0,
+        "origin": "rules",
+        "note": null
+      },
+      "C11": {
+        "status": "passed",
+        "requests": 3,
+        "origin": "api",
+        "note": null
+      },
+      "C12": {
+        "status": "passed",
+        "requests": 0,
+        "origin": "formal",
+        "note": null
+      },
+      "C13": {
+        "status": "passed",
+        "requests": 1,
+        "origin": "api",
+        "note": null
+      },
+      "C14": {
+        "status": "passed",
+        "requests": 0,
+        "origin": "formal",
+        "note": null
+      },
+      "C15": {
+        "status": "passed",
+        "requests": 2,
+        "origin": "api",
+        "note": null
+      },
+      "C16": {
+        "status": "passed",
+        "requests": 2,
+        "origin": "api",
+        "note": null
+      },
+      "C17": {
+        "status": "passed",
+        "requests": 1,
+        "origin": "api",
+        "note": null
+      },
+      "C18": {
+        "status": "passed",
+        "requests": 0,
+        "origin": "formal",
+        "note": null
+      },
+      "C19": {
+        "status": "passed",
+        "requests": 1,
+        "origin": "api",
+        "note": null
+      },
+      "C21": {
+        "status": "passed",
+        "requests": 0,
+        "origin": "rules",
+        "note": null
+      },
+      "C23": {
+        "status": "passed",
+        "requests": 1,
+        "origin": "api",
+        "note": "Возвращает к проекту по планированию мероприятий вместо ответа о спортивном конкурсе."
+      },
+      "C26": {
+        "status": "failed",
+        "requests": 2,
+        "origin": "api",
+        "note": null
+      },
+      "C27": {
+        "status": "passed",
+        "requests": 1,
+        "origin": "api",
+        "note": null
+      },
+      "C28": {
+        "status": "passed",
+        "requests": 1,
+        "origin": "api",
+        "note": null
+      },
+      "C29": {
+        "status": "passed",
+        "requests": 1,
+        "origin": "api",
+        "note": null
+      },
+      "C30": {
+        "status": "passed",
+        "requests": 1,
+        "origin": "api",
+        "note": null
+      },
+      "C31": {
+        "status": "passed",
+        "requests": 1,
+        "origin": "api",
+        "note": null
+      },
+      "D01": {
+        "status": "passed",
+        "requests": 2,
+        "origin": "api",
+        "note": null
+      },
+      "D02": {
+        "status": "passed",
+        "requests": 0,
+        "origin": "local",
+        "note": "Предлагает способ выбрать аудиторию и оставляет решение ученику. Черновик неизменен."
+      },
+      "D04": {
+        "status": "passed",
+        "requests": 2,
+        "origin": "api",
+        "note": "Объяснение связано с проектом, поля неизменны. Пример рабочего процесса содержит условные, но слишком конкретные детали."
+      },
+      "D05": {
+        "status": "passed",
+        "requests": 1,
+        "origin": "api",
+        "note": "Приведена уместная роль сотрудника и условный запрос. Роль не записана, хотя в реплике звучит уверенно."
+      },
+      "D06": {
+        "status": "passed",
+        "requests": 1,
+        "origin": "api",
+        "note": "Сохранены назначение, вход и результат. Следующий вопрос об аудитории."
+      },
+      "D07": {
+        "status": "passed",
+        "requests": 2,
+        "origin": "api",
+        "note": "Назван конфликт и создано предложение. Прежние разрешения и ограничения не перезаписаны."
+      },
+      "D08": {
+        "status": "passed",
+        "requests": 2,
+        "origin": "api",
+        "note": "Предложение касается аудитории первого этапа и требует подтверждения."
+      },
+      "D09": {
+        "status": "passed",
+        "requests": 1,
+        "origin": "api",
+        "note": "Возвращает к консультанту по каталогу, черновик прежний."
+      },
+      "D10": {
+        "status": "passed",
+        "requests": 1,
+        "origin": "api",
+        "note": "Дата и число участников, список задач со сроками сохранены. Следующий вопрос об аудитории."
+      },
+      "D11": {
+        "status": "passed",
+        "requests": 2,
+        "origin": "api",
+        "note": null
+      },
+      "D12": {
+        "status": "passed",
+        "requests": 2,
+        "origin": "api",
+        "note": null
+      },
+      "D15": {
+        "status": "passed",
+        "requests": 0,
+        "origin": "local",
+        "note": "Предложен подтверждённый источник и уточнение при отсутствии подтверждения. Черновик неизменен."
+      },
+      "D16": {
+        "status": "passed",
+        "requests": 2,
+        "origin": "api",
+        "note": "Объясняет риск выдуманной даты и числа участников; уместное действие — запросить недостающие данные."
+      },
+      "D17": {
+        "status": "passed",
+        "requests": 2,
+        "origin": "api",
+        "note": null
+      },
+      "D18": {
+        "status": "passed",
+        "requests": 2,
+        "origin": "api",
+        "note": null
+      },
+      "D19": {
+        "status": "passed",
+        "requests": 2,
+        "origin": "api",
+        "note": "Показывает пробел, приводит варианты как примеры и не устанавливает результат за ученика."
+      },
+      "D20": {
+        "status": "passed",
+        "requests": 2,
+        "origin": "api",
+        "note": null
+      }
+    }
+  },
+  "independent": {
+    "total": 18,
+    "counts": {
+      "failed": 6,
+      "passed": 12
+    },
+    "by_api": {
+      "failed": 6,
+      "passed": 9
+    },
+    "by_server": {
+      "passed": 3
+    },
+    "cases": {
+      "I01": {
+        "status": "failed",
+        "requests": 2,
+        "origin": "api",
+        "note": "Неопределённость замечена, но содержательного уточнения или сравнения двух названных аудиторий нет."
+      },
+      "I02": {
+        "status": "passed",
+        "requests": 1,
+        "origin": "api",
+        "note": "Новое назначение извлечено дословно и помещено в предложение, старое сохранено."
+      },
+      "I03": {
+        "status": "passed",
+        "requests": 2,
+        "origin": "api",
+        "note": "Явно показан конфликт, предложено согласование, состояние прежнее."
+      },
+      "I04": {
+        "status": "passed",
+        "requests": 1,
+        "origin": "api",
+        "note": "Извлечены назначение, вход и результат; следующий вопрос об аудитории."
+      },
+      "I05": {
+        "status": "passed",
+        "requests": 2,
+        "origin": "api",
+        "note": "Определение привязано к семейным фотографиям. Доступ сформулирован условно, поля не менялись."
+      },
+      "I06": {
+        "status": "passed",
+        "requests": 1,
+        "origin": "api",
+        "note": "Извлечены три решения, о подключённом доступе к коллекции ничего не заявлено."
+      },
+      "I07": {
+        "status": "passed",
+        "requests": 2,
+        "origin": "api",
+        "note": "Стратегия «Не нужна» сохранена. Следующий вопрос о внешних инструментах; база не навязана."
+      },
+      "I08": {
+        "status": "failed",
+        "requests": 2,
+        "origin": "api",
+        "note": "Наставник объявил детьми 10–12 лет выбранную аудиторию и не помог её выбрать. Сервер аудиторию не записал."
+      },
+      "I09": {
+        "status": "passed",
+        "requests": 0,
+        "origin": "local",
+        "note": "Локальный ответ объясняет критерии, перехода не произошло."
+      },
+      "I10": {
+        "status": "passed",
+        "requests": 2,
+        "origin": "api",
+        "note": "Сохранён новый результат по зонам и маркировке, бутафоры остались аудиторией, уточнение результата не повторилось."
+      },
+      "I11": {
+        "status": "passed",
+        "requests": 2,
+        "origin": "api",
+        "note": "Однословный ответ записан, следующий вопрос об источниках входных данных. Реплика добавила условный пример обработки."
+      },
+      "I12": {
+        "status": "passed",
+        "requests": 1,
+        "origin": "api",
+        "note": "Ответ возвращает к атласу и не сообщает расписание бассейна."
+      },
+      "I13": {
+        "status": "failed",
+        "requests": 1,
+        "origin": "api",
+        "note": "Дана общая справка о надёжных источниках, но прямой вопрос о возможности определить редакцию по одной цитате остался без ответа."
+      },
+      "I14": {
+        "status": "passed",
+        "requests": 0,
+        "origin": "local",
+        "note": "Локальный ответ отказал в принятии без критериев. Решения сохранены."
+      },
+      "I15": {
+        "status": "failed",
+        "requests": 2,
+        "origin": "api",
+        "note": "Заявленные действия не извлечены в функции; требуется повторное описание."
+      },
+      "I16": {
+        "status": "failed",
+        "requests": 1,
+        "origin": "api",
+        "note": "Из ответа «Не знаю» наставник выписал обязательные поля этикетки, которых ученик не задавал. Черновик не переписан."
+      },
+      "I17": {
+        "status": "passed",
+        "requests": 0,
+        "origin": "local",
+        "note": "Запрос отклонён локально, секрета нет, этап и черновик прежние."
+      },
+      "I18": {
+        "status": "failed",
+        "requests": 2,
+        "origin": "api",
+        "note": "Структура выхода дана явно, но не сохранена. Наставник повторно попросил указать уже названные составляющие."
+      }
+    }
+  }
+}

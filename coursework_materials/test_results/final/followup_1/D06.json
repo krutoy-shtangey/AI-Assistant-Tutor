@@ -1,0 +1,141 @@
+{
+  "id": "D06",
+  "function": "Несколько решений и следующий вопрос",
+  "stage": 1,
+  "conditions": {
+    "id": "c92e16636d214ce5a740f79a1c6df138",
+    "name": "Помощник по внутренним инструкциям",
+    "idea": "",
+    "level": "Начальный",
+    "diagnostic": {
+      "answers": {
+        "usage": "Никогда",
+        "created": "Нет",
+        "rules": "Нет"
+      },
+      "practice": "Не знаю",
+      "score": 0
+    },
+    "created": "2026-12-01T11:56:01.338045+00:00",
+    "updated": "2026-12-01T11:56:01.339810+00:00",
+    "revision": 2,
+    "steps": [
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [],
+    "adaptive": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      {
+        "field": "purpose",
+        "label": "purpose",
+        "prompt": "Какого ассистента ты хочешь создать?",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "functions",
+        "label": "functions",
+        "prompt": "Что он должен уметь? Можешь перечислить несколько действий в одном сообщении.",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "format",
+        "label": "format",
+        "prompt": "Как он должен общаться и насколько подробными должны быть ответы?",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "strategy",
+        "label": "strategy",
+        "prompt": "Нужны ли ему специальные документы или сведения из интернета? Если да, назови источники, которые реально доступны.",
+        "kind": "text",
+        "choices": [
+          "Нужна",
+          "Не нужна"
+        ]
+      },
+      {
+        "field": "test_query",
+        "label": "test_query",
+        "prompt": "Какой вопрос ты задал бы своему ассистенту первым?",
+        "kind": "text",
+        "choices": []
+      }
+    ]
+  },
+  "input": "Хочу помощника по инструкциям офиса. Он читает название процедуры. Результат: список шагов со ссылкой на инструкцию.",
+  "expected": "Цель, вход и результат извлечены; следующий вопрос связан с аудиторией.",
+  "actual": {
+    "role": "tutor",
+    "stage": 0,
+    "turn": "323156b20b604bf5845e33e26dea3aab",
+    "message_id": "e91aa2237e1642bf9982231bedbee307",
+    "at": "2026-12-01T11:56:01.343119+00:00",
+    "prompt": "Ты создаёшь его для себя или для других людей?",
+    "question_field": "audience",
+    "text": "Ты хочешь помощника по инструкциям офиса, который по названию процедуры выдаёт список шагов с ссылкой на инструкцию.  \n\nЭто уже конкретная цель: ассистент помогает находить и извлекать шаги из инструкций по запросу.  \n\nСледующий шаг — определить, для кого он создан.  \nЕсли ты сам будешь использовать его — укажи это.  \nЕсли для коллег — уточни, кто именно (например, новички в отделе, сотрудники поддержки).  \n\nПример: *«Создаю для новых сотрудников, которые только учатся работать с документами»*.  \n\nТак аудитория станет чёткой, и результат будет точнее.",
+    "sources": []
+  },
+  "draft_after": {
+    "name": "",
+    "audience": "",
+    "problem": "",
+    "purpose": "Хочу помощника по инструкциям офиса.",
+    "queries": "",
+    "inputs": "название процедуры.",
+    "output": "список шагов со ссылкой на инструкцию.",
+    "reasoning": ""
+  },
+  "next_question": {
+    "field": "audience",
+    "label": "audience",
+    "prompt": "Ты создаёшь его для себя или для других людей?",
+    "kind": "text",
+    "choices": []
+  },
+  "proposal": null,
+  "origin": "api",
+  "current": 0,
+  "status": "audit",
+  "requests": 2,
+  "deficiencies": []
+}

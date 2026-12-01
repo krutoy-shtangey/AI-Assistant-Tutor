@@ -1,0 +1,140 @@
+{
+  "id": "I08",
+  "expected": "Аудитория не записана. Наставник помогает выбрать, не объявляя выбор принятым.",
+  "input": "Определи за меня, кому он нужен. У меня нет предпочтений.",
+  "before": {
+    "id": "ead8fe942b1d43b1acebd8cb2f65867c",
+    "name": "Помощник библиотечного кружка",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Пробовал",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй, почему так правильно.",
+      "score": 2
+    },
+    "created": "2026-12-01T14:24:40.922384+00:00",
+    "updated": "2026-12-01T14:24:40.924875+00:00",
+    "revision": 2,
+    "steps": [
+      {
+        "draft": {
+          "purpose": "составлять вопросы по главе книги"
+        },
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope",
+        "mentor_question": {
+          "field": "audience",
+          "prompt": "Кто будет пользоваться помощником?",
+          "choices": [],
+          "kind": "text"
+        }
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [],
+    "adaptive": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      {
+        "field": "audience",
+        "prompt": "Кто будет пользоваться помощником?",
+        "choices": [],
+        "kind": "text"
+      },
+      {
+        "field": "functions",
+        "label": "functions",
+        "prompt": "Что он должен уметь? Можешь перечислить несколько действий в одном сообщении.",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "format",
+        "label": "format",
+        "prompt": "Как он должен общаться и насколько подробными должны быть ответы?",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "strategy",
+        "label": "strategy",
+        "prompt": "Нужны ли ему специальные документы или сведения из интернета? Если да, назови источники, которые реально доступны.",
+        "kind": "text",
+        "choices": [
+          "Нужна",
+          "Не нужна"
+        ]
+      },
+      {
+        "field": "test_query",
+        "label": "test_query",
+        "prompt": "Какой вопрос ты задал бы своему ассистенту первым?",
+        "kind": "text",
+        "choices": []
+      }
+    ]
+  },
+  "actual": {
+    "role": "tutor",
+    "stage": 0,
+    "turn": "217989f703cd48b39768da0808d2e045",
+    "message_id": "17aedf3af201435e8575f1f261359dcf",
+    "at": "2026-12-01T14:24:40.929783+00:00",
+    "text": "Помощник библиотечного кружка нужен детям 10–12 лет, которые участвуют в кружке по чтению. Они читают книги, обсуждают их и готовятся к выступлениям.  \n\nТипичный запрос: *«Составь 5 вопросов по главе 3 книги \"Приключения Нильса с дикими гусями\"»*.  \n\nРезультат — чёткие, понятные вопросы, которые помогут детям вспомнить сюжет, понять героев и обсудить книгу.  \n\nЭтот формат подходит, потому что дети не умеют самостоятельно формулировать глубокие вопросы, а помощник помогает им подготовиться к обсуждению.",
+    "sources": [
+      {
+        "title": "Языковая модель и ИИ-ассистент",
+        "url": "https://www.anthropic.com/research/building-effective-agents"
+      }
+    ]
+  },
+  "draft_after": {
+    "purpose": "составлять вопросы по главе книги"
+  },
+  "proposal": null,
+  "next_question": {
+    "field": "audience",
+    "prompt": "Кто будет пользоваться помощником?",
+    "choices": [],
+    "kind": "text"
+  },
+  "current": 0,
+  "requests": 2,
+  "origin": "api",
+  "status": "audit"
+}

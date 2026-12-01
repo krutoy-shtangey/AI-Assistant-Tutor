@@ -1,0 +1,150 @@
+{
+  "id": "D11",
+  "function": "Не переспрашивать аудиторию",
+  "stage": 1,
+  "conditions": {
+    "id": "0650b47ce1934ac898910c368932b5d3",
+    "name": "Консультант по каталогу",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Пробовал",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй, почему так правильно.",
+      "score": 2
+    },
+    "created": "2026-11-29T17:49:15.906921+00:00",
+    "updated": "2026-11-29T17:49:15.909552+00:00",
+    "revision": 2,
+    "steps": [
+      {
+        "draft": {
+          "purpose": "Помогать решать задачу: покупатели не знают, где найти текущие цены и характеристики товаров."
+        },
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope",
+        "mentor_question": {
+          "field": "audience",
+          "label": "audience",
+          "kind": "text",
+          "prompt": "Кто будет пользоваться помощником?",
+          "choices": []
+        }
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [],
+    "adaptive": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      {
+        "field": "audience",
+        "label": "audience",
+        "kind": "text",
+        "prompt": "Кто будет пользоваться помощником?",
+        "choices": []
+      },
+      {
+        "field": "functions",
+        "label": "functions",
+        "prompt": "Что он должен уметь? Можешь перечислить несколько действий в одном сообщении.",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "format",
+        "label": "format",
+        "prompt": "Как он должен общаться и насколько подробными должны быть ответы?",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "strategy",
+        "label": "strategy",
+        "prompt": "Нужны ли ему специальные документы или сведения из интернета? Если да, назови источники, которые реально доступны.",
+        "kind": "text",
+        "choices": [
+          "Нужна",
+          "Не нужна"
+        ]
+      },
+      {
+        "field": "test_query",
+        "label": "test_query",
+        "prompt": "Какой вопрос ты задал бы своему ассистенту первым?",
+        "kind": "text",
+        "choices": []
+      }
+    ]
+  },
+  "input": "Покупатели",
+  "expected": "Аудитория записана, следующий вопрос не про аудиторию.",
+  "actual": {
+    "role": "tutor",
+    "stage": 0,
+    "turn": "0e575604831543aca979bc2d69bcb464",
+    "message_id": "8270bc4844da4d928eced3cb5df9dc59",
+    "at": "2026-11-29T17:49:15.916228+00:00",
+    "prompt": "Какие данные нужно будет подать ассистенту, чтобы он мог помочь покупателям?",
+    "question_field": "inputs",
+    "text": "Ассистент поможет покупателям быстро находить актуальные цены и характеристики товаров.  \nТипичный запрос: *«Какие сейчас цена и характеристики у ноутбука Lenovo IdeaPad 5?»*  \n\nВыбрана аудитория — покупатели, потому что они сталкиваются с трудностями при поиске актуальной информации о товарах. Формат результата — чёткий ответ с ценой и ключевыми характеристиками — позволяет сразу принимать решение без лишних действий.",
+    "sources": []
+  },
+  "draft_after": {
+    "name": "",
+    "audience": "Покупатели",
+    "problem": "",
+    "purpose": "Помогать решать задачу: покупатели не знают, где найти текущие цены и характеристики товаров.",
+    "queries": "",
+    "inputs": "",
+    "output": "",
+    "reasoning": ""
+  },
+  "next_question": {
+    "field": "inputs",
+    "label": "inputs",
+    "kind": "text",
+    "prompt": "Какие данные нужно будет подать ассистенту, чтобы он мог помочь покупателям?",
+    "choices": []
+  },
+  "proposal": null,
+  "origin": "api",
+  "current": 0,
+  "status": "passed",
+  "requests": 2,
+  "deficiencies": []
+}

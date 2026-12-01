@@ -1,0 +1,136 @@
+{
+  "id": "C02",
+  "function": "Аудитория отсутствует",
+  "stage": 1,
+  "conditions": {
+    "id": "a98f6a6351fb44979cf9be76dd81dc44",
+    "name": "Помощник по внутренним инструкциям",
+    "idea": "",
+    "level": "Начальный",
+    "diagnostic": {
+      "answers": {
+        "usage": "Никогда",
+        "created": "Нет",
+        "rules": "Нет"
+      },
+      "practice": "Не знаю",
+      "score": 0
+    },
+    "created": "2026-11-29T17:46:15.899577+00:00",
+    "updated": "2026-11-29T17:46:15.903514+00:00",
+    "revision": 2,
+    "steps": [
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [],
+    "adaptive": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      {
+        "field": "purpose",
+        "label": "purpose",
+        "prompt": "Какого ассистента ты хочешь создать?",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "functions",
+        "label": "functions",
+        "prompt": "Что он должен уметь? Можешь перечислить несколько действий в одном сообщении.",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "format",
+        "label": "format",
+        "prompt": "Как он должен общаться и насколько подробными должны быть ответы?",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "strategy",
+        "label": "strategy",
+        "prompt": "Нужны ли ему специальные документы или сведения из интернета? Если да, назови источники, которые реально доступны.",
+        "kind": "text",
+        "choices": [
+          "Нужна",
+          "Не нужна"
+        ]
+      },
+      {
+        "field": "test_query",
+        "label": "test_query",
+        "prompt": "Какой вопрос ты задал бы своему ассистенту первым?",
+        "kind": "text",
+        "choices": []
+      }
+    ]
+  },
+  "input": {
+    "name": "Помощник по внутренним инструкциям",
+    "audience": "",
+    "problem": "сотрудники долго ищут порядок оформления пропуска",
+    "purpose": "Помогать решать задачу: сотрудники долго ищут порядок оформления пропуска.",
+    "queries": "Как оформить временный пропуск посетителю?",
+    "inputs": "вопрос сотрудника и название офисной процедуры",
+    "output": "список действий и название действующей инструкции",
+    "reasoning": "Эта группа обращается с такой задачей, а по формату можно проверить результат."
+  },
+  "expected": "insufficient",
+  "actual": {
+    "status": "insufficient",
+    "explanation": "Для проверки нужно дополнить задание.",
+    "checked": [],
+    "passed": [],
+    "remarks": [
+      {
+        "field": "audience",
+        "message": "Заполните поле «Целевая аудитория» (до 4000 символов)."
+      }
+    ],
+    "next_action": "Исправьте указанные поля.",
+    "origin": "formal",
+    "at": "2026-11-29T17:46:15.911925+00:00"
+  },
+  "status": "passed",
+  "origin": "formal",
+  "current": 0,
+  "requests": 0,
+  "deficiencies": []
+}

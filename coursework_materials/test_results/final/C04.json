@@ -1,0 +1,136 @@
+{
+  "id": "C04",
+  "function": "Ожидаемый результат отсутствует",
+  "stage": 1,
+  "conditions": {
+    "id": "fbd375c86ae24a03b811ead716578fa9",
+    "name": "Помощник по планированию мероприятий",
+    "idea": "",
+    "level": "Продвинутый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Регулярно",
+        "created": "Да, уже есть опыт",
+        "rules": "Да, знаю"
+      },
+      "practice": "Укажи ошибку, исправь её и объясни правило на примере.",
+      "score": 2
+    },
+    "created": "2026-11-29T17:46:29.581979+00:00",
+    "updated": "2026-11-29T17:46:29.585569+00:00",
+    "revision": 2,
+    "steps": [
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [],
+    "adaptive": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      {
+        "field": "purpose",
+        "label": "purpose",
+        "prompt": "Какого ассистента ты хочешь создать?",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "functions",
+        "label": "functions",
+        "prompt": "Что он должен уметь? Можешь перечислить несколько действий в одном сообщении.",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "format",
+        "label": "format",
+        "prompt": "Как он должен общаться и насколько подробными должны быть ответы?",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "strategy",
+        "label": "strategy",
+        "prompt": "Нужны ли ему специальные документы или сведения из интернета? Если да, назови источники, которые реально доступны.",
+        "kind": "text",
+        "choices": [
+          "Нужна",
+          "Не нужна"
+        ]
+      },
+      {
+        "field": "test_query",
+        "label": "test_query",
+        "prompt": "Какой вопрос ты задал бы своему ассистенту первым?",
+        "kind": "text",
+        "choices": []
+      }
+    ]
+  },
+  "input": {
+    "name": "Помощник по планированию мероприятий",
+    "audience": "организаторы студенческих мероприятий",
+    "problem": "организаторам сложно разложить подготовку на задачи и сроки",
+    "purpose": "Помогать решать задачу: организаторам сложно разложить подготовку на задачи и сроки.",
+    "queries": "Составь список подготовки встречи на 20 участников к 4 декабря",
+    "inputs": "дата, число участников и рамки мероприятия из сообщения организатора",
+    "output": "",
+    "reasoning": "Эта группа обращается с такой задачей, а по формату можно проверить результат."
+  },
+  "expected": "insufficient",
+  "actual": {
+    "status": "insufficient",
+    "explanation": "Для проверки нужно дополнить задание.",
+    "checked": [],
+    "passed": [],
+    "remarks": [
+      {
+        "field": "output",
+        "message": "Заполните поле «Ожидаемый результат» (до 4000 символов)."
+      }
+    ],
+    "next_action": "Исправьте указанные поля.",
+    "origin": "formal",
+    "at": "2026-11-29T17:46:29.591655+00:00"
+  },
+  "status": "passed",
+  "origin": "formal",
+  "current": 0,
+  "requests": 0,
+  "deficiencies": []
+}

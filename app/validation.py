@@ -55,6 +55,30 @@ def formal(index, data, project):
             errors.append(issue("cases", "Добавьте обычный запрос, случай нехватки данных и проверку границ применения."))
     return errors
 
+def unambiguous_content_issues(index, draft):
+    """Reject narrow, directly observable defects before asking the reviewer."""
+    def normalized(value):
+        return " ".join(value.casefold().strip().rstrip(".!?").split())
+
+    errors = []
+    if index == 0:
+        if normalized(draft["audience"]) in {"все", "любой", "все пользователи", "кто угодно"}:
+            errors.append(issue("audience", "Укажите, кто будет обращаться к ассистенту с этой задачей."))
+        if normalized(draft["reasoning"]) in {"просто так", "не знаю", "потому что"}:
+            errors.append(issue("reasoning", "Объясните, как выбранная аудитория и формат ответа связаны с задачей."))
+    if index == 1:
+        if normalized(draft["allowed"]) == normalized(draft["limits"]):
+            errors.append(issue("limits", "Одно и то же действие разрешено и запрещено. Уточните условия или оставьте одно решение."))
+        for row in draft["functions"]:
+            if normalized(row["text"]) in {"отвечать на любые вопросы", "отвечать на все вопросы", "помогать всем"}:
+                errors.append(issue("functions", f"Уточните, какой наблюдаемый результат должна давать функция {row['code']}."))
+    if index == 4:
+        for number, row in enumerate(draft["cases"], 1):
+            if normalized(row["success"]) in {"ответ хороший", "хороший ответ", "всё правильно", "нормальный ответ"}:
+                errors.append(issue("cases", f"Тест {number}. Укажите, какие данные или действия можно проверить в ответе."))
+    return errors
+
+
 def review_result(status, explanation, *, checked=(), passed=(), remarks=(), next_action=""):
     return {"status": status, "explanation": explanation, "checked": list(checked),
             "passed": list(passed), "remarks": list(remarks), "next_action": next_action}

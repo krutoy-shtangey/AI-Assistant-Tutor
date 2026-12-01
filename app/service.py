@@ -13,7 +13,7 @@ from app.learning.dialogue import KINDS, SOURCES, clarification, meaningless, pl
 from app.learning.guidance import HELP, fields, next_question
 from app.learning.knowledge import for_stage
 from app.llm import RemoteModel, InvalidModelResponse, ModelError, StreamUnsupported, guarded_message, response_text, validate_review
-from app.validation import formal, review_result, text_field
+from app.validation import formal, review_result, text_field, unambiguous_content_issues
 
 STATUS_TEXT = {"accepted": "Принято", "revise": "Требует доработки", "insufficient": "Недостаточно данных"}
 
@@ -246,6 +246,10 @@ class Tutor:
             result = review_result("insufficient", "Для проверки нужно дополнить задание.",
                                    remarks=errors, next_action="Исправьте указанные поля.")
             origin = "formal"
+        elif (issues := unambiguous_content_issues(index, step["draft"])):
+            result = review_result("revise", "В черновике есть конкретные замечания.",
+                                   remarks=issues, next_action="Уточните отмеченные решения и повторите проверку.")
+            origin = "rules"
         else:
             origin = self.model.mode
             try:
@@ -383,8 +387,11 @@ class Tutor:
                     if question and question["field"] == "inputs":
                         entry["question_field"] = "inputs"
                 else:
+                    explicit_example = re.match(r"^(?:а )?(?:можешь\s+)?(?:приведи(?:те)?|привести|покажи(?:те)?|показать)\s+пример\b", text, re.I)
                     if not intent and question and re.fullmatch(r"не знаю[.!?]*", text, re.IGNORECASE):
                         result = {"kind": "hint", "changes": []}
+                    elif not intent and explicit_example:
+                        result = {"kind": "example", "changes": []}
                     else:
                         result = cached_analysis if cached_analysis is not None else self.model.analyze(project, index, text, question, intent)
                     if (not isinstance(result, dict) or result.get("kind") not in KINDS

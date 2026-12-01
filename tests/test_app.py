@@ -63,6 +63,20 @@ class ApplicationTests(unittest.TestCase):
         self.assertEqual(p["current"], 1)
         self.assertEqual(len(p["steps"][0]["history"]), 2)
 
+    def test_clear_content_defects_do_not_depend_on_remote_approval(self):
+        model = RemoteModel("fixture", "http://localhost/v1", "fixture", .3, 1)
+        client = Client(Tutor(self.store, model))
+        with patch.object(model, "review") as remote:
+            for field, value in (("audience", "Все"), ("reasoning", "Просто так")):
+                with self.subTest(field=field):
+                    project = fresh(client, 0)
+                    result = call(client, project, "review", stage=0,
+                                  draft={**drafts(0)[0], field: value})
+                    review = result["steps"][0]["review"]
+                    self.assertEqual((result["current"], review["status"], review["origin"]), (0, "revise", "rules"))
+                    self.assertEqual(review["remarks"][0]["field"], field)
+            remote.assert_not_called()
+
     def test_reopen_and_draft_export(self):
         p = fresh(self.client, 2)
         p = call(self.client, p, "save", stage=0, draft=drafts(2)[0])

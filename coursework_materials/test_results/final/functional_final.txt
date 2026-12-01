@@ -1,0 +1,75 @@
+test_existing_project_opens_on_short_route_preserving_draft (tests.test_adaptive.AdaptiveRouteTests.test_existing_project_opens_on_short_route_preserving_draft) ... ok
+test_seven_projects_finish_without_technical_questions (tests.test_adaptive.AdaptiveRouteTests.test_seven_projects_finish_without_technical_questions) ... ok
+test_vague_answer_and_junk_do_not_fill_a_decision (tests.test_adaptive.AdaptiveRouteTests.test_vague_answer_and_junk_do_not_fill_a_decision) ... ok
+test_api_timeout_unauthorized_and_rate_limit (tests.test_app.ApplicationTests.test_api_timeout_unauthorized_and_rate_limit) ... ok
+test_chat_guard_and_empty_message (tests.test_app.ApplicationTests.test_chat_guard_and_empty_message) ... ok
+test_chat_has_source_and_state (tests.test_app.ApplicationTests.test_chat_has_source_and_state) ... ok
+test_clear_content_defects_do_not_depend_on_remote_approval (tests.test_app.ApplicationTests.test_clear_content_defects_do_not_depend_on_remote_approval) ... ok
+test_concurrent_save_rejects_old_revision (tests.test_app.ApplicationTests.test_concurrent_save_rejects_old_revision) ... ok
+test_consistent_remote_review_advances (tests.test_app.ApplicationTests.test_consistent_remote_review_advances) ... ok
+test_diagnostic_distinguishes_all_levels (tests.test_app.ApplicationTests.test_diagnostic_distinguishes_all_levels) ... ok
+test_edit_marks_dependent_steps_and_preserves_old_versions (tests.test_app.ApplicationTests.test_edit_marks_dependent_steps_and_preserves_old_versions) ... ok
+test_export_filters_configured_key (tests.test_app.ApplicationTests.test_export_filters_configured_key) ... ok
+test_formal_check_and_retry (tests.test_app.ApplicationTests.test_formal_check_and_retry) ... ok
+test_invalid_model_result_does_not_advance (tests.test_app.ApplicationTests.test_invalid_model_result_does_not_advance) ... ok
+test_invalid_origin_and_json (tests.test_app.ApplicationTests.test_invalid_origin_and_json) ... ok
+test_main_assets_and_course (tests.test_app.ApplicationTests.test_main_assets_and_course) ... ok
+test_no_review_before_diagnostic (tests.test_app.ApplicationTests.test_no_review_before_diagnostic) ... ok
+test_project_creation_validation_and_isolation (tests.test_app.ApplicationTests.test_project_creation_validation_and_isolation) ... ok
+test_reopen_and_draft_export (tests.test_app.ApplicationTests.test_reopen_and_draft_export) ... ok
+test_request_deduplication (tests.test_app.ApplicationTests.test_request_deduplication) ... ok
+test_stage_skip_is_rejected_by_http (tests.test_app.ApplicationTests.test_stage_skip_is_rejected_by_http) ... ok
+test_three_exports_complete (tests.test_app.ApplicationTests.test_three_exports_complete) ... ok
+test_extracted_input_list_requires_exact_user_evidence (tests.test_contextual.ContextualTutorTests.test_extracted_input_list_requires_exact_user_evidence) ... ok
+test_opening_uses_authored_goal_when_model_rewords_it (tests.test_contextual.ContextualTutorTests.test_opening_uses_authored_goal_when_model_rewords_it) ... ok
+test_planner_skips_decisions_extracted_from_earlier_turns (tests.test_contextual.ContextualTutorTests.test_planner_skips_decisions_extracted_from_earlier_turns) ... ok
+test_practice_limits_self_assessment_and_quiz_has_four_questions (tests.test_contextual.ContextualTutorTests.test_practice_limits_self_assessment_and_quiz_has_four_questions) ... ok
+test_provider_chooses_topic_and_order_and_uses_contextual_short_answers (tests.test_contextual.ContextualTutorTests.test_provider_chooses_topic_and_order_and_uses_contextual_short_answers) ... ok
+test_span_ids_use_only_exact_parts_of_the_current_message (tests.test_contextual.ContextualTutorTests.test_span_ids_use_only_exact_parts_of_the_current_message) ... ok
+test_api_classification_uses_context_and_cannot_invent_values (tests.test_guidance.GuidanceTests.test_api_classification_uses_context_and_cannot_invent_values) ... ok
+test_api_off_topic_and_uncertain_messages_are_not_committed (tests.test_guidance.GuidanceTests.test_api_off_topic_and_uncertain_messages_are_not_committed) ... ok
+test_autosave_short_answer_and_restore_without_confirming_fields (tests.test_guidance.GuidanceTests.test_autosave_short_answer_and_restore_without_confirming_fields) ... ok
+test_correction_to_accepted_stage_invalidates_dependents_only_after_confirm (tests.test_guidance.GuidanceTests.test_correction_to_accepted_stage_invalidates_dependents_only_after_confirm) ... ok
+test_direct_review_still_requires_all_fields (tests.test_guidance.GuidanceTests.test_direct_review_still_requires_all_fields) ... ok
+test_help_is_short_and_sources_only_appear_if_used (tests.test_guidance.GuidanceTests.test_help_is_short_and_sources_only_appear_if_used) ... ok
+test_invalid_text_and_a_question_do_not_overwrite_field (tests.test_guidance.GuidanceTests.test_invalid_text_and_a_question_do_not_overwrite_field) ... ok
+test_multiple_answers_advance_to_first_unanswered_question (tests.test_guidance.GuidanceTests.test_multiple_answers_advance_to_first_unanswered_question) ... ok
+test_only_conflicting_update_needs_confirmation (tests.test_guidance.GuidanceTests.test_only_conflicting_update_needs_confirmation) ... ok
+test_retry_preserves_user_turn_without_duplication (tests.test_guidance.GuidanceTests.test_retry_preserves_user_turn_without_duplication) ... ok
+test_whole_route_and_export_with_autosave (tests.test_guidance.GuidanceTests.test_whole_route_and_export_with_autosave) ... ok
+test_generated_commentary_cannot_become_project_evidence (tests.test_proxyapi.ProxyApiTests.test_generated_commentary_cannot_become_project_evidence) ... ok
+test_json_mode_applies_only_to_structured_proxy_requests (tests.test_proxyapi.ProxyApiTests.test_json_mode_applies_only_to_structured_proxy_requests) ... ok
+test_live_budget_stops_before_opening_next_request (tests.test_proxyapi.ProxyApiTests.test_live_budget_stops_before_opening_next_request) ... Запрос 1 · error · 0.000 с
+ok
+test_live_budget_uses_reported_usage (tests.test_proxyapi.ProxyApiTests.test_live_budget_uses_reported_usage) ... Запрос 1 · ok · 0.000 с
+ok
+test_only_confirmed_connection_timeout_is_retried (tests.test_proxyapi.ProxyApiTests.test_only_confirmed_connection_timeout_is_retried) ... ok
+test_read_timeout_never_resends_post (tests.test_proxyapi.ProxyApiTests.test_read_timeout_never_resends_post) ... ok
+test_truncated_json_is_rejected_even_when_parseable (tests.test_proxyapi.ProxyApiTests.test_truncated_json_is_rejected_even_when_parseable) ... ok
+test_demo_autosaves_silently_and_buffers_requested_explanations (tests.test_streaming.StreamingTests.test_demo_autosaves_silently_and_buffers_requested_explanations) ... ok
+test_interrupted_api_preserves_partial_text_but_no_structured_changes (tests.test_streaming.StreamingTests.test_interrupted_api_preserves_partial_text_but_no_structured_changes) ... ok
+test_model_stream_uses_real_delta_protocol_and_autosaves_on_finish (tests.test_streaming.StreamingTests.test_model_stream_uses_real_delta_protocol_and_autosaves_on_finish) ... ok
+test_provider_returning_json_to_stream_request_is_not_charged_twice (tests.test_streaming.StreamingTests.test_provider_returning_json_to_stream_request_is_not_charged_twice) ... ok
+test_retry_reuses_extraction_and_replaces_failed_reply (tests.test_streaming.StreamingTests.test_retry_reuses_extraction_and_replaces_failed_reply) ... ok
+test_source_markers_and_configured_key_never_reach_stream (tests.test_streaming.StreamingTests.test_source_markers_and_configured_key_never_reach_stream) ... ok
+test_stop_ends_upstream_iteration_and_keeps_message_for_retry (tests.test_streaming.StreamingTests.test_stop_ends_upstream_iteration_and_keeps_message_for_retry) ... ok
+test_unsupported_provider_stream_retries_once_without_streaming (tests.test_streaming.StreamingTests.test_unsupported_provider_stream_retries_once_without_streaming) ... ok
+test_validation_errors_before_sse_are_returned_as_json (tests.test_streaming.StreamingTests.test_validation_errors_before_sse_are_returned_as_json) ... ok
+
+----------------------------------------------------------------------
+Ran 55 tests in 1.161s
+
+OK
+✔ Markdown retains structure and escapes executable markup (1.300375ms)
+✔ SSE parses split frames including UTF-8 characters (3.317791ms)
+✔ scroll stops at the start of a long turn and respects manual reading (0.2185ms)
+✔ following resumes when a reader manually returns to the bottom (0.082041ms)
+✔ mentor questions have no duplicate text input or empty option row (3.269791ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 85.879917

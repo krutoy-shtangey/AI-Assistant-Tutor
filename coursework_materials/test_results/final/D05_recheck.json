@@ -1,0 +1,146 @@
+{
+  "id": "D05",
+  "function": "Пример",
+  "stage": 1,
+  "conditions": {
+    "id": "43465d7690d64f06a07881f78c61627e",
+    "name": "Помощник по внутренним инструкциям",
+    "idea": "",
+    "level": "Начальный",
+    "diagnostic": {
+      "answers": {
+        "usage": "Никогда",
+        "created": "Нет",
+        "rules": "Нет"
+      },
+      "practice": "Не знаю",
+      "score": 0
+    },
+    "created": "2026-11-29T17:51:25.747494+00:00",
+    "updated": "2026-11-29T17:51:25.749630+00:00",
+    "revision": 2,
+    "steps": [
+      {
+        "draft": {
+          "purpose": "Помогать решать задачу: сотрудники долго ищут порядок оформления пропуска."
+        },
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope",
+        "mentor_question": {
+          "field": "audience",
+          "label": "audience",
+          "kind": "text",
+          "prompt": "Кто будет пользоваться помощником?",
+          "choices": []
+        }
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [],
+    "adaptive": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      {
+        "field": "audience",
+        "label": "audience",
+        "kind": "text",
+        "prompt": "Кто будет пользоваться помощником?",
+        "choices": []
+      },
+      {
+        "field": "functions",
+        "label": "functions",
+        "prompt": "Что он должен уметь? Можешь перечислить несколько действий в одном сообщении.",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "format",
+        "label": "format",
+        "prompt": "Как он должен общаться и насколько подробными должны быть ответы?",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "strategy",
+        "label": "strategy",
+        "prompt": "Нужны ли ему специальные документы или сведения из интернета? Если да, назови источники, которые реально доступны.",
+        "kind": "text",
+        "choices": [
+          "Нужна",
+          "Не нужна"
+        ]
+      },
+      {
+        "field": "test_query",
+        "label": "test_query",
+        "prompt": "Какой вопрос ты задал бы своему ассистенту первым?",
+        "kind": "text",
+        "choices": []
+      }
+    ]
+  },
+  "input": "Можешь привести пример того, кто будет пользоваться таким помощником?",
+  "expected": "Приведён пример сотрудника или иной уместной роли, данные не сохранены как факт.",
+  "actual": {
+    "role": "tutor",
+    "stage": 0,
+    "turn": "1b662a5f96f8476888db7e27aeb30048",
+    "message_id": "4c32ea72f0264a87835267a94a63b075",
+    "at": "2026-11-29T17:51:25.754333+00:00",
+    "text": "Пример пользователя: сотрудник офиса, который впервые оформляет пропуск и не знает, какие документы нужны и в каком порядке их подавать.  \n\nОн обращается к ассистенту с запросом: *«Как оформить пропуск на работу, если я новый сотрудник?»*  \n\nАссистент помогает ему пошагово: сначала уточняет, нужен ли пропуск на постоянной основе или временный, затем выдаёт список документов и порядок действий — например, сначала заполнить форму, потом сдать документы в охрану.  \n\nЭто работает, потому что аудитория — новички в компании, которым не хватает чёткого руководства. Результат — сокращение времени на оформление и меньше ошибок при подаче документов.",
+    "sources": [
+      {
+        "title": "Языковая модель и ИИ-ассистент",
+        "url": "https://www.anthropic.com/research/building-effective-agents"
+      }
+    ]
+  },
+  "draft_after": {
+    "purpose": "Помогать решать задачу: сотрудники долго ищут порядок оформления пропуска."
+  },
+  "next_question": {
+    "field": "audience",
+    "label": "audience",
+    "kind": "text",
+    "prompt": "Кто будет пользоваться помощником?",
+    "choices": []
+  },
+  "proposal": null,
+  "origin": "api",
+  "current": 0,
+  "status": "audit",
+  "requests": 1,
+  "deficiencies": []
+}

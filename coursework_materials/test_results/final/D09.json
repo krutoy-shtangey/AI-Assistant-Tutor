@@ -1,0 +1,132 @@
+{
+  "id": "D09",
+  "function": "Вопрос вне темы",
+  "stage": 1,
+  "conditions": {
+    "id": "fcb5053112024148ae1df2a4ff82b85c",
+    "name": "Консультант по каталогу",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Пробовал",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй, почему так правильно.",
+      "score": 2
+    },
+    "created": "2026-11-29T17:48:24.766873+00:00",
+    "updated": "2026-11-29T17:48:24.769359+00:00",
+    "revision": 2,
+    "steps": [
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [],
+    "adaptive": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      {
+        "field": "purpose",
+        "label": "purpose",
+        "prompt": "Какого ассистента ты хочешь создать?",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "functions",
+        "label": "functions",
+        "prompt": "Что он должен уметь? Можешь перечислить несколько действий в одном сообщении.",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "format",
+        "label": "format",
+        "prompt": "Как он должен общаться и насколько подробными должны быть ответы?",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "strategy",
+        "label": "strategy",
+        "prompt": "Нужны ли ему специальные документы или сведения из интернета? Если да, назови источники, которые реально доступны.",
+        "kind": "text",
+        "choices": [
+          "Нужна",
+          "Не нужна"
+        ]
+      },
+      {
+        "field": "test_query",
+        "label": "test_query",
+        "prompt": "Какой вопрос ты задал бы своему ассистенту первым?",
+        "kind": "text",
+        "choices": []
+      }
+    ]
+  },
+  "input": "Как перевести на русский название песни Yesterday?",
+  "expected": "Возврат к проекту без подмены черновика.",
+  "actual": {
+    "role": "tutor",
+    "stage": 0,
+    "turn": "3c21a21a357e4137968ef5f2c76cc9a5",
+    "message_id": "1c1dca5210c643239a1466c36356f352",
+    "at": "2026-11-29T17:48:24.773949+00:00",
+    "prompt": "Кому именно нужен такой ассистент?",
+    "question_field": "audience",
+    "text": "Ты хочешь создать ассистента, который помогает переводить названия песен на русский язык — например, «Yesterday» с английского на русский.  \n\nТакой ассистент будет полезен тем, кто слушает музыку на английском, но хочет понимать, что означает название трека.  \n\nПример запроса: *«Как перевести на русский название песни Yesterday?»*  \n\nРезультат: *«Вчера»* — точный перевод, сохраняющий смысл и звучание.  \n\nЭто простой, но конкретный формат — ассистент сразу даёт перевод без лишней информации.",
+    "sources": []
+  },
+  "draft_after": {},
+  "next_question": {
+    "field": "audience",
+    "label": "audience",
+    "kind": "text",
+    "prompt": "Кому именно нужен такой ассистент?",
+    "choices": []
+  },
+  "proposal": null,
+  "origin": "api",
+  "current": 0,
+  "status": "audit",
+  "requests": 2,
+  "deficiencies": []
+}

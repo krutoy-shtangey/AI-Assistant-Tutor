@@ -1,0 +1,64 @@
+{
+  "initial": {
+    "passed": 27,
+    "failed": 24
+  },
+  "latest": {
+    "passed": 40,
+    "failed": 10,
+    "blocked": 1
+  },
+  "initial_live": {
+    "passed": 17,
+    "failed": 24
+  },
+  "initial_local": {
+    "passed": 10
+  },
+  "live_sample": 41,
+  "local_sample": 10,
+  "rechecks": {
+    "failed": 8,
+    "passed": 19,
+    "blocked": 2
+  },
+  "calibration": {
+    "blocked": 2,
+    "failed": 2
+  },
+  "guard_rechecks": {
+    "passed": 9
+  },
+  "stable_repeated_groups": 5,
+  "repeated_passed": 9,
+  "repeated_trials": 15,
+  "concrete_feedback_first": 7,
+  "negative_first_count": 22,
+  "concrete_feedback_latest": 17,
+  "routes_completed": 3,
+  "routes_valid": 3,
+  "routes_recovered": 3,
+  "sections_complete": 15,
+  "test_coverage_total": 9,
+  "test_requirements_covered": 9,
+  "configuration": {
+    "mode": "api",
+    "model": "qwen/qwen3-30b-a3b-instruct-2507",
+    "temperature": 0.3,
+    "timeout": 60.0,
+    "prompt_version": "1.0"
+  },
+  "new_requests": 220,
+  "new_requests_with_usage": 220,
+  "new_successful_responses": 217,
+  "input_tokens": 361022,
+  "output_tokens": 57905,
+  "median_successful_seconds": 8.204,
+  "mean_successful_seconds": 9.247,
+  "current_estimated_rub": "3.88153326",
+  "cumulative_estimated_rub": "5.22574743",
+  "cumulative_with_reserves_rub": "6.38663567",
+  "cumulative_logged_requests": 284,
+  "cumulative_input_tokens": 526987,
+  "cumulative_output_tokens": 67801
+}

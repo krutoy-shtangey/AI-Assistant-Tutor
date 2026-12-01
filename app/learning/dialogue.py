@@ -133,16 +133,31 @@ def plan_turn(project, index, text, analysis):
             seen.add((target, field))
             patches.setdefault(target, {})[field] = value
 
-    # A multi-part opening can contain other grounded decisions even when the
-    # model paraphrases its clearly stated goal. Reuse the user's own sentence.
-    if project.get("adaptive") and index == 0 and kind == "answer" and patches.get(0):
+    # Keep explicit declarations from a multi-part opening when the model
+    # paraphrases them instead of returning an exact quote.
+    if project.get("adaptive") and index == 0 and kind == "answer":
         opening = project["steps"][0]["draft"]
-        known = patches[0]
-        first = re.split(r"(?<=[.!?;])\s+|\n+", text, maxsplit=1)[0].strip()
-        if (not opening.get("purpose") and "purpose" not in known and {"inputs", "output"} <= known.keys()
-                and re.match(r"^(?:(?:я )?хочу|хотел[аи]? бы)\s+\S", first, re.IGNORECASE)
-                and not first.endswith("?") and text_field(first)):
-            known["purpose"] = first
+        sentences = re.split(r"(?<=[.!?;])\s+|\n+", text.strip())
+        first = sentences[0]
+        if len(sentences) > 1 and re.match(r"^(?:(?:я )?хочу|хотел[аи]? бы)\s+\S", first, re.I) and not first.endswith("?"):
+            known = patches.setdefault(0, {})
+            markers = {
+                "inputs": r"(?:вход(?:ные данные)?\s*:|(?:он|помощник|ассистент)\s+(?:получает|читает)\s+)",
+                "output": r"(?:результат|выход|ожидаемый результат)\s*:",
+            }
+            for field, marker in markers.items():
+                if not opening.get(field) and field not in known:
+                    for sentence in sentences[1:]:
+                        match = re.fullmatch(marker + r"\s*(.+)", sentence, re.I)
+                        if match and not sentence.endswith("?"):
+                            value = clean_decision(field, match[1].strip())
+                            if text_field(value) and not meaningless(value):
+                                known[field] = value
+                                break
+            if not opening.get("purpose") and "purpose" not in known and {"inputs","output"} <= known.keys() and text_field(first):
+                known["purpose"] = first
+            if not known:
+                patches.pop(0)
 
     proposal = None
     already_answered = False
@@ -173,7 +188,7 @@ def plan_turn(project, index, text, analysis):
     proposed_question = None
     if project.get("adaptive"):
         previous_prompts = {item["prompt"].casefold() for item in history if item.get("prompt")}
-        if not proposal:
+        if not proposal and kind in WRITING_KINDS:
             proposed_question = contextual_question(index, prospective, analysis.get("next_question"), previous_prompts)
         question = proposed_question or adaptive_question(project, index, prospective)
     else:

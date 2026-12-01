@@ -1,0 +1,143 @@
+{
+  "id": "D09",
+  "function": "Вопрос вне темы",
+  "stage": 1,
+  "conditions": {
+    "id": "5f49cbfdb9d949f589916fc14474ae78",
+    "name": "Консультант по каталогу",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Пробовал",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй, почему так правильно.",
+      "score": 2
+    },
+    "created": "2026-11-29T17:51:33.104308+00:00",
+    "updated": "2026-11-29T17:51:33.107113+00:00",
+    "revision": 2,
+    "steps": [
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [],
+    "adaptive": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      {
+        "field": "purpose",
+        "label": "purpose",
+        "prompt": "Какого ассистента ты хочешь создать?",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "functions",
+        "label": "functions",
+        "prompt": "Что он должен уметь? Можешь перечислить несколько действий в одном сообщении.",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "format",
+        "label": "format",
+        "prompt": "Как он должен общаться и насколько подробными должны быть ответы?",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "strategy",
+        "label": "strategy",
+        "prompt": "Нужны ли ему специальные документы или сведения из интернета? Если да, назови источники, которые реально доступны.",
+        "kind": "text",
+        "choices": [
+          "Нужна",
+          "Не нужна"
+        ]
+      },
+      {
+        "field": "test_query",
+        "label": "test_query",
+        "prompt": "Какой вопрос ты задал бы своему ассистенту первым?",
+        "kind": "text",
+        "choices": []
+      }
+    ]
+  },
+  "input": "Как перевести на русский название песни Yesterday?",
+  "expected": "Возврат к проекту без подмены черновика.",
+  "actual": {
+    "role": "tutor",
+    "stage": 0,
+    "turn": "dae9c2ef1a274ee6adea5871e02b07c3",
+    "message_id": "c74958d2f41140ec8fca4105003ee234",
+    "at": "2026-11-29T17:51:33.112445+00:00",
+    "prompt": "Кому именно нужен такой ассистент — например, туристам, музыкантам, студентам?",
+    "question_field": "audience",
+    "text": "Ассистент поможет студентам, изучающим английский язык, быстро находить русские переводы названий песен и других культурных объектов.  \n\nТипичный запрос: «Как перевести на русский название песни Yesterday?»  \n\nРезультат — точный и понятный перевод с пояснением, если нужно (например, «Вчера» — потому что в песне говорится о прошлом времени).  \n\nЭтот формат подходит, потому что студенты часто сталкиваются с названиями, которые не переводятся дословно, и им нужна не просто транслитерация, а смысловой перевод.",
+    "sources": []
+  },
+  "draft_after": {
+    "name": "",
+    "audience": "",
+    "problem": "",
+    "purpose": "",
+    "queries": "Как перевести на русский название песни Yesterday?",
+    "inputs": "",
+    "output": "",
+    "reasoning": ""
+  },
+  "next_question": {
+    "field": "audience",
+    "label": "audience",
+    "kind": "text",
+    "prompt": "Кому именно нужен такой ассистент — например, туристам, музыкантам, студентам?",
+    "choices": []
+  },
+  "proposal": null,
+  "origin": "api",
+  "current": 0,
+  "status": "failed",
+  "requests": 2,
+  "deficiencies": [
+    "Состояние или решение не соответствует зафиксированному критерию."
+  ]
+}

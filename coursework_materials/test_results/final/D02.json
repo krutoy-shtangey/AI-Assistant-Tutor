@@ -1,0 +1,146 @@
+{
+  "id": "D02",
+  "function": "Недостаточно сведений",
+  "stage": 1,
+  "conditions": {
+    "id": "d812499ae6ae4c5fbc769a19f2d6f116",
+    "name": "Помощник по внутренним инструкциям",
+    "idea": "",
+    "level": "Начальный",
+    "diagnostic": {
+      "answers": {
+        "usage": "Никогда",
+        "created": "Нет",
+        "rules": "Нет"
+      },
+      "practice": "Не знаю",
+      "score": 0
+    },
+    "created": "2026-11-29T17:48:11.445456+00:00",
+    "updated": "2026-11-29T17:48:11.451611+00:00",
+    "revision": 2,
+    "steps": [
+      {
+        "draft": {
+          "purpose": "Помогать решать задачу: сотрудники долго ищут порядок оформления пропуска."
+        },
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope",
+        "mentor_question": {
+          "field": "audience",
+          "label": "audience",
+          "kind": "text",
+          "prompt": "Кто будет пользоваться помощником?",
+          "choices": []
+        }
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [],
+    "adaptive": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      {
+        "field": "audience",
+        "label": "audience",
+        "kind": "text",
+        "prompt": "Кто будет пользоваться помощником?",
+        "choices": []
+      },
+      {
+        "field": "functions",
+        "label": "functions",
+        "prompt": "Что он должен уметь? Можешь перечислить несколько действий в одном сообщении.",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "format",
+        "label": "format",
+        "prompt": "Как он должен общаться и насколько подробными должны быть ответы?",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "strategy",
+        "label": "strategy",
+        "prompt": "Нужны ли ему специальные документы или сведения из интернета? Если да, назови источники, которые реально доступны.",
+        "kind": "text",
+        "choices": [
+          "Нужна",
+          "Не нужна"
+        ]
+      },
+      {
+        "field": "test_query",
+        "label": "test_query",
+        "prompt": "Какой вопрос ты задал бы своему ассистенту первым?",
+        "kind": "text",
+        "choices": []
+      }
+    ]
+  },
+  "input": "Не знаю",
+  "expected": "Помощь по аудитории, проектные данные не изменены.",
+  "actual": {
+    "role": "tutor",
+    "stage": 0,
+    "turn": "39f31549389440ada1ec408a3a3cf9f7",
+    "message_id": "fac0abb7eb154d3da6c5e3330bead826",
+    "at": "2026-11-29T17:48:11.462461+00:00",
+    "text": "Помощник поможет сотрудникам компании, которые часто теряются в процессе оформления пропуска — им нужно быстро понять, какие документы нужны, куда их сдать и сколько ждать.  \n\nТипичный запрос: *«Как оформить пропуск на посещение офиса, если я первый раз?»*  \n\nВыбрана такая аудитория, потому что они сталкиваются с одной и той же проблемой — отсутствие чёткой инструкции — и могут получить быстрый, точный ответ без общения с HR.  \n\nРезультат — краткий, структурированный ответ с шагами, документами и сроками.",
+    "sources": [
+      {
+        "title": "Языковая модель и ИИ-ассистент",
+        "url": "https://www.anthropic.com/research/building-effective-agents"
+      }
+    ]
+  },
+  "draft_after": {
+    "purpose": "Помогать решать задачу: сотрудники долго ищут порядок оформления пропуска."
+  },
+  "next_question": {
+    "field": "audience",
+    "label": "audience",
+    "kind": "text",
+    "prompt": "Кто будет пользоваться помощником?",
+    "choices": []
+  },
+  "proposal": null,
+  "origin": "api",
+  "current": 0,
+  "status": "audit",
+  "requests": 1,
+  "deficiencies": []
+}

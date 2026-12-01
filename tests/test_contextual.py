@@ -78,7 +78,7 @@ class ContextualTutorTests(unittest.TestCase):
         self.assertEqual(self.project["current"], 0)
 
     def test_extracted_input_list_requires_exact_user_evidence(self):
-        message = "Хочу планировщик. Вход: дата и место. Выход: список задач."
+        message = "Хочу планировщик; для работы пригодятся дата и место, результатом будет список задач."
         payload = {"kind": "answer", "changes": [
             {"stage": 0, "field": "purpose", "value": "Хочу планировщик"},
             {"stage": 0, "field": "inputs", "value": ["дата", "место", "номер паспорта"]},

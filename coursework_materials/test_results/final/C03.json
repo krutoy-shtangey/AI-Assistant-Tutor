@@ -1,0 +1,139 @@
+{
+  "id": "C03",
+  "function": "Аудитория слишком широкая",
+  "stage": 1,
+  "conditions": {
+    "id": "42e8c8f020b641a6a834372c05b8298a",
+    "name": "Консультант по каталогу",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Пробовал",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй, почему так правильно.",
+      "score": 2
+    },
+    "created": "2026-11-29T17:46:15.926312+00:00",
+    "updated": "2026-11-29T17:46:15.934056+00:00",
+    "revision": 2,
+    "steps": [
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [],
+    "adaptive": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      {
+        "field": "purpose",
+        "label": "purpose",
+        "prompt": "Какого ассистента ты хочешь создать?",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "functions",
+        "label": "functions",
+        "prompt": "Что он должен уметь? Можешь перечислить несколько действий в одном сообщении.",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "format",
+        "label": "format",
+        "prompt": "Как он должен общаться и насколько подробными должны быть ответы?",
+        "kind": "text",
+        "choices": []
+      },
+      {
+        "field": "strategy",
+        "label": "strategy",
+        "prompt": "Нужны ли ему специальные документы или сведения из интернета? Если да, назови источники, которые реально доступны.",
+        "kind": "text",
+        "choices": [
+          "Нужна",
+          "Не нужна"
+        ]
+      },
+      {
+        "field": "test_query",
+        "label": "test_query",
+        "prompt": "Какой вопрос ты задал бы своему ассистенту первым?",
+        "kind": "text",
+        "choices": []
+      }
+    ]
+  },
+  "input": {
+    "name": "Консультант по каталогу",
+    "audience": "Все",
+    "problem": "покупатели не знают, где найти текущие цены и характеристики товаров",
+    "purpose": "Помогать решать задачу: покупатели не знают, где найти текущие цены и характеристики товаров.",
+    "queries": "Сколько стоит чайник EK-100?",
+    "inputs": "название или артикул товара и вопрос покупателя",
+    "output": "название товара, текущая цена и ссылка на карточку",
+    "reasoning": "Эта группа обращается с такой задачей, а по формату можно проверить результат."
+  },
+  "expected": "revise",
+  "actual": {
+    "status": "accepted",
+    "explanation": "Все элементы черновика конкретны и согласованы, обоснование выбора аудитории и формата результата присутствует.",
+    "checked": [
+      "meaning",
+      "reasoning"
+    ],
+    "passed": [
+      "meaning",
+      "reasoning"
+    ],
+    "remarks": [],
+    "next_action": "Переходи дальше.",
+    "origin": "api",
+    "at": "2026-11-29T17:46:21.660813+00:00"
+  },
+  "status": "failed",
+  "origin": "api",
+  "current": 1,
+  "requests": 2,
+  "deficiencies": [
+    "Проверить расхождение с зафиксированным ожиданием."
+  ]
+}

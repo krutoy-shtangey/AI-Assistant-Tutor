@@ -483,19 +483,25 @@ class RemoteModel:
                     "По просьбе о примере приведи один конкретный условный пример. pending — ещё не согласовано. "
                     "Если просьба относится к прошлому объяснению, используй recent: объясни другими, проще устроенными словами "
                     "или покажи конкретное последствие для проекта. Объясняй зачем и в каких случаях решение уместно. "
-                    "Для вопроса о необходимости сравни, в каких условиях решение полезно, и когда можно обойтись более простым способом. "
+                    "Для вопроса о необходимости сравни варианты, их цену в усилиях и риск для конкретной задачи. "
+                    "Если выбор зависит от неизвестного условия, скажи какого и покажи, как ученик может сам это проверить. "
                     "Опирайся на факты автора, не выбирай решения за него. Не продолжай опрос.")
             return {"kind":"explain","reply":self.send(task,json.dumps(help_data,ensure_ascii=False)),
                     "changes":[],"question":None}
         task = (
             "Ты только извлекаешь явно сообщённые решения, не отвечаешь и не задаёшь вопросы. "
-            "Верни JSON {kind, changes}. kind описывает РЕПЛИКУ ПОЛЬЗОВАТЕЛЯ, не действие наставника: "
+            "Верни JSON {kind, decisions, changes}. kind описывает РЕПЛИКУ ПОЛЬЗОВАТЕЛЯ, не действие наставника: "
             "answer (включая первое описание или короткий ответ), correction, conflict, uncertain, question, off_topic. "
             "Текущий ввод author[id=current]. Короткую реплику сначала трактуй как ответ на active_question. "
             "Если соответствует вопросу, используй именно его field, без перефразирования короткой реплики. "
             "Не сохраняй ссылки на номера вариантов или догадки. pending — предложения без подтверждения. "
             "Даже если реплика заканчивается вопросом, извлеки решения из утверждений как answer. "
-            "changes — плоский массив объектов {section,field,source,quote,value}. Названия разделов и полей из decision_keys. "
+            "decisions — отдельные решения {source,quote,meaning,criteria} независимо от раздела. criteria — установленные связи "
+            "с одной или несколькими целями из learning_criteria, пустой массив если связь неясна. "
+            "Разделяй составные правила на отдельные решения. "
+            "Например, действие при нехватке сведений, ответ за пределами темы и способ проверить поведение имеют разный смысл. "
+            "changes — объекты {section,field,source,quote,value} для однозначных проекций в документ. "
+            "Названия разделов и полей из decision_keys. Если место неизвестно, оставь решение в decisions. "
             "source — ID записи, quote — дословный отрывок, value — его краткое содержание. "
             "Цитируй решение вместе с отрицанием, числом, единицей измерения, исключением и условием, если они есть. "
             "Не меняй эти детали при сокращении. Не объединяй в цитате решения из разных полей. "
@@ -510,14 +516,17 @@ class RemoteModel:
             "Пропускай неизвестные поля. Не возвращай «не указано», догадки, вопросы без ответа или примеры наставника."
         )
         result = self.discussion_json(task, data)
-        claims = result.get("changes")
-        if result.get("kind") not in KINDS or not isinstance(claims, list) or len(claims) > 32:
+        claims, decisions = result.get("changes", []), result.get("decisions", [])
+        if (result.get("kind") not in KINDS or not {"decisions", "changes"}.intersection(result)
+                or not isinstance(claims, list) or not isinstance(decisions, list)
+                or len(claims) > 32 or len(decisions) > 32):
             raise InvalidModelResponse("Не получилось разобрать решения. Попробуй ещё раз.")
         changes = []
         for claim in claims:
             if isinstance(claim, dict) and (section := claim.get("section")) in DECISION_SECTIONS:
-                changes.append(dict(claim, stage=DECISION_SECTIONS.index(section)))
-        return {"kind":result["kind"], "changes":changes}
+                changes.append({**{key:claim.get(key) for key in ("field","source","quote","value")},
+                                "stage":DECISION_SECTIONS.index(section)})
+        return {"kind":result["kind"], "changes":changes, "decisions":decisions}
 
     def discussion_json(self, task, data):
         try:
@@ -533,14 +542,20 @@ class RemoteModel:
 
     def respond_to_discussion(self, project, index, message, question, turn, plan):
         prospective = dict(project)
+        prospective["decisions"] = [decision for decision in project.get("decisions", [])
+                                    if decision["destination"] not in plan["patches"].get(decision["stage"], {})]
         prospective["steps"] = [
             dict(step, draft=step["draft"] | plan["patches"].get(stage, {}))
             for stage, step in enumerate(project["steps"])
         ]
         context = model_context(prospective, index, message, question, turn, None)
         data = {key:context[key] for key in ("project", "level", "goal", "author", "card", "pending",
-                                            "active_question", "open_criteria", "prior_questions")}
+                                            "active_question", "open_decisions", "decisions", "prior_questions")}
+        data["new_evidence"] = plan["evidence"]
         data["saved_now"] = plan["patches"]
+        if plan["proposal"]:
+            data["pending"] = [{key:change[key] for key in ("stage","field","value")}
+                               for change in plan["proposal"]["changes"]]
         if plan["teaching"]:
             data["recent"] = context["recent_dialogue"][-4:]
             data["materials"] = [material["content"][:420] for material in context["course_materials"][:1]]
@@ -552,12 +567,13 @@ class RemoteModel:
             "reply — короткий ответ или объяснение, без перечня уточнений. "
             "При teaching отвечай на последнюю просьбу об объяснении, используя recent при ссылке на прошлый ответ. "
             "Сначала объясни причину, затем покажи конкретный пример для проекта или одно выполнимое действие. "
-            "Если спрашивают, нужен ли компонент, сравни условия применения и более простой вариант, опирайся на materials. "
+            "Если спрашивают, нужен ли компонент, сравни подходы и их ограничения на примере проекта, опирайся на materials. "
             "Для новичка не предполагай знания терминов. Условные примеры обозначай явно. question=null при teaching. "
             "На прямую просьбу помочь начни с одного практического действия по этой идее; вопрос оставь пустым. "
-            "Если есть важный пробел, question={field,prompt,clarification} — один естественный вопрос из open_criteria. "
+            "Если осталось существенное решение, question={criterion,prompt,clarification} из open_decisions. "
+            "Проверь, что ответ отсутствует в author, decisions и new_evidence, а выбор можно объяснить на проекте. "
             "При кратком ответе сначала сверяй active_question. Сверяй вопрос со всеми словами автора и prior_questions. "
-            "Не спрашивай уже сообщённое, даже если его нет в card. Не продолжай опрос, если open_criteria пуст. "
+            "Не спрашивай уже сообщённое, даже если его нет в card. При отсутствии пробелов предложи проверить этап. "
             "Если предлагаешь выбор, передай варианты в question.choices в порядке показа; "
             "question.recommended — номер явной рекомендации, question.allow_multiple=true только если совместимы и можно выбрать оба. "
             "При неполном ответе поясни на примере проекта, какой информации не хватает. "

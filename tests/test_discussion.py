@@ -358,6 +358,18 @@ class DiscussionTests(unittest.TestCase):
         self.assertIsNone(self.project["questions"][0])
         self.assertFalse(self.project["steps"][0]["draft"]["audience"])
 
+    def test_explanation_does_not_confirm_a_pending_change(self):
+        self.turn("Аудитория: реставраторы.", changes=[change("audience","реставраторы")])
+        self.turn("Теперь для архивистов. Зачем уточнять аудиторию?", kind="correction",
+                  changes=[change("audience","для архивистов","архивисты")],
+                  reply="Аудитория определяет, какие пояснения нужны. Например, архивисту пригодится ссылка на опись.")
+        stage = self.project["steps"][0]
+        self.assertEqual(stage["draft"]["audience"],"реставраторы")
+        self.assertEqual(stage["proposal"]["changes"][0]["value"],"архивисты")
+        self.assertEqual(self.reply_context["pending"][0]["value"],"архивисты")
+        self.assertIn("ссылка на опись",self.project["messages"][-1]["text"])
+        self.assertIsNone(self.project["questions"][0])
+
     def test_followup_explanation_receives_the_previous_reply(self):
         self.turn("Объясни, зачем здесь база знаний.", reply="Источники можно обновить независимо от инструкции.")
         data = self.turn("Объясни проще, я ничего не понял.", reply="Папку с расписанием можно заменить, сохранив правила поиска.")
@@ -369,7 +381,8 @@ class DiscussionTests(unittest.TestCase):
         self.turn("А зачем мне нужна база знаний?", reply="Она может помочь сверять меняющиеся сведения.")
         data = self.turn("А что будет, если я этого не сделаю?",
                          reply="Можно брать данные прямо из запроса и уточнять, если их недостаточно.")
-        self.assertIn("достаточно данных из запроса", data["materials"][0])
+        self.assertIn("Данных из запроса хватает", data["materials"][0])
+        self.assertIn("Поиск может пропустить", data["materials"][0])
         self.assertIn("А зачем мне нужна база знаний?", data["recent"][0]["text"])
         self.assertFalse(self.project["steps"][0]["draft"])
 

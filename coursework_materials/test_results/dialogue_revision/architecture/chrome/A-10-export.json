@@ -1,0 +1,402 @@
+{
+  "id": "c920eabe32354159a8c9dd6d85fe4399",
+  "name": "Уход за улитками в учебном кабинете",
+  "idea": "",
+  "level": "Базовый",
+  "diagnostic": {
+    "answers": {
+      "usage": "Иногда",
+      "created": "Нет",
+      "rules": "Примерно понимаю"
+    },
+    "practice": "Исправляй мои ошибки и объясняй коротко, почему нужно исправление.",
+    "score": 2
+  },
+  "created": "2026-12-08T20:52:52.435767+00:00",
+  "updated": "2026-12-08T20:52:56.446694+00:00",
+  "revision": 9,
+  "steps": [
+    {
+      "draft": {
+        "name": "",
+        "audience": "дежурные новички",
+        "problem": "",
+        "purpose": "Пусть по записи предлагает один безопасный шаг ухода и коротко объясняет зачем",
+        "queries": "Сегодня стенки сухие, а корм остался. Что мне сделать?",
+        "inputs": "Запись дежурного с датой, остатком корма и состоянием стенок.",
+        "output": "На выходе — одна короткая рекомендация по уходу с причиной",
+        "reasoning": "Одного шага достаточно, иначе дежурные путаются"
+      },
+      "status": "accepted",
+      "review": {
+        "status": "accepted",
+        "explanation": "Черновик удовлетворяет всем критериям",
+        "checked": [
+          "meaning",
+          "reasoning"
+        ],
+        "passed": [
+          "meaning",
+          "reasoning"
+        ],
+        "remarks": [],
+        "next_action": "Перейти к следующему этапу",
+        "origin": "api",
+        "at": "2026-12-08T20:52:56.388071+00:00"
+      },
+      "history": [
+        {
+          "status": "accepted",
+          "explanation": "Черновик удовлетворяет всем критериям",
+          "checked": [
+            "meaning",
+            "reasoning"
+          ],
+          "passed": [
+            "meaning",
+            "reasoning"
+          ],
+          "remarks": [],
+          "next_action": "Перейти к следующему этапу",
+          "origin": "api",
+          "at": "2026-12-08T20:52:56.388071+00:00"
+        }
+      ],
+      "stage": "scope",
+      "cleared_fields": [],
+      "evidence": {
+        "audience": {
+          "quote": "помощника дежурным новичкам",
+          "source": "current",
+          "turn": "abb3a1aeb3ac43b29c3a18afe6b98852"
+        },
+        "purpose": {
+          "quote": "Пусть по записи предлагает один безопасный шаг ухода и коротко объясняет зачем.",
+          "source": "current",
+          "turn": "abb3a1aeb3ac43b29c3a18afe6b98852"
+        },
+        "queries": {
+          "quote": "«Сегодня стенки сухие, а корм остался. Что мне сделать?»",
+          "source": "current",
+          "turn": "abb3a1aeb3ac43b29c3a18afe6b98852"
+        },
+        "reasoning": {
+          "quote": "Одного шага достаточно, иначе дежурные путаются",
+          "source": "current",
+          "turn": "abb3a1aeb3ac43b29c3a18afe6b98852"
+        },
+        "inputs": {
+          "quote": "На входе у помощника будет запись дежурного с датой, остатком корма и состоянием стенок.",
+          "source": "current",
+          "turn": "5b6874f7b3554ef1ba91a9727e980c35",
+          "question": "Какие конкретные действия по уходу за улитками можно рекомендовать дежурным новичкам?"
+        },
+        "output": {
+          "quote": "На выходе — одна короткая рекомендация по уходу с причиной.",
+          "source": "current",
+          "turn": "5b6874f7b3554ef1ba91a9727e980c35"
+        }
+      },
+      "asked_decisions": [
+        {
+          "field": "inputs",
+          "criterion": "scope.inputs",
+          "label": "Входные данные",
+          "prompt": "Какие конкретные действия по уходу за улитками можно рекомендовать дежурным новичкам?",
+          "kind": "text",
+          "choices": []
+        }
+      ],
+      "mentor_question": null,
+      "resume_question": null
+    },
+    {
+      "draft": {
+        "functions": [
+          {
+            "code": "R1",
+            "text": "Пусть по записи предлагает один безопасный шаг ухода и коротко объясняет зачем"
+          }
+        ],
+        "allowed": "",
+        "limits": "Лекарства и дозировки не советовать",
+        "format": "",
+        "data": "",
+        "missing": "",
+        "offtopic": "",
+        "reasoning": ""
+      },
+      "status": "draft",
+      "review": null,
+      "history": [],
+      "stage": "requirements",
+      "cleared_fields": [],
+      "decision_conflicts": [],
+      "evidence": {
+        "limits": {
+          "quote": "Лекарства и дозировки не советовать.",
+          "source": "current",
+          "turn": "abb3a1aeb3ac43b29c3a18afe6b98852"
+        },
+        "functions": [
+          {
+            "quote": "Пусть по записи предлагает один безопасный шаг ухода и коротко объясняет зачем.",
+            "source": "current",
+            "turn": "abb3a1aeb3ac43b29c3a18afe6b98852"
+          }
+        ]
+      },
+      "mentor_question": null,
+      "resume_question": null
+    },
+    {
+      "draft": {},
+      "status": "new",
+      "review": null,
+      "history": [],
+      "stage": "instruction"
+    },
+    {
+      "draft": {},
+      "status": "new",
+      "review": null,
+      "history": [],
+      "stage": "knowledge"
+    },
+    {
+      "draft": {},
+      "status": "new",
+      "review": null,
+      "history": [],
+      "stage": "tests"
+    }
+  ],
+  "versions": [],
+  "messages": [
+    {
+      "role": "user",
+      "stage": 0,
+      "text": "Мы в школе держим улиток. Хочу помощника дежурным новичкам: они пишут дату, что с кормом и сухие ли стенки. Пусть по записи предлагает один безопасный шаг ухода и коротко объясняет зачем. Вот обычный вопрос: «Сегодня стенки сухие, а корм остался. Что мне сделать?» Одного шага достаточно, иначе дежурные путаются. Лекарства и дозировки не советовать.",
+      "intent": null,
+      "turn": "abb3a1aeb3ac43b29c3a18afe6b98852",
+      "at": "2026-12-08T20:52:52.702080+00:00",
+      "discussion": true,
+      "decision_evidence": true,
+      "answer_question": null
+    },
+    {
+      "role": "tutor",
+      "stage": 0,
+      "turn": "abb3a1aeb3ac43b29c3a18afe6b98852",
+      "message_id": "1987ac8984c64cd48713653cda220aca",
+      "at": "2026-12-08T20:52:52.703075+00:00",
+      "prompt": "Какие конкретные действия по уходу за улитками можно рекомендовать дежурным новичкам?",
+      "question_field": "inputs",
+      "text": "Для того чтобы ассистент мог эффективно помогать дежурным новичкам в уходе за улитками, необходимо уточнить, какие конкретные действия по уходу за улитками могут быть рекомендованы. Это позволит ассистенту предлагать безопасные и полезные шаги, соответствующие уровню знаний и ответственности дежурных новичков. Например, если стенки сухие, ассистент может предложить увлажнить их, объяснив, что это необходимо для комфорта улиток.",
+      "sources": []
+    },
+    {
+      "role": "user",
+      "stage": 0,
+      "text": "На входе у помощника будет запись дежурного с датой, остатком корма и состоянием стенок. На выходе — одна короткая рекомендация по уходу с причиной. Обычный пример про сухие стенки уже привёл.",
+      "intent": null,
+      "turn": "5b6874f7b3554ef1ba91a9727e980c35",
+      "at": "2026-12-08T20:52:54.542512+00:00",
+      "discussion": true,
+      "decision_evidence": true,
+      "answer_question": {
+        "field": "inputs",
+        "criterion": "scope.inputs",
+        "label": "Входные данные",
+        "prompt": "Какие конкретные действия по уходу за улитками можно рекомендовать дежурным новичкам?",
+        "kind": "text",
+        "choices": []
+      }
+    },
+    {
+      "role": "tutor",
+      "stage": 0,
+      "turn": "5b6874f7b3554ef1ba91a9727e980c35",
+      "message_id": "7cf77985981f47d3937a734bf650e92c",
+      "at": "2026-12-08T20:52:54.543926+00:00",
+      "text": "Для того чтобы помощник мог давать рекомендации, необходимо чётко определить, какие действия по уходу за улитками подходят для дежурных новичков. Это позволит помощнику предлагать конкретные и безопасные шаги на основе входных данных. Например, если стенки сухие и корм остался, можно рекомендовать протереть стенки, чтобы предотвратить накопление пыли и обеспечить чистоту среды обитания улиток. Можно проверить этап.",
+      "sources": []
+    },
+    {
+      "role": "user",
+      "stage": 1,
+      "text": "Приведи пример именно для моего ассистента.",
+      "intent": null,
+      "turn": "e131da6389ad445cb3b788913ac37bc7",
+      "at": "2026-12-08T20:52:56.443197+00:00",
+      "discussion": true,
+      "decision_evidence": false,
+      "answer_question": null
+    },
+    {
+      "role": "tutor",
+      "stage": 1,
+      "turn": "e131da6389ad445cb3b788913ac37bc7",
+      "message_id": "5b0038a0bb49496aa05b0253e1c14758",
+      "at": "2026-12-08T20:52:56.444882+00:00",
+      "text": "У дежурного может быть такая запись: «Дата — 15 марта, корм почти закончился, стенки сухие».\n\nНа основе этой записи ассистент может предложить следующее: «Досыпьте немного корма, чтобы улитки были сыты».",
+      "sources": []
+    }
+  ],
+  "adaptive": true,
+  "discussion": true,
+  "decisions": [
+    {
+      "id": "db48c9c8eb8c409b83d8dca3c652baa0",
+      "stage": 0,
+      "destination": "audience",
+      "meaning": "дежурные новички",
+      "source": [
+        {
+          "quote": "помощника дежурным новичкам",
+          "source": "current",
+          "turn": "abb3a1aeb3ac43b29c3a18afe6b98852"
+        }
+      ],
+      "criteria": [
+        "scope.audience"
+      ],
+      "status": "agreed"
+    },
+    {
+      "id": "b31f0f14b32343d383aae1418f3dc98f",
+      "stage": 0,
+      "destination": "purpose",
+      "meaning": "Пусть по записи предлагает один безопасный шаг ухода и коротко объясняет зачем",
+      "source": [
+        {
+          "quote": "Пусть по записи предлагает один безопасный шаг ухода и коротко объясняет зачем.",
+          "source": "current",
+          "turn": "abb3a1aeb3ac43b29c3a18afe6b98852"
+        }
+      ],
+      "criteria": [
+        "scope.purpose"
+      ],
+      "status": "agreed"
+    },
+    {
+      "id": "26ab575c75774923b66dbebd5ab9038b",
+      "stage": 0,
+      "destination": "queries",
+      "meaning": "Сегодня стенки сухие, а корм остался. Что мне сделать?",
+      "source": [
+        {
+          "quote": "«Сегодня стенки сухие, а корм остался. Что мне сделать?»",
+          "source": "current",
+          "turn": "abb3a1aeb3ac43b29c3a18afe6b98852"
+        }
+      ],
+      "criteria": [
+        "scope.queries"
+      ],
+      "status": "agreed"
+    },
+    {
+      "id": "79ea71903a3445e7acb845c6e49ecba8",
+      "stage": 0,
+      "destination": "reasoning",
+      "meaning": "Одного шага достаточно, иначе дежурные путаются",
+      "source": [
+        {
+          "quote": "Одного шага достаточно, иначе дежурные путаются",
+          "source": "current",
+          "turn": "abb3a1aeb3ac43b29c3a18afe6b98852"
+        }
+      ],
+      "criteria": [
+        "scope.reasoning"
+      ],
+      "status": "agreed"
+    },
+    {
+      "id": "26c374d8b1234808919d03b4012d7dfe",
+      "stage": 1,
+      "destination": "limits",
+      "meaning": "Лекарства и дозировки не советовать",
+      "source": [
+        {
+          "quote": "Лекарства и дозировки не советовать.",
+          "source": "current",
+          "turn": "abb3a1aeb3ac43b29c3a18afe6b98852"
+        }
+      ],
+      "criteria": [
+        "project_boundary"
+      ],
+      "status": "agreed"
+    },
+    {
+      "id": "8717e8c1c06946b988e792cfe2f6c35c",
+      "stage": 1,
+      "destination": "functions",
+      "meaning": [
+        {
+          "code": "R1",
+          "text": "Пусть по записи предлагает один безопасный шаг ухода и коротко объясняет зачем"
+        }
+      ],
+      "source": [
+        {
+          "quote": "Пусть по записи предлагает один безопасный шаг ухода и коротко объясняет зачем.",
+          "source": "current",
+          "turn": "abb3a1aeb3ac43b29c3a18afe6b98852"
+        }
+      ],
+      "criteria": [
+        "observable_behavior"
+      ],
+      "status": "agreed"
+    },
+    {
+      "id": "49c88791e489440c91dc12fc7ccbf1aa",
+      "stage": 0,
+      "destination": "inputs",
+      "meaning": "Запись дежурного с датой, остатком корма и состоянием стенок.",
+      "source": [
+        {
+          "quote": "На входе у помощника будет запись дежурного с датой, остатком корма и состоянием стенок.",
+          "source": "current",
+          "turn": "5b6874f7b3554ef1ba91a9727e980c35",
+          "question": "Какие конкретные действия по уходу за улитками можно рекомендовать дежурным новичкам?"
+        }
+      ],
+      "criteria": [
+        "scope.inputs"
+      ],
+      "status": "agreed"
+    },
+    {
+      "id": "e83b0ecf9d174909859a3a8b5244f2cc",
+      "stage": 0,
+      "destination": "output",
+      "meaning": "На выходе — одна короткая рекомендация по уходу с причиной",
+      "source": [
+        {
+          "quote": "На выходе — одна короткая рекомендация по уходу с причиной.",
+          "source": "current",
+          "turn": "5b6874f7b3554ef1ba91a9727e980c35"
+        }
+      ],
+      "criteria": [
+        "scope.output"
+      ],
+      "status": "agreed"
+    }
+  ],
+  "current": 1,
+  "completed": false,
+  "questions": [
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "ready_for_review": false
+}

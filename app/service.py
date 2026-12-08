@@ -8,6 +8,7 @@ from uuid import uuid4
 
 from app.learning.adaptive import EXTRA_FIELDS, clean_decision, contextual_question, draft_suggestions
 from app.learning.diagnostics import assess
+from app.learning.decisions import persist_decisions, projected_draft, recover_requirements
 from app.learning.course import DIAGNOSTIC_QUESTIONS, DIAGNOSTIC_TASK, LEVELS, STAGES
 from app.learning.dialogue import KINDS, SOURCES, WRITING_KINDS, clarification, learning_hint, meaningless, plan_turn, source_links
 from app.learning.discussion import discussion_plan, finish_discussion, upgrade
@@ -91,10 +92,13 @@ class Tutor:
 
     def view(self, project):
         index = current(project)
-        return self.redact({**{key: value for key, value in project.items() if key not in {"operations", "_guide_retry"}},
+        public = {key:value for key,value in project.items() if key not in {"operations", "_guide_retry"}}
+        if project.get("discussion"):
+            public["steps"] = [dict(step,draft=projected_draft(project,i)) for i,step in enumerate(project["steps"])]
+        return self.redact({**public,
                 "current": index, "completed": index == len(STAGES),
                 "questions": [next_question(project, index) for index in range(len(STAGES))],
-                **({"ready_for_review": index < len(STAGES) and not formal(index, project["steps"][index]["draft"], project)}
+                **({"ready_for_review": index < len(STAGES) and not formal(index, public["steps"][index]["draft"], project)}
                    if project.get("discussion") else {})})
 
     def save(self, project, op=None):
@@ -256,6 +260,12 @@ class Tutor:
                 if key in draft and not draft[key]:
                     cleared.add(key)
             step["cleared_fields"] = sorted(cleared)
+            if submitted:
+                step["decision_conflicts"] = [field for field in step.get("decision_conflicts", []) if field not in submitted]
+                changed_manual = {key:draft[key] for key in submitted
+                                  if key in draft and draft[key] != step["draft"].get(key)}
+                persist_decisions(project,index,changed_manual,{key:{"source":"editor","quote":value}
+                                                                 for key,value in changed_manual.items()})
             for key in ("mentor_question", "resume_question"):
                 if (question := step.get(key)) and draft.get(question["field"]):
                     step.pop(key, None)
@@ -283,6 +293,14 @@ class Tutor:
         # Уже принятый неизменённый материал сохраняет статус и версии.
         if step["status"] == "accepted":
             return
+        if index == 1 and project.get("discussion"):
+            patch, proof = recover_requirements(project)
+            if patch:
+                self.save_draft(project,index,{**step["draft"], **patch})
+                step.setdefault("evidence", {}).update(proof)
+                persist_decisions(project,index,patch,proof)
+        if project.get("discussion"):
+            step["draft"] = projected_draft(project,index)
         errors = formal(index, step["draft"], project)
         if errors:
             result = review_result("insufficient", "Для проверки нужно дополнить задание.",
@@ -357,6 +375,12 @@ class Tutor:
             step.pop("proposal")
             for target, patch in sorted(patches.items()):
                 self.save_draft(project, target, {**project["steps"][target]["draft"], **patch})
+                if project.get("discussion"):
+                    proofs = {c["field"]:c["evidence"] for c in changes if c["stage"] == target and c.get("evidence")}
+                    persist_decisions(project,target,patch,proofs)
+                    step_target = project["steps"][target]
+                    step_target["decision_conflicts"] = [field for field in step_target.get("decision_conflicts", [])
+                                                          if field not in patch]
             for change in changes:
                 if change.get("evidence"):
                     project["steps"][change["stage"]].setdefault("evidence", {})[change["field"]] = change["evidence"]
@@ -441,7 +465,7 @@ class Tutor:
                     analysis = cached_analysis or self.model.discuss(self.redact(project), index, text, question, turn, intent)
                     plan = discussion_plan(project, index, text, self.redact(analysis), turn, intent, question)
                     response = analysis
-                    if plan["proposal"]:
+                    if plan["proposal"] and not plan["teaching"]:
                         response = {"reply":"Сравни предлагаемую правку с текущим решением в карточке. "
                                             "Подтверди её, если хочешь применить."}
                     elif (not plan["unresolved_reference"] and plan["kind"] not in {"off_topic", "explain"}
@@ -564,6 +588,15 @@ class Tutor:
             following = plan["next_question"]
             if plan.get("discussion"):
                 step = project["steps"][index]
+                if plan["unknown_decisions"]:
+                    project.setdefault("decisions", []).extend(plan["unknown_decisions"])
+                for target, patch in plan["patches"].items():
+                    persist_decisions(project,target,patch,plan["evidence"].get(target, {}))
+                if plan["decision_conflicts"] or 1 in plan["patches"]:
+                    requirements = project["steps"][1]
+                    requirements["decision_conflicts"] = sorted(
+                        (set(requirements.get("decision_conflicts", [])) - plan["patches"].get(1, {}).keys())
+                        | set(plan["decision_conflicts"]))
                 for target, proof in plan["evidence"].items():
                     project["steps"][target].setdefault("evidence", {}).update(proof)
                 step["mentor_question"] = following
@@ -595,8 +628,8 @@ class Tutor:
             raise Problem(404, "Поддерживаются Markdown и JSON.")
         complete = current(project) == len(STAGES)
         sections = []
-        for stage, step in zip(STAGES, project["steps"]):
-            draft = {} if step["status"] == "stale" else step["draft"]
+        for index, (stage, step) in enumerate(zip(STAGES, project["steps"])):
+            draft = {} if step["status"] == "stale" else projected_draft(project,index)
             descriptors = [*stage["fields"], ("reasoning", "Обоснование решения")] if project.get("discussion") else stage["fields"]
             fields = {field[1]: draft[field[0]] for field in descriptors if field[0] in draft
                       and (not project.get("discussion") or draft[field[0]])}

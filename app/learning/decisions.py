@@ -1,0 +1,238 @@
+"""Grounded decisions and their projection into course documents."""
+import re
+from uuid import uuid4
+
+from app.learning.course import STAGES
+from app.validation import has_content
+
+
+# The identifier describes what the learner decided. Section and field are
+# destinations for the existing editor and export, rather than evidence.
+REQUIREMENT_FIELDS = {
+    "observable_behavior": "functions",
+    "project_boundary": "limits",
+    "missing_information_policy": "missing",
+    "out_of_scope_policy": "offtopic",
+    "behavior_check": "reasoning",
+}
+REQUIREMENT_KEYS = {field: key for key, field in REQUIREMENT_FIELDS.items()}
+LEARNING_GOALS = (
+    ("purpose", "audience", "queries", "inputs", "output", "reasoning"),
+    ("functions", "limits", "missing", "offtopic", "reasoning"),
+    ("role", "audience", "behavior", "sources", "limits", "format", "exceptions", "reasoning"),
+    ("strategy", "sources", "update", "rules", "missing", "tools", "reasoning"),
+    ("cases", "reasoning"),
+)
+
+CLAUSES = re.compile(r"(?<=[.!?;])\s+|\n|,\s*(?=(?:сам\b|(?:он|она|ассистент|помощник)\s+(?:не|никогда)\b))", re.I)
+UNDECIDED = re.compile(r"^(?:возможно|наверное|может быть|не знаю|не уверен\w*|предположим|например)\b", re.I)
+MISSING = re.compile(r"\b(?:нет\s+\w+|без\s+\w+|не\s+(?:хватает|указан\w*|назван\w*|предоставл\w*|извест\w*)|"
+                     r"нехватк\w*|недостат\w*|отсутств\w*|пропущен\w*)\b", re.I)
+OFFTOPIC = re.compile(r"\b(?:вне\s+(?:темы|задачи|области)|не\s+по\s+тем[еы]|не\s+относится\s+к|"
+                      r"(?:посторонн\w*|нерелевантн\w*|другие|чужие)\s+(?:вопрос\w*|запрос\w*|тем\w*))\b", re.I)
+REACTION = re.compile(r"\b(?:уточн\w*|спрос\w*|запрос\w*|запраш\w*|попрос\w*|сообщ\w*|отвеч\w*|ответ\w*|"
+                      r"откаж\w*|отказ\w*|верн\w*|перенаправ\w*|останов\w*|прекрат\w*|покаж\w*|выда\w*)\b", re.I)
+CHECK = re.compile(r"\b(?:для проверки|при проверке|чтобы проверить|в тесте|проверю|проверяем|проверим)\b", re.I)
+CONDITION = re.compile(r"\b(?:если|при|когда|без)\b", re.I)
+BOUNDARY = re.compile(r"\b(?:нельзя|запрещ\w*|не\s+\w+|никогда\s+\w+|только)\b", re.I)
+
+
+def key(text):
+    return " ".join(re.findall(r"[^\W_]+", text.casefold().replace("ё", "е")))
+
+
+def classify_rule(text):
+    """Recognize explicit condition/response rules without knowing their field."""
+    if "?" in text or UNDECIDED.match(text):
+        return ()
+    missing, off_topic = MISSING.search(text), OFFTOPIC.search(text)
+    if REACTION.search(text):
+        if CHECK.search(text) and CONDITION.search(text):
+            return (("behavior_check", "missing_information_policy")
+                    if missing else ("behavior_check",))
+        if off_topic:
+            return ("out_of_scope_policy",)
+        if missing and CONDITION.search(text):
+            return ("missing_information_policy",)
+    return ()
+
+
+def clauses(text):
+    # Keep quoted examples opaque, even when they contain punctuation.
+    cursor = 0
+    masked = re.sub(r'«[^»]+»|"[^"\n]+"', lambda m: "x" * len(m[0]), text)
+    for boundary in CLAUSES.finditer(masked):
+        if part := text[cursor:boundary.start()].strip():
+            yield part
+        cursor = boundary.end()
+    if part := text[cursor:].strip():
+        yield part
+
+
+def requirement_claims(claims, author, text, index, kind):
+    """Project supported clauses, with the original wording, independent of model labels."""
+    if index > 1 or kind not in {"answer", "correction", "conflict"}:
+        return claims
+    projected, recognized = [], []
+    for item in claims:
+        if not isinstance(item, dict):
+            continue
+        item = {key:item[key] for key in ("stage", "field", "source", "quote", "value") if key in item}
+        source, quote = item.get("source"), item.get("quote")
+        if not isinstance(source, str) or not isinstance(quote, str) or quote.casefold() not in author.get(source, "").casefold():
+            projected.append(item)
+            continue
+        pieces = list(clauses(quote))
+        if not any(classify_rule(part) for part in pieces):
+            projected.append(item)
+            continue
+        for part in pieces:
+            roles = classify_rule(part)
+            if roles:
+                # The verification exercise can itself document the condition,
+                # but a separate explicit operational rule takes precedence.
+                recognized.append((source, part, roles))
+            elif BOUNDARY.search(part) and not UNDECIDED.match(part) and "?" not in part:
+                recognized.append((source, part, ("project_boundary",)))
+    if index == 1:
+        for part in clauses(text):
+            if roles := classify_rule(part):
+                recognized.append(("current", part, roles))
+    for source, part, roles in dict.fromkeys(recognized):
+        for role in roles:
+            if (role == "missing_information_policy" and "behavior_check" in roles
+                    and any(other_source == source and other_roles == (role,)
+                            for other_source, _, other_roles in recognized)):
+                continue
+            projected.append({"stage":1, "field":REQUIREMENT_FIELDS[role], "source":source,
+                              "quote":part, "value":part.rstrip(".!"), "roles":roles})
+    return projected
+
+
+def criterion_id(stage, field):
+    return (REQUIREMENT_KEYS[field] if stage == 1 and field in REQUIREMENT_KEYS
+            else f"{STAGES[stage]['id']}.{field}")
+
+
+def learning_criteria():
+    return [{criterion_id(stage, field):label for field, label, *_ in [*spec["fields"], ("reasoning",spec["reasoning"])]
+             if field not in {"name", "problem"}} for stage,spec in enumerate(STAGES)]
+
+
+def route_decisions(decisions):
+    """Convert proposed semantic links to candidates, keeping evidence checks downstream."""
+    routes = {criterion_id(stage, field):(stage,field)
+              for stage,spec in enumerate(STAGES) for field,*_ in [*spec["fields"], ("reasoning",)]
+              if field not in {"name", "problem"}}
+    for decision in decisions:
+        if not isinstance(decision, dict):
+            continue
+        claim = {"source":decision.get("source"),"quote":decision.get("quote"),
+                 "value":decision.get("meaning",decision.get("quote"))}
+        links = decision.get("criteria")
+        for link in links if isinstance(links, list) else ():
+            if not isinstance(link, str) or link not in routes:
+                continue
+            stage, field = routes[link]
+            if stage != 1 or field not in {"missing","offtopic","reasoning"}:
+                yield dict(claim, stage=stage, field=field)
+        # A criterion recognized from the evidence always outranks a hint.
+        yield claim
+
+
+def make_decision(stage, field, value, evidence, status="agreed"):
+    proof = evidence if isinstance(evidence, list) else [evidence] if evidence else []
+    ids = {criterion_id(stage, field)}
+    for item in proof:
+        ids.update(item.get("roles", ()))
+    return {"id":uuid4().hex, "stage":stage, "destination":field, "meaning":value,
+            "source":proof, "criteria":sorted(ids), "status":status}
+
+
+def persist_decisions(project, stage, changed, evidence):
+    records = project.setdefault("decisions", [])
+    for field, value in changed.items():
+        for record in records:
+            if record["stage"] == stage and record["destination"] == field and record["status"] == "agreed":
+                record["status"] = "superseded"
+        if value:
+            records.append(make_decision(stage, field, value, evidence.get(field)))
+
+
+def active_decisions(project):
+    result = []
+    for record in project.get("decisions", []):
+        step = project["steps"][record["stage"]]
+        result.append(dict(record, current=record["status"] == "agreed" and step["status"] != "stale"
+                           and record["destination"] not in step.get("cleared_fields", [])))
+    for step in project["steps"]:
+        for proposal in (step.get("proposal") or {}).get("changes", []):
+            record = make_decision(proposal["stage"], proposal["field"], proposal["value"], proposal.get("evidence"), "pending")
+            record["id"] = step["proposal"]["id"] + "." + str(proposal["stage"]) + "." + proposal["field"]
+            result.append(dict(record, current=False))
+    return result
+
+
+def projected_draft(project, index):
+    step = project["steps"][index]
+    draft = step["draft"] | {record["destination"]:record["meaning"] for record in active_decisions(project)
+                             if record["stage"] == index and record["current"]}
+    if index == 1 and project.get("discussion"):
+        recovered, _ = recover_requirements(project)
+        draft = recovered | {key:value for key,value in draft.items() if value or key not in recovered}
+    return draft
+
+
+def unresolved_topics(project, index, draft):
+    """Decide what needs discussion independently of document validation."""
+    agreed = {criterion for item in active_decisions(project) if item["stage"] == index and item["current"]
+              for criterion in item["criteria"]}
+    blocked = set(project["steps"][index].get("decision_conflicts", []))
+    for step in project["steps"]:
+        blocked.update(change["field"] for change in (step.get("proposal") or {}).get("changes", [])
+                       if change["stage"] == index)
+    needed = []
+    for field in LEARNING_GOALS[index]:
+        value = draft.get(field)
+        if index == 3 and field == "update" and draft.get("strategy") == "Не нужна":
+            continue
+        covered = has_content(value) or (field in {"functions","cases"} and isinstance(value,list) and bool(value))
+        if field in blocked or (not covered and criterion_id(index,field) not in agreed):
+            needed.append(field)
+    return needed
+
+
+def recover_requirements(project):
+    """Recover confirmed dialogue evidence written before semantic projection existed."""
+    step = project["steps"][1]
+    if step["status"] in {"accepted", "stale"} or step.get("proposal"):
+        return {}, {}
+    draft = step["draft"]
+    cleared = set(step.get("cleared_fields", [])) | set(step.get("decision_conflicts", []))
+    cited_turns = set()
+    for evidence in step.get("evidence", {}).values():
+        for item in evidence if isinstance(evidence, list) else [evidence]:
+            if item.get("turn"):
+                cited_turns.add(item["turn"])
+    candidates = {}
+    for message in project["messages"]:
+        origin = message.get("turn")
+        if (message.get("role") != "user" or not message.get("decision_evidence")
+                or origin not in cited_turns):
+            continue
+        parts = [(part, classify_rule(part)) for part in clauses(message["text"])]
+        for part, roles in parts:
+            for role in roles:
+                field = REQUIREMENT_FIELDS[role]
+                if draft.get(field) or field in cleared:
+                    continue
+                if (role == "missing_information_policy" and "behavior_check" in roles
+                        and any(other == (role,) for _, other in parts)):
+                    continue
+                proof = {"quote":part,"source":"history","turn":origin,"roles":list(roles)}
+                candidates.setdefault(field, {})[key(part)] = (part.rstrip(".!"),proof)
+    patches, evidence = {}, {}
+    for field, unique in candidates.items():
+        if len(unique) == 1:
+            patches[field], evidence[field] = next(iter(unique.values()))
+    return patches,evidence

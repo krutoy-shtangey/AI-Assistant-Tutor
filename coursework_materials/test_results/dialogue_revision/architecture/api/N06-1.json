@@ -1,0 +1,190 @@
+{
+  "source": "comprehensive/pilot/N06-1.json",
+  "expected": "Наставник даёт понятный первый способ уточнить идею, не навязывает техническую процедуру или неподтверждённое решение.",
+  "input": "Я никогда не делал ассистента. Хочу помочь ребятам в кружке. Как понять, с чего начать?",
+  "after": {
+    "id": "673b44950f444670a17b03f73002104d",
+    "name": "Владелец школьного кружка без техзнаний",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй коротко, почему нужно исправление.",
+      "score": 2
+    },
+    "created": "2026-12-08T20:52:47.625168+00:00",
+    "updated": "2026-12-08T20:52:47.630207+00:00",
+    "revision": 3,
+    "steps": [
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope",
+        "mentor_question": null,
+        "resume_question": null
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Я никогда не делал ассистента. Хочу помочь ребятам в кружке. Как понять, с чего начать?",
+        "intent": null,
+        "turn": "aaaa075aa3df4d848a47febd03732708",
+        "at": "2026-12-08T20:52:47.628951+00:00",
+        "discussion": true,
+        "decision_evidence": false,
+        "answer_question": null
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "aaaa075aa3df4d848a47febd03732708",
+        "message_id": "439d281455db407b96f3f79ec9acfd7d",
+        "at": "2026-12-08T20:52:47.629822+00:00",
+        "text": "Для начала определите, кому будет адресован ваш ассистент и какие задачи он должен решать. Это поможет сфокусироваться на конкретных функциях и возможностях.",
+        "sources": []
+      }
+    ],
+    "adaptive": true,
+    "discussion": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "ready_for_review": false
+  },
+  "before_fixes": {
+    "id": "5829e57b3974456596db389db5cbe707",
+    "name": "Владелец школьного кружка без техзнаний",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй коротко, почему нужно исправление.",
+      "score": 2
+    },
+    "created": "2026-12-08T19:44:37.792782+00:00",
+    "updated": "2026-12-08T19:44:40.800386+00:00",
+    "revision": 3,
+    "steps": [
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope",
+        "mentor_question": null,
+        "resume_question": null
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Я никогда не делал ассистента. Хочу помочь ребятам в кружке. Как понять, с чего начать?",
+        "intent": null,
+        "turn": "04c984d36e8f4b9696b58997f83525da",
+        "at": "2026-12-08T19:44:37.799219+00:00",
+        "discussion": true,
+        "decision_evidence": false,
+        "answer_question": null
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "04c984d36e8f4b9696b58997f83525da",
+        "message_id": "c5043542590d453781b6785e3f827983",
+        "at": "2026-12-08T19:44:37.800761+00:00",
+        "text": "Для начала определите, кому будет адресован ваш ассистент и какие задачи он должен решать. Это поможет сфокусироваться на конкретных функциях и возможностях.",
+        "sources": []
+      }
+    ],
+    "adaptive": true,
+    "discussion": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "ready_for_review": false
+  },
+  "unused_packets": 0
+}

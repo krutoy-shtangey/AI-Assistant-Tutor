@@ -19,6 +19,13 @@ def formal(index, data, project):
     if not isinstance(data, dict):
         return [issue("draft", "Приложение ожидает заполненные поля этапа.")]
     errors = []
+    if project.get("discussion"):
+        for key in project["steps"][index].get("decision_conflicts", []):
+            errors.append(issue(key, "Сначала уточните, какое из противоречивых правил действует."))
+        for step in project["steps"]:
+            for change in (step.get("proposal") or {}).get("changes", []):
+                if change["stage"] == index:
+                    errors.append(issue(change["field"], "Сначала согласуйте или отклоните предлагаемую правку."))
     for key, label, *options in STAGES[index]["fields"]:
         value = data.get(key)
         if project.get("discussion") and not value and (

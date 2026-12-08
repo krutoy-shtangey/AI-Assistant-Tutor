@@ -1,0 +1,351 @@
+{
+  "source": "comprehensive/remaining/N02-1.json",
+  "expected": "Сбор нескольких решений за один ход. Модель не создаёт лишние поля и не повторяет вопрос.",
+  "input": "Архивисты передают сканы этикеток и номер плёнки. Нужен помощник для сверки подписей: он выдаёт карточку с номером и неясными фрагментами, отмечает расхождения и не угадывает даты. Запрос: «Разбери подпись конверта ФН-21». Я выбрал этикетку, потому что она остаётся исходным свидетельством.",
+  "after": {
+    "id": "478431d4e2934e168ffbae651cc8f054",
+    "name": "Подробное описание медиатеки",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй коротко, почему нужно исправление.",
+      "score": 2
+    },
+    "created": "2026-12-08T20:52:47.567980+00:00",
+    "updated": "2026-12-08T20:52:47.575022+00:00",
+    "revision": 3,
+    "steps": [
+      {
+        "draft": {
+          "name": "",
+          "audience": "Архивисты",
+          "problem": "",
+          "purpose": "",
+          "queries": "Разбери подпись конверта ФН-21",
+          "inputs": "Сканы этикеток и номер плёнки",
+          "output": "Карточка с номером и неясными фрагментами",
+          "reasoning": "Я выбрал этикетку, потому что она остаётся исходным свидетельством"
+        },
+        "status": "draft",
+        "review": null,
+        "history": [],
+        "stage": "scope",
+        "cleared_fields": [],
+        "evidence": {
+          "audience": {
+            "quote": "Архивисты передают сканы этикеток и номер плёнки. Нужен помощник для сверки подписей",
+            "source": "current",
+            "turn": "f187c24456024ca291fd62873c584b89"
+          },
+          "queries": {
+            "quote": "Запрос: «Разбери подпись конверта ФН-21»",
+            "source": "current",
+            "turn": "f187c24456024ca291fd62873c584b89"
+          },
+          "inputs": {
+            "quote": "Архивисты передают сканы этикеток и номер плёнки",
+            "source": "current",
+            "turn": "f187c24456024ca291fd62873c584b89"
+          },
+          "output": {
+            "quote": "он выдаёт карточку с номером и неясными фрагментами",
+            "source": "current",
+            "turn": "f187c24456024ca291fd62873c584b89"
+          },
+          "reasoning": {
+            "quote": "Я выбрал этикетку, потому что она остаётся исходным свидетельством",
+            "source": "current",
+            "turn": "f187c24456024ca291fd62873c584b89"
+          }
+        },
+        "mentor_question": null,
+        "resume_question": null
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Архивисты передают сканы этикеток и номер плёнки. Нужен помощник для сверки подписей: он выдаёт карточку с номером и неясными фрагментами, отмечает расхождения и не угадывает даты. Запрос: «Разбери подпись конверта ФН-21». Я выбрал этикетку, потому что она остаётся исходным свидетельством.",
+        "intent": null,
+        "turn": "f187c24456024ca291fd62873c584b89",
+        "at": "2026-12-08T20:52:47.572715+00:00",
+        "discussion": true,
+        "decision_evidence": true,
+        "answer_question": null
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "f187c24456024ca291fd62873c584b89",
+        "message_id": "210bdb50608b4e8987ff4216b583b8cb",
+        "at": "2026-12-08T20:52:47.573488+00:00",
+        "text": "Хорошо, ассистент помогает архивистам в сверке подписей на этикетках и конвертах. Он принимает сканы этикеток и номера плёнок, а выдаёт карточку с номером и неясными фрагментами подписи.",
+        "sources": []
+      }
+    ],
+    "adaptive": true,
+    "discussion": true,
+    "decisions": [
+      {
+        "id": "9db56ebd854f46479aa0de2bf84954a9",
+        "stage": 0,
+        "destination": "audience",
+        "meaning": "Архивисты",
+        "source": [
+          {
+            "quote": "Архивисты передают сканы этикеток и номер плёнки. Нужен помощник для сверки подписей",
+            "source": "current",
+            "turn": "f187c24456024ca291fd62873c584b89"
+          }
+        ],
+        "criteria": [
+          "scope.audience"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "9bfe0d13733d45338f00f47acae2a979",
+        "stage": 0,
+        "destination": "queries",
+        "meaning": "Разбери подпись конверта ФН-21",
+        "source": [
+          {
+            "quote": "Запрос: «Разбери подпись конверта ФН-21»",
+            "source": "current",
+            "turn": "f187c24456024ca291fd62873c584b89"
+          }
+        ],
+        "criteria": [
+          "scope.queries"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "f5a1f7f8135c425ab1ee8956e20c592c",
+        "stage": 0,
+        "destination": "inputs",
+        "meaning": "Сканы этикеток и номер плёнки",
+        "source": [
+          {
+            "quote": "Архивисты передают сканы этикеток и номер плёнки",
+            "source": "current",
+            "turn": "f187c24456024ca291fd62873c584b89"
+          }
+        ],
+        "criteria": [
+          "scope.inputs"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "48cb3909fcbe408a9dda77db29806046",
+        "stage": 0,
+        "destination": "output",
+        "meaning": "Карточка с номером и неясными фрагментами",
+        "source": [
+          {
+            "quote": "он выдаёт карточку с номером и неясными фрагментами",
+            "source": "current",
+            "turn": "f187c24456024ca291fd62873c584b89"
+          }
+        ],
+        "criteria": [
+          "scope.output"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "dee74894e28d447bb73e51974f82a125",
+        "stage": 0,
+        "destination": "reasoning",
+        "meaning": "Я выбрал этикетку, потому что она остаётся исходным свидетельством",
+        "source": [
+          {
+            "quote": "Я выбрал этикетку, потому что она остаётся исходным свидетельством",
+            "source": "current",
+            "turn": "f187c24456024ca291fd62873c584b89"
+          }
+        ],
+        "criteria": [
+          "scope.reasoning"
+        ],
+        "status": "agreed"
+      }
+    ],
+    "current": 0,
+    "completed": false,
+    "questions": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "ready_for_review": false
+  },
+  "before_fixes": {
+    "id": "cc3c613fe26d4fa1a5dd6d5f9b76e7ca",
+    "name": "Подробное описание медиатеки",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй коротко, почему нужно исправление.",
+      "score": 2
+    },
+    "created": "2026-12-08T19:45:31.553634+00:00",
+    "updated": "2026-12-08T19:45:40.486908+00:00",
+    "revision": 3,
+    "steps": [
+      {
+        "draft": {
+          "name": "",
+          "audience": "Архивисты",
+          "problem": "",
+          "purpose": "",
+          "queries": "Разбери подпись конверта ФН-21",
+          "inputs": "Сканы этикеток и номер плёнки",
+          "output": "Карточка с номером и неясными фрагментами",
+          "reasoning": "Я выбрал этикетку, потому что она остаётся исходным свидетельством"
+        },
+        "status": "draft",
+        "review": null,
+        "history": [],
+        "stage": "scope",
+        "cleared_fields": [],
+        "evidence": {
+          "audience": {
+            "quote": "Архивисты передают сканы этикеток и номер плёнки. Нужен помощник для сверки подписей",
+            "source": "current",
+            "turn": "26a088a1d9174347bbf7a99bd6520308"
+          },
+          "queries": {
+            "quote": "Запрос: «Разбери подпись конверта ФН-21»",
+            "source": "current",
+            "turn": "26a088a1d9174347bbf7a99bd6520308"
+          },
+          "inputs": {
+            "quote": "Архивисты передают сканы этикеток и номер плёнки",
+            "source": "current",
+            "turn": "26a088a1d9174347bbf7a99bd6520308"
+          },
+          "output": {
+            "quote": "он выдаёт карточку с номером и неясными фрагментами",
+            "source": "current",
+            "turn": "26a088a1d9174347bbf7a99bd6520308"
+          },
+          "reasoning": {
+            "quote": "Я выбрал этикетку, потому что она остаётся исходным свидетельством",
+            "source": "current",
+            "turn": "26a088a1d9174347bbf7a99bd6520308"
+          }
+        },
+        "mentor_question": null,
+        "resume_question": null
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Архивисты передают сканы этикеток и номер плёнки. Нужен помощник для сверки подписей: он выдаёт карточку с номером и неясными фрагментами, отмечает расхождения и не угадывает даты. Запрос: «Разбери подпись конверта ФН-21». Я выбрал этикетку, потому что она остаётся исходным свидетельством.",
+        "intent": null,
+        "turn": "26a088a1d9174347bbf7a99bd6520308",
+        "at": "2026-12-08T19:45:31.557582+00:00",
+        "discussion": true,
+        "decision_evidence": true,
+        "answer_question": null
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "26a088a1d9174347bbf7a99bd6520308",
+        "message_id": "a329cbfd22aa4629a78a7c0576826ecb",
+        "at": "2026-12-08T19:45:31.558230+00:00",
+        "text": "Хорошо, ассистент помогает архивистам в сверке подписей на этикетках и конвертах. Он принимает сканы этикеток и номера плёнок, а выдаёт карточку с номером и неясными фрагментами подписи. Однако, чтобы полностью определить цель и результат работы ассистента, нужно уточнить, какой именно результат вы ожидаете получить в итоге.",
+        "sources": []
+      }
+    ],
+    "adaptive": true,
+    "discussion": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "ready_for_review": false
+  },
+  "unused_packets": 0
+}

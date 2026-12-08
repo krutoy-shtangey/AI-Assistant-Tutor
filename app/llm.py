@@ -192,7 +192,7 @@ class RemoteModel:
                    "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
         if stream:
             payload["stream"] = True
-        if structured and urlsplit(self.url).hostname == "api.proxyapi.ru":
+        if structured and urlsplit(self.url).hostname in {"api.proxyapi.ru", "ai.api.cloud.yandex.net"}:
             payload["response_format"] = {"type": "json_object"}
         return payload
 

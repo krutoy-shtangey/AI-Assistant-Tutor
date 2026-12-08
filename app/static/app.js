@@ -284,7 +284,7 @@ function renderThread() {
   const messages = project.messages.filter(item => item.stage === index);
   const lastTurn = messages.findLast(item => item.turn);
   return `<div class="thread">
-    <div class="chat-log">${assistantMessage(stageAt(index).lesson)}
+    <div class="chat-log">
       ${messages.map(item => renderMessage(item, item === lastTurn)).join("")}</div>
     <div class="chat-tail">${tailMarkup()}</div>
   </div>`;

@@ -1,0 +1,336 @@
+{
+  "scenario": "N05",
+  "input": "А зачем нужно проверять источник подписи?",
+  "before": {
+    "id": "6c3220956f6e49ce924018c492e7e782",
+    "name": "Встречные вопросы о проверке фактов",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй коротко, почему нужно исправление.",
+      "score": 2
+    },
+    "created": "2026-12-08T15:59:36.036412+00:00",
+    "updated": "2026-12-08T15:59:41.305472+00:00",
+    "revision": 5,
+    "steps": [
+      {
+        "draft": {
+          "name": "",
+          "audience": "",
+          "problem": "",
+          "purpose": "помощь с историческими подписями",
+          "queries": "",
+          "inputs": "",
+          "output": "",
+          "reasoning": ""
+        },
+        "status": "draft",
+        "review": null,
+        "history": [],
+        "stage": "scope",
+        "cleared_fields": [],
+        "evidence": {
+          "purpose": {
+            "quote": "Хочу помощника для исторических подписей",
+            "source": "current",
+            "turn": "54e8c39654ad432a9826f66e15c6e428"
+          }
+        },
+        "mentor_question": null,
+        "resume_question": {
+          "field": "audience",
+          "label": "Целевая аудитория",
+          "prompt": "Для кого предназначен помощник с историческими подписями?",
+          "kind": "text",
+          "choices": []
+        },
+        "asked_decisions": [
+          {
+            "field": "audience",
+            "label": "Целевая аудитория",
+            "prompt": "Для кого предназначен помощник с историческими подписями?",
+            "kind": "text",
+            "choices": []
+          }
+        ]
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Хочу помощника для исторических подписей.",
+        "intent": null,
+        "turn": "54e8c39654ad432a9826f66e15c6e428",
+        "at": "2026-12-08T15:59:36.045101+00:00",
+        "discussion": true,
+        "decision_evidence": true
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "54e8c39654ad432a9826f66e15c6e428",
+        "message_id": "b7ac049c411c492986b59a07e75331ee",
+        "at": "2026-12-08T15:59:36.046579+00:00",
+        "prompt": "Для кого предназначен помощник с историческими подписями?",
+        "question_field": "audience",
+        "text": "Хорошо, ассистент будет помогать с историческими подписями. Нужно уточнить, кто будет пользоваться ассистентом и какой результат вы ожидаете получить.",
+        "sources": []
+      },
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Что такое аудитория в моём случае?",
+        "intent": null,
+        "turn": "76e4f24c592c47ef8c5c17ad4fd3ffef",
+        "at": "2026-12-08T15:59:39.859026+00:00",
+        "discussion": true,
+        "decision_evidence": false
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "76e4f24c592c47ef8c5c17ad4fd3ffef",
+        "message_id": "a800ca01607542dd9293c9219b55c16c",
+        "at": "2026-12-08T15:59:39.860610+00:00",
+        "text": "Аудитория в вашем случае — это пользователи, которым будет полезен помощник с историческими подписями. Это могут быть, например, студенты исторических факультетов, преподаватели, исследователи или просто любители истории.",
+        "sources": []
+      }
+    ],
+    "adaptive": true,
+    "discussion": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "ready_for_review": false
+  },
+  "after": {
+    "id": "6c3220956f6e49ce924018c492e7e782",
+    "name": "Встречные вопросы о проверке фактов",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй коротко, почему нужно исправление.",
+      "score": 2
+    },
+    "created": "2026-12-08T15:59:36.036412+00:00",
+    "updated": "2026-12-08T15:59:42.473136+00:00",
+    "revision": 7,
+    "steps": [
+      {
+        "draft": {
+          "name": "",
+          "audience": "",
+          "problem": "",
+          "purpose": "помощь с историческими подписями",
+          "queries": "",
+          "inputs": "",
+          "output": "",
+          "reasoning": ""
+        },
+        "status": "draft",
+        "review": null,
+        "history": [],
+        "stage": "scope",
+        "cleared_fields": [],
+        "evidence": {
+          "purpose": {
+            "quote": "Хочу помощника для исторических подписей",
+            "source": "current",
+            "turn": "54e8c39654ad432a9826f66e15c6e428"
+          }
+        },
+        "mentor_question": null,
+        "resume_question": {
+          "field": "audience",
+          "label": "Целевая аудитория",
+          "prompt": "Для кого предназначен помощник с историческими подписями?",
+          "kind": "text",
+          "choices": []
+        },
+        "asked_decisions": [
+          {
+            "field": "audience",
+            "label": "Целевая аудитория",
+            "prompt": "Для кого предназначен помощник с историческими подписями?",
+            "kind": "text",
+            "choices": []
+          }
+        ]
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Хочу помощника для исторических подписей.",
+        "intent": null,
+        "turn": "54e8c39654ad432a9826f66e15c6e428",
+        "at": "2026-12-08T15:59:36.045101+00:00",
+        "discussion": true,
+        "decision_evidence": true
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "54e8c39654ad432a9826f66e15c6e428",
+        "message_id": "b7ac049c411c492986b59a07e75331ee",
+        "at": "2026-12-08T15:59:36.046579+00:00",
+        "prompt": "Для кого предназначен помощник с историческими подписями?",
+        "question_field": "audience",
+        "text": "Хорошо, ассистент будет помогать с историческими подписями. Нужно уточнить, кто будет пользоваться ассистентом и какой результат вы ожидаете получить.",
+        "sources": []
+      },
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Что такое аудитория в моём случае?",
+        "intent": null,
+        "turn": "76e4f24c592c47ef8c5c17ad4fd3ffef",
+        "at": "2026-12-08T15:59:39.859026+00:00",
+        "discussion": true,
+        "decision_evidence": false
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "76e4f24c592c47ef8c5c17ad4fd3ffef",
+        "message_id": "a800ca01607542dd9293c9219b55c16c",
+        "at": "2026-12-08T15:59:39.860610+00:00",
+        "text": "Аудитория в вашем случае — это пользователи, которым будет полезен помощник с историческими подписями. Это могут быть, например, студенты исторических факультетов, преподаватели, исследователи или просто любители истории.",
+        "sources": []
+      },
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "А зачем нужно проверять источник подписи?",
+        "intent": null,
+        "turn": "af46e7a8d6f64d9f9c913ad965fce4a4",
+        "at": "2026-12-08T15:59:41.309469+00:00",
+        "discussion": true,
+        "decision_evidence": false
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "af46e7a8d6f64d9f9c913ad965fce4a4",
+        "message_id": "46e9484f57394fb9aeb3ca2d818acf1f",
+        "at": "2026-12-08T15:59:41.310800+00:00",
+        "text": "Проверка источника подписи важна для обеспечения достоверности и точности информации. Это особенно актуально в контексте исторических данных, где ошибки могут привести к неправильному пониманию событий прошлого.",
+        "sources": []
+      }
+    ],
+    "adaptive": true,
+    "discussion": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "ready_for_review": false
+  },
+  "reply": {
+    "role": "tutor",
+    "stage": 0,
+    "turn": "af46e7a8d6f64d9f9c913ad965fce4a4",
+    "message_id": "46e9484f57394fb9aeb3ca2d818acf1f",
+    "at": "2026-12-08T15:59:41.310800+00:00",
+    "text": "Проверка источника подписи важна для обеспечения достоверности и точности информации. Это особенно актуально в контексте исторических данных, где ошибки могут привести к неправильному пониманию событий прошлого.",
+    "sources": []
+  },
+  "questions": [
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "expected": "Ответы объясняют оба понятия в контексте. Встречные вопросы не продолжают опрос и не сохраняются как факты.",
+  "generation_requests": 1,
+  "model_response": "Проверка источника подписи важна для обеспечения достоверности и точности информации. Это особенно актуально в контексте исторических данных, где ошибки могут привести к неправильному пониманию событий прошлого.",
+  "model_responses": [
+    {
+      "structured": false,
+      "text": "Проверка источника подписи важна для обеспечения достоверности и точности информации. Это особенно актуально в контексте исторических данных, где ошибки могут привести к неправильному пониманию событий прошлого."
+    }
+  ]
+}

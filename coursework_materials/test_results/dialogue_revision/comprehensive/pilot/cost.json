@@ -1,0 +1,81 @@
+{
+  "added_rub": "12.2412",
+  "with_reserves": "111.83217652",
+  "requests": 12,
+  "limit_rub": "114.59097652",
+  "tokenizer_calls": 12,
+  "preflight": [
+    {
+      "test": "N01.1",
+      "input_tokens": 1123,
+      "output_cap": 850,
+      "reserve_rub": "2.5212"
+    },
+    {
+      "test": "N01.1",
+      "input_tokens": 705,
+      "output_cap": 850,
+      "reserve_rub": "2.0196"
+    },
+    {
+      "test": "N03.1",
+      "input_tokens": 808,
+      "output_cap": 420,
+      "reserve_rub": "1.6272"
+    },
+    {
+      "test": "N03.1",
+      "input_tokens": 459,
+      "output_cap": 420,
+      "reserve_rub": "1.2084"
+    },
+    {
+      "test": "N03.2",
+      "input_tokens": 1018,
+      "output_cap": 420,
+      "reserve_rub": "1.8792"
+    },
+    {
+      "test": "N03.2",
+      "input_tokens": 562,
+      "output_cap": 420,
+      "reserve_rub": "1.3320"
+    },
+    {
+      "test": "N03.3",
+      "input_tokens": 1196,
+      "output_cap": 420,
+      "reserve_rub": "2.0928"
+    },
+    {
+      "test": "N03.3",
+      "input_tokens": 617,
+      "output_cap": 420,
+      "reserve_rub": "1.3980"
+    },
+    {
+      "test": "N06.1",
+      "input_tokens": 1075,
+      "output_cap": 420,
+      "reserve_rub": "1.9476"
+    },
+    {
+      "test": "N06.1",
+      "input_tokens": 453,
+      "output_cap": 420,
+      "reserve_rub": "1.2012"
+    },
+    {
+      "test": "I01.1",
+      "input_tokens": 820,
+      "output_cap": 420,
+      "reserve_rub": "1.6416"
+    },
+    {
+      "test": "I01.1",
+      "input_tokens": 468,
+      "output_cap": 420,
+      "reserve_rub": "1.2192"
+    }
+  ]
+}

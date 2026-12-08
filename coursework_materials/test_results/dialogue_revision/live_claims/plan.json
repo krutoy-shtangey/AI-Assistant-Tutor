@@ -1,0 +1,100 @@
+{
+  "schedule": [
+    [
+      "N01",
+      0,
+      1000
+    ],
+    [
+      "N02",
+      0,
+      1000
+    ],
+    [
+      "N03",
+      0,
+      1000
+    ],
+    [
+      "N03",
+      1,
+      1000
+    ],
+    [
+      "N03",
+      2,
+      1000
+    ],
+    [
+      "N04",
+      0,
+      1000
+    ],
+    [
+      "N04",
+      1,
+      1000
+    ],
+    [
+      "N04",
+      2,
+      1000
+    ],
+    [
+      "N05",
+      0,
+      1000
+    ],
+    [
+      "N05",
+      1,
+      1000
+    ],
+    [
+      "N05",
+      2,
+      1000
+    ],
+    [
+      "N06",
+      0,
+      1000
+    ],
+    [
+      "N07",
+      0,
+      1000
+    ],
+    [
+      "N08",
+      0,
+      1000
+    ]
+  ],
+  "prior_logged_rub": "60.15897652",
+  "limit_rub": "100",
+  "reserve_rate_rub_per_token": "0.0012",
+  "model": "YandexGPT (текущий /latest)",
+  "input_margin_tokens": 128,
+  "scenarios_sha256": "b238ea170cfe1c0535c288b70686fba0d41c51a6ae6a189fd8308c452ce7dd3f",
+  "app_sha256": {
+    "app/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "app/learning/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "app/learning/adaptive.py": "99cd9aeebdf117d9b932454e5537f9a8cbf1ca8f454985d66602c28dcb753bcf",
+    "app/learning/course.py": "1001b91ae07aaf015c51ad6367749b3cb9e68816fc2dfc6952dc250eb267cff6",
+    "app/learning/diagnostics.py": "9fd1f255e45fe61cdd37ca0753c1dace45db0758fd374e606129a4fc72262400",
+    "app/learning/dialogue.py": "35ca808738eda8558e592aba63faca2a9de6d685bc4d392e902071aed7e3946f",
+    "app/learning/discussion.py": "b82553bacf1cb917f93bda47fc5dc194b017ce10089bfec24dc8dde6df52e51f",
+    "app/learning/guidance.py": "2696bd5867565122e456134dde59b6331f4fdfa177b01ca8e07edbff83da3ad3",
+    "app/learning/knowledge.py": "0fad5d3add0a100248d7d30903a7f6f8fc69c89236facf002dc8c0608937d568",
+    "app/llm.py": "93364ea3ae4ffee9831e401bb4ea8edf73e523d62b4f90c4e9ae10f4437334d1",
+    "app/main.py": "4fc43a272eb5c9db56505bc3768c3eb33ec6a1a4c78678b7851937078cb02c40",
+    "app/service.py": "9c89f0598a2d42105f72fc604f4c7054bf52573da19a45b9fcb2ec4b17310ccf",
+    "app/static/app.js": "c39fb65f03e3566f97f5639f8a8788b2995c905c3e93646ac3139fc52dada378",
+    "app/static/conversation.js": "eacdebffeecaa6d10fe89eccf8b240ac99fb27034c29edb7b7de6980bbde22b2",
+    "app/static/index.html": "9b56e33036ff9b09580c1bf9400dd44ab679c95e0907fefd21b9dcb13ae86583",
+    "app/static/style.css": "9481a270d0d7450e840ec388c0c8e0c52500e02abe3a8f6fbc7ec492709f2648",
+    "app/storage.py": "f4e78c791e20ca81cb002165403db8ef40d634bf904a7316f5d7a51c4d2ba456",
+    "app/validation.py": "df8e66c042485fb89fc81044d2415f06c45b21b14c4d66fb7f35f307f823c180"
+  }
+}

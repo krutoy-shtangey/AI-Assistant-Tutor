@@ -1,0 +1,210 @@
+{
+  "scenario": "I01",
+  "input": "Делаю помощника для ребят у школьной метеостанции. Я вообще не понимаю, что такое системный промпт.",
+  "before": {
+    "id": "2c83282e10824041b2468f482ba70943",
+    "name": "Дневник школьной метеостанции",
+    "idea": "",
+    "level": "Начальный",
+    "diagnostic": {
+      "answers": {
+        "usage": "Никогда",
+        "created": "Нет",
+        "rules": "Нет"
+      },
+      "practice": "Не знаю",
+      "score": 0
+    },
+    "created": "2026-12-08T19:44:40.811129+00:00",
+    "updated": "2026-12-08T19:44:40.815069+00:00",
+    "revision": 1,
+    "steps": [
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [],
+    "adaptive": true,
+    "discussion": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "ready_for_review": false
+  },
+  "after": {
+    "id": "2c83282e10824041b2468f482ba70943",
+    "name": "Дневник школьной метеостанции",
+    "idea": "",
+    "level": "Начальный",
+    "diagnostic": {
+      "answers": {
+        "usage": "Никогда",
+        "created": "Нет",
+        "rules": "Нет"
+      },
+      "practice": "Не знаю",
+      "score": 0
+    },
+    "created": "2026-12-08T19:44:40.811129+00:00",
+    "updated": "2026-12-08T19:44:44.602998+00:00",
+    "revision": 3,
+    "steps": [
+      {
+        "draft": {
+          "name": "",
+          "audience": "Ребята у школьной метеостанции",
+          "problem": "",
+          "purpose": "",
+          "queries": "",
+          "inputs": "",
+          "output": "",
+          "reasoning": ""
+        },
+        "status": "draft",
+        "review": null,
+        "history": [],
+        "stage": "scope",
+        "cleared_fields": [],
+        "evidence": {
+          "audience": {
+            "quote": "Делаю помощника для ребят у школьной метеостанции",
+            "source": "current",
+            "turn": "011bb754570e4b99beca25ced100621e"
+          }
+        },
+        "mentor_question": null,
+        "resume_question": null
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Делаю помощника для ребят у школьной метеостанции. Я вообще не понимаю, что такое системный промпт.",
+        "intent": null,
+        "turn": "011bb754570e4b99beca25ced100621e",
+        "at": "2026-12-08T19:44:40.818133+00:00",
+        "discussion": true,
+        "decision_evidence": true,
+        "answer_question": null
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "011bb754570e4b99beca25ced100621e",
+        "message_id": "32667d9ba675427aa31169764b0079f7",
+        "at": "2026-12-08T19:44:40.819688+00:00",
+        "text": "Системный промпт — это инструкция для искусственного интеллекта, которая определяет цели и задачи модели, а также стиль и формат общения. Он помогает ИИ понимать, как правильно реагировать на запросы пользователя.",
+        "sources": []
+      }
+    ],
+    "adaptive": true,
+    "discussion": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "ready_for_review": false
+  },
+  "reply": {
+    "role": "tutor",
+    "stage": 0,
+    "turn": "011bb754570e4b99beca25ced100621e",
+    "message_id": "32667d9ba675427aa31169764b0079f7",
+    "at": "2026-12-08T19:44:40.819688+00:00",
+    "text": "Системный промпт — это инструкция для искусственного интеллекта, которая определяет цели и задачи модели, а также стиль и формат общения. Он помогает ИИ понимать, как правильно реагировать на запросы пользователя.",
+    "sources": []
+  },
+  "questions": [
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "generation_requests": 2,
+  "seconds": 3.79,
+  "model_responses": [
+    {
+      "structured": true,
+      "text": "{\"kind\": \"answer\", \"changes\": [{\"section\": \"passport\", \"field\": \"audience\", \"source\": \"current\", \"quote\": \"Делаю помощника для ребят у школьной метеостанции\", \"value\": \"Ребята у школьной метеостанции\"}]}"
+    },
+    {
+      "structured": true,
+      "text": "{\"reply\": \"Системный промпт — это инструкция для искусственного интеллекта, которая определяет цели и задачи модели, а также стиль и формат общения. Он помогает ИИ понимать, как правильно реагировать на запросы пользователя.\", \"question\": {\"field\": \"purpose\", \"prompt\": \"Для чего нужен ассистент ребятам у школьной метеостанции? Какие задачи он должен решать?\", \"clarification\": null}}"
+    }
+  ]
+}

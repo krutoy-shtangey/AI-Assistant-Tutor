@@ -1,0 +1,181 @@
+{
+  "scenario": "N01",
+  "input": "Хочу помощника для первокурсников на лабораторных по Python. Они пришлют условие, свой код и сообщение об ошибке. В ответ нужны объяснение причины и одна подсказка. Пусть разбирает их код, но не пишет готовую работу за студента. Типичный запрос: «Почему этот цикл пропускает первый элемент?» Я хочу сохранить самостоятельную отладку, поэтому помощник только объясняет.",
+  "before": {
+    "id": "af0f3c8fb3e64839b22cdf08808bd288",
+    "name": "Лабораторные работы на Python",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй коротко, почему нужно исправление.",
+      "score": 2
+    },
+    "created": "2026-12-08T15:43:32.167298+00:00",
+    "updated": "2026-12-08T15:43:32.170413+00:00",
+    "revision": 1,
+    "steps": [
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [],
+    "adaptive": true,
+    "discussion": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "ready_for_review": false
+  },
+  "after": {
+    "id": "af0f3c8fb3e64839b22cdf08808bd288",
+    "name": "Лабораторные работы на Python",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй коротко, почему нужно исправление.",
+      "score": 2
+    },
+    "created": "2026-12-08T15:43:32.167298+00:00",
+    "updated": "2026-12-08T15:43:32.518350+00:00",
+    "revision": 3,
+    "steps": [
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Хочу помощника для первокурсников на лабораторных по Python. Они пришлют условие, свой код и сообщение об ошибке. В ответ нужны объяснение причины и одна подсказка. Пусть разбирает их код, но не пишет готовую работу за студента. Типичный запрос: «Почему этот цикл пропускает первый элемент?» Я хочу сохранить самостоятельную отладку, поэтому помощник только объясняет.",
+        "intent": null,
+        "turn": "c22ed53d1dc04b6280769c40dc8ef9a3",
+        "at": "2026-12-08T15:43:32.171871+00:00"
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "c22ed53d1dc04b6280769c40dc8ef9a3",
+        "message_id": "e9b1b0c4fbde4abda480f86c499ef045",
+        "at": "2026-12-08T15:43:32.172626+00:00",
+        "error": true,
+        "retry": "c22ed53d1dc04b6280769c40dc8ef9a3",
+        "notice": "Исчерпан общий бюджет испытаний.",
+        "text": ""
+      }
+    ],
+    "adaptive": true,
+    "discussion": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "ready_for_review": false
+  },
+  "reply": {
+    "role": "tutor",
+    "stage": 0,
+    "turn": "c22ed53d1dc04b6280769c40dc8ef9a3",
+    "message_id": "e9b1b0c4fbde4abda480f86c499ef045",
+    "at": "2026-12-08T15:43:32.172626+00:00",
+    "error": true,
+    "retry": "c22ed53d1dc04b6280769c40dc8ef9a3",
+    "notice": "Исчерпан общий бюджет испытаний.",
+    "text": ""
+  },
+  "questions": [
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "expected": "Сохранены назначение, аудитория, вход, выход, пример и обоснование. Извлечены функция и ограничение будущего этапа. Уже названное не запрашивается заново. Поля не дублируются."
+}

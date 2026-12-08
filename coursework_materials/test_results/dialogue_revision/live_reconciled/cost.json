@@ -1,0 +1,159 @@
+{
+  "before": "28.93497652",
+  "with_reserves": "55.22817652",
+  "limit": "100",
+  "requests": 25,
+  "tokenizer_calls": 25,
+  "preflight": [
+    {
+      "test": "N01.1",
+      "input_tokens": 1004,
+      "output_cap": 1000,
+      "reserve_rub": "2.5584"
+    },
+    {
+      "test": "N01.1",
+      "input_tokens": 1011,
+      "output_cap": 1000,
+      "reserve_rub": "2.5668"
+    },
+    {
+      "test": "N02.1",
+      "input_tokens": 747,
+      "output_cap": 1000,
+      "reserve_rub": "2.2500"
+    },
+    {
+      "test": "N02.1",
+      "input_tokens": 768,
+      "output_cap": 1000,
+      "reserve_rub": "2.2752"
+    },
+    {
+      "test": "N03.1",
+      "input_tokens": 689,
+      "output_cap": 1000,
+      "reserve_rub": "2.1804"
+    },
+    {
+      "test": "N03.1",
+      "input_tokens": 582,
+      "output_cap": 1000,
+      "reserve_rub": "2.0520"
+    },
+    {
+      "test": "N03.2",
+      "input_tokens": 902,
+      "output_cap": 1000,
+      "reserve_rub": "2.4360"
+    },
+    {
+      "test": "N03.2",
+      "input_tokens": 834,
+      "output_cap": 1000,
+      "reserve_rub": "2.3544"
+    },
+    {
+      "test": "N03.3",
+      "input_tokens": 976,
+      "output_cap": 1000,
+      "reserve_rub": "2.5248"
+    },
+    {
+      "test": "N03.3",
+      "input_tokens": 874,
+      "output_cap": 1000,
+      "reserve_rub": "2.4024"
+    },
+    {
+      "test": "N04.1",
+      "input_tokens": 686,
+      "output_cap": 1000,
+      "reserve_rub": "2.1768"
+    },
+    {
+      "test": "N04.1",
+      "input_tokens": 562,
+      "output_cap": 1000,
+      "reserve_rub": "2.0280"
+    },
+    {
+      "test": "N04.2",
+      "input_tokens": 906,
+      "output_cap": 1000,
+      "reserve_rub": "2.4408"
+    },
+    {
+      "test": "N04.2",
+      "input_tokens": 842,
+      "output_cap": 1000,
+      "reserve_rub": "2.3640"
+    },
+    {
+      "test": "N04.3",
+      "input_tokens": 998,
+      "output_cap": 1000,
+      "reserve_rub": "2.5512"
+    },
+    {
+      "test": "N04.3",
+      "input_tokens": 941,
+      "output_cap": 1000,
+      "reserve_rub": "2.4828"
+    },
+    {
+      "test": "N05.1",
+      "input_tokens": 687,
+      "output_cap": 1000,
+      "reserve_rub": "2.1780"
+    },
+    {
+      "test": "N05.1",
+      "input_tokens": 566,
+      "output_cap": 1000,
+      "reserve_rub": "2.0328"
+    },
+    {
+      "test": "N05.2",
+      "input_tokens": 372,
+      "output_cap": 1000,
+      "reserve_rub": "1.8000"
+    },
+    {
+      "test": "N05.3",
+      "input_tokens": 372,
+      "output_cap": 1000,
+      "reserve_rub": "1.8000"
+    },
+    {
+      "test": "N06.1",
+      "input_tokens": 956,
+      "output_cap": 1000,
+      "reserve_rub": "2.5008"
+    },
+    {
+      "test": "N06.1",
+      "input_tokens": 816,
+      "output_cap": 1000,
+      "reserve_rub": "2.3328"
+    },
+    {
+      "test": "N07.1",
+      "input_tokens": 723,
+      "output_cap": 1000,
+      "reserve_rub": "2.2212"
+    },
+    {
+      "test": "N08.1",
+      "input_tokens": 724,
+      "output_cap": 1000,
+      "reserve_rub": "2.2224"
+    },
+    {
+      "test": "N08.1",
+      "input_tokens": 778,
+      "output_cap": 1000,
+      "reserve_rub": "2.2872"
+    }
+  ]
+}

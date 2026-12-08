@@ -1,0 +1,288 @@
+{
+  "scenario": "N07",
+  "input": "Для дежурных редакторов нужен помощник по вычитке. Он получает черновик статьи и выдаёт перечень непроверенных утверждений. Отдельная база не нужна, используются только данные из текста, внешние действия не нужны.",
+  "before": {
+    "id": "e54acaf49eed49e7a94068f5f2649f5a",
+    "name": "Материалы будущих этапов заранее",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй коротко, почему нужно исправление.",
+      "score": 2
+    },
+    "created": "2026-12-08T19:45:56.556177+00:00",
+    "updated": "2026-12-08T19:45:56.559637+00:00",
+    "revision": 1,
+    "steps": [
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [],
+    "adaptive": true,
+    "discussion": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "ready_for_review": false
+  },
+  "after": {
+    "id": "e54acaf49eed49e7a94068f5f2649f5a",
+    "name": "Материалы будущих этапов заранее",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй коротко, почему нужно исправление.",
+      "score": 2
+    },
+    "created": "2026-12-08T19:45:56.556177+00:00",
+    "updated": "2026-12-08T19:46:07.085666+00:00",
+    "revision": 3,
+    "steps": [
+      {
+        "draft": {
+          "name": "",
+          "audience": "Дежурные редакторы",
+          "problem": "",
+          "purpose": "Помощник по вычитке",
+          "queries": "",
+          "inputs": "Черновик статьи",
+          "output": "Перечень непроверенных утверждений",
+          "reasoning": ""
+        },
+        "status": "draft",
+        "review": null,
+        "history": [],
+        "stage": "scope",
+        "cleared_fields": [],
+        "evidence": {
+          "audience": {
+            "quote": "Для дежурных редакторов нужен помощник по вычитке.",
+            "source": "current",
+            "turn": "17ef2a417ce04bbda7cd321eb6840e26"
+          },
+          "purpose": {
+            "quote": "Для дежурных редакторов нужен помощник по вычитке.",
+            "source": "current",
+            "turn": "17ef2a417ce04bbda7cd321eb6840e26"
+          },
+          "inputs": {
+            "quote": "Он получает черновик статьи",
+            "source": "current",
+            "turn": "17ef2a417ce04bbda7cd321eb6840e26"
+          },
+          "output": {
+            "quote": "выдаёт перечень непроверенных утверждений",
+            "source": "current",
+            "turn": "17ef2a417ce04bbda7cd321eb6840e26"
+          }
+        },
+        "mentor_question": {
+          "field": "reasoning",
+          "label": "Обоснование решения",
+          "prompt": "По каким критериям ассистент должен определять непроверенные утверждения?",
+          "kind": "text",
+          "choices": []
+        },
+        "resume_question": {
+          "field": "reasoning",
+          "label": "Обоснование решения",
+          "prompt": "По каким критериям ассистент должен определять непроверенные утверждения?",
+          "kind": "text",
+          "choices": []
+        },
+        "asked_decisions": [
+          {
+            "field": "reasoning",
+            "label": "Обоснование решения",
+            "prompt": "По каким критериям ассистент должен определять непроверенные утверждения?",
+            "kind": "text",
+            "choices": []
+          }
+        ]
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {
+          "strategy": "Не нужна",
+          "sources": "используются только данные из текста",
+          "update": "",
+          "rules": "",
+          "missing": "",
+          "tools": "внешние действия не нужны",
+          "reasoning": ""
+        },
+        "status": "draft",
+        "review": null,
+        "history": [],
+        "stage": "knowledge",
+        "cleared_fields": [],
+        "evidence": {
+          "strategy": {
+            "quote": "Отдельная база не нужна",
+            "source": "current",
+            "turn": "17ef2a417ce04bbda7cd321eb6840e26"
+          },
+          "sources": {
+            "quote": "используются только данные из текста",
+            "source": "current",
+            "turn": "17ef2a417ce04bbda7cd321eb6840e26"
+          },
+          "tools": {
+            "quote": "внешние действия не нужны.",
+            "source": "current",
+            "turn": "17ef2a417ce04bbda7cd321eb6840e26"
+          }
+        }
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Для дежурных редакторов нужен помощник по вычитке. Он получает черновик статьи и выдаёт перечень непроверенных утверждений. Отдельная база не нужна, используются только данные из текста, внешние действия не нужны.",
+        "intent": null,
+        "turn": "17ef2a417ce04bbda7cd321eb6840e26",
+        "at": "2026-12-08T19:45:56.562886+00:00",
+        "discussion": true,
+        "decision_evidence": true,
+        "answer_question": null
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "17ef2a417ce04bbda7cd321eb6840e26",
+        "message_id": "4d8e60f36f7f4c3084a91eba04bb3fbc",
+        "at": "2026-12-08T19:45:56.564301+00:00",
+        "prompt": "По каким критериям ассистент должен определять непроверенные утверждения?",
+        "question_field": "reasoning",
+        "text": "Хорошо, ассистент помогает дежурным редакторам находить непроверенные утверждения в черновиках статей. Чтобы ассистент мог эффективно выполнять эту задачу, важно уточнить, как именно он будет определять, какие утверждения являются непроверенными.",
+        "sources": []
+      }
+    ],
+    "adaptive": true,
+    "discussion": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      {
+        "field": "reasoning",
+        "label": "Обоснование решения",
+        "prompt": "По каким критериям ассистент должен определять непроверенные утверждения?",
+        "kind": "text",
+        "choices": []
+      },
+      null,
+      null,
+      null,
+      null
+    ],
+    "ready_for_review": false
+  },
+  "reply": {
+    "role": "tutor",
+    "stage": 0,
+    "turn": "17ef2a417ce04bbda7cd321eb6840e26",
+    "message_id": "4d8e60f36f7f4c3084a91eba04bb3fbc",
+    "at": "2026-12-08T19:45:56.564301+00:00",
+    "prompt": "По каким критериям ассистент должен определять непроверенные утверждения?",
+    "question_field": "reasoning",
+    "text": "Хорошо, ассистент помогает дежурным редакторам находить непроверенные утверждения в черновиках статей. Чтобы ассистент мог эффективно выполнять эту задачу, важно уточнить, как именно он будет определять, какие утверждения являются непроверенными.",
+    "sources": []
+  },
+  "questions": [
+    {
+      "field": "reasoning",
+      "label": "Обоснование решения",
+      "prompt": "По каким критериям ассистент должен определять непроверенные утверждения?",
+      "kind": "text",
+      "choices": []
+    },
+    null,
+    null,
+    null,
+    null
+  ],
+  "generation_requests": 2,
+  "seconds": 10.531,
+  "model_responses": [
+    {
+      "structured": true,
+      "text": "{\"kind\": \"answer\", \"changes\": [{\"section\": \"passport\", \"field\": \"audience\", \"source\": \"current\", \"quote\": \"Для дежурных редакторов нужен помощник по вычитке.\", \"value\": \"Дежурные редакторы\"}, {\"section\": \"passport\", \"field\": \"purpose\", \"source\": \"current\", \"quote\": \"Для дежурных редакторов нужен помощник по вычитке.\", \"value\": \"Помощник по вычитке\"}, {\"section\": \"passport\", \"field\": \"queries\", \"source\": \"current\", \"quote\": \"Он получает черновик статьи\", \"value\": \"Черновик статьи\"}, {\"section\": \"passport\", \"field\": \"inputs\", \"source\": \"current\", \"quote\": \"Он получает черновик статьи\", \"value\": \"Черновик статьи\"}, {\"section\": \"passport\", \"field\": \"output\", \"source\": \"current\", \"quote\": \"выдаёт перечень непроверенных утверждений\", \"value\": \"Перечень непроверенных утверждений\"}, {\"section\": \"knowledge\", \"field\": \"strategy\", \"source\": \"current\", \"quote\": \"Отдельная база не нужна\", \"value\": \"Не нужна\"}, {\"section\": \"knowledge\", \"field\": \"sources\", \"source\": \"current\", \"quote\": \"используются только данные из текста\", \"value\": \"Данные из текста\"}, {\"section\": \"knowledge\", \"field\": \"tools\", \"source\": \"current\", \"quote\": \"внешние действия не нужны\", \"value\": \"Внешние действия не нужны\"}]}"
+    },
+    {
+      "structured": true,
+      "text": "{\"reply\": \"Хорошо, ассистент помогает дежурным редакторам находить непроверенные утверждения в черновиках статей. Чтобы ассистент мог эффективно выполнять эту задачу, важно уточнить, как именно он будет определять, какие утверждения являются непроверенными.\", \"question\": {\"field\": \"reasoning\", \"prompt\": \"По каким критериям ассистент должен определять непроверенные утверждения?\", \"clarification\": null}}"
+    }
+  ]
+}

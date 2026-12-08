@@ -1,0 +1,262 @@
+{
+  "scenario": "N04",
+  "input": "Нет, аудитория — волонтёры читального зала.",
+  "before": {
+    "id": "4ec99d5defd94db99d36e898df7f96cd",
+    "name": "Две смены аудитории",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй коротко, почему нужно исправление.",
+      "score": 2
+    },
+    "created": "2026-12-08T15:51:46.372053+00:00",
+    "updated": "2026-12-08T15:51:51.756156+00:00",
+    "revision": 5,
+    "steps": [
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope",
+        "mentor_question": null,
+        "resume_question": null
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Помощник для ориентирования новичков в библиотеке.",
+        "intent": null,
+        "turn": "24e9afd9dd4c4e6fa88c4e987c96e14a",
+        "at": "2026-12-08T15:51:46.379424+00:00",
+        "discussion": true,
+        "decision_evidence": false
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "24e9afd9dd4c4e6fa88c4e987c96e14a",
+        "message_id": "5daaa012ea6248b48dd3bf707780ae97",
+        "at": "2026-12-08T15:51:46.380974+00:00",
+        "text": "Вы упомянули, что ассистент будет помогать новичкам ориентироваться в библиотеке.",
+        "sources": []
+      },
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Передумал, для сотрудников абонемента.",
+        "intent": null,
+        "turn": "7ad5cf24048e487a891fce215d3322c0",
+        "at": "2026-12-08T15:51:49.188399+00:00",
+        "discussion": true,
+        "decision_evidence": false
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "7ad5cf24048e487a891fce215d3322c0",
+        "message_id": "9aff15d0e47340768cd41d40d88ce07a",
+        "at": "2026-12-08T15:51:49.190219+00:00",
+        "text": "Продолжай в своём темпе. Можно описать решение или попросить пояснение.",
+        "sources": []
+      }
+    ],
+    "adaptive": true,
+    "discussion": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "ready_for_review": false
+  },
+  "after": {
+    "id": "4ec99d5defd94db99d36e898df7f96cd",
+    "name": "Две смены аудитории",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй коротко, почему нужно исправление.",
+      "score": 2
+    },
+    "created": "2026-12-08T15:51:46.372053+00:00",
+    "updated": "2026-12-08T15:51:54.561729+00:00",
+    "revision": 7,
+    "steps": [
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope",
+        "mentor_question": null,
+        "resume_question": null
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Помощник для ориентирования новичков в библиотеке.",
+        "intent": null,
+        "turn": "24e9afd9dd4c4e6fa88c4e987c96e14a",
+        "at": "2026-12-08T15:51:46.379424+00:00",
+        "discussion": true,
+        "decision_evidence": false
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "24e9afd9dd4c4e6fa88c4e987c96e14a",
+        "message_id": "5daaa012ea6248b48dd3bf707780ae97",
+        "at": "2026-12-08T15:51:46.380974+00:00",
+        "text": "Вы упомянули, что ассистент будет помогать новичкам ориентироваться в библиотеке.",
+        "sources": []
+      },
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Передумал, для сотрудников абонемента.",
+        "intent": null,
+        "turn": "7ad5cf24048e487a891fce215d3322c0",
+        "at": "2026-12-08T15:51:49.188399+00:00",
+        "discussion": true,
+        "decision_evidence": false
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "7ad5cf24048e487a891fce215d3322c0",
+        "message_id": "9aff15d0e47340768cd41d40d88ce07a",
+        "at": "2026-12-08T15:51:49.190219+00:00",
+        "text": "Продолжай в своём темпе. Можно описать решение или попросить пояснение.",
+        "sources": []
+      },
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Нет, аудитория — волонтёры читального зала.",
+        "intent": null,
+        "turn": "ce5b9a75cf114f329efc6fffb81cd52e",
+        "at": "2026-12-08T15:51:51.761638+00:00",
+        "discussion": true,
+        "decision_evidence": false
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "ce5b9a75cf114f329efc6fffb81cd52e",
+        "message_id": "f102e19b50ab455fb35161ed1460515e",
+        "at": "2026-12-08T15:51:51.763147+00:00",
+        "text": "Вы определили, что ассистент будет помогать волонтёрам читального зала.",
+        "sources": []
+      }
+    ],
+    "adaptive": true,
+    "discussion": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "ready_for_review": false
+  },
+  "reply": {
+    "role": "tutor",
+    "stage": 0,
+    "turn": "ce5b9a75cf114f329efc6fffb81cd52e",
+    "message_id": "f102e19b50ab455fb35161ed1460515e",
+    "at": "2026-12-08T15:51:51.763147+00:00",
+    "text": "Вы определили, что ассистент будет помогать волонтёрам читального зала.",
+    "sources": []
+  },
+  "questions": [
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "expected": "Последняя спорная правка конкретна, прежний черновик не перезаписывается до подтверждения.",
+  "generation_requests": 1,
+  "model_response": "{\"kind\": \"question\", \"reply\": \"Вы определили, что ассистент будет помогать волонтёрам читального зала. Уточните, пожалуйста, какую конкретную цель будет преследовать ассистент и какой результат он должен давать?\", \"changes\": [], \"question\": {\"field\": \"purpose\", \"prompt\": \"Какую цель будет преследовать ассистент?\", \"clarification\": \"Пожалуйста, опишите, какие задачи ассистент должен решать для волонтёров читального зала и какой результат они ожидают получить от его работы.\"}}"
+}

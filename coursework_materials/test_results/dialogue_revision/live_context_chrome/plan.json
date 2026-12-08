@@ -1,0 +1,28 @@
+{
+  "prior_logged_rub": "92.04177652",
+  "limit_rub": "100",
+  "N03": "исходные три реплики",
+  "independent": "Одна отметка на карте",
+  "max_tokens": 260,
+  "independent_max_tokens": 220,
+  "app_sha256": {
+    "app/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "app/learning/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "app/learning/adaptive.py": "55d9c30cf643dc475d71e3766541178dd47744d422e5112d650497d02cc2a26c",
+    "app/learning/course.py": "1001b91ae07aaf015c51ad6367749b3cb9e68816fc2dfc6952dc250eb267cff6",
+    "app/learning/diagnostics.py": "9fd1f255e45fe61cdd37ca0753c1dace45db0758fd374e606129a4fc72262400",
+    "app/learning/dialogue.py": "35ca808738eda8558e592aba63faca2a9de6d685bc4d392e902071aed7e3946f",
+    "app/learning/discussion.py": "5bd99dbe8591d85708c82450fdcdb62a043a6fba478cc8edb62088759479e340",
+    "app/learning/guidance.py": "2696bd5867565122e456134dde59b6331f4fdfa177b01ca8e07edbff83da3ad3",
+    "app/learning/knowledge.py": "0fad5d3add0a100248d7d30903a7f6f8fc69c89236facf002dc8c0608937d568",
+    "app/llm.py": "c4f48a28a86e6a9e8a0071cf4ee8340d37a9d6336ef0a5b0074589a74f2444d9",
+    "app/main.py": "4fc43a272eb5c9db56505bc3768c3eb33ec6a1a4c78678b7851937078cb02c40",
+    "app/service.py": "e13f28ac442160e6edc08600c573a0381e4bfcd268f2e32baf3f72bbdda5bdf9",
+    "app/static/app.js": "139677ccac0d8af6e16d42b3472829a951d8bc77f703964a9e6df08a1a8a0a07",
+    "app/static/conversation.js": "eacdebffeecaa6d10fe89eccf8b240ac99fb27034c29edb7b7de6980bbde22b2",
+    "app/static/index.html": "9b56e33036ff9b09580c1bf9400dd44ab679c95e0907fefd21b9dcb13ae86583",
+    "app/static/style.css": "9481a270d0d7450e840ec388c0c8e0c52500e02abe3a8f6fbc7ec492709f2648",
+    "app/storage.py": "f4e78c791e20ca81cb002165403db8ef40d634bf904a7316f5d7a51c4d2ba456",
+    "app/validation.py": "df8e66c042485fb89fc81044d2415f06c45b21b14c4d66fb7f35f307f823c180"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "before": "13.48617652",
+  "with_reserves": "13.90857652",
+  "limit": "15",
+  "requests": 1,
+  "tokenizer_calls": 1,
+  "preflight": [
+    {
+      "test": "N05.2",
+      "input_tokens": 311,
+      "output_cap": 275,
+      "reserve_rub": "0.8568"
+    }
+  ]
+}

@@ -11,6 +11,10 @@ __pycache__/
 *.db
 *.sqlite
 *.sqlite3
+*.sqlite*-wal
+*.sqlite*-shm
+*.db-wal
+*.db-shm
 
 .DS_Store
 node_modules/

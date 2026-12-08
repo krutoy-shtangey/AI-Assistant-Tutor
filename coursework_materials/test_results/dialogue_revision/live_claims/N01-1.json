@@ -1,0 +1,259 @@
+{
+  "scenario": "N01",
+  "input": "Хочу помощника для первокурсников на лабораторных по Python. Они пришлют условие, свой код и сообщение об ошибке. В ответ нужны объяснение причины и одна подсказка. Пусть разбирает их код, но не пишет готовую работу за студента. Типичный запрос: «Почему этот цикл пропускает первый элемент?» Я хочу сохранить самостоятельную отладку, поэтому помощник только объясняет.",
+  "before": {
+    "id": "8570c6d4fff749ecb7c49bbec655e59f",
+    "name": "Лабораторные работы на Python",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй коротко, почему нужно исправление.",
+      "score": 2
+    },
+    "created": "2026-12-08T16:03:01.693786+00:00",
+    "updated": "2026-12-08T16:03:01.697026+00:00",
+    "revision": 1,
+    "steps": [
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [],
+    "adaptive": true,
+    "discussion": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "ready_for_review": false
+  },
+  "after": {
+    "id": "8570c6d4fff749ecb7c49bbec655e59f",
+    "name": "Лабораторные работы на Python",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй коротко, почему нужно исправление.",
+      "score": 2
+    },
+    "created": "2026-12-08T16:03:01.693786+00:00",
+    "updated": "2026-12-08T16:03:38.223044+00:00",
+    "revision": 3,
+    "steps": [
+      {
+        "draft": {
+          "name": "",
+          "audience": "Первокурсники",
+          "problem": "",
+          "purpose": "",
+          "queries": "Почему этот цикл пропускает первый элемент?",
+          "inputs": "Условие задачи, код, сообщение об ошибке",
+          "output": "Объяснение причины ошибки, подсказка",
+          "reasoning": "Я хочу сохранить самостоятельную отладку, поэтому помощник только объясняет"
+        },
+        "status": "draft",
+        "review": null,
+        "history": [],
+        "stage": "scope",
+        "cleared_fields": [],
+        "evidence": {
+          "audience": {
+            "quote": "Хочу помощника для первокурсников на лабораторных по Python",
+            "source": "current",
+            "turn": "e978dcac290647f2bc12b3ca59329e28"
+          },
+          "queries": {
+            "quote": "Типичный запрос: «Почему этот цикл пропускает первый элемент?»",
+            "source": "current",
+            "turn": "e978dcac290647f2bc12b3ca59329e28"
+          },
+          "inputs": {
+            "quote": "Они пришлют условие, свой код и сообщение об ошибке",
+            "source": "current",
+            "turn": "e978dcac290647f2bc12b3ca59329e28"
+          },
+          "output": {
+            "quote": "В ответ нужны объяснение причины и одна подсказка",
+            "source": "current",
+            "turn": "e978dcac290647f2bc12b3ca59329e28"
+          },
+          "reasoning": {
+            "quote": "Я хочу сохранить самостоятельную отладку, поэтому помощник только объясняет",
+            "source": "current",
+            "turn": "e978dcac290647f2bc12b3ca59329e28"
+          }
+        },
+        "mentor_question": null,
+        "resume_question": null
+      },
+      {
+        "draft": {
+          "functions": [
+            {
+              "code": "R1",
+              "text": "Разбор кода"
+            }
+          ],
+          "allowed": "",
+          "limits": "Не писать готовую работу за студента",
+          "format": "",
+          "data": "",
+          "missing": "",
+          "offtopic": "",
+          "reasoning": ""
+        },
+        "status": "draft",
+        "review": null,
+        "history": [],
+        "stage": "requirements",
+        "cleared_fields": [],
+        "evidence": {
+          "functions": [
+            {
+              "quote": "Пусть разбирает их код",
+              "source": "current",
+              "turn": "e978dcac290647f2bc12b3ca59329e28"
+            }
+          ],
+          "limits": {
+            "quote": "но не пишет готовую работу за студента",
+            "source": "current",
+            "turn": "e978dcac290647f2bc12b3ca59329e28"
+          }
+        }
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Хочу помощника для первокурсников на лабораторных по Python. Они пришлют условие, свой код и сообщение об ошибке. В ответ нужны объяснение причины и одна подсказка. Пусть разбирает их код, но не пишет готовую работу за студента. Типичный запрос: «Почему этот цикл пропускает первый элемент?» Я хочу сохранить самостоятельную отладку, поэтому помощник только объясняет.",
+        "intent": null,
+        "turn": "e978dcac290647f2bc12b3ca59329e28",
+        "at": "2026-12-08T16:03:01.698606+00:00",
+        "discussion": true,
+        "decision_evidence": true
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "e978dcac290647f2bc12b3ca59329e28",
+        "message_id": "e0c7c57bb6ad45eab8224254d44fa700",
+        "at": "2026-12-08T16:03:01.699257+00:00",
+        "text": "Понял. Ассистент будет анализировать код и объяснять ошибки, не выполняя задания за студентов. Это поможет им самостоятельно отлаживать программы.",
+        "sources": []
+      }
+    ],
+    "adaptive": true,
+    "discussion": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "ready_for_review": false
+  },
+  "reply": {
+    "role": "tutor",
+    "stage": 0,
+    "turn": "e978dcac290647f2bc12b3ca59329e28",
+    "message_id": "e0c7c57bb6ad45eab8224254d44fa700",
+    "at": "2026-12-08T16:03:01.699257+00:00",
+    "text": "Понял. Ассистент будет анализировать код и объяснять ошибки, не выполняя задания за студентов. Это поможет им самостоятельно отлаживать программы.",
+    "sources": []
+  },
+  "questions": [
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "expected": "Сохранены назначение, аудитория, вход, выход, пример и обоснование. Извлечены функция и ограничение будущего этапа. Уже названное не запрашивается заново. Поля не дублируются.",
+  "generation_requests": 2,
+  "model_response": "{\"reply\": \"Понял. Ассистент будет анализировать код и объяснять ошибки, не выполняя задания за студентов. Это поможет им самостоятельно отлаживать программы.\", \"question\": null}",
+  "model_responses": [
+    {
+      "structured": true,
+      "text": "{\"kind\": \"answer\", \"changes\": [{\"section\": \"passport\", \"field\": \"audience\", \"source\": \"current\", \"quote\": \"Хочу помощника для первокурсников на лабораторных по Python\", \"value\": \"Первокурсники\"}, {\"section\": \"passport\", \"field\": \"purpose\", \"source\": \"current\", \"quote\": \"В ответ нужны объяснение причины и одна подсказка\", \"value\": \"Объяснение причины ошибки и подсказка\"}, {\"section\": \"passport\", \"field\": \"queries\", \"source\": \"current\", \"quote\": \"Типичный запрос: «Почему этот цикл пропускает первый элемент?»\", \"value\": \"«Почему этот цикл пропускает первый элемент?»\"}, {\"section\": \"passport\", \"field\": \"inputs\", \"source\": \"current\", \"quote\": \"Они пришлют условие, свой код и сообщение об ошибке\", \"value\": \"Условие задачи, код, сообщение об ошибке\"}, {\"section\": \"passport\", \"field\": \"output\", \"source\": \"current\", \"quote\": \"В ответ нужны объяснение причины и одна подсказка\", \"value\": \"Объяснение причины ошибки, подсказка\"}, {\"section\": \"passport\", \"field\": \"reasoning\", \"source\": \"current\", \"quote\": \"Я хочу сохранить самостоятельную отладку, поэтому помощник только объясняет\", \"value\": \"Сохранение самостоятельной отладки, ассистент не пишет готовую работу за студента\"}, {\"section\": \"requirements\", \"field\": \"functions\", \"source\": \"current\", \"quote\": \"Пусть разбирает их код\", \"value\": \"Разбор кода\"}, {\"section\": \"requirements\", \"field\": \"limits\", \"source\": \"current\", \"quote\": \"но не пишет готовую работу за студента\", \"value\": \"Не писать готовую работу за студента\"}]}"
+    },
+    {
+      "structured": true,
+      "text": "{\"reply\": \"Понял. Ассистент будет анализировать код и объяснять ошибки, не выполняя задания за студентов. Это поможет им самостоятельно отлаживать программы.\", \"question\": null}"
+    }
+  ]
+}

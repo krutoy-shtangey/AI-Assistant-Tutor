@@ -21,6 +21,11 @@ def formal(index, data, project):
     errors = []
     for key, label, *options in STAGES[index]["fields"]:
         value = data.get(key)
+        if project.get("discussion") and not value and (
+            (index == 0 and key in {"name", "problem"})
+            or (index == 1 and key in {"allowed", "format", "data"})
+        ):
+            continue
         if options and isinstance(options[0][0], tuple):
             if not isinstance(value, list) or not 1 <= len(value) <= 25:
                 errors.append(issue(key, f"Добавьте от 1 до 25 записей в поле «{label}»."))
@@ -70,7 +75,7 @@ def unambiguous_content_issues(index, draft):
         if normalized(draft["reasoning"]) in {"просто так", "не знаю", "потому что"}:
             errors.append(issue("reasoning", "Объясните, как выбранная аудитория и формат ответа связаны с задачей."))
     if index == 1:
-        if normalized(draft["allowed"]) == normalized(draft["limits"]):
+        if draft.get("allowed") and normalized(draft["allowed"]) == normalized(draft["limits"]):
             errors.append(issue("limits", "Одно и то же действие разрешено и запрещено. Уточните условия или оставьте одно решение."))
         for row in draft["functions"]:
             if normalized(row["text"]) in {"отвечать на любые вопросы", "отвечать на все вопросы", "помогать всем"}:

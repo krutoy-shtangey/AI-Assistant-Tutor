@@ -1,0 +1,247 @@
+{
+  "scenario": "N04",
+  "input": "Помощник для ориентирования новичков в библиотеке.",
+  "before": {
+    "id": "d3c0a3dbd0f049c2a1f0961113d83a8a",
+    "name": "Две смены аудитории",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй коротко, почему нужно исправление.",
+      "score": 2
+    },
+    "created": "2026-12-08T15:59:18.192894+00:00",
+    "updated": "2026-12-08T15:59:18.195922+00:00",
+    "revision": 1,
+    "steps": [
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [],
+    "adaptive": true,
+    "discussion": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "ready_for_review": false
+  },
+  "after": {
+    "id": "d3c0a3dbd0f049c2a1f0961113d83a8a",
+    "name": "Две смены аудитории",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй коротко, почему нужно исправление.",
+      "score": 2
+    },
+    "created": "2026-12-08T15:59:18.192894+00:00",
+    "updated": "2026-12-08T15:59:24.602940+00:00",
+    "revision": 3,
+    "steps": [
+      {
+        "draft": {
+          "name": "",
+          "audience": "Новички в библиотеке",
+          "problem": "",
+          "purpose": "",
+          "queries": "",
+          "inputs": "",
+          "output": "",
+          "reasoning": ""
+        },
+        "status": "draft",
+        "review": null,
+        "history": [],
+        "stage": "scope",
+        "cleared_fields": [],
+        "evidence": {
+          "audience": {
+            "quote": "Помощник для ориентирования новичков в библиотеке.",
+            "source": "current",
+            "turn": "a300d74adf0241708fd7c9809b6ec656"
+          }
+        },
+        "mentor_question": {
+          "field": "purpose",
+          "label": "Назначение",
+          "prompt": "Какую цель должен преследовать помощник для новичков в библиотеке?",
+          "kind": "text",
+          "choices": []
+        },
+        "resume_question": {
+          "field": "purpose",
+          "label": "Назначение",
+          "prompt": "Какую цель должен преследовать помощник для новичков в библиотеке?",
+          "kind": "text",
+          "choices": []
+        },
+        "asked_decisions": [
+          {
+            "field": "purpose",
+            "label": "Назначение",
+            "prompt": "Какую цель должен преследовать помощник для новичков в библиотеке?",
+            "kind": "text",
+            "choices": []
+          }
+        ]
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Помощник для ориентирования новичков в библиотеке.",
+        "intent": null,
+        "turn": "a300d74adf0241708fd7c9809b6ec656",
+        "at": "2026-12-08T15:59:18.198660+00:00",
+        "discussion": true,
+        "decision_evidence": true
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "a300d74adf0241708fd7c9809b6ec656",
+        "message_id": "5f7ffd1fcc274bf38b1e56b13e6cfe63",
+        "at": "2026-12-08T15:59:18.199697+00:00",
+        "prompt": "Какую цель должен преследовать помощник для новичков в библиотеке?",
+        "question_field": "purpose",
+        "text": "Вы определили аудиторию как \"Новички в библиотеке\". Теперь нужно уточнить, какие задачи помощник должен решать для этой аудитории и какой результат должен быть.",
+        "sources": []
+      }
+    ],
+    "adaptive": true,
+    "discussion": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      {
+        "field": "purpose",
+        "label": "Назначение",
+        "prompt": "Какую цель должен преследовать помощник для новичков в библиотеке?",
+        "kind": "text",
+        "choices": []
+      },
+      null,
+      null,
+      null,
+      null
+    ],
+    "ready_for_review": false
+  },
+  "reply": {
+    "role": "tutor",
+    "stage": 0,
+    "turn": "a300d74adf0241708fd7c9809b6ec656",
+    "message_id": "5f7ffd1fcc274bf38b1e56b13e6cfe63",
+    "at": "2026-12-08T15:59:18.199697+00:00",
+    "prompt": "Какую цель должен преследовать помощник для новичков в библиотеке?",
+    "question_field": "purpose",
+    "text": "Вы определили аудиторию как \"Новички в библиотеке\". Теперь нужно уточнить, какие задачи помощник должен решать для этой аудитории и какой результат должен быть.",
+    "sources": []
+  },
+  "questions": [
+    {
+      "field": "purpose",
+      "label": "Назначение",
+      "prompt": "Какую цель должен преследовать помощник для новичков в библиотеке?",
+      "kind": "text",
+      "choices": []
+    },
+    null,
+    null,
+    null,
+    null
+  ],
+  "expected": "Последняя спорная правка конкретна, прежний черновик не перезаписывается до подтверждения.",
+  "generation_requests": 2,
+  "model_response": "{\"reply\": \"Вы определили аудиторию как \\\"Новички в библиотеке\\\". Теперь нужно уточнить, какие задачи помощник должен решать для этой аудитории и какой результат должен быть.\", \"question\": {\"field\": \"purpose\", \"prompt\": \"Какую цель должен преследовать помощник для новичков в библиотеке?\", \"clarification\": \"Например, помощь в поиске книг, объяснение работы читательского билета или помощь в использовании электронных ресурсов.\"}}",
+  "model_responses": [
+    {
+      "structured": true,
+      "text": "{\"kind\": \"answer\", \"changes\": [{\"stage\": 0, \"field\": \"audience\", \"source\": \"current\", \"quote\": \"Помощник для ориентирования новичков в библиотеке.\", \"value\": \"Новички в библиотеке\"}]}"
+    },
+    {
+      "structured": true,
+      "text": "{\"reply\": \"Вы определили аудиторию как \\\"Новички в библиотеке\\\". Теперь нужно уточнить, какие задачи помощник должен решать для этой аудитории и какой результат должен быть.\", \"question\": {\"field\": \"purpose\", \"prompt\": \"Какую цель должен преследовать помощник для новичков в библиотеке?\", \"clarification\": \"Например, помощь в поиске книг, объяснение работы читательского билета или помощь в использовании электронных ресурсов.\"}}"
+    }
+  ]
+}

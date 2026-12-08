@@ -113,7 +113,7 @@ def draft_suggestions(project, index, draft):
 
 def clean_decision(field, value):
     simple = fragment(value).casefold()
-    if field == "audience" and simple in {"я", "себе", "для себя", "только я"}:
+    if field == "audience" and simple in {"я", "себе", "для себя", "только я", "только для себя"}:
         return "Автор проекта (для личного использования)"
     if field == "tools" and simple in {"нет", "только отвечать", "только ответы"}:
         return "Только отвечает. Внешние действия не нужны."

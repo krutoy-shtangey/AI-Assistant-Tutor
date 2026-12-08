@@ -1,0 +1,68 @@
+[
+  {
+    "test": "N01.1",
+    "estimated_input_tokens": 1028,
+    "limit": 1000,
+    "status": "ok",
+    "reserve_rub": "1.2960",
+    "seconds": 1.589,
+    "phase": null,
+    "input_tokens": 1028,
+    "output_tokens": 52
+  },
+  {
+    "test": "N01.1",
+    "estimated_input_tokens": 438,
+    "limit": 1000,
+    "status": "ok",
+    "reserve_rub": "0.5904",
+    "seconds": 1.601,
+    "phase": null,
+    "input_tokens": 438,
+    "output_tokens": 54
+  },
+  {
+    "test": "N02.1",
+    "estimated_input_tokens": 771,
+    "limit": 1000,
+    "status": "ok",
+    "reserve_rub": "0.9936",
+    "seconds": 1.767,
+    "phase": null,
+    "input_tokens": 771,
+    "output_tokens": 57
+  },
+  {
+    "test": "N02.1",
+    "estimated_input_tokens": 425,
+    "limit": 1000,
+    "status": "ok",
+    "reserve_rub": "0.6000",
+    "seconds": 2.418,
+    "phase": null,
+    "input_tokens": 425,
+    "output_tokens": 75
+  },
+  {
+    "test": "N03.1",
+    "estimated_input_tokens": 713,
+    "limit": 1000,
+    "status": "ok",
+    "reserve_rub": "0.9168",
+    "seconds": 1.424,
+    "phase": null,
+    "input_tokens": 713,
+    "output_tokens": 51
+  },
+  {
+    "test": "N03.1",
+    "estimated_input_tokens": 379,
+    "limit": 1000,
+    "status": "ok",
+    "reserve_rub": "0.5340",
+    "seconds": 1.978,
+    "phase": null,
+    "input_tokens": 379,
+    "output_tokens": 66
+  }
+]

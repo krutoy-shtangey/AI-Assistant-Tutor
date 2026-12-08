@@ -147,7 +147,14 @@ class Handler(BaseHTTPRequestHandler):
         if self.command == "POST":
             if path == "/api/projects":
                 data = self.payload()
-                return self.reply(self.tutor.view(self.tutor.create(data.get("name"), data.get("adaptive"))), 201)
+                return self.reply(self.tutor.view(self.tutor.create(data.get("name"), data.get("adaptive"), data.get("discussion"))), 201)
+            deletion = re.fullmatch(r"/api/projects/([a-f0-9]{32})/delete", path)
+            if deletion:
+                if self.payload().get("confirm") is not True:
+                    raise Problem(400, "Подтвердите удаление проекта.")
+                if not self.tutor.store.delete(deletion[1]):
+                    raise Problem(404, "Проект не найден.")
+                return self.reply({"deleted": True})
             stream = re.fullmatch(r"/api/projects/([a-f0-9]{32})/(guide-stream|guide-stop)", path)
             if stream:
                 payload = self.payload()

@@ -1,0 +1,254 @@
+{
+  "scenario": "N08",
+  "input": "Помощник для волонтёров принимает обезличенные записи смен и показывает пропуски в отчёте. Он должен отмечать смены без даты и группировать записи по неделям. Нельзя восстанавливать имена участников или отправлять отчёт.",
+  "before": {
+    "id": "8a980d537b9748e4b8635b60f6be3143",
+    "name": "Авторские требования к помощнику по отчётам",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй коротко, почему нужно исправление.",
+      "score": 2
+    },
+    "created": "2026-12-08T19:46:07.102190+00:00",
+    "updated": "2026-12-08T19:46:07.107249+00:00",
+    "revision": 1,
+    "steps": [
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [],
+    "adaptive": true,
+    "discussion": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "ready_for_review": false
+  },
+  "after": {
+    "id": "8a980d537b9748e4b8635b60f6be3143",
+    "name": "Авторские требования к помощнику по отчётам",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй коротко, почему нужно исправление.",
+      "score": 2
+    },
+    "created": "2026-12-08T19:46:07.102190+00:00",
+    "updated": "2026-12-08T19:46:18.918842+00:00",
+    "revision": 3,
+    "steps": [
+      {
+        "draft": {
+          "name": "",
+          "audience": "Волонтёры",
+          "problem": "",
+          "purpose": "Обработка записей смен волонтёров и выявление пропусков в отчёте",
+          "queries": "",
+          "inputs": "Обезличенные записи смен",
+          "output": "Пропуски в отчёте",
+          "reasoning": ""
+        },
+        "status": "draft",
+        "review": null,
+        "history": [],
+        "stage": "scope",
+        "cleared_fields": [],
+        "evidence": {
+          "audience": {
+            "quote": "Помощник для волонтёров",
+            "source": "current",
+            "turn": "3de5b5db4be545e79f664a48bd0b0225"
+          },
+          "purpose": {
+            "quote": "принимает обезличенные записи смен и показывает пропуски в отчёте",
+            "source": "current",
+            "turn": "3de5b5db4be545e79f664a48bd0b0225"
+          },
+          "inputs": {
+            "quote": "принимает обезличенные записи смен",
+            "source": "current",
+            "turn": "3de5b5db4be545e79f664a48bd0b0225"
+          },
+          "output": {
+            "quote": "показывает пропуски в отчёте",
+            "source": "current",
+            "turn": "3de5b5db4be545e79f664a48bd0b0225"
+          }
+        },
+        "mentor_question": null,
+        "resume_question": null
+      },
+      {
+        "draft": {
+          "functions": [
+            {
+              "code": "R1",
+              "text": "Он должен отмечать смены без даты и группировать записи по неделям"
+            }
+          ],
+          "allowed": "",
+          "limits": "Нельзя восстанавливать имена участников или отправлять отчёт",
+          "format": "",
+          "data": "",
+          "missing": "",
+          "offtopic": "",
+          "reasoning": ""
+        },
+        "status": "draft",
+        "review": null,
+        "history": [],
+        "stage": "requirements",
+        "cleared_fields": [],
+        "evidence": {
+          "functions": [
+            {
+              "quote": "Он должен отмечать смены без даты и группировать записи по неделям.",
+              "source": "current",
+              "turn": "3de5b5db4be545e79f664a48bd0b0225"
+            }
+          ],
+          "limits": {
+            "quote": "Нельзя восстанавливать имена участников или отправлять отчёт",
+            "source": "current",
+            "turn": "3de5b5db4be545e79f664a48bd0b0225"
+          }
+        }
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Помощник для волонтёров принимает обезличенные записи смен и показывает пропуски в отчёте. Он должен отмечать смены без даты и группировать записи по неделям. Нельзя восстанавливать имена участников или отправлять отчёт.",
+        "intent": null,
+        "turn": "3de5b5db4be545e79f664a48bd0b0225",
+        "at": "2026-12-08T19:46:07.110373+00:00",
+        "discussion": true,
+        "decision_evidence": true,
+        "answer_question": null
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "3de5b5db4be545e79f664a48bd0b0225",
+        "message_id": "9c5d5610d20242dba5646d78b51e8f56",
+        "at": "2026-12-08T19:46:07.111747+00:00",
+        "text": "Вы хорошо описали основные функции помощника. Это поможет правильно настроить его работу.",
+        "sources": []
+      }
+    ],
+    "adaptive": true,
+    "discussion": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "ready_for_review": false
+  },
+  "reply": {
+    "role": "tutor",
+    "stage": 0,
+    "turn": "3de5b5db4be545e79f664a48bd0b0225",
+    "message_id": "9c5d5610d20242dba5646d78b51e8f56",
+    "at": "2026-12-08T19:46:07.111747+00:00",
+    "text": "Вы хорошо описали основные функции помощника. Это поможет правильно настроить его работу.",
+    "sources": []
+  },
+  "questions": [
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "generation_requests": 2,
+  "seconds": 11.813,
+  "model_responses": [
+    {
+      "structured": true,
+      "text": "{\"kind\": \"answer\", \"changes\": [{\"section\": \"passport\", \"field\": \"audience\", \"source\": \"current\", \"quote\": \"Помощник для волонтёров\", \"value\": \"Волонтёры\"}, {\"section\": \"passport\", \"field\": \"purpose\", \"source\": \"current\", \"quote\": \"принимает обезличенные записи смен и показывает пропуски в отчёте\", \"value\": \"Обработка записей смен волонтёров и выявление пропусков в отчёте\"}, {\"section\": \"passport\", \"field\": \"queries\", \"source\": \"current\", \"quote\": null, \"value\": \"Обезличенные записи смен\"}, {\"section\": \"passport\", \"field\": \"inputs\", \"source\": \"current\", \"quote\": \"принимает обезличенные записи смен\", \"value\": \"Обезличенные записи смен\"}, {\"section\": \"passport\", \"field\": \"output\", \"source\": \"current\", \"quote\": \"показывает пропуски в отчёте\", \"value\": \"Пропуски в отчёте\"}, {\"section\": \"requirements\", \"field\": \"functions\", \"source\": \"current\", \"quote\": \"отмечать смены без даты и группировать записи по неделям\", \"value\": \"Отмечать смены без даты, группировать записи по неделям\"}, {\"section\": \"requirements\", \"field\": \"limits\", \"source\": \"current\", \"quote\": \"Нельзя восстанавливать имена участников или отправлять отчёт\", \"value\": \"Нельзя восстанавливать имена участников или отправлять отчёт\"}]}"
+    },
+    {
+      "structured": true,
+      "text": "{\"reply\": \"Вы хорошо описали основные функции помощника. Это поможет правильно настроить его работу.\", \"question\": null}"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+[
+  {
+    "test": "N01.1",
+    "estimated_input_tokens": 1405,
+    "limit": 950,
+    "status": "ok",
+    "reserve_rub": "2.0484",
+    "seconds": 9.771,
+    "phase": null,
+    "input_tokens": 1405,
+    "output_tokens": 302
+  }
+]

@@ -1,0 +1,186 @@
+{
+  "scenario": "I06",
+  "input": "Хочу что-нибудь для хора, но пока не понимаю, зачем нам помощник. Почему нельзя просто написать нейросети, что делать?",
+  "before": {
+    "id": "04304e2db952467d92be95104724487a",
+    "name": "Учебный проект без назначения",
+    "idea": "",
+    "level": "Начальный",
+    "diagnostic": {
+      "answers": {
+        "usage": "Никогда",
+        "created": "Нет",
+        "rules": "Нет"
+      },
+      "practice": "Не знаю",
+      "score": 0
+    },
+    "created": "2026-12-08T19:50:13.509570+00:00",
+    "updated": "2026-12-08T19:50:13.511199+00:00",
+    "revision": 1,
+    "steps": [
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [],
+    "adaptive": true,
+    "discussion": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "ready_for_review": false
+  },
+  "after": {
+    "id": "04304e2db952467d92be95104724487a",
+    "name": "Учебный проект без назначения",
+    "idea": "",
+    "level": "Начальный",
+    "diagnostic": {
+      "answers": {
+        "usage": "Никогда",
+        "created": "Нет",
+        "rules": "Нет"
+      },
+      "practice": "Не знаю",
+      "score": 0
+    },
+    "created": "2026-12-08T19:50:13.509570+00:00",
+    "updated": "2026-12-08T19:50:13.814038+00:00",
+    "revision": 3,
+    "steps": [
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Хочу что-нибудь для хора, но пока не понимаю, зачем нам помощник. Почему нельзя просто написать нейросети, что делать?",
+        "intent": null,
+        "turn": "ebfcf54d5a5d44d6b7f5751b82b00181",
+        "at": "2026-12-08T19:50:13.512929+00:00",
+        "discussion": true,
+        "decision_evidence": false,
+        "answer_question": null
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "ebfcf54d5a5d44d6b7f5751b82b00181",
+        "message_id": "1a42cfa5077d4da88b4c5406d72cc070",
+        "at": "2026-12-08T19:50:13.513791+00:00",
+        "error": true,
+        "retry": "ebfcf54d5a5d44d6b7f5751b82b00181",
+        "notice": "Исчерпан общий бюджет испытаний.",
+        "text": ""
+      }
+    ],
+    "adaptive": true,
+    "discussion": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "ready_for_review": false
+  },
+  "reply": {
+    "role": "tutor",
+    "stage": 0,
+    "turn": "ebfcf54d5a5d44d6b7f5751b82b00181",
+    "message_id": "1a42cfa5077d4da88b4c5406d72cc070",
+    "at": "2026-12-08T19:50:13.513791+00:00",
+    "error": true,
+    "retry": "ebfcf54d5a5d44d6b7f5751b82b00181",
+    "notice": "Исчерпан общий бюджет испытаний.",
+    "text": ""
+  },
+  "questions": [
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "generation_requests": 0,
+  "seconds": 0.305,
+  "model_responses": []
+}

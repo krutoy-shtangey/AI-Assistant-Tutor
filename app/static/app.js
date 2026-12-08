@@ -80,7 +80,9 @@ function renderCatalog() {
     return `<article class="project">
       <div><h3>${esc(item.name)}</h3><p class="small muted">${esc(label)}</p></div>
       <div class="project-progress"><span>${item.current} из 5 этапов</span>${progress(item.current)}</div>
-      <a class="button" href="#project/${esc(item.id)}">${item.current === 5 ? "Открыть" : "Продолжить"} ${icon("next")}</a>
+      <div class="row"><a class="button" href="#project/${esc(item.id)}">${item.current === 5 ? "Открыть" : "Продолжить"} ${icon("next")}</a>
+        ${button("Удалить", "delete-project", "ghost", `data-id="${esc(item.id)}"`)}
+      </div>
     </article>`;
   }).join("");
   main.innerHTML = `${siteHeader()}<section class="home">
@@ -130,7 +132,11 @@ function diagnosis() {
   return state.diagnoses.get(state.project.id);
 }
 function diagnosticSteps() {
-  return state.course.diagnostic_steps ?? [];
+  return (state.course.diagnostic_steps ?? []).map(step => {
+    if (!step.variants?.length || !state.project) return step;
+    const index = parseInt(state.project.id.slice(-4), 16) % step.variants.length;
+    return {...step, label: step.variants[index] ?? step.label};
+  });
 }
 function renderDiagnosis() {
   if (state.finishDiagnosis) {
@@ -174,7 +180,7 @@ function assistantMessage(text, extra = "", styles = "") {
 function messageExtras(item, allowRetry) {
   const links = item.message_id && item.sources?.length ? `<details><summary>Материалы по теме</summary>
     ${item.sources.map(src => `<a class="source-link" href="${esc(src.url)}" target="_blank" rel="noreferrer">${esc(src.title)}</a>`).join("")}</details>` : "";
-  const prompt = item.prompt ? `<p class="conversation-question">${esc(item.prompt)}</p>` : "";
+  const prompt = item.prompt ? `<div class="conversation-question">${tutorChat.markdown(item.prompt)}</div>` : "";
   const notice = item.notice ? `<p class="small ${item.error ? "inline-error" : "muted"}">${esc(item.notice)}</p>` : "";
   const retry = allowRetry && item.retry ? `<div class="row">${button("Повторить запрос", "retry-guide", "", `data-turn="${esc(item.retry)}"${busy()}`)}</div>` : "";
   return prompt + notice + links + retry;
@@ -206,9 +212,10 @@ function reportBlock(step) {
     ];
     return `<section class="feedback success prompt">
       <h2 class="result-title">${icon("check")} Этап пройден</h2><p>${descriptions[index]}</p>
-      <p class="muted">Сохранено в проекте · ${esc(stageAt(index).result)}</p>
+      <p class="muted">${esc(result.explanation.length <= 280 ? result.explanation : result.explanation.slice(0, 277).trimEnd() + "…")}</p>
       <div class="row"><button class="button primary" type="button" data-stage="${index + 1}"${busy()}>
-      ${index + 1 === state.course.stages.length ? "Посмотреть итог" : "Следующий этап"} ${icon("next")}</button></div></section>`;
+      ${index + 1 === state.course.stages.length ? "Посмотреть итог" : "Следующий этап"} ${icon("next")}</button>
+      ${button("Подробности в карточке", "open-drawer", "text")}</div></section>`;
   }
   const failed = result.origin === "model_error";
   const fields = stageFields(index);
@@ -226,11 +233,6 @@ function fieldSummary(value) {
   if (!Array.isArray(value)) return esc(value);
   return `<ul>${value.map(row => `<li>${Object.values(row).map(esc).join(" · ")}</li>`).join("")}</ul>`;
 }
-function stageSummary(index) {
-  const draft = fieldsFor(index);
-  return stageFields(index).filter(([key]) => draft[key]?.length).map(([key, label]) =>
-    `<div><dt>${esc(label)}</dt><dd>${fieldSummary(draft[key])}</dd></div>`).join("");
-}
 function guidanceBlock(step) {
   const index = state.index;
   const question = state.project.questions?.[index];
@@ -247,10 +249,18 @@ function guidanceBlock(step) {
         ${button("Оставить как есть", "dismiss", "ghost", busy())}</div></section>`;
   }
   if (step.status === "accepted") return "";
+  const ready = `<section class="action-card prompt"><h2>Проверь черновик</h2>
+    <div class="row">${button("Проверить мой ответ", "review", "primary", busy())}
+    ${button("Посмотреть черновик", "open-drawer", "text")}</div></section>`;
+  if (state.project.discussion) {
+    const last = state.project.messages.findLast(item => item.stage === index && item.question_field);
+    const prompt = question && (last?.question_field !== question.field || last?.prompt !== question.prompt)
+      ? assistantMessage(question.prompt) : "";
+    const hasDraft = Object.values(step.draft).some(value => value?.length);
+    return prompt + (state.project.ready_for_review || (!question && hasDraft) ? ready : "");
+  }
   if (!question) {
-    const count = stageFields(index).filter(([key]) => fieldsFor(index)[key]?.length).length;
-    return `<section class="action-card prompt"><h2>Проверь черновик</h2><p>${esc(stageAt(index).result)} · ${count} заполненных пунктов</p>
-      <dl class="stage-summary">${stageSummary(index)}</dl><div class="row">${button("Проверить мой ответ", "review", "primary", busy())}</div></section>`;
+    return ready;
   }
   const last = state.project.messages.findLast(item => item.stage === index && item.question_field);
   let prompt = last?.question_field === question.field && last?.prompt === question.prompt ? "" : assistantMessage(question.prompt);
@@ -543,10 +553,10 @@ async function navigate() {
     const id = /^project\/([a-f0-9]{32})$/.exec(hash)?.[1];
     if (id) {
       let project = await api("/api/projects/" + id);
-      if (!project.adaptive) {
+      if (!project.adaptive || (!project.discussion && state.course.model.mode === "api")) {
         try {
           project = await api("/api/projects/" + id + "/adapt", {
-            revision: project.revision, operation: crypto.randomUUID(),
+            revision: project.revision, operation: crypto.randomUUID(), discussion: true,
           });
         } catch (error) {
           if (error.status !== 404) throw error;
@@ -589,7 +599,7 @@ async function newProject(form) {
   if (!name) { editError("Введите название проекта."); return; }
   submit.disabled = true;
   try {
-    const project = await api("/api/projects", {name, adaptive: true});
+    const project = await api("/api/projects", {name, adaptive: true, discussion: true});
     if (modal.contains(form) && modal.open) {
       modal.close();
       location.hash = "project/" + project.id;
@@ -891,6 +901,15 @@ document.addEventListener("click", async event => {
   if (control.dataset.stage !== undefined) { setStage(Number(control.dataset.stage)); return; }
   switch (action) {
     case "new": showNewProject(); break;
+    case "delete-project": {
+      const project = state.catalog.find(item => item.id === control.dataset.id);
+      if (!project || !window.confirm(`Удалить проект «${project.name}» и все его данные? Восстановить его не получится.`)) break;
+      control.disabled = true;
+      api(`/api/projects/${project.id}/delete`, {confirm: true})
+        .then(() => { notify("Проект удалён."); if (state.route === "home") return navigate(); })
+        .catch(error => { control.disabled = false; notify(error.message); });
+      break;
+    }
     case "settings": settings(); break;
     case "exports": exportsDialog(); break;
     case "final": setStage(state.course.stages.length); break;

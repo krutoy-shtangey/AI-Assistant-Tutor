@@ -1,0 +1,276 @@
+{
+  "scenario": "I05",
+  "input": "А что будет, если я этого не сделаю?",
+  "before": {
+    "id": "c3b996162be448198de07e7588a02a86",
+    "name": "Обмен семенами на районной ярмарке",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй коротко, почему нужно исправление.",
+      "score": 2
+    },
+    "created": "2026-12-08T19:50:02.165319+00:00",
+    "updated": "2026-12-08T19:50:09.108074+00:00",
+    "revision": 3,
+    "steps": [
+      {
+        "draft": {
+          "name": "",
+          "audience": "участники обмена семенами на районной ярмарке",
+          "problem": "",
+          "purpose": "помощь в обмене семенами на районной ярмарке",
+          "queries": "",
+          "inputs": "",
+          "output": "",
+          "reasoning": ""
+        },
+        "status": "draft",
+        "review": null,
+        "history": [],
+        "stage": "scope",
+        "cleared_fields": [],
+        "evidence": {
+          "audience": {
+            "quote": "Хочу помощника по обмену семенами на районной ярмарке",
+            "source": "current",
+            "turn": "a690b5cad3534136887486d67778d196"
+          },
+          "purpose": {
+            "quote": "Хочу помощника по обмену семенами на районной ярмарке",
+            "source": "current",
+            "turn": "a690b5cad3534136887486d67778d196"
+          }
+        },
+        "mentor_question": null,
+        "resume_question": null
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Хочу помощника по обмену семенами на районной ярмарке. А зачем мне нужна база знаний?",
+        "intent": null,
+        "turn": "a690b5cad3534136887486d67778d196",
+        "at": "2026-12-08T19:50:02.172679+00:00",
+        "discussion": true,
+        "decision_evidence": true,
+        "answer_question": null
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "a690b5cad3534136887486d67778d196",
+        "message_id": "b54290a19e664c03a4a6c5ae743f28d5",
+        "at": "2026-12-08T19:50:02.173908+00:00",
+        "text": "База знаний нужна для того, чтобы ассистент мог предоставлять участникам обмена более полную и точную информацию о семенах, сортах и условиях выращивания. Например, если кто-то ищет редкие сорта растений, база знаний поможет ассистенту предложить подходящие варианты и дать рекомендации по уходу за ними.",
+        "sources": []
+      }
+    ],
+    "adaptive": true,
+    "discussion": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "ready_for_review": false
+  },
+  "after": {
+    "id": "c3b996162be448198de07e7588a02a86",
+    "name": "Обмен семенами на районной ярмарке",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй коротко, почему нужно исправление.",
+      "score": 2
+    },
+    "created": "2026-12-08T19:50:02.165319+00:00",
+    "updated": "2026-12-08T19:50:11.269632+00:00",
+    "revision": 5,
+    "steps": [
+      {
+        "draft": {
+          "name": "",
+          "audience": "участники обмена семенами на районной ярмарке",
+          "problem": "",
+          "purpose": "помощь в обмене семенами на районной ярмарке",
+          "queries": "",
+          "inputs": "",
+          "output": "",
+          "reasoning": ""
+        },
+        "status": "draft",
+        "review": null,
+        "history": [],
+        "stage": "scope",
+        "cleared_fields": [],
+        "evidence": {
+          "audience": {
+            "quote": "Хочу помощника по обмену семенами на районной ярмарке",
+            "source": "current",
+            "turn": "a690b5cad3534136887486d67778d196"
+          },
+          "purpose": {
+            "quote": "Хочу помощника по обмену семенами на районной ярмарке",
+            "source": "current",
+            "turn": "a690b5cad3534136887486d67778d196"
+          }
+        },
+        "mentor_question": null,
+        "resume_question": null
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Хочу помощника по обмену семенами на районной ярмарке. А зачем мне нужна база знаний?",
+        "intent": null,
+        "turn": "a690b5cad3534136887486d67778d196",
+        "at": "2026-12-08T19:50:02.172679+00:00",
+        "discussion": true,
+        "decision_evidence": true,
+        "answer_question": null
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "a690b5cad3534136887486d67778d196",
+        "message_id": "b54290a19e664c03a4a6c5ae743f28d5",
+        "at": "2026-12-08T19:50:02.173908+00:00",
+        "text": "База знаний нужна для того, чтобы ассистент мог предоставлять участникам обмена более полную и точную информацию о семенах, сортах и условиях выращивания. Например, если кто-то ищет редкие сорта растений, база знаний поможет ассистенту предложить подходящие варианты и дать рекомендации по уходу за ними.",
+        "sources": []
+      },
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "А что будет, если я этого не сделаю?",
+        "intent": null,
+        "turn": "02afbbe82d8747f58731ab52308227c0",
+        "at": "2026-12-08T19:50:09.116005+00:00",
+        "discussion": true,
+        "decision_evidence": false,
+        "answer_question": null
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "02afbbe82d8747f58731ab52308227c0",
+        "message_id": "5b042c918f4941ccb6edf9a9b92d954f",
+        "at": "2026-12-08T19:50:09.118008+00:00",
+        "text": "Если вы не создадите базу знаний для ассистента, он не сможет предоставлять участникам обмена на районной ярмарке полную и точную информацию о семенах, сортах и условиях выращивания. Это может снизить эффективность работы ассистента и уровень удовлетворённости участников.",
+        "sources": []
+      }
+    ],
+    "adaptive": true,
+    "discussion": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "ready_for_review": false
+  },
+  "reply": {
+    "role": "tutor",
+    "stage": 0,
+    "turn": "02afbbe82d8747f58731ab52308227c0",
+    "message_id": "5b042c918f4941ccb6edf9a9b92d954f",
+    "at": "2026-12-08T19:50:09.118008+00:00",
+    "text": "Если вы не создадите базу знаний для ассистента, он не сможет предоставлять участникам обмена на районной ярмарке полную и точную информацию о семенах, сортах и условиях выращивания. Это может снизить эффективность работы ассистента и уровень удовлетворённости участников.",
+    "sources": []
+  },
+  "questions": [
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "generation_requests": 1,
+  "seconds": 2.16,
+  "model_responses": [
+    {
+      "structured": false,
+      "text": "Если вы не создадите базу знаний для ассистента, он не сможет предоставлять участникам обмена на районной ярмарке полную и точную информацию о семенах, сортах и условиях выращивания. Это может снизить эффективность работы ассистента и уровень удовлетворённости участников."
+    }
+  ]
+}

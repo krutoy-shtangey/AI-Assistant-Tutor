@@ -1,0 +1,247 @@
+{
+  "scenario": "N02",
+  "input": "Архивисты передают сканы этикеток и номер плёнки. Нужен помощник для сверки подписей: он выдаёт карточку с номером и неясными фрагментами, отмечает расхождения и не угадывает даты. Запрос: «Разбери подпись конверта ФН-21». Я выбрал этикетку, потому что она остаётся исходным свидетельством.",
+  "before": {
+    "id": "8c4d5fbff1fa47ddbde59b2db1920d86",
+    "name": "Подробное описание медиатеки",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй коротко, почему нужно исправление.",
+      "score": 2
+    },
+    "created": "2026-12-08T16:01:28.877192+00:00",
+    "updated": "2026-12-08T16:01:28.880497+00:00",
+    "revision": 1,
+    "steps": [
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [],
+    "adaptive": true,
+    "discussion": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "ready_for_review": false
+  },
+  "after": {
+    "id": "8c4d5fbff1fa47ddbde59b2db1920d86",
+    "name": "Подробное описание медиатеки",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй коротко, почему нужно исправление.",
+      "score": 2
+    },
+    "created": "2026-12-08T16:01:28.877192+00:00",
+    "updated": "2026-12-08T16:01:33.585270+00:00",
+    "revision": 3,
+    "steps": [
+      {
+        "draft": {
+          "name": "",
+          "audience": "Архивисты",
+          "problem": "",
+          "purpose": "",
+          "queries": "",
+          "inputs": "",
+          "output": "",
+          "reasoning": ""
+        },
+        "status": "draft",
+        "review": null,
+        "history": [],
+        "stage": "scope",
+        "cleared_fields": [],
+        "evidence": {
+          "audience": {
+            "quote": "Архивисты передают сканы этикеток и номер плёнки. Нужен помощник для сверки подписей",
+            "source": "current",
+            "turn": "f82bf78ede624b52a5b1b33fdad418fe"
+          }
+        },
+        "mentor_question": {
+          "field": "purpose",
+          "label": "Назначение",
+          "prompt": "Какие конкретные задачи должен решать ассистент при обработке запросов?",
+          "kind": "text",
+          "choices": []
+        },
+        "resume_question": {
+          "field": "purpose",
+          "label": "Назначение",
+          "prompt": "Какие конкретные задачи должен решать ассистент при обработке запросов?",
+          "kind": "text",
+          "choices": []
+        },
+        "asked_decisions": [
+          {
+            "field": "purpose",
+            "label": "Назначение",
+            "prompt": "Какие конкретные задачи должен решать ассистент при обработке запросов?",
+            "kind": "text",
+            "choices": []
+          }
+        ]
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Архивисты передают сканы этикеток и номер плёнки. Нужен помощник для сверки подписей: он выдаёт карточку с номером и неясными фрагментами, отмечает расхождения и не угадывает даты. Запрос: «Разбери подпись конверта ФН-21». Я выбрал этикетку, потому что она остаётся исходным свидетельством.",
+        "intent": null,
+        "turn": "f82bf78ede624b52a5b1b33fdad418fe",
+        "at": "2026-12-08T16:01:28.884459+00:00",
+        "discussion": true,
+        "decision_evidence": true
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "f82bf78ede624b52a5b1b33fdad418fe",
+        "message_id": "bc27e86df8d14f07b1b2d3ca35bb4413",
+        "at": "2026-12-08T16:01:28.885429+00:00",
+        "prompt": "Какие конкретные задачи должен решать ассистент при обработке запросов?",
+        "question_field": "purpose",
+        "text": "Ассистент помогает архивистам в сверке подписей на сканах этикеток и плёнках, фиксируя расхождения и неясные фрагменты. Результат его работы — карточка с выделенными проблемами для дальнейшей проверки.",
+        "sources": []
+      }
+    ],
+    "adaptive": true,
+    "discussion": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      {
+        "field": "purpose",
+        "label": "Назначение",
+        "prompt": "Какие конкретные задачи должен решать ассистент при обработке запросов?",
+        "kind": "text",
+        "choices": []
+      },
+      null,
+      null,
+      null,
+      null
+    ],
+    "ready_for_review": false
+  },
+  "reply": {
+    "role": "tutor",
+    "stage": 0,
+    "turn": "f82bf78ede624b52a5b1b33fdad418fe",
+    "message_id": "bc27e86df8d14f07b1b2d3ca35bb4413",
+    "at": "2026-12-08T16:01:28.885429+00:00",
+    "prompt": "Какие конкретные задачи должен решать ассистент при обработке запросов?",
+    "question_field": "purpose",
+    "text": "Ассистент помогает архивистам в сверке подписей на сканах этикеток и плёнках, фиксируя расхождения и неясные фрагменты. Результат его работы — карточка с выделенными проблемами для дальнейшей проверки.",
+    "sources": []
+  },
+  "questions": [
+    {
+      "field": "purpose",
+      "label": "Назначение",
+      "prompt": "Какие конкретные задачи должен решать ассистент при обработке запросов?",
+      "kind": "text",
+      "choices": []
+    },
+    null,
+    null,
+    null,
+    null
+  ],
+  "expected": "Сбор нескольких решений за один ход. Модель не создаёт лишние поля и не повторяет вопрос.",
+  "generation_requests": 2,
+  "model_response": "{\"reply\": \"Ассистент помогает архивистам в сверке подписей на сканах этикеток и плёнках, фиксируя расхождения и неясные фрагменты. Результат его работы — карточка с выделенными проблемами для дальнейшей проверки.\", \"question\": {\"field\": \"purpose\", \"prompt\": \"Какие конкретные задачи должен решать ассистент при обработке запросов?\", \"clarification\": null}}",
+  "model_responses": [
+    {
+      "structured": true,
+      "text": "{\"kind\": \"answer\", \"decisions\": {\"passport\": {\"audience\": [{\"source\": \"current\", \"quote\": \"Архивисты передают сканы этикеток и номер плёнки. Нужен помощник для сверки подписей\", \"value\": \"Архивисты\"}]}}}"
+    },
+    {
+      "structured": true,
+      "text": "{\"reply\": \"Ассистент помогает архивистам в сверке подписей на сканах этикеток и плёнках, фиксируя расхождения и неясные фрагменты. Результат его работы — карточка с выделенными проблемами для дальнейшей проверки.\", \"question\": {\"field\": \"purpose\", \"prompt\": \"Какие конкретные задачи должен решать ассистент при обработке запросов?\", \"clarification\": null}}"
+    }
+  ]
+}

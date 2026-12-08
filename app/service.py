@@ -10,6 +10,7 @@ from app.learning.adaptive import EXTRA_FIELDS, clean_decision, contextual_quest
 from app.learning.diagnostics import assess
 from app.learning.course import DIAGNOSTIC_QUESTIONS, DIAGNOSTIC_TASK, LEVELS, STAGES
 from app.learning.dialogue import KINDS, SOURCES, WRITING_KINDS, clarification, learning_hint, meaningless, plan_turn, source_links
+from app.learning.discussion import discussion_plan, finish_discussion, upgrade
 from app.learning.guidance import HELP, fields, next_question
 from app.learning.knowledge import for_stage
 from app.llm import RemoteModel, InvalidModelResponse, ModelError, StreamUnsupported, guarded_message, response_text, validate_review
@@ -67,7 +68,7 @@ class Tutor:
             value = [self.redact(item) for item in value]
         return value
 
-    def create(self, name, adaptive=False):
+    def create(self, name, adaptive=False, discussion=False):
         if not isinstance(name, str) or not 1 <= len(name.strip()) <= 100:
             raise Problem(400, "Введите название проекта длиной до 100 символов.")
         project = {"id": uuid4().hex, "name": self.redact(name.strip()), "idea": "", "level": None,
@@ -77,6 +78,8 @@ class Tutor:
                    "versions": [], "messages": [], "operations": []}
         if adaptive is True:
             project["adaptive"] = True
+        if discussion is True and isinstance(self.model, RemoteModel):
+            upgrade(project)
         self.store.insert(project)
         return project
 
@@ -87,9 +90,12 @@ class Tutor:
         return project
 
     def view(self, project):
+        index = current(project)
         return self.redact({**{key: value for key, value in project.items() if key not in {"operations", "_guide_retry"}},
-                "current": current(project), "completed": current(project) == len(STAGES),
-                "questions": [next_question(project, index) for index in range(len(STAGES))]})
+                "current": index, "completed": index == len(STAGES),
+                "questions": [next_question(project, index) for index in range(len(STAGES))],
+                **({"ready_for_review": index < len(STAGES) and not formal(index, project["steps"][index]["draft"], project)}
+                   if project.get("discussion") else {})})
 
     def save(self, project, op=None):
         if op:
@@ -119,6 +125,8 @@ class Tutor:
         if type(rev) is not int or rev != project["revision"]:
             raise Problem(409, "Проект обновился. Откройте его заново и повторите действие.")
         if action == "adapt":
+            if payload.get("discussion") is True and isinstance(self.model, RemoteModel) and not project.get("discussion"):
+                upgrade(project)
             if not project.get("adaptive"):
                 project["adaptive"] = True
                 scope = project["steps"][0]
@@ -148,7 +156,7 @@ class Tutor:
             self.save(project, op)
             if action == "review":
                 self.review(project, index)
-                if project.get("adaptive") and isinstance(self.model, RemoteModel) and current(project) == index + 1 < len(STAGES):
+                if project.get("adaptive") and not project.get("discussion") and isinstance(self.model, RemoteModel) and current(project) == index + 1 < len(STAGES):
                     following = project["steps"][index + 1]
                     if next_question(project, index + 1) is not None and not following.get("mentor_question"):
                         try:
@@ -225,7 +233,7 @@ class Tutor:
                     raise Problem(400, f"Поле «{label}» должно быть текстом до 4000 символов.")
                 draft[key] = field.strip()
         step = project["steps"][index]
-        if project.get("adaptive"):
+        if project.get("adaptive") and not project.get("discussion"):
             cleared = set(step.get("cleared_fields", []))
             cleared.difference_update(key for key, value in draft.items() if value)
             submitted = incoming if manual_fields is True else manual_fields
@@ -239,17 +247,31 @@ class Tutor:
             step["suggestions"] = derived
             if cleared or "cleared_fields" in step:
                 step["cleared_fields"] = sorted(cleared)
+        if project.get("discussion"):
+            submitted = incoming if manual_fields is True else manual_fields
+            cleared = set(step.get("cleared_fields", []))
+            cleared.difference_update(key for key, value in draft.items() if value)
+            for key in submitted:
+                step.get("evidence", {}).pop(key, None)
+                if key in draft and not draft[key]:
+                    cleared.add(key)
+            step["cleared_fields"] = sorted(cleared)
+            for key in ("mentor_question", "resume_question"):
+                if (question := step.get(key)) and draft.get(question["field"]):
+                    step.pop(key, None)
         if step["draft"] == draft:
             return
         changed = {key for key, value in draft.items() if step["draft"].get(key) != value}
         if index == 0 and changed == {"name"} and step["status"] == "accepted":
             step["draft"] = draft
             return
+        revises_decision = (not project.get("discussion") or step["status"] == "accepted"
+                            or any(step["draft"].get(key) for key in changed))
         step.update(draft=draft, status="draft", review=None)
         step.pop("proposal", None)
         for later in project["steps"][index + 1:]:
             later.pop("proposal", None)
-            if later["draft"]:
+            if later["draft"] and revises_decision:
                 later["status"] = "stale"
                 later["review"] = None
         if index <= 2:
@@ -335,12 +357,17 @@ class Tutor:
             step.pop("proposal")
             for target, patch in sorted(patches.items()):
                 self.save_draft(project, target, {**project["steps"][target]["draft"], **patch})
+            for change in changes:
+                if change.get("evidence"):
+                    project["steps"][change["stage"]].setdefault("evidence", {})[change["field"]] = change["evidence"]
             return
         self.save_draft(project, index, {**step["draft"], field: value}, manual_fields={field})
 
     def guide(self, project, index, payload, op, deliver, cancelled):
         messages = project["messages"]
         question = next_question(project, index)
+        if project.get("discussion") and question is None:
+            question = project["steps"][index].get("resume_question")
         retry = payload.get("retry")
         cached_analysis = None
         replaced = None
@@ -354,6 +381,8 @@ class Tutor:
             user = next(m for m in reversed(messages)
                         if m["stage"] == index and m.get("turn") == retry and m["role"] == "user")
             text, intent, turn = user["text"], user.get("intent"), retry
+            if project.get("discussion") and "answer_question" in user:
+                question = user["answer_question"]
             cache = project.get("_guide_retry", {})
             if cache.get("turn") == turn and cache.get("revision") == project["revision"]:
                 cached_analysis = cache.get("analysis")
@@ -368,6 +397,8 @@ class Tutor:
                 raise Problem(400, "Введи сообщение длиной от 1 до 2000 символов.")
             text, turn = text.strip(), uuid4().hex
             user = {"role": "user", "stage": index, "text": text, "intent": intent, "turn": turn, "at": now()}
+            if project.get("discussion"):
+                user.update(discussion=True, decision_evidence=False, answer_question=question)
             last_prompt = next((m for m in reversed(messages) if m["stage"] == index and m.get("question_field")), {})
             if question and (question["field"] != last_prompt.get("question_field") or
                              question["prompt"] != last_prompt.get("prompt")):
@@ -406,6 +437,24 @@ class Tutor:
                     append(clarification(question))
                     if question and question["field"] == "inputs":
                         entry["question_field"] = "inputs"
+                elif project.get("discussion") and isinstance(self.model, RemoteModel):
+                    analysis = cached_analysis or self.model.discuss(self.redact(project), index, text, question, turn, intent)
+                    plan = discussion_plan(project, index, text, self.redact(analysis), turn, intent, question)
+                    response = analysis
+                    if plan["proposal"]:
+                        response = {"reply":"Сравни предлагаемую правку с текущим решением в карточке. "
+                                            "Подтверди её, если хочешь применить."}
+                    elif (not plan["unresolved_reference"] and plan["kind"] not in {"off_topic", "explain"}
+                          and not cancelled()):
+                        try:
+                            response = self.model.respond_to_discussion(self.redact(project), index, text, question, turn, plan)
+                        except ModelError:
+                            response = {}
+                    finish_discussion(project, index, plan, self.redact(response))
+                    if plan["kind"] == "off_topic":
+                        append(f"Вернёмся к проекту «{project['name']}».")
+                    else:
+                        append(plan["reply"])
                 else:
                     explicit_example = re.match(r"^(?:а )?(?:можешь\s+)?(?:приведи(?:те)?|привести|покажи(?:те)?|показать)\s+пример\b", text, re.I)
                     if intent:
@@ -506,12 +555,23 @@ class Tutor:
         if stopped:
             entry.update(stopped=True, retry=turn, notice="Ответ остановлен.")
         elif not entry.get("error") and plan:
-            user["decision_evidence"] = plan["kind"] in WRITING_KINDS and bool(plan["patches"])
+            user["decision_evidence"] = (plan["kind"] in WRITING_KINDS if plan.get("discussion")
+                                         else plan["kind"] in WRITING_KINDS and bool(plan["patches"]))
             for target, patch in plan["patches"].items():
                 self.save_draft(project, target, {**project["steps"][target]["draft"], **patch})
             if plan["proposal"]:
                 project["steps"][index]["proposal"] = plan["proposal"]
             following = plan["next_question"]
+            if plan.get("discussion"):
+                step = project["steps"][index]
+                for target, proof in plan["evidence"].items():
+                    project["steps"][target].setdefault("evidence", {}).update(proof)
+                step["mentor_question"] = following
+                step["resume_question"] = following or (
+                    question if question and not step["draft"].get(question["field"]) else None
+                )
+                if following:
+                    step["asked_decisions"] = (step.get("asked_decisions", []) + [following])[-24:]
             if plan["contextual"]:
                 project["steps"][index]["mentor_question"] = following
             if (plan["progress"] or plan["contextual"]) and following and following != question:
@@ -537,7 +597,9 @@ class Tutor:
         sections = []
         for stage, step in zip(STAGES, project["steps"]):
             draft = {} if step["status"] == "stale" else step["draft"]
-            fields = {field[1]: draft[field[0]] for field in stage["fields"] if field[0] in draft}
+            descriptors = [*stage["fields"], ("reasoning", "Обоснование решения")] if project.get("discussion") else stage["fields"]
+            fields = {field[1]: draft[field[0]] for field in descriptors if field[0] in draft
+                      and (not project.get("discussion") or draft[field[0]])}
             sections.append({"id": stage["id"], "title": stage["title"], "status": step["status"], "fields": fields})
         data = self.redact({
             "title": project["steps"][0]["draft"].get("name") or project["name"],
@@ -558,7 +620,7 @@ class Tutor:
                                                        "draft": "Черновик"}.get(stage["status"], stage["status"]))
             lines += [f'## {stage["title"]}', "", f"Статус этапа — {state}", ""]
             descriptor = next(item for item in STAGES if item["id"] == stage["id"])
-            for key, label, *options in descriptor["fields"]:
+            for key, label, *options in [*descriptor["fields"], ("reasoning", "Обоснование решения")]:
                 if label not in stage["fields"]:
                     continue
                 value = stage["fields"][label]

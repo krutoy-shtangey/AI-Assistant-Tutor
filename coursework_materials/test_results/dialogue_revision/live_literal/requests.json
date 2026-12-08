@@ -1,0 +1,24 @@
+[
+  {
+    "test": "N01.1",
+    "estimated_input_tokens": 1038,
+    "limit": 1000,
+    "status": "ok",
+    "reserve_rub": "1.6896",
+    "seconds": 9.12,
+    "phase": null,
+    "input_tokens": 1038,
+    "output_tokens": 370
+  },
+  {
+    "test": "N01.1",
+    "estimated_input_tokens": 634,
+    "limit": 1000,
+    "status": "ok",
+    "reserve_rub": "0.8376",
+    "seconds": 2.252,
+    "phase": null,
+    "input_tokens": 634,
+    "output_tokens": 64
+  }
+]

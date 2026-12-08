@@ -1,0 +1,2 @@
+Снимок исходных исходников и приватная резервная копия SQLite: /var/folders/l5/17t9zf_56xn8nq67b9qcc10h0000gn/T/praktikum-before-discussion-7z6nxsqq
+SHA-256 рабочей базы до и после: 805a06ae9b8339a42fefd0651a6a936aad6454a77e79e2c0280aef6783b5f832

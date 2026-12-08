@@ -1,0 +1,435 @@
+{
+  "input": "Список действий.",
+  "before": {
+    "id": "bd2f5d9cef4047fd93ee4c92c4a84b66",
+    "name": "Короткие ответы про памятки",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй коротко, почему нужно исправление.",
+      "score": 2
+    },
+    "created": "2026-12-08T19:38:22.660556+00:00",
+    "updated": "2026-12-08T19:38:23.756790+00:00",
+    "revision": 5,
+    "steps": [
+      {
+        "draft": {
+          "name": "",
+          "audience": "Волонтёры",
+          "problem": "",
+          "purpose": "помощник по музейным памяткам",
+          "queries": "",
+          "inputs": "",
+          "output": "",
+          "reasoning": ""
+        },
+        "status": "draft",
+        "review": null,
+        "history": [],
+        "stage": "scope",
+        "cleared_fields": [],
+        "evidence": {
+          "purpose": {
+            "quote": "Хочу помощника по музейным памяткам.",
+            "source": "current",
+            "turn": "0e5e19c960b54e888771eb5d1608c76d"
+          },
+          "audience": {
+            "quote": "Волонтёры.",
+            "source": "current",
+            "turn": "f9df183a2d464c54a0e2bd3b24d4a36f",
+            "question": "Кто будет пользоваться этим помощником?"
+          }
+        },
+        "asked_decisions": [
+          {
+            "field": "audience",
+            "label": "Целевая аудитория",
+            "prompt": "Кто будет пользоваться этим помощником?",
+            "kind": "text",
+            "choices": []
+          },
+          {
+            "field": "output",
+            "label": "Ожидаемый результат",
+            "prompt": "Что эти пользователи должны получить в ответ?",
+            "kind": "text",
+            "choices": []
+          }
+        ],
+        "mentor_question": {
+          "field": "output",
+          "label": "Ожидаемый результат",
+          "prompt": "Что эти пользователи должны получить в ответ?",
+          "kind": "text",
+          "choices": []
+        },
+        "resume_question": {
+          "field": "output",
+          "label": "Ожидаемый результат",
+          "prompt": "Что эти пользователи должны получить в ответ?",
+          "kind": "text",
+          "choices": []
+        }
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Хочу помощника по музейным памяткам.",
+        "intent": null,
+        "turn": "0e5e19c960b54e888771eb5d1608c76d",
+        "at": "2026-12-08T19:38:22.933123+00:00",
+        "discussion": true,
+        "decision_evidence": true,
+        "answer_question": null
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "0e5e19c960b54e888771eb5d1608c76d",
+        "message_id": "da6a4f6feed34e6399db45b8f96b44d5",
+        "at": "2026-12-08T19:38:22.934600+00:00",
+        "prompt": "Кто будет пользоваться этим помощником?",
+        "question_field": "audience",
+        "text": "Хорошо, я могу помочь вам с созданием помощника по музейным памяткам. Чтобы ассистент был максимально полезен, мне нужно уточнить несколько деталей.",
+        "sources": []
+      },
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Волонтёры.",
+        "intent": null,
+        "turn": "f9df183a2d464c54a0e2bd3b24d4a36f",
+        "at": "2026-12-08T19:38:23.754396+00:00",
+        "discussion": true,
+        "decision_evidence": true,
+        "answer_question": {
+          "field": "audience",
+          "label": "Целевая аудитория",
+          "prompt": "Кто будет пользоваться этим помощником?",
+          "kind": "text",
+          "choices": []
+        }
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "f9df183a2d464c54a0e2bd3b24d4a36f",
+        "message_id": "738c1843c3b2456ba33addfee7bad6b3",
+        "at": "2026-12-08T19:38:23.755294+00:00",
+        "prompt": "Что эти пользователи должны получить в ответ?",
+        "question_field": "output",
+        "text": "Хорошо, помощник будет помогать волонтёрам с музейными памятками.",
+        "sources": []
+      }
+    ],
+    "adaptive": true,
+    "discussion": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      {
+        "field": "output",
+        "label": "Ожидаемый результат",
+        "prompt": "Что эти пользователи должны получить в ответ?",
+        "kind": "text",
+        "choices": []
+      },
+      null,
+      null,
+      null,
+      null
+    ],
+    "ready_for_review": false
+  },
+  "after": {
+    "id": "bd2f5d9cef4047fd93ee4c92c4a84b66",
+    "name": "Короткие ответы про памятки",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй коротко, почему нужно исправление.",
+      "score": 2
+    },
+    "created": "2026-12-08T19:38:22.660556+00:00",
+    "updated": "2026-12-08T19:38:24.078395+00:00",
+    "revision": 7,
+    "steps": [
+      {
+        "draft": {
+          "name": "",
+          "audience": "Волонтёры",
+          "problem": "",
+          "purpose": "помощник по музейным памяткам",
+          "queries": "",
+          "inputs": "",
+          "output": "Список действий",
+          "reasoning": ""
+        },
+        "status": "draft",
+        "review": null,
+        "history": [],
+        "stage": "scope",
+        "cleared_fields": [],
+        "evidence": {
+          "purpose": {
+            "quote": "Хочу помощника по музейным памяткам.",
+            "source": "current",
+            "turn": "0e5e19c960b54e888771eb5d1608c76d"
+          },
+          "audience": {
+            "quote": "Волонтёры.",
+            "source": "current",
+            "turn": "f9df183a2d464c54a0e2bd3b24d4a36f",
+            "question": "Кто будет пользоваться этим помощником?"
+          },
+          "output": {
+            "quote": "Список действий.",
+            "source": "current",
+            "turn": "2a251ca4bae64c9a9cb5a41b3996b9f3",
+            "question": "Что эти пользователи должны получить в ответ?"
+          }
+        },
+        "asked_decisions": [
+          {
+            "field": "audience",
+            "label": "Целевая аудитория",
+            "prompt": "Кто будет пользоваться этим помощником?",
+            "kind": "text",
+            "choices": []
+          },
+          {
+            "field": "output",
+            "label": "Ожидаемый результат",
+            "prompt": "Что эти пользователи должны получить в ответ?",
+            "kind": "text",
+            "choices": []
+          }
+        ],
+        "mentor_question": null,
+        "resume_question": null
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Хочу помощника по музейным памяткам.",
+        "intent": null,
+        "turn": "0e5e19c960b54e888771eb5d1608c76d",
+        "at": "2026-12-08T19:38:22.933123+00:00",
+        "discussion": true,
+        "decision_evidence": true,
+        "answer_question": null
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "0e5e19c960b54e888771eb5d1608c76d",
+        "message_id": "da6a4f6feed34e6399db45b8f96b44d5",
+        "at": "2026-12-08T19:38:22.934600+00:00",
+        "prompt": "Кто будет пользоваться этим помощником?",
+        "question_field": "audience",
+        "text": "Хорошо, я могу помочь вам с созданием помощника по музейным памяткам. Чтобы ассистент был максимально полезен, мне нужно уточнить несколько деталей.",
+        "sources": []
+      },
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Волонтёры.",
+        "intent": null,
+        "turn": "f9df183a2d464c54a0e2bd3b24d4a36f",
+        "at": "2026-12-08T19:38:23.754396+00:00",
+        "discussion": true,
+        "decision_evidence": true,
+        "answer_question": {
+          "field": "audience",
+          "label": "Целевая аудитория",
+          "prompt": "Кто будет пользоваться этим помощником?",
+          "kind": "text",
+          "choices": []
+        }
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "f9df183a2d464c54a0e2bd3b24d4a36f",
+        "message_id": "738c1843c3b2456ba33addfee7bad6b3",
+        "at": "2026-12-08T19:38:23.755294+00:00",
+        "prompt": "Что эти пользователи должны получить в ответ?",
+        "question_field": "output",
+        "text": "Хорошо, помощник будет помогать волонтёрам с музейными памятками.",
+        "sources": []
+      },
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Список действий.",
+        "intent": null,
+        "turn": "2a251ca4bae64c9a9cb5a41b3996b9f3",
+        "at": "2026-12-08T19:38:24.076585+00:00",
+        "discussion": true,
+        "decision_evidence": true,
+        "answer_question": {
+          "field": "output",
+          "label": "Ожидаемый результат",
+          "prompt": "Что эти пользователи должны получить в ответ?",
+          "kind": "text",
+          "choices": []
+        }
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "2a251ca4bae64c9a9cb5a41b3996b9f3",
+        "message_id": "875fdf2775d549c9a0fa3d7921484e50",
+        "at": "2026-12-08T19:38:24.077470+00:00",
+        "text": "Хорошо, ассистент будет составлять список действий для волонтёров, связанных с музейными памятками. Чтобы результат был полезен, важно уточнить, какие именно задачи должны быть включены в список.",
+        "sources": []
+      }
+    ],
+    "adaptive": true,
+    "discussion": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "ready_for_review": false
+  },
+  "model_responses": [
+    {
+      "structured": true,
+      "text": "{\"kind\": \"answer\", \"changes\": [{\"section\": \"passport\", \"field\": \"output\", \"source\": \"current\", \"quote\": \"Список действий.\", \"value\": \"список действий\"}]}"
+    },
+    {
+      "structured": true,
+      "text": "{\"reply\": \"Хорошо, ассистент будет составлять список действий для волонтёров, связанных с музейными памятками. Чтобы результат был полезен, важно уточнить, какие именно задачи должны быть включены в список.\", \"question\": {\"field\": \"queries\", \"prompt\": \"Какие задачи или действия должны быть в списке для волонтёров?\"}}"
+    }
+  ],
+  "reveal_lengths": [
+    4,
+    7,
+    12,
+    17,
+    21,
+    25,
+    29,
+    33,
+    38,
+    41,
+    46,
+    50,
+    54,
+    58,
+    62,
+    66,
+    71,
+    75,
+    78,
+    83,
+    88,
+    92,
+    96,
+    99,
+    104,
+    108,
+    113,
+    117,
+    121,
+    125,
+    128,
+    133,
+    137,
+    142,
+    146,
+    150,
+    154,
+    157,
+    162,
+    167,
+    171,
+    175,
+    179,
+    183,
+    187,
+    192,
+    195
+  ],
+  "paid_requests": 0
+}

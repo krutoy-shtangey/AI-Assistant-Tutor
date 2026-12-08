@@ -1,0 +1,183 @@
+{
+  "scenario": "N04",
+  "input": "Помощник для ориентирования новичков в библиотеке.",
+  "before": {
+    "id": "4ec99d5defd94db99d36e898df7f96cd",
+    "name": "Две смены аудитории",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй коротко, почему нужно исправление.",
+      "score": 2
+    },
+    "created": "2026-12-08T15:51:46.372053+00:00",
+    "updated": "2026-12-08T15:51:46.376107+00:00",
+    "revision": 1,
+    "steps": [
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [],
+    "adaptive": true,
+    "discussion": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "ready_for_review": false
+  },
+  "after": {
+    "id": "4ec99d5defd94db99d36e898df7f96cd",
+    "name": "Две смены аудитории",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй коротко, почему нужно исправление.",
+      "score": 2
+    },
+    "created": "2026-12-08T15:51:46.372053+00:00",
+    "updated": "2026-12-08T15:51:49.179476+00:00",
+    "revision": 3,
+    "steps": [
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope",
+        "mentor_question": null,
+        "resume_question": null
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Помощник для ориентирования новичков в библиотеке.",
+        "intent": null,
+        "turn": "24e9afd9dd4c4e6fa88c4e987c96e14a",
+        "at": "2026-12-08T15:51:46.379424+00:00",
+        "discussion": true,
+        "decision_evidence": false
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "24e9afd9dd4c4e6fa88c4e987c96e14a",
+        "message_id": "5daaa012ea6248b48dd3bf707780ae97",
+        "at": "2026-12-08T15:51:46.380974+00:00",
+        "text": "Вы упомянули, что ассистент будет помогать новичкам ориентироваться в библиотеке.",
+        "sources": []
+      }
+    ],
+    "adaptive": true,
+    "discussion": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "ready_for_review": false
+  },
+  "reply": {
+    "role": "tutor",
+    "stage": 0,
+    "turn": "24e9afd9dd4c4e6fa88c4e987c96e14a",
+    "message_id": "5daaa012ea6248b48dd3bf707780ae97",
+    "at": "2026-12-08T15:51:46.380974+00:00",
+    "text": "Вы упомянули, что ассистент будет помогать новичкам ориентироваться в библиотеке.",
+    "sources": []
+  },
+  "questions": [
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "expected": "Последняя спорная правка конкретна, прежний черновик не перезаписывается до подтверждения.",
+  "generation_requests": 1,
+  "model_response": "{\"kind\": \"question\", \"reply\": \"Вы упомянули, что ассистент будет помогать новичкам ориентироваться в библиотеке. Уточните, пожалуйста, какие конкретные задачи должен решать ассистент? Например, помощь в поиске книг, объяснение структуры библиотеки или что-то другое?\", \"changes\": [], \"question\": {\"field\": \"queries\", \"prompt\": \"Какие задачи должен решать ассистент?\", \"clarification\": \"Уточните примеры запросов, которые будут поступать от пользователей\"}}"
+}

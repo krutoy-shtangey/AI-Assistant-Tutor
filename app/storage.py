@@ -37,6 +37,10 @@ class Store:
             rows = conn.execute("SELECT state FROM projects ORDER BY updated DESC, id").fetchall()
         return [json.loads(row[0]) for row in rows]
 
+    def delete(self, project_id):
+        with closing(self.connect()) as conn, conn:
+            return conn.execute("DELETE FROM projects WHERE id = ?", (project_id,)).rowcount == 1
+
     def update(self, state):
         previous = state["revision"]
         state["revision"] += 1

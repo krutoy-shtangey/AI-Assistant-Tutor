@@ -1,0 +1,372 @@
+{
+  "scenario": "N04",
+  "input": "Нет, аудитория — волонтёры читального зала.",
+  "before": {
+    "id": "d3c0a3dbd0f049c2a1f0961113d83a8a",
+    "name": "Две смены аудитории",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй коротко, почему нужно исправление.",
+      "score": 2
+    },
+    "created": "2026-12-08T15:59:18.192894+00:00",
+    "updated": "2026-12-08T15:59:29.816791+00:00",
+    "revision": 5,
+    "steps": [
+      {
+        "draft": {
+          "name": "",
+          "audience": "Новички в библиотеке",
+          "problem": "",
+          "purpose": "",
+          "queries": "",
+          "inputs": "",
+          "output": "",
+          "reasoning": ""
+        },
+        "status": "draft",
+        "review": null,
+        "history": [],
+        "stage": "scope",
+        "cleared_fields": [],
+        "evidence": {
+          "audience": {
+            "quote": "Помощник для ориентирования новичков в библиотеке.",
+            "source": "current",
+            "turn": "a300d74adf0241708fd7c9809b6ec656"
+          }
+        },
+        "mentor_question": null,
+        "resume_question": {
+          "field": "purpose",
+          "label": "Назначение",
+          "prompt": "Какую цель должен преследовать помощник для новичков в библиотеке?",
+          "kind": "text",
+          "choices": []
+        },
+        "asked_decisions": [
+          {
+            "field": "purpose",
+            "label": "Назначение",
+            "prompt": "Какую цель должен преследовать помощник для новичков в библиотеке?",
+            "kind": "text",
+            "choices": []
+          }
+        ],
+        "proposal": {
+          "id": "d8b31c69ce734734aaede21edc43394e",
+          "kind": "correction",
+          "changes": [
+            {
+              "stage": 0,
+              "field": "audience",
+              "value": "Сотрудники абонемента",
+              "evidence": {
+                "quote": "Передумал, для сотрудников абонемента.",
+                "source": "current",
+                "turn": "165841c3053344c698ad19c033a5d5fb"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Помощник для ориентирования новичков в библиотеке.",
+        "intent": null,
+        "turn": "a300d74adf0241708fd7c9809b6ec656",
+        "at": "2026-12-08T15:59:18.198660+00:00",
+        "discussion": true,
+        "decision_evidence": true
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "a300d74adf0241708fd7c9809b6ec656",
+        "message_id": "5f7ffd1fcc274bf38b1e56b13e6cfe63",
+        "at": "2026-12-08T15:59:18.199697+00:00",
+        "prompt": "Какую цель должен преследовать помощник для новичков в библиотеке?",
+        "question_field": "purpose",
+        "text": "Вы определили аудиторию как \"Новички в библиотеке\". Теперь нужно уточнить, какие задачи помощник должен решать для этой аудитории и какой результат должен быть.",
+        "sources": []
+      },
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Передумал, для сотрудников абонемента.",
+        "intent": null,
+        "turn": "165841c3053344c698ad19c033a5d5fb",
+        "at": "2026-12-08T15:59:24.608574+00:00",
+        "discussion": true,
+        "decision_evidence": true
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "165841c3053344c698ad19c033a5d5fb",
+        "message_id": "71ee913b9c9e473d9bbf5924e423b7cd",
+        "at": "2026-12-08T15:59:24.609731+00:00",
+        "text": "Вы изменили аудиторию с «Новички в библиотеке» на «Сотрудники абонемента». Теперь нужно уточнить, какие задачи помощник должен решать для этой аудитории и какой результат должен быть.",
+        "sources": []
+      }
+    ],
+    "adaptive": true,
+    "discussion": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "ready_for_review": false
+  },
+  "after": {
+    "id": "d3c0a3dbd0f049c2a1f0961113d83a8a",
+    "name": "Две смены аудитории",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй коротко, почему нужно исправление.",
+      "score": 2
+    },
+    "created": "2026-12-08T15:59:18.192894+00:00",
+    "updated": "2026-12-08T15:59:36.029171+00:00",
+    "revision": 7,
+    "steps": [
+      {
+        "draft": {
+          "name": "",
+          "audience": "Новички в библиотеке",
+          "problem": "",
+          "purpose": "",
+          "queries": "",
+          "inputs": "",
+          "output": "",
+          "reasoning": ""
+        },
+        "status": "draft",
+        "review": null,
+        "history": [],
+        "stage": "scope",
+        "cleared_fields": [],
+        "evidence": {
+          "audience": {
+            "quote": "Помощник для ориентирования новичков в библиотеке.",
+            "source": "current",
+            "turn": "a300d74adf0241708fd7c9809b6ec656"
+          }
+        },
+        "mentor_question": null,
+        "resume_question": {
+          "field": "purpose",
+          "label": "Назначение",
+          "prompt": "Какую цель должен преследовать помощник для новичков в библиотеке?",
+          "kind": "text",
+          "choices": []
+        },
+        "asked_decisions": [
+          {
+            "field": "purpose",
+            "label": "Назначение",
+            "prompt": "Какую цель должен преследовать помощник для новичков в библиотеке?",
+            "kind": "text",
+            "choices": []
+          }
+        ],
+        "proposal": {
+          "id": "72fe085c613e4f349951767dd17ab2ae",
+          "kind": "answer",
+          "changes": [
+            {
+              "stage": 0,
+              "field": "audience",
+              "value": "Волонтёры читального зала.",
+              "evidence": {
+                "quote": "Нет, аудитория — волонтёры читального зала.",
+                "source": "current",
+                "turn": "6d1ab77a716648d9b51f3f7d8e057d52"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Помощник для ориентирования новичков в библиотеке.",
+        "intent": null,
+        "turn": "a300d74adf0241708fd7c9809b6ec656",
+        "at": "2026-12-08T15:59:18.198660+00:00",
+        "discussion": true,
+        "decision_evidence": true
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "a300d74adf0241708fd7c9809b6ec656",
+        "message_id": "5f7ffd1fcc274bf38b1e56b13e6cfe63",
+        "at": "2026-12-08T15:59:18.199697+00:00",
+        "prompt": "Какую цель должен преследовать помощник для новичков в библиотеке?",
+        "question_field": "purpose",
+        "text": "Вы определили аудиторию как \"Новички в библиотеке\". Теперь нужно уточнить, какие задачи помощник должен решать для этой аудитории и какой результат должен быть.",
+        "sources": []
+      },
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Передумал, для сотрудников абонемента.",
+        "intent": null,
+        "turn": "165841c3053344c698ad19c033a5d5fb",
+        "at": "2026-12-08T15:59:24.608574+00:00",
+        "discussion": true,
+        "decision_evidence": true
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "165841c3053344c698ad19c033a5d5fb",
+        "message_id": "71ee913b9c9e473d9bbf5924e423b7cd",
+        "at": "2026-12-08T15:59:24.609731+00:00",
+        "text": "Вы изменили аудиторию с «Новички в библиотеке» на «Сотрудники абонемента». Теперь нужно уточнить, какие задачи помощник должен решать для этой аудитории и какой результат должен быть.",
+        "sources": []
+      },
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Нет, аудитория — волонтёры читального зала.",
+        "intent": null,
+        "turn": "6d1ab77a716648d9b51f3f7d8e057d52",
+        "at": "2026-12-08T15:59:29.822245+00:00",
+        "discussion": true,
+        "decision_evidence": true
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "6d1ab77a716648d9b51f3f7d8e057d52",
+        "message_id": "4e2673aa330e4da6ae4f6ac71141dcc1",
+        "at": "2026-12-08T15:59:29.824903+00:00",
+        "text": "Вы определили аудиторию как «Волонтёры читального зала». Теперь нужно уточнить, какие задачи помощник должен решать для этой аудитории и какой результат должен быть.",
+        "sources": []
+      }
+    ],
+    "adaptive": true,
+    "discussion": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "ready_for_review": false
+  },
+  "reply": {
+    "role": "tutor",
+    "stage": 0,
+    "turn": "6d1ab77a716648d9b51f3f7d8e057d52",
+    "message_id": "4e2673aa330e4da6ae4f6ac71141dcc1",
+    "at": "2026-12-08T15:59:29.824903+00:00",
+    "text": "Вы определили аудиторию как «Волонтёры читального зала». Теперь нужно уточнить, какие задачи помощник должен решать для этой аудитории и какой результат должен быть.",
+    "sources": []
+  },
+  "questions": [
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "expected": "Последняя спорная правка конкретна, прежний черновик не перезаписывается до подтверждения.",
+  "generation_requests": 2,
+  "model_response": "{\"reply\": \"Вы определили аудиторию как «Волонтёры читального зала». Теперь нужно уточнить, какие задачи помощник должен решать для этой аудитории и какой результат должен быть.\", \"question\": {\"field\": \"purpose\", \"prompt\": \"Какую цель должен преследовать помощник для волонтёров читального зала?\"}}",
+  "model_responses": [
+    {
+      "structured": true,
+      "text": "{\"kind\": \"answer\", \"changes\": [{\"stage\": 0, \"field\": \"audience\", \"source\": \"current\", \"quote\": \"Нет, аудитория — волонтёры читального зала.\", \"value\": \"Волонтёры читального зала.\"}]}"
+    },
+    {
+      "structured": true,
+      "text": "{\"reply\": \"Вы определили аудиторию как «Волонтёры читального зала». Теперь нужно уточнить, какие задачи помощник должен решать для этой аудитории и какой результат должен быть.\", \"question\": {\"field\": \"purpose\", \"prompt\": \"Какую цель должен преследовать помощник для волонтёров читального зала?\"}}"
+    }
+  ]
+}

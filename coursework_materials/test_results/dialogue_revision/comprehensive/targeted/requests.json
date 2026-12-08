@@ -1,0 +1,57 @@
+[
+  {
+    "test": "N04.3",
+    "estimated_input_tokens": 1119,
+    "limit": 260,
+    "status": "ok",
+    "reserve_rub": "1.4124",
+    "seconds": 1.989,
+    "phase": null,
+    "input_tokens": 1119,
+    "output_tokens": 58
+  },
+  {
+    "test": "I05.1",
+    "estimated_input_tokens": 1080,
+    "limit": 260,
+    "status": "ok",
+    "reserve_rub": "1.4184",
+    "seconds": 3.401,
+    "phase": null,
+    "input_tokens": 1080,
+    "output_tokens": 102
+  },
+  {
+    "test": "I05.1",
+    "estimated_input_tokens": 600,
+    "limit": 260,
+    "status": "ok",
+    "reserve_rub": "0.8508",
+    "seconds": 3.054,
+    "phase": null,
+    "input_tokens": 600,
+    "output_tokens": 109
+  },
+  {
+    "test": "I05.2",
+    "estimated_input_tokens": 528,
+    "limit": 260,
+    "status": "ok",
+    "reserve_rub": "0.6936",
+    "seconds": 1.958,
+    "phase": null,
+    "input_tokens": 528,
+    "output_tokens": 50
+  },
+  {
+    "test": "I05.3",
+    "estimated_input_tokens": 611,
+    "limit": 260,
+    "status": "ok",
+    "reserve_rub": "0.8088",
+    "seconds": 1.917,
+    "phase": null,
+    "input_tokens": 611,
+    "output_tokens": 63
+  }
+]

@@ -1,0 +1,216 @@
+{
+  "action": {
+    "project": "B",
+    "say": "На нашей парусной регате новички путаются перед проверкой радиосвязи. Хочу помощника для экипажей, чтобы напоминал подготовку до выхода. Ему пишут название лодки и район старта. В ответ нужен короткий список шагов в порядке проверки. Например: «Мы на лодке Чайка, старт у южного буя. Что проверить перед выходом?» Список по порядку удобен, потому что на воде некогда искать следующий шаг. Сам он ничего не передаёт в эфир."
+  },
+  "before": {
+    "id": "c8340acdc7c04befaa069fc431ece37a",
+    "name": "Подготовка радиосвязи любительской регаты",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй коротко, почему нужно исправление.",
+      "score": 2
+    },
+    "created": "2026-12-08T19:47:14.811064+00:00",
+    "updated": "2026-12-08T19:47:14.979362+00:00",
+    "revision": 1,
+    "steps": [
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [],
+    "adaptive": true,
+    "discussion": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "ready_for_review": false
+  },
+  "after": {
+    "id": "c8340acdc7c04befaa069fc431ece37a",
+    "name": "Подготовка радиосвязи любительской регаты",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй коротко, почему нужно исправление.",
+      "score": 2
+    },
+    "created": "2026-12-08T19:47:14.811064+00:00",
+    "updated": "2026-12-08T19:47:50.419967+00:00",
+    "revision": 3,
+    "steps": [
+      {
+        "draft": {
+          "name": "",
+          "audience": "Экипажи парусной регаты",
+          "problem": "",
+          "purpose": "чтобы напоминал подготовку до выхода",
+          "queries": "Мы на лодке Чайка, старт у южного буя. Что проверить перед выходом?",
+          "inputs": "Название лодки и район старта",
+          "output": "короткий список шагов в порядке проверки",
+          "reasoning": ""
+        },
+        "status": "draft",
+        "review": null,
+        "history": [],
+        "stage": "scope",
+        "cleared_fields": [],
+        "evidence": {
+          "audience": {
+            "quote": "Хочу помощника для экипажей",
+            "source": "current",
+            "turn": "c9cdd4f49db64ac28fa0c73ba976f662"
+          },
+          "purpose": {
+            "quote": "чтобы напоминал подготовку до выхода.",
+            "source": "current",
+            "turn": "c9cdd4f49db64ac28fa0c73ba976f662"
+          },
+          "queries": {
+            "quote": "Например: «Мы на лодке Чайка, старт у южного буя. Что проверить перед выходом?»",
+            "source": "current",
+            "turn": "c9cdd4f49db64ac28fa0c73ba976f662"
+          },
+          "inputs": {
+            "quote": "Ему пишут название лодки и район старта",
+            "source": "current",
+            "turn": "c9cdd4f49db64ac28fa0c73ba976f662"
+          },
+          "output": {
+            "quote": "В ответ нужен короткий список шагов в порядке проверки",
+            "source": "current",
+            "turn": "c9cdd4f49db64ac28fa0c73ba976f662"
+          }
+        },
+        "mentor_question": null,
+        "resume_question": null
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "На нашей парусной регате новички путаются перед проверкой радиосвязи. Хочу помощника для экипажей, чтобы напоминал подготовку до выхода. Ему пишут название лодки и район старта. В ответ нужен короткий список шагов в порядке проверки. Например: «Мы на лодке Чайка, старт у южного буя. Что проверить перед выходом?» Список по порядку удобен, потому что на воде некогда искать следующий шаг. Сам он ничего не передаёт в эфир.",
+        "intent": null,
+        "turn": "c9cdd4f49db64ac28fa0c73ba976f662",
+        "at": "2026-12-08T19:47:40.701080+00:00",
+        "discussion": true,
+        "decision_evidence": true,
+        "answer_question": null
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "c9cdd4f49db64ac28fa0c73ba976f662",
+        "message_id": "d0b1a08af5f24391a09f1b5947175bea",
+        "at": "2026-12-08T19:47:40.702130+00:00",
+        "text": "Ассистент помогает экипажам парусной регаты подготовиться к выходу, напоминая им о необходимых шагах по проверке радиосвязи. Это важно, чтобы избежать путаницы и задержек на старте. Например, если экипаж пишет: «Мы на лодке Чайка, старт у южного буя.",
+        "sources": []
+      }
+    ],
+    "adaptive": true,
+    "discussion": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "ready_for_review": false
+  },
+  "paid_requests": 2,
+  "seconds": 11.108,
+  "model_responses": [
+    {
+      "structured": true,
+      "text": "{\"kind\": \"answer\", \"changes\": [{\"section\": \"passport\", \"field\": \"audience\", \"source\": \"current\", \"quote\": \"Хочу помощника для экипажей\", \"value\": \"Экипажи парусной регаты\"}, {\"section\": \"passport\", \"field\": \"purpose\", \"source\": \"current\", \"quote\": \"чтобы напоминал подготовку до выхода\", \"value\": \"Напоминание о подготовке радиосвязи перед выходом на воду\"}, {\"section\": \"passport\", \"field\": \"queries\", \"source\": \"current\", \"quote\": \"Например: «Мы на лодке Чайка, старт у южного буя. Что проверить перед выходом?»\", \"value\": \"Запрос с названием лодки и районом старта\"}, {\"section\": \"passport\", \"field\": \"inputs\", \"source\": \"current\", \"quote\": \"Ему пишут название лодки и район старта\", \"value\": \"Название лодки и район старта\"}, {\"section\": \"passport\", \"field\": \"output\", \"source\": \"current\", \"quote\": \"В ответ нужен короткий список шагов в порядке проверки\", \"value\": \"Короткий список шагов по проверке радиосвязи в порядке выполнения\"}]}"
+    },
+    {
+      "structured": true,
+      "text": "{\"reply\": \"Ассистент помогает экипажам парусной регаты подготовиться к выходу, напоминая им о необходимых шагах по проверке радиосвязи. Это важно, чтобы избежать путаницы и задержек на старте. Например, если экипаж пишет: «Мы на лодке Чайка, старт у южного буя. Что проверить перед выходом?», ассистент должен предоставить им чёткий список шагов для проверки радиосвязи в порядке их выполнения.\", \"question\": null}"
+    }
+  ]
+}

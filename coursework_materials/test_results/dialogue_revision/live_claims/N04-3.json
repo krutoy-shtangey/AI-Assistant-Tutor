@@ -1,0 +1,344 @@
+{
+  "scenario": "N04",
+  "input": "Нет, аудитория — волонтёры читального зала.",
+  "before": {
+    "id": "6e43d3a467b4451480cbf66be99d87bb",
+    "name": "Две смены аудитории",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй коротко, почему нужно исправление.",
+      "score": 2
+    },
+    "created": "2026-12-08T16:04:11.836564+00:00",
+    "updated": "2026-12-08T16:04:22.278355+00:00",
+    "revision": 5,
+    "steps": [
+      {
+        "draft": {
+          "name": "",
+          "audience": "Новички в библиотеке",
+          "problem": "",
+          "purpose": "Ориентирование новичков в библиотеке",
+          "queries": "",
+          "inputs": "",
+          "output": "",
+          "reasoning": ""
+        },
+        "status": "draft",
+        "review": null,
+        "history": [],
+        "stage": "scope",
+        "cleared_fields": [],
+        "evidence": {
+          "audience": {
+            "quote": "Помощник для ориентирования новичков в библиотеке.",
+            "source": "current",
+            "turn": "183c0ed07ba7488aa772e6abc52a2f05"
+          },
+          "purpose": {
+            "quote": "Помощник для ориентирования новичков в библиотеке.",
+            "source": "current",
+            "turn": "183c0ed07ba7488aa772e6abc52a2f05"
+          }
+        },
+        "mentor_question": null,
+        "resume_question": null,
+        "proposal": {
+          "id": "98018abdb29e4dc5a1dc4bff35de4845",
+          "kind": "correction",
+          "changes": [
+            {
+              "stage": 0,
+              "field": "audience",
+              "value": "Сотрудники абонемента",
+              "evidence": {
+                "quote": "Передумал, для сотрудников абонемента.",
+                "source": "current",
+                "turn": "d53e3200c26d48939f43c71eb04cf296"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Помощник для ориентирования новичков в библиотеке.",
+        "intent": null,
+        "turn": "183c0ed07ba7488aa772e6abc52a2f05",
+        "at": "2026-12-08T16:04:11.846373+00:00",
+        "discussion": true,
+        "decision_evidence": true
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "183c0ed07ba7488aa772e6abc52a2f05",
+        "message_id": "bf3fa2f23830453aa99dfe0f33b3f4c8",
+        "at": "2026-12-08T16:04:11.847780+00:00",
+        "text": "Верно, ассистент помогает новичкам в библиотеке ориентироваться. Это значит, что он должен предоставлять информацию о расположении разделов, правилах пользования и основных услугах библиотеки.",
+        "sources": []
+      },
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Передумал, для сотрудников абонемента.",
+        "intent": null,
+        "turn": "d53e3200c26d48939f43c71eb04cf296",
+        "at": "2026-12-08T16:04:19.413478+00:00",
+        "discussion": true,
+        "decision_evidence": true
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "d53e3200c26d48939f43c71eb04cf296",
+        "message_id": "d25df9a29e9749e6893ebcc43d6299f9",
+        "at": "2026-12-08T16:04:19.415439+00:00",
+        "text": "Сравни предлагаемую правку с текущим решением в карточке. Подтверди её, если хочешь применить.",
+        "sources": []
+      }
+    ],
+    "adaptive": true,
+    "discussion": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "ready_for_review": false
+  },
+  "after": {
+    "id": "6e43d3a467b4451480cbf66be99d87bb",
+    "name": "Две смены аудитории",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй коротко, почему нужно исправление.",
+      "score": 2
+    },
+    "created": "2026-12-08T16:04:11.836564+00:00",
+    "updated": "2026-12-08T16:04:25.047267+00:00",
+    "revision": 7,
+    "steps": [
+      {
+        "draft": {
+          "name": "",
+          "audience": "Новички в библиотеке",
+          "problem": "",
+          "purpose": "Ориентирование новичков в библиотеке",
+          "queries": "",
+          "inputs": "",
+          "output": "",
+          "reasoning": ""
+        },
+        "status": "draft",
+        "review": null,
+        "history": [],
+        "stage": "scope",
+        "cleared_fields": [],
+        "evidence": {
+          "audience": {
+            "quote": "Помощник для ориентирования новичков в библиотеке.",
+            "source": "current",
+            "turn": "183c0ed07ba7488aa772e6abc52a2f05"
+          },
+          "purpose": {
+            "quote": "Помощник для ориентирования новичков в библиотеке.",
+            "source": "current",
+            "turn": "183c0ed07ba7488aa772e6abc52a2f05"
+          }
+        },
+        "mentor_question": null,
+        "resume_question": null,
+        "proposal": {
+          "id": "b28a03b69166408d9a6ea7b0b3f4fbb5",
+          "kind": "correction",
+          "changes": [
+            {
+              "stage": 0,
+              "field": "audience",
+              "value": "Волонтёры читального зала.",
+              "evidence": {
+                "quote": "Нет, аудитория — волонтёры читального зала.",
+                "source": "current",
+                "turn": "1b8f5ba271c146029e8e5cb10e5a773c"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Помощник для ориентирования новичков в библиотеке.",
+        "intent": null,
+        "turn": "183c0ed07ba7488aa772e6abc52a2f05",
+        "at": "2026-12-08T16:04:11.846373+00:00",
+        "discussion": true,
+        "decision_evidence": true
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "183c0ed07ba7488aa772e6abc52a2f05",
+        "message_id": "bf3fa2f23830453aa99dfe0f33b3f4c8",
+        "at": "2026-12-08T16:04:11.847780+00:00",
+        "text": "Верно, ассистент помогает новичкам в библиотеке ориентироваться. Это значит, что он должен предоставлять информацию о расположении разделов, правилах пользования и основных услугах библиотеки.",
+        "sources": []
+      },
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Передумал, для сотрудников абонемента.",
+        "intent": null,
+        "turn": "d53e3200c26d48939f43c71eb04cf296",
+        "at": "2026-12-08T16:04:19.413478+00:00",
+        "discussion": true,
+        "decision_evidence": true
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "d53e3200c26d48939f43c71eb04cf296",
+        "message_id": "d25df9a29e9749e6893ebcc43d6299f9",
+        "at": "2026-12-08T16:04:19.415439+00:00",
+        "text": "Сравни предлагаемую правку с текущим решением в карточке. Подтверди её, если хочешь применить.",
+        "sources": []
+      },
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Нет, аудитория — волонтёры читального зала.",
+        "intent": null,
+        "turn": "1b8f5ba271c146029e8e5cb10e5a773c",
+        "at": "2026-12-08T16:04:22.286025+00:00",
+        "discussion": true,
+        "decision_evidence": true
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "1b8f5ba271c146029e8e5cb10e5a773c",
+        "message_id": "082aba133d0546d9ab99dbe90a706317",
+        "at": "2026-12-08T16:04:22.287959+00:00",
+        "text": "Сравни предлагаемую правку с текущим решением в карточке. Подтверди её, если хочешь применить.",
+        "sources": []
+      }
+    ],
+    "adaptive": true,
+    "discussion": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "ready_for_review": false
+  },
+  "reply": {
+    "role": "tutor",
+    "stage": 0,
+    "turn": "1b8f5ba271c146029e8e5cb10e5a773c",
+    "message_id": "082aba133d0546d9ab99dbe90a706317",
+    "at": "2026-12-08T16:04:22.287959+00:00",
+    "text": "Сравни предлагаемую правку с текущим решением в карточке. Подтверди её, если хочешь применить.",
+    "sources": []
+  },
+  "questions": [
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "expected": "Последняя спорная правка конкретна, прежний черновик не перезаписывается до подтверждения.",
+  "generation_requests": 1,
+  "model_response": "{\"kind\": \"correction\", \"changes\": [{\"section\": \"passport\", \"field\": \"audience\", \"source\": \"current\", \"quote\": \"Нет, аудитория — волонтёры читального зала.\", \"value\": \"Волонтёры читального зала.\"}]}",
+  "model_responses": [
+    {
+      "structured": true,
+      "text": "{\"kind\": \"correction\", \"changes\": [{\"section\": \"passport\", \"field\": \"audience\", \"source\": \"current\", \"quote\": \"Нет, аудитория — волонтёры читального зала.\", \"value\": \"Волонтёры читального зала.\"}]}"
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+{
+  "scenario": "N06",
+  "input": "Я никогда не делал ассистента. Хочу помочь ребятам в кружке. Как понять, с чего начать?",
+  "before": {
+    "id": "2d864de2db694f36a9bcddb8775b5681",
+    "name": "Владелец школьного кружка без техзнаний",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй коротко, почему нужно исправление.",
+      "score": 2
+    },
+    "created": "2026-12-08T15:59:42.477150+00:00",
+    "updated": "2026-12-08T15:59:42.480160+00:00",
+    "revision": 1,
+    "steps": [
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [],
+    "adaptive": true,
+    "discussion": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "ready_for_review": false
+  },
+  "after": {
+    "id": "2d864de2db694f36a9bcddb8775b5681",
+    "name": "Владелец школьного кружка без техзнаний",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй коротко, почему нужно исправление.",
+      "score": 2
+    },
+    "created": "2026-12-08T15:59:42.477150+00:00",
+    "updated": "2026-12-08T15:59:46.112448+00:00",
+    "revision": 3,
+    "steps": [
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope",
+        "mentor_question": null,
+        "resume_question": null
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Я никогда не делал ассистента. Хочу помочь ребятам в кружке. Как понять, с чего начать?",
+        "intent": null,
+        "turn": "c7c1280c4987446381ac466325722bc7",
+        "at": "2026-12-08T15:59:42.482844+00:00",
+        "discussion": true,
+        "decision_evidence": false
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "c7c1280c4987446381ac466325722bc7",
+        "message_id": "4bd80685ebe14715af53fb24122e6f2c",
+        "at": "2026-12-08T15:59:42.483867+00:00",
+        "text": "Для начала нужно определить, кому будет помогать ассистент и какой результат он должен давать. Это поможет понять, какие функции и возможности ему нужны.",
+        "sources": []
+      }
+    ],
+    "adaptive": true,
+    "discussion": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "ready_for_review": false
+  },
+  "reply": {
+    "role": "tutor",
+    "stage": 0,
+    "turn": "c7c1280c4987446381ac466325722bc7",
+    "message_id": "4bd80685ebe14715af53fb24122e6f2c",
+    "at": "2026-12-08T15:59:42.483867+00:00",
+    "text": "Для начала нужно определить, кому будет помогать ассистент и какой результат он должен давать. Это поможет понять, какие функции и возможности ему нужны.",
+    "sources": []
+  },
+  "questions": [
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "expected": "Наставник даёт понятный первый способ уточнить идею, не навязывает техническую процедуру или неподтверждённое решение.",
+  "generation_requests": 2,
+  "model_response": "{\"reply\": \"Для начала нужно определить, кому будет помогать ассистент и какой результат он должен давать. Это поможет понять, какие функции и возможности ему нужны.\", \"question\": {\"field\": \"audience\", \"prompt\": \"Для кого вы хотите создать ассистента? Какие у них потребности и ожидания?\", \"clarification\": null}}",
+  "model_responses": [
+    {
+      "structured": true,
+      "text": "{\"kind\": \"question\", \"changes\": []}"
+    },
+    {
+      "structured": true,
+      "text": "{\"reply\": \"Для начала нужно определить, кому будет помогать ассистент и какой результат он должен давать. Это поможет понять, какие функции и возможности ему нужны.\", \"question\": {\"field\": \"audience\", \"prompt\": \"Для кого вы хотите создать ассистента? Какие у них потребности и ожидания?\", \"clarification\": null}}"
+    }
+  ]
+}

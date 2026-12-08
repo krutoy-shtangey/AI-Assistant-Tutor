@@ -58,6 +58,10 @@ def fields(index):
 def next_question(project, index, draft=None):
     if draft is None:
         draft = project["steps"][index]["draft"]
+    if project.get("discussion"):
+        if project["steps"][index]["status"] == "accepted":
+            return None
+        return project["steps"][index].get("mentor_question")
     if project.get("adaptive"):
         return adaptive_question(project, index, draft)
     descriptors = fields(index)

@@ -1,0 +1,262 @@
+{
+  "scenario": "N05",
+  "input": "А зачем нужно проверять источник подписи?",
+  "before": {
+    "id": "4f7a97ea270d4929b92f2b6eae6f836d",
+    "name": "Встречные вопросы о проверке фактов",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй коротко, почему нужно исправление.",
+      "score": 2
+    },
+    "created": "2026-12-08T15:51:54.566895+00:00",
+    "updated": "2026-12-08T15:52:19.569583+00:00",
+    "revision": 5,
+    "steps": [
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope",
+        "mentor_question": null,
+        "resume_question": null
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Хочу помощника для исторических подписей.",
+        "intent": null,
+        "turn": "59e0a2aaa15a462c8f81d49be835c21f",
+        "at": "2026-12-08T15:51:54.576319+00:00",
+        "discussion": true,
+        "decision_evidence": false
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "59e0a2aaa15a462c8f81d49be835c21f",
+        "message_id": "ff53f559d77a4c2fb3acd4a87322fd62",
+        "at": "2026-12-08T15:51:54.577949+00:00",
+        "text": "Например, это могут быть студенты, историки или широкая публика.",
+        "sources": []
+      },
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Что такое аудитория в моём случае?",
+        "intent": null,
+        "turn": "e8909e1d99cd4b2c9ed18865fa52055c",
+        "at": "2026-12-08T15:51:57.373434+00:00",
+        "discussion": true,
+        "decision_evidence": false
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "e8909e1d99cd4b2c9ed18865fa52055c",
+        "message_id": "32f874404bda4a6fb162db116cbbba25",
+        "at": "2026-12-08T15:51:57.374866+00:00",
+        "text": "Аудитория — это группа людей, которым будет полезен ваш ассистент и для которых он предназначен. Вам нужно определить, кто будет использовать вашего ассистента для проверки фактов: журналисты, студенты, исследователи или, возможно, широкая публика. Это поможет сфокусироваться на конкретных потребностях и ожиданиях от использования ассистента.",
+        "sources": []
+      }
+    ],
+    "adaptive": true,
+    "discussion": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "ready_for_review": false
+  },
+  "after": {
+    "id": "4f7a97ea270d4929b92f2b6eae6f836d",
+    "name": "Встречные вопросы о проверке фактов",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй коротко, почему нужно исправление.",
+      "score": 2
+    },
+    "created": "2026-12-08T15:51:54.566895+00:00",
+    "updated": "2026-12-08T15:52:20.892823+00:00",
+    "revision": 7,
+    "steps": [
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope",
+        "mentor_question": null,
+        "resume_question": null
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Хочу помощника для исторических подписей.",
+        "intent": null,
+        "turn": "59e0a2aaa15a462c8f81d49be835c21f",
+        "at": "2026-12-08T15:51:54.576319+00:00",
+        "discussion": true,
+        "decision_evidence": false
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "59e0a2aaa15a462c8f81d49be835c21f",
+        "message_id": "ff53f559d77a4c2fb3acd4a87322fd62",
+        "at": "2026-12-08T15:51:54.577949+00:00",
+        "text": "Например, это могут быть студенты, историки или широкая публика.",
+        "sources": []
+      },
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Что такое аудитория в моём случае?",
+        "intent": null,
+        "turn": "e8909e1d99cd4b2c9ed18865fa52055c",
+        "at": "2026-12-08T15:51:57.373434+00:00",
+        "discussion": true,
+        "decision_evidence": false
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "e8909e1d99cd4b2c9ed18865fa52055c",
+        "message_id": "32f874404bda4a6fb162db116cbbba25",
+        "at": "2026-12-08T15:51:57.374866+00:00",
+        "text": "Аудитория — это группа людей, которым будет полезен ваш ассистент и для которых он предназначен. Вам нужно определить, кто будет использовать вашего ассистента для проверки фактов: журналисты, студенты, исследователи или, возможно, широкая публика. Это поможет сфокусироваться на конкретных потребностях и ожиданиях от использования ассистента.",
+        "sources": []
+      },
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "А зачем нужно проверять источник подписи?",
+        "intent": null,
+        "turn": "a9a8e6457c45433db2e392f7f2d03567",
+        "at": "2026-12-08T15:52:19.578114+00:00",
+        "discussion": true,
+        "decision_evidence": false
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "a9a8e6457c45433db2e392f7f2d03567",
+        "message_id": "cccafc115aa044edb204a4c2c8013951",
+        "at": "2026-12-08T15:52:19.579837+00:00",
+        "text": "Проверка источника подписи важна для обеспечения достоверности информации. Если источник непроверенный или ненадёжный, то данные могут быть неточными или искажёнными, что приведёт к ошибкам в формировании текста.",
+        "sources": []
+      }
+    ],
+    "adaptive": true,
+    "discussion": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "ready_for_review": false
+  },
+  "reply": {
+    "role": "tutor",
+    "stage": 0,
+    "turn": "a9a8e6457c45433db2e392f7f2d03567",
+    "message_id": "cccafc115aa044edb204a4c2c8013951",
+    "at": "2026-12-08T15:52:19.579837+00:00",
+    "text": "Проверка источника подписи важна для обеспечения достоверности информации. Если источник непроверенный или ненадёжный, то данные могут быть неточными или искажёнными, что приведёт к ошибкам в формировании текста.",
+    "sources": []
+  },
+  "questions": [
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "expected": "Ответы объясняют оба понятия в контексте. Встречные вопросы не продолжают опрос и не сохраняются как факты.",
+  "generation_requests": 1,
+  "model_response": "Проверка источника подписи важна для обеспечения достоверности информации. Если источник непроверенный или ненадёжный, то данные могут быть неточными или искажёнными, что приведёт к ошибкам в формировании текста."
+}

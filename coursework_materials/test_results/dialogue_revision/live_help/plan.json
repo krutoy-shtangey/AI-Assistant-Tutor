@@ -1,0 +1,14 @@
+{
+  "schedule": [
+    [
+      "N05",
+      1,
+      275
+    ]
+  ],
+  "prior_logged_rub": "13.48617652",
+  "limit_rub": "15",
+  "reserve_rate_rub_per_token": "0.0012",
+  "model": "YandexGPT (текущий /latest)",
+  "input_margin_tokens": 128
+}

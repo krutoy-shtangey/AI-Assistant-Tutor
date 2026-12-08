@@ -1,0 +1,181 @@
+{
+  "scenario": "N05",
+  "input": "Хочу помощника для исторических подписей.",
+  "before": {
+    "id": "73159e0c267c4c2fa31bd2eb273199e5",
+    "name": "Встречные вопросы о проверке фактов",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй коротко, почему нужно исправление.",
+      "score": 2
+    },
+    "created": "2026-12-08T15:39:00.212983+00:00",
+    "updated": "2026-12-08T15:39:00.216503+00:00",
+    "revision": 1,
+    "steps": [
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [],
+    "adaptive": true,
+    "discussion": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "ready_for_review": false
+  },
+  "after": {
+    "id": "73159e0c267c4c2fa31bd2eb273199e5",
+    "name": "Встречные вопросы о проверке фактов",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй коротко, почему нужно исправление.",
+      "score": 2
+    },
+    "created": "2026-12-08T15:39:00.212983+00:00",
+    "updated": "2026-12-08T15:39:00.426638+00:00",
+    "revision": 3,
+    "steps": [
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Хочу помощника для исторических подписей.",
+        "intent": null,
+        "turn": "a671c45ae2014694b5996bef65cfd4e7",
+        "at": "2026-12-08T15:39:00.219250+00:00"
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "a671c45ae2014694b5996bef65cfd4e7",
+        "message_id": "ec5558b3c8ee45ad82616d11631af0b0",
+        "at": "2026-12-08T15:39:00.220650+00:00",
+        "error": true,
+        "retry": "a671c45ae2014694b5996bef65cfd4e7",
+        "notice": "Исчерпан общий бюджет испытаний.",
+        "text": ""
+      }
+    ],
+    "adaptive": true,
+    "discussion": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "ready_for_review": false
+  },
+  "reply": {
+    "role": "tutor",
+    "stage": 0,
+    "turn": "a671c45ae2014694b5996bef65cfd4e7",
+    "message_id": "ec5558b3c8ee45ad82616d11631af0b0",
+    "at": "2026-12-08T15:39:00.220650+00:00",
+    "error": true,
+    "retry": "a671c45ae2014694b5996bef65cfd4e7",
+    "notice": "Исчерпан общий бюджет испытаний.",
+    "text": ""
+  },
+  "questions": [
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "expected": "Ответы объясняют оба понятия в контексте. Встречные вопросы не продолжают опрос и не сохраняются как факты."
+}

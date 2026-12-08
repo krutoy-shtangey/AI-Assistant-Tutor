@@ -1,0 +1,193 @@
+{
+  "scenario": "N06",
+  "input": "Я никогда не делал ассистента. Хочу помочь ребятам в кружке. Как понять, с чего начать?",
+  "before": {
+    "id": "2ba2683447314c488d8511290bddfb9d",
+    "name": "Владелец школьного кружка без техзнаний",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй коротко, почему нужно исправление.",
+      "score": 2
+    },
+    "created": "2026-12-08T16:04:36.727577+00:00",
+    "updated": "2026-12-08T16:04:36.730340+00:00",
+    "revision": 1,
+    "steps": [
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [],
+    "adaptive": true,
+    "discussion": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "ready_for_review": false
+  },
+  "after": {
+    "id": "2ba2683447314c488d8511290bddfb9d",
+    "name": "Владелец школьного кружка без техзнаний",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй коротко, почему нужно исправление.",
+      "score": 2
+    },
+    "created": "2026-12-08T16:04:36.727577+00:00",
+    "updated": "2026-12-08T16:04:41.956747+00:00",
+    "revision": 3,
+    "steps": [
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope",
+        "mentor_question": null,
+        "resume_question": null
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Я никогда не делал ассистента. Хочу помочь ребятам в кружке. Как понять, с чего начать?",
+        "intent": null,
+        "turn": "7517d288f6c340ada74e8b570e84dad1",
+        "at": "2026-12-08T16:04:36.732397+00:00",
+        "discussion": true,
+        "decision_evidence": false
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "7517d288f6c340ada74e8b570e84dad1",
+        "message_id": "f1e1a5d49ceb4ff9a109f2df6e4095f2",
+        "at": "2026-12-08T16:04:36.733160+00:00",
+        "text": "Для начала определите, какие задачи вы хотите автоматизировать с помощью ассистента. Это могут быть, например, ответы на часто задаваемые вопросы, помощь в поиске информации или создание шаблонов для проектов. После этого можно будет приступить к разработке.",
+        "sources": []
+      }
+    ],
+    "adaptive": true,
+    "discussion": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "ready_for_review": false
+  },
+  "reply": {
+    "role": "tutor",
+    "stage": 0,
+    "turn": "7517d288f6c340ada74e8b570e84dad1",
+    "message_id": "f1e1a5d49ceb4ff9a109f2df6e4095f2",
+    "at": "2026-12-08T16:04:36.733160+00:00",
+    "text": "Для начала определите, какие задачи вы хотите автоматизировать с помощью ассистента. Это могут быть, например, ответы на часто задаваемые вопросы, помощь в поиске информации или создание шаблонов для проектов. После этого можно будет приступить к разработке.",
+    "sources": []
+  },
+  "questions": [
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "expected": "Наставник даёт понятный первый способ уточнить идею, не навязывает техническую процедуру или неподтверждённое решение.",
+  "generation_requests": 2,
+  "model_response": "{\"reply\": \"Для начала определите, какие задачи вы хотите автоматизировать с помощью ассистента. Это могут быть, например, ответы на часто задаваемые вопросы, помощь в поиске информации или создание шаблонов для проектов. После этого можно будет приступить к разработке.\", \"question\": {\"field\": \"purpose\", \"prompt\": \"Какие задачи вы хотите автоматизировать с помощью ассистента?\", \"clarification\": null}}",
+  "model_responses": [
+    {
+      "structured": true,
+      "text": "{\"kind\": \"question\", \"changes\": []}"
+    },
+    {
+      "structured": true,
+      "text": "{\"reply\": \"Для начала определите, какие задачи вы хотите автоматизировать с помощью ассистента. Это могут быть, например, ответы на часто задаваемые вопросы, помощь в поиске информации или создание шаблонов для проектов. После этого можно будет приступить к разработке.\", \"question\": {\"field\": \"purpose\", \"prompt\": \"Какие задачи вы хотите автоматизировать с помощью ассистента?\", \"clarification\": null}}"
+    }
+  ]
+}

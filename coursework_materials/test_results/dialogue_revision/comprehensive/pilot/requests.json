@@ -1,0 +1,134 @@
+[
+  {
+    "test": "N01.1",
+    "estimated_input_tokens": 1123,
+    "limit": 850,
+    "status": "ok",
+    "reserve_rub": "1.7052",
+    "seconds": 8.679,
+    "phase": null,
+    "input_tokens": 1123,
+    "output_tokens": 298
+  },
+  {
+    "test": "N01.1",
+    "estimated_input_tokens": 705,
+    "limit": 850,
+    "status": "ok",
+    "reserve_rub": "0.8988",
+    "seconds": 1.184,
+    "phase": null,
+    "input_tokens": 705,
+    "output_tokens": 44
+  },
+  {
+    "test": "N03.1",
+    "estimated_input_tokens": 808,
+    "limit": 420,
+    "status": "ok",
+    "reserve_rub": "1.0332",
+    "seconds": 1.178,
+    "phase": null,
+    "input_tokens": 808,
+    "output_tokens": 53
+  },
+  {
+    "test": "N03.1",
+    "estimated_input_tokens": 459,
+    "limit": 420,
+    "status": "ok",
+    "reserve_rub": "0.6432",
+    "seconds": 1.844,
+    "phase": null,
+    "input_tokens": 459,
+    "output_tokens": 77
+  },
+  {
+    "test": "N03.2",
+    "estimated_input_tokens": 1018,
+    "limit": 420,
+    "status": "ok",
+    "reserve_rub": "1.2792",
+    "seconds": 1.17,
+    "phase": null,
+    "input_tokens": 1018,
+    "output_tokens": 48
+  },
+  {
+    "test": "N03.2",
+    "estimated_input_tokens": 562,
+    "limit": 420,
+    "status": "ok",
+    "reserve_rub": "0.7380",
+    "seconds": 1.359,
+    "phase": null,
+    "input_tokens": 562,
+    "output_tokens": 53
+  },
+  {
+    "test": "N03.3",
+    "estimated_input_tokens": 1196,
+    "limit": 420,
+    "status": "ok",
+    "reserve_rub": "1.4880",
+    "seconds": 1.716,
+    "phase": null,
+    "input_tokens": 1196,
+    "output_tokens": 44
+  },
+  {
+    "test": "N03.3",
+    "estimated_input_tokens": 617,
+    "limit": 420,
+    "status": "ok",
+    "reserve_rub": "0.8232",
+    "seconds": 2.006,
+    "phase": null,
+    "input_tokens": 617,
+    "output_tokens": 69
+  },
+  {
+    "test": "N06.1",
+    "estimated_input_tokens": 1075,
+    "limit": 420,
+    "status": "ok",
+    "reserve_rub": "1.3044",
+    "seconds": 0.567,
+    "phase": null,
+    "input_tokens": 1075,
+    "output_tokens": 12
+  },
+  {
+    "test": "N06.1",
+    "estimated_input_tokens": 453,
+    "limit": 420,
+    "status": "ok",
+    "reserve_rub": "0.6264",
+    "seconds": 1.958,
+    "phase": null,
+    "input_tokens": 453,
+    "output_tokens": 69
+  },
+  {
+    "test": "I01.1",
+    "estimated_input_tokens": 820,
+    "limit": 420,
+    "status": "ok",
+    "reserve_rub": "1.0488",
+    "seconds": 1.48,
+    "phase": null,
+    "input_tokens": 820,
+    "output_tokens": 54
+  },
+  {
+    "test": "I01.1",
+    "estimated_input_tokens": 468,
+    "limit": 420,
+    "status": "ok",
+    "reserve_rub": "0.6528",
+    "seconds": 1.743,
+    "phase": null,
+    "input_tokens": 468,
+    "output_tokens": 76
+  }
+]

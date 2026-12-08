@@ -1,0 +1,56 @@
+{
+  "before": "92.04177652",
+  "with_reserves": "99.59097652",
+  "limit": "100",
+  "requests": 8,
+  "preflight": [
+    {
+      "test": "N03-1",
+      "input_tokens": 765,
+      "output_cap": 260,
+      "reserve_rub": "1.3836"
+    },
+    {
+      "test": "N03-1",
+      "input_tokens": 459,
+      "output_cap": 260,
+      "reserve_rub": "1.0164"
+    },
+    {
+      "test": "N03-2",
+      "input_tokens": 980,
+      "output_cap": 260,
+      "reserve_rub": "1.6416"
+    },
+    {
+      "test": "N03-2",
+      "input_tokens": 554,
+      "output_cap": 260,
+      "reserve_rub": "1.1304"
+    },
+    {
+      "test": "N03-3",
+      "input_tokens": 1158,
+      "output_cap": 260,
+      "reserve_rub": "1.8552"
+    },
+    {
+      "test": "N03-3",
+      "input_tokens": 613,
+      "output_cap": 260,
+      "reserve_rub": "1.2012"
+    },
+    {
+      "test": "independent-map",
+      "input_tokens": 809,
+      "output_cap": 220,
+      "reserve_rub": "1.3884"
+    },
+    {
+      "test": "independent-map",
+      "input_tokens": 499,
+      "output_cap": 220,
+      "reserve_rub": "1.0164"
+    }
+  ]
+}

@@ -19,7 +19,9 @@ MATERIALS = [
     material("system", "Системная инструкция и запрос", "instruction промпт инструкция",
              "Системная инструкция описывает устойчивые правила работы помощника. Запрос пользователя задаёт конкретную задачу. Например, правило «уточни номер заявки» действует для разных обращений.", ANTHROPIC),
     material("rag", "Поиск по документам и RAG", "knowledge база знаний документы поиск rag",
-             "При RAG приложение извлекает релевантные фрагменты и передаёт их модели для составления ответа. Обновление документов меняет доступный контекст. Оно не переобучает модель.", YANDEX_RAG),
+             "Отдельная база нужна, когда ассистенту нужны свои документы, каталог или регулярно меняющиеся сведения. "
+             "Если для задачи достаточно данных из запроса, работать можно без базы. Тогда при нехватке сведений стоит уточнить вход или сообщить, что ответа пока нет. "
+             "При RAG приложение передаёт модели найденные фрагменты документов. Их обновление не переобучает модель.", YANDEX_RAG),
     material("tools", "Внешние инструменты", "knowledge инструменты api данные",
              "Инструмент выполняет определённое действие, например ищет товар по коду. Модель получает результат вызова. Права доступа, допустимые параметры и обработку ошибок задаёт приложение.", ANTHROPIC),
     material("limits", "Ошибки языковых моделей", "requirements instruction tests ограничения ошибки",
@@ -31,11 +33,13 @@ MATERIALS = [
              platform="Yandex AI Studio Agent Atelier", version="Веб-версия по документации"),
 ]
 
-def for_stage(index, question=""):
+def for_stage(index, question="", earlier_question=""):
     import re
     stage = STAGES[index]
     words = set(re.findall(r"[\w]+", question.lower()))
+    earlier = set(re.findall(r"[\w]+", earlier_question.lower()))
     candidates = sorted(MATERIALS, key=lambda item: (
-        not bool(words.intersection(item["topic"].split())),
+        -len(words.intersection(item["topic"].split())),
+        -len(earlier.intersection(item["topic"].split())),
         stage["id"] not in item["topic"].split(), item["platform"] is not None))
     return candidates[:3]

@@ -1,0 +1,247 @@
+{
+  "scenario": "N04",
+  "input": "Помощник для ориентирования новичков в библиотеке.",
+  "before": {
+    "id": "3a6fd50a7bf64c6c99aa7943b1fe48a9",
+    "name": "Две смены аудитории",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй коротко, почему нужно исправление.",
+      "score": 2
+    },
+    "created": "2026-12-08T19:45:40.499275+00:00",
+    "updated": "2026-12-08T19:45:40.503034+00:00",
+    "revision": 1,
+    "steps": [
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [],
+    "adaptive": true,
+    "discussion": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "ready_for_review": false
+  },
+  "after": {
+    "id": "3a6fd50a7bf64c6c99aa7943b1fe48a9",
+    "name": "Две смены аудитории",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй коротко, почему нужно исправление.",
+      "score": 2
+    },
+    "created": "2026-12-08T19:45:40.499275+00:00",
+    "updated": "2026-12-08T19:45:44.157227+00:00",
+    "revision": 3,
+    "steps": [
+      {
+        "draft": {
+          "name": "",
+          "audience": "Новички в библиотеке",
+          "problem": "",
+          "purpose": "",
+          "queries": "",
+          "inputs": "",
+          "output": "",
+          "reasoning": ""
+        },
+        "status": "draft",
+        "review": null,
+        "history": [],
+        "stage": "scope",
+        "cleared_fields": [],
+        "evidence": {
+          "audience": {
+            "quote": "Помощник для ориентирования новичков в библиотеке.",
+            "source": "current",
+            "turn": "0ccec5f6d3ae45c49368638e819ae4dd"
+          }
+        },
+        "mentor_question": {
+          "field": "purpose",
+          "label": "Назначение",
+          "prompt": "Какие задачи должен выполнять ассистент, чтобы помочь новичкам в библиотеке?",
+          "kind": "text",
+          "choices": []
+        },
+        "resume_question": {
+          "field": "purpose",
+          "label": "Назначение",
+          "prompt": "Какие задачи должен выполнять ассистент, чтобы помочь новичкам в библиотеке?",
+          "kind": "text",
+          "choices": []
+        },
+        "asked_decisions": [
+          {
+            "field": "purpose",
+            "label": "Назначение",
+            "prompt": "Какие задачи должен выполнять ассистент, чтобы помочь новичкам в библиотеке?",
+            "kind": "text",
+            "choices": []
+          }
+        ]
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Помощник для ориентирования новичков в библиотеке.",
+        "intent": null,
+        "turn": "0ccec5f6d3ae45c49368638e819ae4dd",
+        "at": "2026-12-08T19:45:40.506185+00:00",
+        "discussion": true,
+        "decision_evidence": true,
+        "answer_question": null
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "0ccec5f6d3ae45c49368638e819ae4dd",
+        "message_id": "9de59609023c4df18c975ec3f5b9860b",
+        "at": "2026-12-08T19:45:40.507579+00:00",
+        "prompt": "Какие задачи должен выполнять ассистент, чтобы помочь новичкам в библиотеке?",
+        "question_field": "purpose",
+        "text": "Хорошо, ассистент помогает новичкам ориентироваться в библиотеке. Чтобы лучше понять задачи ассистента, нужно уточнить его основные функции.",
+        "sources": []
+      }
+    ],
+    "adaptive": true,
+    "discussion": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      {
+        "field": "purpose",
+        "label": "Назначение",
+        "prompt": "Какие задачи должен выполнять ассистент, чтобы помочь новичкам в библиотеке?",
+        "kind": "text",
+        "choices": []
+      },
+      null,
+      null,
+      null,
+      null
+    ],
+    "ready_for_review": false
+  },
+  "reply": {
+    "role": "tutor",
+    "stage": 0,
+    "turn": "0ccec5f6d3ae45c49368638e819ae4dd",
+    "message_id": "9de59609023c4df18c975ec3f5b9860b",
+    "at": "2026-12-08T19:45:40.507579+00:00",
+    "prompt": "Какие задачи должен выполнять ассистент, чтобы помочь новичкам в библиотеке?",
+    "question_field": "purpose",
+    "text": "Хорошо, ассистент помогает новичкам ориентироваться в библиотеке. Чтобы лучше понять задачи ассистента, нужно уточнить его основные функции.",
+    "sources": []
+  },
+  "questions": [
+    {
+      "field": "purpose",
+      "label": "Назначение",
+      "prompt": "Какие задачи должен выполнять ассистент, чтобы помочь новичкам в библиотеке?",
+      "kind": "text",
+      "choices": []
+    },
+    null,
+    null,
+    null,
+    null
+  ],
+  "generation_requests": 2,
+  "seconds": 3.657,
+  "model_responses": [
+    {
+      "structured": true,
+      "text": "{\"kind\": \"answer\", \"changes\": [{\"section\": \"passport\", \"field\": \"audience\", \"source\": \"current\", \"quote\": \"Помощник для ориентирования новичков в библиотеке.\", \"value\": \"Новички в библиотеке\"}]}"
+    },
+    {
+      "structured": true,
+      "text": "{\"reply\": \"Хорошо, ассистент помогает новичкам ориентироваться в библиотеке. Чтобы лучше понять задачи ассистента, нужно уточнить его основные функции.\", \"question\": {\"field\": \"purpose\", \"prompt\": \"Какие задачи должен выполнять ассистент, чтобы помочь новичкам в библиотеке?\", \"clarification\": null}}"
+    }
+  ]
+}

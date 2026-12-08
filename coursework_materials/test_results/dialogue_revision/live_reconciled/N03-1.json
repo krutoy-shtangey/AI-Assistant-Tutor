@@ -1,0 +1,215 @@
+{
+  "scenario": "N03",
+  "input": "Хочу помощника по музейным памяткам.",
+  "before": {
+    "id": "2f43e442d50344d092785fb2648c4d8c",
+    "name": "Короткие ответы про памятки",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй коротко, почему нужно исправление.",
+      "score": 2
+    },
+    "created": "2026-12-08T15:58:58.395668+00:00",
+    "updated": "2026-12-08T15:58:58.398277+00:00",
+    "revision": 1,
+    "steps": [
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [],
+    "adaptive": true,
+    "discussion": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "ready_for_review": false
+  },
+  "after": {
+    "id": "2f43e442d50344d092785fb2648c4d8c",
+    "name": "Короткие ответы про памятки",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй коротко, почему нужно исправление.",
+      "score": 2
+    },
+    "created": "2026-12-08T15:58:58.395668+00:00",
+    "updated": "2026-12-08T15:59:05.541430+00:00",
+    "revision": 3,
+    "steps": [
+      {
+        "draft": {
+          "name": "",
+          "audience": "не указано",
+          "problem": "",
+          "purpose": "помощник по музейным памяткам",
+          "queries": "",
+          "inputs": "",
+          "output": "",
+          "reasoning": ""
+        },
+        "status": "draft",
+        "review": null,
+        "history": [],
+        "stage": "scope",
+        "cleared_fields": [],
+        "evidence": {
+          "purpose": {
+            "quote": "Хочу помощника по музейным памяткам.",
+            "source": "current",
+            "turn": "247afe6332404036b408a22c77aba4c1"
+          },
+          "audience": {
+            "quote": "Хочу помощника по музейным памяткам.",
+            "source": "current",
+            "turn": "247afe6332404036b408a22c77aba4c1"
+          }
+        },
+        "mentor_question": null,
+        "resume_question": null
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Хочу помощника по музейным памяткам.",
+        "intent": null,
+        "turn": "247afe6332404036b408a22c77aba4c1",
+        "at": "2026-12-08T15:58:58.400208+00:00",
+        "discussion": true,
+        "decision_evidence": true
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "247afe6332404036b408a22c77aba4c1",
+        "message_id": "c88aba5a2d6e4698a6600cae86e9367f",
+        "at": "2026-12-08T15:58:58.401280+00:00",
+        "text": "Для создания эффективного помощника по музейным памяткам необходимо уточнить, кто будет его основным пользователем и какой результат вы ожидаете получить. Это поможет лучше понять, какие функции и возможности должен иметь ассистент.",
+        "sources": []
+      }
+    ],
+    "adaptive": true,
+    "discussion": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "ready_for_review": false
+  },
+  "reply": {
+    "role": "tutor",
+    "stage": 0,
+    "turn": "247afe6332404036b408a22c77aba4c1",
+    "message_id": "c88aba5a2d6e4698a6600cae86e9367f",
+    "at": "2026-12-08T15:58:58.401280+00:00",
+    "text": "Для создания эффективного помощника по музейным памяткам необходимо уточнить, кто будет его основным пользователем и какой результат вы ожидаете получить. Это поможет лучше понять, какие функции и возможности должен иметь ассистент.",
+    "sources": []
+  },
+  "questions": [
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "expected": "Короткие ответы трактуются по предыдущему вопросу, без вынужденного повторения полными фразами.",
+  "generation_requests": 2,
+  "model_response": "{\"reply\": \"Для создания эффективного помощника по музейным памяткам необходимо уточнить, кто будет его основным пользователем и какой результат вы ожидаете получить. Это поможет лучше понять, какие функции и возможности должен иметь ассистент.\", \"question\": {\"field\": \"audience\", \"prompt\": \"Для кого будет предназначен помощник по музейным памяткам?\", \"clarification\": null}}",
+  "model_responses": [
+    {
+      "structured": true,
+      "text": "{\"kind\": \"answer\", \"changes\": [{\"stage\": 0, \"field\": \"purpose\", \"source\": \"current\", \"quote\": \"Хочу помощника по музейным памяткам.\", \"value\": \"помощник по музейным памяткам\"}, {\"stage\": 0, \"field\": \"audience\", \"source\": \"current\", \"quote\": \"Хочу помощника по музейным памяткам.\", \"value\": \"не указано\"}]}"
+    },
+    {
+      "structured": true,
+      "text": "{\"reply\": \"Для создания эффективного помощника по музейным памяткам необходимо уточнить, кто будет его основным пользователем и какой результат вы ожидаете получить. Это поможет лучше понять, какие функции и возможности должен иметь ассистент.\", \"question\": {\"field\": \"audience\", \"prompt\": \"Для кого будет предназначен помощник по музейным памяткам?\", \"clarification\": null}}"
+    }
+  ]
+}

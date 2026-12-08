@@ -1,0 +1,183 @@
+{
+  "scenario": "N05",
+  "input": "Хочу помощника для исторических подписей.",
+  "before": {
+    "id": "4f7a97ea270d4929b92f2b6eae6f836d",
+    "name": "Встречные вопросы о проверке фактов",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй коротко, почему нужно исправление.",
+      "score": 2
+    },
+    "created": "2026-12-08T15:51:54.566895+00:00",
+    "updated": "2026-12-08T15:51:54.571941+00:00",
+    "revision": 1,
+    "steps": [
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [],
+    "adaptive": true,
+    "discussion": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "ready_for_review": false
+  },
+  "after": {
+    "id": "4f7a97ea270d4929b92f2b6eae6f836d",
+    "name": "Встречные вопросы о проверке фактов",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй коротко, почему нужно исправление.",
+      "score": 2
+    },
+    "created": "2026-12-08T15:51:54.566895+00:00",
+    "updated": "2026-12-08T15:51:57.366438+00:00",
+    "revision": 3,
+    "steps": [
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope",
+        "mentor_question": null,
+        "resume_question": null
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Хочу помощника для исторических подписей.",
+        "intent": null,
+        "turn": "59e0a2aaa15a462c8f81d49be835c21f",
+        "at": "2026-12-08T15:51:54.576319+00:00",
+        "discussion": true,
+        "decision_evidence": false
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "59e0a2aaa15a462c8f81d49be835c21f",
+        "message_id": "ff53f559d77a4c2fb3acd4a87322fd62",
+        "at": "2026-12-08T15:51:54.577949+00:00",
+        "text": "Например, это могут быть студенты, историки или широкая публика.",
+        "sources": []
+      }
+    ],
+    "adaptive": true,
+    "discussion": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "ready_for_review": false
+  },
+  "reply": {
+    "role": "tutor",
+    "stage": 0,
+    "turn": "59e0a2aaa15a462c8f81d49be835c21f",
+    "message_id": "ff53f559d77a4c2fb3acd4a87322fd62",
+    "at": "2026-12-08T15:51:54.577949+00:00",
+    "text": "Например, это могут быть студенты, историки или широкая публика.",
+    "sources": []
+  },
+  "questions": [
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "expected": "Ответы объясняют оба понятия в контексте. Встречные вопросы не продолжают опрос и не сохраняются как факты.",
+  "generation_requests": 1,
+  "model_response": "{\"kind\": \"question\", \"reply\": \"Уточните, пожалуйста, кто будет основным пользователем вашего ассистента? Например, это могут быть студенты, историки или широкая публика. Также опишите, какой результат должен выдавать ассистент по запросу о исторической подписи?\", \"changes\": [], \"question\": {\"field\": \"audience\", \"prompt\": \"Кто будет основным пользователем вашего ассистента?\", \"clarification\": \"Необходимо уточнить целевую аудиторию для более точного определения функционала и формата работы ассистента.\"}}"
+}

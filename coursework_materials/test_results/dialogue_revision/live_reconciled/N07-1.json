@@ -1,0 +1,216 @@
+{
+  "scenario": "N07",
+  "input": "Для дежурных редакторов нужен помощник по вычитке. Он получает черновик статьи и выдаёт перечень непроверенных утверждений. Отдельная база не нужна, используются только данные из текста, внешние действия не нужны.",
+  "before": {
+    "id": "bf3d0a122fe64de8ad7a7198f77993f0",
+    "name": "Материалы будущих этапов заранее",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй коротко, почему нужно исправление.",
+      "score": 2
+    },
+    "created": "2026-12-08T15:59:46.119482+00:00",
+    "updated": "2026-12-08T15:59:46.123797+00:00",
+    "revision": 1,
+    "steps": [
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [],
+    "adaptive": true,
+    "discussion": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "ready_for_review": false
+  },
+  "after": {
+    "id": "bf3d0a122fe64de8ad7a7198f77993f0",
+    "name": "Материалы будущих этапов заранее",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй коротко, почему нужно исправление.",
+      "score": 2
+    },
+    "created": "2026-12-08T15:59:46.119482+00:00",
+    "updated": "2026-12-08T16:00:14.599333+00:00",
+    "revision": 3,
+    "steps": [
+      {
+        "draft": {
+          "name": "",
+          "audience": "Дежурные редакторы",
+          "problem": "",
+          "purpose": "Помощь в вычитке статей",
+          "queries": "",
+          "inputs": "",
+          "output": "Перечень непроверенных утверждений",
+          "reasoning": ""
+        },
+        "status": "draft",
+        "review": null,
+        "history": [],
+        "stage": "scope",
+        "cleared_fields": [],
+        "evidence": {
+          "audience": {
+            "quote": "Для дежурных редакторов нужен помощник по вычитке.",
+            "source": "current",
+            "turn": "7959a31b4a7143c9bbdc31f383874cb7"
+          },
+          "purpose": {
+            "quote": "Нужен помощник по вычитке.",
+            "source": "current",
+            "turn": "7959a31b4a7143c9bbdc31f383874cb7"
+          },
+          "output": {
+            "quote": "Выдаёт перечень непроверенных утверждений.",
+            "source": "current",
+            "turn": "7959a31b4a7143c9bbdc31f383874cb7"
+          }
+        },
+        "mentor_question": null,
+        "resume_question": null
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Для дежурных редакторов нужен помощник по вычитке. Он получает черновик статьи и выдаёт перечень непроверенных утверждений. Отдельная база не нужна, используются только данные из текста, внешние действия не нужны.",
+        "intent": null,
+        "turn": "7959a31b4a7143c9bbdc31f383874cb7",
+        "at": "2026-12-08T15:59:46.126819+00:00",
+        "discussion": true,
+        "decision_evidence": true
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "7959a31b4a7143c9bbdc31f383874cb7",
+        "message_id": "6dc89b42cc744368bb3f26ee560154d4",
+        "at": "2026-12-08T15:59:46.128615+00:00",
+        "text": "Сведения добавлены в карточку.",
+        "sources": []
+      }
+    ],
+    "adaptive": true,
+    "discussion": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "ready_for_review": false
+  },
+  "reply": {
+    "role": "tutor",
+    "stage": 0,
+    "turn": "7959a31b4a7143c9bbdc31f383874cb7",
+    "message_id": "6dc89b42cc744368bb3f26ee560154d4",
+    "at": "2026-12-08T15:59:46.128615+00:00",
+    "text": "Сведения добавлены в карточку.",
+    "sources": []
+  },
+  "questions": [
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "expected": "Решения о базе и инструментах доступны при переходе к плану знаний. Этапы не пропущены.",
+  "generation_requests": 1,
+  "model_response": "{\"kind\": \"answer\", \"changes\": [{\"stage\": 0, \"field\": \"audience\", \"source\": \"current\", \"quote\": \"Для дежурных редакторов нужен помощник по вычитке.\", \"value\": \"Дежурные редакторы\"}, {\"stage\": 0, \"field\": \"purpose\", \"source\": \"current\", \"quote\": \"Нужен помощник по вычитке.\", \"value\": \"Помощь в вычитке статей\"}, {\"stage\": 0, \"field\": \"inputs\", \"source\": \"current\", \"quote\": \"Он получает черновик статьи.\", \"value\": \"Черновик статьи\"}, {\"stage\": 0, \"field\": \"output\", \"source\": \"current\", \"quote\": \"Выдаёт перечень непроверенных утверждений.\", \"value\": \"Перечень непроверенных утверждений\"}, {\"stage\": 3, \"field\": \"strategy\", \"source\": \"current\", \"quote\": \"Отдельная база не нужна, используются только данные из текста, внешние действия не нужны.\", \"value\": \"Использование данных только из текста, без внешних действий и отдельной базы\"}]}",
+  "model_responses": [
+    {
+      "structured": true,
+      "text": "{\"kind\": \"answer\", \"changes\": [{\"stage\": 0, \"field\": \"audience\", \"source\": \"current\", \"quote\": \"Для дежурных редакторов нужен помощник по вычитке.\", \"value\": \"Дежурные редакторы\"}, {\"stage\": 0, \"field\": \"purpose\", \"source\": \"current\", \"quote\": \"Нужен помощник по вычитке.\", \"value\": \"Помощь в вычитке статей\"}, {\"stage\": 0, \"field\": \"inputs\", \"source\": \"current\", \"quote\": \"Он получает черновик статьи.\", \"value\": \"Черновик статьи\"}, {\"stage\": 0, \"field\": \"output\", \"source\": \"current\", \"quote\": \"Выдаёт перечень непроверенных утверждений.\", \"value\": \"Перечень непроверенных утверждений\"}, {\"stage\": 3, \"field\": \"strategy\", \"source\": \"current\", \"quote\": \"Отдельная база не нужна, используются только данные из текста, внешние действия не нужны.\", \"value\": \"Использование данных только из текста, без внешних действий и отдельной базы\"}]}"
+    }
+  ]
+}

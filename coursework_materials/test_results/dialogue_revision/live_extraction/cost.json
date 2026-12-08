@@ -1,0 +1,45 @@
+{
+  "before": "55.22817652",
+  "with_reserves": "60.15897652",
+  "limit": "100",
+  "requests": 6,
+  "tokenizer_calls": 6,
+  "preflight": [
+    {
+      "test": "N01.1",
+      "input_tokens": 1028,
+      "output_cap": 1000,
+      "reserve_rub": "2.5872"
+    },
+    {
+      "test": "N01.1",
+      "input_tokens": 438,
+      "output_cap": 1000,
+      "reserve_rub": "1.8792"
+    },
+    {
+      "test": "N02.1",
+      "input_tokens": 771,
+      "output_cap": 1000,
+      "reserve_rub": "2.2788"
+    },
+    {
+      "test": "N02.1",
+      "input_tokens": 425,
+      "output_cap": 1000,
+      "reserve_rub": "1.8636"
+    },
+    {
+      "test": "N03.1",
+      "input_tokens": 713,
+      "output_cap": 1000,
+      "reserve_rub": "2.2092"
+    },
+    {
+      "test": "N03.1",
+      "input_tokens": 379,
+      "output_cap": 1000,
+      "reserve_rub": "1.8084"
+    }
+  ]
+}

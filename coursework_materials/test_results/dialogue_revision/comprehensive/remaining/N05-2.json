@@ -1,0 +1,318 @@
+{
+  "scenario": "N05",
+  "input": "Что такое аудитория в моём случае?",
+  "before": {
+    "id": "c298b35ba3a94acb9ecf81f3e2331c53",
+    "name": "Встречные вопросы о проверке фактов",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй коротко, почему нужно исправление.",
+      "score": 2
+    },
+    "created": "2026-12-08T19:45:50.022665+00:00",
+    "updated": "2026-12-08T19:45:53.724473+00:00",
+    "revision": 3,
+    "steps": [
+      {
+        "draft": {
+          "name": "",
+          "audience": "",
+          "problem": "",
+          "purpose": "помощь с историческими подписями",
+          "queries": "",
+          "inputs": "",
+          "output": "",
+          "reasoning": ""
+        },
+        "status": "draft",
+        "review": null,
+        "history": [],
+        "stage": "scope",
+        "cleared_fields": [],
+        "evidence": {
+          "purpose": {
+            "quote": "Хочу помощника для исторических подписей",
+            "source": "current",
+            "turn": "d7014141322742959a96e852b5b9639b"
+          }
+        },
+        "mentor_question": {
+          "field": "audience",
+          "label": "Целевая аудитория",
+          "prompt": "Для кого предназначены исторические подписи?",
+          "kind": "text",
+          "choices": []
+        },
+        "resume_question": {
+          "field": "audience",
+          "label": "Целевая аудитория",
+          "prompt": "Для кого предназначены исторические подписи?",
+          "kind": "text",
+          "choices": []
+        },
+        "asked_decisions": [
+          {
+            "field": "audience",
+            "label": "Целевая аудитория",
+            "prompt": "Для кого предназначены исторические подписи?",
+            "kind": "text",
+            "choices": []
+          }
+        ]
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Хочу помощника для исторических подписей.",
+        "intent": null,
+        "turn": "d7014141322742959a96e852b5b9639b",
+        "at": "2026-12-08T19:45:50.029308+00:00",
+        "discussion": true,
+        "decision_evidence": true,
+        "answer_question": null
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "d7014141322742959a96e852b5b9639b",
+        "message_id": "d01120264da149a8a2e3e425a9cb231f",
+        "at": "2026-12-08T19:45:50.030827+00:00",
+        "prompt": "Для кого предназначены исторические подписи?",
+        "question_field": "audience",
+        "text": "Хорошо, давайте уточним, кому будет помогать ассистент и какой результат он должен давать.",
+        "sources": []
+      }
+    ],
+    "adaptive": true,
+    "discussion": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      {
+        "field": "audience",
+        "label": "Целевая аудитория",
+        "prompt": "Для кого предназначены исторические подписи?",
+        "kind": "text",
+        "choices": []
+      },
+      null,
+      null,
+      null,
+      null
+    ],
+    "ready_for_review": false
+  },
+  "after": {
+    "id": "c298b35ba3a94acb9ecf81f3e2331c53",
+    "name": "Встречные вопросы о проверке фактов",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй коротко, почему нужно исправление.",
+      "score": 2
+    },
+    "created": "2026-12-08T19:45:50.022665+00:00",
+    "updated": "2026-12-08T19:45:54.958414+00:00",
+    "revision": 5,
+    "steps": [
+      {
+        "draft": {
+          "name": "",
+          "audience": "",
+          "problem": "",
+          "purpose": "помощь с историческими подписями",
+          "queries": "",
+          "inputs": "",
+          "output": "",
+          "reasoning": ""
+        },
+        "status": "draft",
+        "review": null,
+        "history": [],
+        "stage": "scope",
+        "cleared_fields": [],
+        "evidence": {
+          "purpose": {
+            "quote": "Хочу помощника для исторических подписей",
+            "source": "current",
+            "turn": "d7014141322742959a96e852b5b9639b"
+          }
+        },
+        "mentor_question": null,
+        "resume_question": {
+          "field": "audience",
+          "label": "Целевая аудитория",
+          "prompt": "Для кого предназначены исторические подписи?",
+          "kind": "text",
+          "choices": []
+        },
+        "asked_decisions": [
+          {
+            "field": "audience",
+            "label": "Целевая аудитория",
+            "prompt": "Для кого предназначены исторические подписи?",
+            "kind": "text",
+            "choices": []
+          }
+        ]
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Хочу помощника для исторических подписей.",
+        "intent": null,
+        "turn": "d7014141322742959a96e852b5b9639b",
+        "at": "2026-12-08T19:45:50.029308+00:00",
+        "discussion": true,
+        "decision_evidence": true,
+        "answer_question": null
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "d7014141322742959a96e852b5b9639b",
+        "message_id": "d01120264da149a8a2e3e425a9cb231f",
+        "at": "2026-12-08T19:45:50.030827+00:00",
+        "prompt": "Для кого предназначены исторические подписи?",
+        "question_field": "audience",
+        "text": "Хорошо, давайте уточним, кому будет помогать ассистент и какой результат он должен давать.",
+        "sources": []
+      },
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Что такое аудитория в моём случае?",
+        "intent": null,
+        "turn": "c75fd84c26ca4117add72593253d2dbf",
+        "at": "2026-12-08T19:45:53.733160+00:00",
+        "discussion": true,
+        "decision_evidence": false,
+        "answer_question": {
+          "field": "audience",
+          "label": "Целевая аудитория",
+          "prompt": "Для кого предназначены исторические подписи?",
+          "kind": "text",
+          "choices": []
+        }
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "c75fd84c26ca4117add72593253d2dbf",
+        "message_id": "bb8613135be947e99c2ad440020374d1",
+        "at": "2026-12-08T19:45:53.735233+00:00",
+        "text": "Аудитория в вашем случае — это люди, которым будет полезен ассистент по историческим подписям. Например, это могут быть студенты исторических факультетов, профессиональные историки, учителя истории или просто любители истории.",
+        "sources": []
+      }
+    ],
+    "adaptive": true,
+    "discussion": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "ready_for_review": false
+  },
+  "reply": {
+    "role": "tutor",
+    "stage": 0,
+    "turn": "c75fd84c26ca4117add72593253d2dbf",
+    "message_id": "bb8613135be947e99c2ad440020374d1",
+    "at": "2026-12-08T19:45:53.735233+00:00",
+    "text": "Аудитория в вашем случае — это люди, которым будет полезен ассистент по историческим подписям. Например, это могут быть студенты исторических факультетов, профессиональные историки, учителя истории или просто любители истории.",
+    "sources": []
+  },
+  "questions": [
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "generation_requests": 1,
+  "seconds": 1.229,
+  "model_responses": [
+    {
+      "structured": false,
+      "text": "Аудитория в вашем случае — это люди, которым будет полезен ассистент по историческим подписям. Например, это могут быть студенты исторических факультетов, профессиональные историки, учителя истории или просто любители истории."
+    }
+  ]
+}

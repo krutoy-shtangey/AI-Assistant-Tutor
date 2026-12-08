@@ -1,0 +1,145 @@
+[
+  {
+    "test": "A.1",
+    "estimated_input_tokens": 877,
+    "limit": 850,
+    "status": "ok",
+    "reserve_rub": "1.4556",
+    "seconds": 8.708,
+    "phase": null,
+    "input_tokens": 877,
+    "output_tokens": 336
+  },
+  {
+    "test": "A.1",
+    "estimated_input_tokens": 753,
+    "limit": 850,
+    "status": "ok",
+    "reserve_rub": "1.0644",
+    "seconds": 5.446,
+    "phase": null,
+    "input_tokens": 753,
+    "output_tokens": 134
+  },
+  {
+    "test": "B.2",
+    "estimated_input_tokens": 892,
+    "limit": 850,
+    "status": "ok",
+    "reserve_rub": "1.3620",
+    "seconds": 7.039,
+    "phase": null,
+    "input_tokens": 892,
+    "output_tokens": 243
+  },
+  {
+    "test": "B.2",
+    "estimated_input_tokens": 704,
+    "limit": 850,
+    "status": "ok",
+    "reserve_rub": "0.9528",
+    "seconds": 2.309,
+    "phase": null,
+    "input_tokens": 704,
+    "output_tokens": 90
+  },
+  {
+    "test": "B.3",
+    "estimated_input_tokens": 1449,
+    "limit": 850,
+    "status": "ok",
+    "reserve_rub": "1.8396",
+    "seconds": 2.525,
+    "phase": null,
+    "input_tokens": 1449,
+    "output_tokens": 84
+  },
+  {
+    "test": "B.3",
+    "estimated_input_tokens": 777,
+    "limit": 850,
+    "status": "ok",
+    "reserve_rub": "1.0068",
+    "seconds": 2.489,
+    "phase": null,
+    "input_tokens": 777,
+    "output_tokens": 62
+  },
+  {
+    "test": "A.4",
+    "estimated_input_tokens": 1621,
+    "limit": 850,
+    "status": "ok",
+    "reserve_rub": "2.0832",
+    "seconds": 4.501,
+    "phase": null,
+    "input_tokens": 1621,
+    "output_tokens": 115
+  },
+  {
+    "test": "A.4",
+    "estimated_input_tokens": 848,
+    "limit": 850,
+    "status": "ok",
+    "reserve_rub": "1.1064",
+    "seconds": 3.032,
+    "phase": null,
+    "input_tokens": 848,
+    "output_tokens": 74
+  },
+  {
+    "test": "B.5",
+    "estimated_input_tokens": 896,
+    "limit": 450,
+    "status": "ok",
+    "reserve_rub": "1.1772",
+    "seconds": 2.62,
+    "phase": null,
+    "input_tokens": 896,
+    "output_tokens": 85
+  },
+  {
+    "test": "A.6",
+    "estimated_input_tokens": 896,
+    "limit": 450,
+    "status": "ok",
+    "reserve_rub": "1.1412",
+    "seconds": 1.486,
+    "phase": null,
+    "input_tokens": 896,
+    "output_tokens": 55
+  },
+  {
+    "test": "A.7",
+    "estimated_input_tokens": 949,
+    "limit": 420,
+    "status": "ok",
+    "reserve_rub": "1.1940",
+    "seconds": 1.283,
+    "phase": null,
+    "input_tokens": 949,
+    "output_tokens": 46
+  },
+  {
+    "test": "B.8",
+    "estimated_input_tokens": 1762,
+    "limit": 850,
+    "status": "ok",
+    "reserve_rub": "2.2572",
+    "seconds": 4.39,
+    "phase": null,
+    "input_tokens": 1762,
+    "output_tokens": 119
+  },
+  {
+    "test": "B.8",
+    "estimated_input_tokens": 897,
+    "limit": 850,
+    "status": "ok",
+    "reserve_rub": "1.1532",
+    "seconds": 2.982,
+    "phase": null,
+    "input_tokens": 897,
+    "output_tokens": 64
+  }
+]

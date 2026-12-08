@@ -1,0 +1,561 @@
+"""Grounded decisions and question planning for the interactive mentor."""
+
+import re
+from uuid import uuid4
+
+from app.learning.adaptive import clean_decision, knowledge_decision
+from app.learning.course import STAGES, TEST_KINDS, criteria
+from app.learning.guidance import fields
+from app.learning.knowledge import for_stage
+from app.validation import formal, has_content, unambiguous_content_issues
+
+CHANGE_KINDS = {"answer", "correction", "conflict"}
+
+# Catch obvious intent mismatches even if a model labels the text with the wrong field.
+QUESTION_INTENTS = {
+    "purpose": r"(?:(?:в ч[её]м|каков[ао]?)\s+.*назначени|(?:какую|какие)\s+(?:основн(?:ую|ые)\s+)?задач[уи].*(?:реш|выполня|выполн)|какая\s+(?:основная\s+)?цель)",
+    "audience": r"(?:кто\s+.*(?:будет\s+пользоваться|пользуется)|для кого\s+.*(?:помощник|ассистент|делаешь))",
+    "inputs": r"(?:что\s+.*(?:переда[её]т|отправля[её]т|пришл[её]т|получает на вход)|какие\s+.*(?:входные данные|передавать))",
+    "output": r"(?:что\s+.*(?:получ\w+\s+в ответ|должно быть в ответе)|какой\s+.*(?:ожидаемый\s+результат|результат\s+(?:должен|вы ожидаете|нужно получить)))",
+}
+FIELD_PREFIX = re.compile(
+    r"^(?:идея|цель|назначение|(?:типичный\s+)?запрос|аудитория|вход(?:ные данные)?|"
+    r"результат|ожидаемый результат|выход|ограничения|функции|формат|обоснование)\s*[:—]\s*",
+    re.I,
+)
+OUTPUT_EVIDENCE = re.compile(r"^(?:(?:ожидаемый\s+)?результат\b|(?:на|в)\s+(?:выходе|ответ)\b|выход\s*:)", re.I)
+UNSPECIFIED = {"не указано", "не указана", "не определено", "не определена", "неизвестно",
+               "не уточнено", "нет информации", "нет данных", "не применимо"}
+DECISION_SECTIONS = ("passport", "requirements", "instruction", "knowledge", "tests")
+DIRECT_BRIEF = re.compile(
+    r"^(?:хочу\s+(?:(?:сделать|создать|разработать)\s+)?|(?:мне\s+)?нужен\s+|"
+    r"(?:делаю|создаю|разрабатываю)\s+)(?P<brief>(?:ассистент|помощник|бот)а?\s+"
+    r"(?:для\s+[^,:;.!?\n]+?\s+)?(?:по|чтобы|который|на)\s+[^,:;.!?\n]+)", re.I,
+)
+DIRECT_OUTPUT = re.compile(r"^(?:в ответ|на выходе)\s+(?:нуж(?:ен|на|но|ны)|ожида(?:ю|ется|ются))\s+", re.I)
+LEARNING_REQUEST = re.compile(
+    r"(?:^|[.!?;]\s*)(?:а\s+)?(?:я\s+)?(?:вообще\s+)?(?:не\s+(?:понимаю|понимаем|понял\w*)\b|"
+    r"(?:что такое|что значит|зачем|почему|чем отличается|как понять|что будет, если|объясни\w*|приведи\w*)\b)", re.I,
+)
+CLAUSE_BREAK = re.compile(
+    r"(?<=[.!?;])\s+|\n|,(?!\d|\s*(?:если|когда|пока|только|не более|не больше|не менее|не меньше|"
+    r"лишь|без|кроме|до|после|при)\b)\s*|\s+[—–]\s+(?=(?:но|зато)\b)", re.I,
+)
+CONDITIONAL = re.compile(r"\b(?:если|когда|при условии|в случае|(?:лишь|только) (?:после|при|по)|unless|if|when)\b", re.I)
+QUALIFIER = re.compile(
+    r"\d|[<>≤≥±%]|\b(?:н[еи]|нет|без|только|лишь|исключительно|кроме|минимум|максимум|"
+    r"до|после|при|ежедневно|еженедельно|кажд\w*|минимальн\w*|максимальн\w*|"
+    r"од(?:ин|на|но|ну|ним|ного|ной)|дв(?:а|е|ух|умя)|тр(?:и|ёх|ех|емя|ёмя)|четыр\w*|пят\w*|"
+    r"шест\w*|семь|семи|восемь|восьми|девять|девяти|десять|десяти|"
+    r"сотн\w*|тысяч\w*|миллион\w*|полтора|полторы|половин\w*|"
+    r"zero|one|two|three|four|five|six|seven|eight|nine|ten|only|not|never|without|"
+    r"before|after|at least|at most)\b", re.I,
+)
+KNOWLEDGE_NEGATION = re.compile(r"\b(?:не\s+(?:нужн\w*|требу\w*)|без\s+(?:\w+\s+)*базы)\b", re.I)
+EXPLICIT_REQUIREMENT = re.compile(
+    r"(?:^|[.!;\n]\s*)(?:пусть\s+|(?:он|ассистент|помощник|бот)\s+должен\s+)"
+    r"(?P<function>[^,.!?;\n]+?)(?:,\s*но\s+(?P<limit>не\s+[^.!?;\n]+))?"
+    r"(?=[.!;\n]|$)", re.I,
+)
+
+
+def normalized(text):
+    return " ".join(re.findall(r"[^\W_]+", text.casefold().replace("ё", "е")))
+
+
+def wording(text):
+    value = text.strip()
+    while (shorter := FIELD_PREFIX.sub("", value)) != value:
+        value = shorter.strip()
+    return value.strip("«»\"")
+
+
+def wants_explanation(text):
+    return bool(LEARNING_REQUEST.search(re.sub(r"«[^»]+»|\"[^\"]+\"", "", text)))
+
+
+def sources(project, message, turn, intent):
+    """Keep opening context and recent distinct learner statements across stages."""
+    older = [m for m in project["messages"] if m["role"] == "user" and m.get("turn") != turn
+             and not m.get("intent") and (not m.get("discussion") or m.get("decision_evidence") is not False)]
+    pool = {}
+    for entry in older[:3] + older[-18:]:
+        pool[entry["text"]] = entry
+    rows = [{"id": f"h{i}", "text": m["text"], "stage": m["stage"]} for i, m in enumerate(pool.values())]
+    if not intent:
+        rows.append({"id": "current", "text": message})
+    return rows
+
+
+def decision_fields(index):
+    return {key: parts[0] for key, parts in fields(index).items()
+            if key not in {"name", "problem", "instruction_rule", "test_query", "test_expected"}}
+
+
+def decision_gaps(project, index, draft):
+    issues = formal(index, draft, project) or unambiguous_content_issues(index, draft)
+    return list(dict.fromkeys(note["field"] for note in issues))
+
+
+def model_context(project, index, message, question, turn, intent):
+    stage = project["steps"][index]
+    recent = [{"role": m["role"], "text": m["text"][:600]} for m in project["messages"][-5:]
+              if m.get("turn") != turn and not m.get("error")]
+    earlier_question = next((m["text"] for m in reversed(recent)
+                             if m["role"] == "user" and wants_explanation(m["text"])), "")
+    return {
+        "project": project["name"], "stage": index, "level": project["level"],
+        "message": message if intent else None,
+        "help": intent, "active_question": question,
+        "goal": STAGES[index]["goal"], "assignment": STAGES[index]["task"], "criteria": criteria(index),
+        "card": [{"stage": i, "status": step["status"], "values": {k:v for k,v in step["draft"].items() if v}}
+                 for i, step in enumerate(project["steps"])],
+        "pending": [{"stage": change["stage"], "field": change["field"], "value": change["value"]}
+                    for step in project["steps"] for change in (step.get("proposal") or {}).get("changes", [])],
+        "author": sources(project, message, turn, intent),
+        "evidence": {str(i): step["evidence"] for i, step in enumerate(project["steps"]) if step.get("evidence")},
+        "prior_questions": stage.get("asked_decisions", [])[-12:],
+        "recent_dialogue": recent,
+        "decision_keys": {section:list(decision_fields(i)) for i, section in enumerate(DECISION_SECTIONS)},
+        "open_criteria": decision_gaps(project, index, stage["draft"]),
+        "course_materials": for_stage(index, message, earlier_question)[:2] if intent or wants_explanation(message) else [],
+    }
+
+
+def question_for(project, index, draft, raw, messages, kind):
+    if not isinstance(raw, dict):
+        return None
+    field, prompt = raw.get("field"), raw.get("prompt")
+    if not isinstance(field, str) or field not in decision_fields(index) or not isinstance(prompt, str):
+        return None
+    prompt = prompt.strip()
+    if not 10 <= len(prompt) <= 300 or not prompt.endswith("?") or prompt.count("?") != 1:
+        return None
+    described = next((key for key, pattern in QUESTION_INTENTS.items() if re.search(pattern, prompt.casefold())), field)
+    if described != field:
+        return None
+    if index == 0 and field == "queries" and not re.search(
+            r"\b(?:запрос\w*|пример\w*|вопрос\w*|спрос\w*|напиш\w*|обрат\w*|сказ\w*)", prompt, re.I):
+        return None
+    if index == 0 and field == "audience" and not re.search(
+            r"\b(?:кто|кого|кому|аудитори\w*|пользовател\w*|люд\w*|человек\w*|групп\w*)\b", prompt, re.I):
+        return None
+    if index == 0 and field != "purpose" and re.search(r"что\s+(?:должен|будет)\s+делать\s+(?:ассистент|помощник)",
+                                                         prompt.casefold()):
+        return None
+    if index == 3 and field == "update" and draft.get("strategy") == "Не нужна":
+        return None
+    clarification = raw.get("clarification")
+    retry = (kind in {"conflict", "uncertain", "incomplete"} and isinstance(clarification, str)
+             and len(clarification.strip()) >= 12)
+    asked = project["steps"][index].get("asked_decisions", [])
+    gaps = decision_gaps(project, index, draft)
+    if not gaps or (draft.get(field) and field not in gaps):
+        return None
+    if any(row["field"] == field for row in asked) and not retry:
+        return None
+    if any(normalized(row.get("question_text", row["prompt"])) == normalized(prompt) for row in asked):
+        return None
+    terms = question_terms(prompt)
+    if not retry and len(terms) >= 3:
+        for row in asked:
+            previous = question_terms(row.get("question_text", row["prompt"]))
+            if len(previous) >= 3 and len(terms & previous) / len(terms | previous) >= 0.8:
+                return None
+    # Compare intent keys and wording from the legacy turns as well.
+    if not retry and any(m.get("stage") == index and m.get("question_field") == field for m in messages):
+        return None
+    question = {"field":field, "label":decision_fields(index)[field], "prompt":prompt, "kind":"text", "choices":[]}
+    choices = raw.get("choices")
+    if (isinstance(choices, list) and 1 <= len(choices) <= 4
+            and all(has_content(item) and len(item) <= 120 and not re.search(r"[?\n]", item) for item in choices)
+            and len({normalized(item) for item in choices}) == len(choices)):
+        question.update(choices=[item.strip() for item in choices], question_text=prompt,
+                        allow_multiple=raw.get("allow_multiple") is True)
+        question["prompt"] += "\n" + "\n".join(f"{i}. {item}" for i, item in enumerate(question["choices"], 1))
+        recommended = raw.get("recommended")
+        if type(recommended) is int and 1 <= recommended <= len(choices):
+            question["recommended"] = recommended
+            question["prompt"] += f"\nЯ бы начал с варианта {recommended}."
+    return question
+
+
+QUESTION_FILLER = {"как", "какой", "какие", "что", "для", "кому", "кто", "каким", "этого", "должен",
+                   "должны", "будет", "будут", "ты", "вы", "свой", "ваш", "твой", "об", "под"}
+
+
+def question_terms(prompt):
+    return {word[:5] for word in normalized(prompt).split() if len(word) >= 4 and word not in QUESTION_FILLER}
+
+
+ORDINAL = re.compile(r"^(?:(?:нет|да)\s+)?(?:лучше\s+|выбираю\s+)?"
+                     r"((?:перв|втор|четверт)(?:ый|ой|ая|ое|ую|ого)|"
+                     r"трет(?:ий|ья|ье|ью|ьего)|[1-4])(?:\s+(?:вариант\w*|пункт\w*))?$")
+ALL_OPTIONS = re.compile(r"^(?:все(?:\s+(?:вместе|варианты))?|оба(?:\s+варианта)?|обе(?:\s+версии)?)$")
+REFERENCE = re.compile(r"^(?:как\s+(?:ты|вы|в|на|раньше|предложено)|этот вариант|тот вариант|так же|давай так)\b")
+NON_DECISION = re.compile(r"^(?:нет|да|ага|ок|понял\w*|не знаю|пока|может|возможно|наверное|"
+                          r"думаю|предположим|приведи|объясни|подскажи|выбери|реши|как|зачем|почему)(?:\b|$)")
+PERSONAL_AUDIENCE = {"я", "себе", "для себя", "только я", "только для себя"}
+DETAIL_LEVEL = re.compile(r"^(?:(?:очень|максимально|довольно) )?(?:кратко|коротко|подробно|детально|сжато)(?: и ясно)?$")
+
+
+def contextual_answer(text, question):
+    """Resolve references against choices that the learner actually saw."""
+    words = normalized(text)
+    choices = (question or {}).get("choices", [])
+    if "?" in text:
+        return None, False
+    if match := ORDINAL.fullmatch(words):
+        token = match[1]
+        if token.isdecimal() and not choices and words == token:
+            return None, False
+        position = int(token) if token.isdecimal() else next(
+            i for i, stem in enumerate(("перв", "втор", "трет", "четверт"), 1) if token.startswith(stem))
+        return ([choices[position-1]] if position <= len(choices) else None), True
+    if ALL_OPTIONS.fullmatch(words):
+        return (choices if len(choices) > 1 and question.get("allow_multiple") else None), True
+    if REFERENCE.match(words):
+        recommended = (question or {}).get("recommended")
+        explicit_recommendation = re.fullmatch(r"как (?:ты|вы) (?:предложил\w*|рекомендовал\w*)", words)
+        if explicit_recommendation and recommended:
+            return [choices[recommended-1]], True
+        return None, True
+    if choices and any(words == normalized(choice) for choice in choices):
+        return [next(choice for choice in choices if normalized(choice) == words)], True
+    return None, False
+
+
+def direct_context_answer(text, field):
+    if field == "strategy":
+        return knowledge_decision(text)
+    fragment = text.rstrip(".!").strip()
+    if field != "format" and DETAIL_LEVEL.fullmatch(normalized(fragment)):
+        return None
+    if (field not in {"audience", "inputs", "output", "format", "tools", "sources", "limits", "missing", "behavior"}
+            or not normalized(fragment) or len(normalized(fragment).split()) > 10
+            or re.search(r"[.!?;,\n:]", fragment) or NON_DECISION.match(normalized(fragment))):
+        return None
+    return fragment
+
+
+def decision_clause(quote, original):
+    """Recover a clipped qualifier only within a uniquely located source clause."""
+    parts = [part.strip() for part in CLAUSE_BREAK.split(original)]
+    enclosing = [part for part in parts if quote.casefold() in part.casefold()]
+    if len(enclosing) == 1:
+        return enclosing[0]
+    return quote
+
+
+def preserve_qualifiers(value, quote, original, field):
+    if field in {"queries", "reasoning"}:
+        return value, quote
+    clause = decision_clause(quote, original)
+    if len(CLAUSE_BREAK.split(clause)) > 1:
+        # A leading acceptance or objection changes the conversation, not the
+        # meaning of the clause it introduces.
+        clause = re.sub(r"^(?:нет|да|пожалуй)\s*,\s*", "", clause, flags=re.I)
+        if clause != quote and len(CLAUSE_BREAK.split(clause)) == 1:
+            quote = clause
+    if field == "functions" and clause != quote:
+        start = clause.casefold().find(quote.casefold())
+        before, after = clause[:start], clause[start + len(quote):]
+        if (re.search(r"\b(?:и|или)\s*$", before, re.I)
+                or re.match(r"^\s+(?:и|или)\b", after, re.I)) and not CONDITIONAL.search(clause):
+            clause = quote
+    if not any(pattern.search(clause) or pattern.search(value) for pattern in (QUALIFIER, CONDITIONAL)):
+        return value, quote
+    if len(CLAUSE_BREAK.split(clause)) > 1 and normalized(value) != normalized(clause):
+        # A summary of several decisions gives no reliable scope for the condition.
+        return None, quote
+    exact = wording(DIRECT_OUTPUT.sub("", clause) if field == "output" else clause)
+    if field == "limits":
+        exact = re.sub(r"^но\s+", "", exact, flags=re.I)
+    exact = exact.rstrip(".!")
+    return (exact, clause) if has_content(exact) and not exact.endswith("?") else (None, quote)
+
+
+def _candidate(change, author, index, kind, current_question=None, selected=None):
+    target, field, source, quote = (change.get(k) for k in ("stage", "field", "source", "quote"))
+    if (type(target) is not int or not 0 <= target < len(STAGES) or not isinstance(field, str)
+            or field not in decision_fields(target) or not isinstance(source, str)
+            or not has_content(quote) or quote.casefold() not in author.get(source, "").casefold()):
+        return None
+    if target < index and (source != "current" or kind not in {"correction","conflict"}):
+        return None
+    value = change.get("value")
+    if field == "queries" and not (selected or
+        "?" in quote or re.search(r"\b(?:типичный запрос|пример запроса|запрос)\s*[:—]|[«\"]", quote, re.I)
+        or f"«{quote}»".casefold() in author[source].casefold()
+        or (current_question or {}).get("field") == "queries"
+    ):
+        return None
+    if target == 0 and field in {"purpose", "queries"} and OUTPUT_EVIDENCE.match(quote.strip()):
+        return None
+    if field not in {"queries", "cases"} and quote.rstrip().endswith("?"):
+        return None
+    personal = field == "audience" and normalized(quote) in PERSONAL_AUDIENCE
+    if personal and source == "current" and (current_question or {}).get("field") == field:
+        value = clean_decision(field, quote)
+    elif target == 3 and field == "strategy":
+        clause = decision_clause(quote, author[source])
+        if CONDITIONAL.search(clause):
+            return None
+        value = ("Не нужна" if KNOWLEDGE_NEGATION.search(clause) else
+                 knowledge_decision(clause) or knowledge_decision(quote) or value)
+        if value not in ("Нужна","Не нужна"):
+            return None
+    elif target == 1 and field == "functions":
+        if not isinstance(value, str) or not has_content(value) or len(value) > 400:
+            return None
+        value = wording(value)
+    elif target == 4 and field == "cases":
+        keys = ("requirement","kind","query","conditions","expected","success")
+        if not isinstance(value, dict) or not all(has_content(value.get(key)) for key in keys) or value["kind"] not in TEST_KINDS:
+            return None
+        value = {key:value[key].strip() for key in keys}
+    else:
+        if not has_content(value) or len(value) > 1200:
+            return None
+        value = wording(value)
+        if target == 0 and field == "output" and (tail := DIRECT_OUTPUT.sub("", quote)) != quote:
+            value = tail.strip()
+        if field == "queries" and not selected:
+            quoted_request = re.search(r'[«"]([^»"]+)[»"]', quote)
+            value = quoted_request.group(1).strip() if quoted_request else wording(quote)
+        if field == "reasoning":
+            value = wording(quote)
+        value = clean_decision(field, value)
+        if not value:
+            return None
+        if field in {"purpose","output","inputs","reasoning"} and value.endswith("?"):
+            return None
+    if isinstance(value, str) and normalized(value) in UNSPECIFIED:
+        return None
+    if field not in {"cases", "strategy"} and not personal and not selected:
+        value, quote = preserve_qualifiers(value, quote, author[source], field)
+        if value is None or len(value) > (400 if field == "functions" else 1200):
+            return None
+    if field not in {"cases", "strategy"} and not personal and not selected:
+        words = normalized(value).split()
+        evidence = normalized(quote).split()
+        if not any(w in evidence or (len(w) >= 3 and any(
+            len(s) >= 3 and s[:min(4,len(w),len(s))] == w[:min(4,len(w),len(s))] for s in evidence
+        )) for w in words):
+            return None
+    return target, field, value, {"quote": quote, "source": source}
+
+
+def _collection_value(field, previous, value):
+    if field == "functions":
+        if any(normalized(row["text"]) == normalized(value) for row in previous) or len(previous) >= 25:
+            return previous
+        codes = {row["code"] for row in previous}
+        code = next(f"R{i}" for i in range(1,26) if f"R{i}" not in codes)
+        return [*previous, {"code":code,"text":value}]
+    signature = ("requirement","kind","query")
+    if any(all(row[k] == value[k] for k in signature) for row in previous) or len(previous) >= 25:
+        return previous
+    return [*previous, value]
+
+
+RULE_FIELDS = {"allowed", "limits", "format", "behavior", "rules", "missing", "tools"}
+
+
+def append_rules(previous, value, prior_proof, proof):
+    """Keep distinct, attributed rules from a single reply in their existing field."""
+    prior = prior_proof if isinstance(prior_proof, list) else [prior_proof]
+    if not proof.get("turn") or any(p.get("turn") != proof["turn"] for p in prior):
+        return value, proof
+    for line, item in zip(previous.splitlines(), prior):
+        if normalized(value) == normalized(line) or proof["quote"] in item["quote"]:
+            return previous, prior_proof
+    if all(item["quote"] in proof["quote"] for item in prior):
+        return value, proof
+    return previous + "\n" + value, [*prior, proof]
+
+
+def literal_claims(text, index):
+    if index == 0:
+        brief = DIRECT_BRIEF.match(text)
+        if brief and (brief.end() == len(text) or text[brief.end()] in ".!:;\n"):
+            yield {"stage":0, "field":"purpose", "source":"current", "quote":brief[0], "value":brief["brief"]}
+    if index <= 1:
+        for requirement in EXPLICIT_REQUIREMENT.finditer(text):
+            function, limit = requirement["function"], requirement["limit"]
+            if normalized(function).split()[:1] == ["не"]:
+                function, limit = None, limit or function
+            for field, literal in (("functions",function), ("limits",limit)):
+                if literal:
+                    yield {"stage":1, "field":field, "source":"current", "quote":literal, "value":literal}
+
+
+def discussion_plan(project, index, text, answer, turn, intent, active_question=None):
+    kind = answer["kind"]
+    step = project["steps"][index]
+    author = {r["id"]:r["text"] for r in sources(project,text,turn,intent)}
+    patches, evidence, disputed = {}, {}, {}
+    passport = project["steps"][0]["draft"]
+    scope = {k:normalized(passport.get(k,"")) for k in ("purpose","inputs","output","queries")}
+    selected, reference = contextual_answer(text, active_question) if not intent else (None, False)
+    field = (active_question or {}).get("field")
+    if selected and field and field not in {"functions", "cases"}:
+        kind = kind if kind in {"correction", "conflict"} else "answer"
+        claims = [{"stage":index, "field":field, "source":"current", "quote":text, "value":" и ".join(selected)}]
+    else:
+        selected = None
+        claims = answer["changes"] if not intent and not reference and kind in CHANGE_KINDS else []
+    candidates = []
+    literal = (direct_context_answer(text, field)
+               if field and not intent and not reference and kind == "answer" and not active_question.get("choices")
+               else None)
+    for item in claims:
+        if not isinstance(item, dict):
+            continue
+        if (literal and item.get("stage") == index and item.get("field") == field and item.get("source") == "current"
+                and isinstance(item.get("quote"), str) and normalized(item["quote"]) == normalized(text)):
+            item = dict(item, value=literal)
+        if found := _candidate(item, author, index, kind, active_question, selected):
+            candidates.append((found, False))
+    if selected and not candidates:
+        selected = None
+    if reference and not selected:
+        kind = "uncertain"
+    if not intent and not reference and kind == "answer":
+        explicit = list(literal_claims(text, index))
+        if literal and not any(found[3]["source"] == "current" for found, _ in candidates):
+            explicit.insert(0, {"stage":index, "field":field, "source":"current", "quote":text, "value":literal})
+        for item in explicit:
+            if found := _candidate(item, author, index, kind, active_question):
+                candidates.append((found, True))
+    for found, recovery in candidates:
+        target, field, value, proof = found
+        if proof["source"] == "current":
+            proof["turn"] = turn
+            if active_question and target == index and field == active_question["field"]:
+                proof["question"] = active_question["prompt"]
+                if selected:
+                    proof["selected"] = selected
+        step = project["steps"][target]
+        old = step["draft"].get(field)
+        if recovery and (old or field in patches.get(target, {}) or (target, field) in disputed
+                         or field in step.get("cleared_fields", [])):
+            continue
+        if proof["source"] != "current" and (old or field in step.get("cleared_fields", [])):
+            continue
+        if target == 0 and field in scope:
+            key = normalized(value)
+            if not key or any(key == other for name,other in scope.items() if name != field):
+                continue
+            if field == "queries" and scope["output"] and normalized(proof["quote"]) == scope["output"]:
+                continue
+            scope[field] = key
+        collection = field in {"functions", "cases"}
+        previous_proposal = disputed.get((target, field))
+        existing = patches.get(target, {}).get(field, old)
+        if collection:
+            previous = previous_proposal["value"] if previous_proposal else existing or []
+            value = _collection_value(field, previous, value)
+            if value == previous:
+                continue
+            prior_proof = previous_proposal["evidence"] if previous_proposal else evidence.get(target, {}).get(
+                field, step.get("evidence", {}).get(field))
+            proof = [*(prior_proof if isinstance(prior_proof, list) else [prior_proof] if prior_proof else []), proof]
+        elif field in RULE_FIELDS and kind == "answer" and field in patches.get(target, {}):
+            value, proof = append_rules(existing, value, evidence[target][field], proof)
+        if value == existing:
+            continue
+        if (kind == "conflict" or target < index or step["status"] == "accepted"
+                or (old and not collection)):
+            disputed[(target, field)] = {"stage":target,"field":field,"value":value,"evidence":proof}
+            continue
+        patches.setdefault(target,{})[field] = value
+        evidence.setdefault(target,{})[field] = proof
+    proposal = {"id":uuid4().hex,"kind":kind,"changes":list(disputed.values())} if disputed else None
+    return {"kind":kind,"patches":patches,"evidence":evidence,"proposal":proposal,
+            "progress":bool(patches),"discussion":True,"materials":for_stage(index,text),
+            "active_question":active_question,"unresolved_reference":reference and not selected,
+            "teaching":bool(intent or wants_explanation(text))}
+
+
+def repair_passport_question(project, index, draft, plan):
+    """Keep the next reply interpretable when a scope question was dropped."""
+    if index != 0 or plan["kind"] != "answer" or not draft.get("purpose"):
+        return None
+    added = plan["patches"].get(0, {})
+    if set(added) == {"purpose"} and not draft.get("audience"):
+        field, prompt = "audience", "Кто будет пользоваться этим помощником?"
+    elif set(added) == {"audience"} and not draft.get("output"):
+        field, prompt = "output", "Что эти пользователи должны получить в ответ?"
+    else:
+        return None
+    return question_for(project, index, draft, {"field":field, "prompt":prompt}, project["messages"], "answer")
+
+
+def is_conversation_prompt(sentence, index, draft):
+    if "?" in sentence:
+        return True
+    if index != 0 or not re.search(r"\b(?:давай(?:те)?|уточни\w*|расскажи\w*|назови\w*|опиши\w*)\b",
+                                  sentence, re.I):
+        return False
+    return any(draft.get(field) and re.search(pattern, sentence.casefold())
+               for field, pattern in QUESTION_INTENTS.items())
+
+
+def finish_discussion(project, index, plan, response):
+    kind = plan["kind"]
+    prospective = project["steps"][index]["draft"] | plan["patches"].get(index,{})
+    question = (question_for(project,index,prospective,response.get("question"),project["messages"],kind)
+                if not plan["proposal"] and not plan["teaching"]
+                and kind not in {"question","explain","example","hint","off_topic"} else None)
+    if not plan["proposal"] and not plan["unresolved_reference"] and not plan["teaching"]:
+        prior = plan["active_question"] or {}
+        if not question or (prior.get("field") == "audience" and question["field"] == "queries"):
+            repair = repair_passport_question(project,index,prospective,plan)
+            question = repair or question
+    reply = response.get("reply", "")
+    # Model commentary and a model question are separate. Any interrogative that
+    # slips into commentary cannot bypass the validated planning route.
+    if kind not in {"explain", "example", "hint"}:
+        reply = "\n".join(" ".join(part for part in re.split(r"(?<=[.!?])\s+", line)
+                                   if not is_conversation_prompt(part,index,prospective))
+                          for line in reply.splitlines()).strip()
+    if plan["unresolved_reference"]:
+        previous = plan["active_question"]
+        if previous and previous.get("choices"):
+            reply = "Укажи название или номер одного из показанных вариантов либо опиши своё решение."
+        elif previous:
+            reply = f"Уточни, какой вариант ты имеешь в виду для решения «{previous['label']}»."
+        else:
+            reply = "К какому решению относится твой выбор и какой вариант ты имеешь в виду?"
+    elif not reply and plan["patches"]:
+        reply = "Сведения добавлены в карточку."
+    elif not reply:
+        reply = ("Ответы готовы к проверке." if not formal(index,prospective,project)
+                 else "Продолжай в своём темпе. Можно описать решение или попросить пояснение.")
+    plan.update(next_question=question,contextual=question,reply=reply)
+
+
+def upgrade(project):
+    project["adaptive"] = project["discussion"] = True
+    for step in project["steps"]:
+        if step["status"] == "accepted":
+            continue
+        suggestions = step.pop("suggestions", {})
+        discarded = {key:value for key,value in suggestions.items() if step["draft"].get(key) == value}
+        if discarded:
+            step["legacy_suggestions"] = discarded
+            step["draft"] = {key:value for key,value in step["draft"].items() if key not in discarded}
+        step.pop("mentor_question", None)
+    scope = project["steps"][0]
+    if scope["status"] != "accepted":
+        draft = scope["draft"]
+        reworded = {}
+        for field in ("purpose", "output", "inputs", "audience", "queries"):
+            if draft.get(field) and (simple := wording(draft[field])) != draft[field]:
+                reworded[field] = draft[field]
+                draft[field] = simple
+        if draft.get("purpose") and normalized(draft["purpose"]) == normalized(draft.get("output", "")):
+            reworded.setdefault("purpose", draft.pop("purpose"))
+        if reworded:
+            scope["legacy_wording"] = reworded

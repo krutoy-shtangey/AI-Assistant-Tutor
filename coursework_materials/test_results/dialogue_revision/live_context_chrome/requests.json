@@ -1,0 +1,90 @@
+[
+  {
+    "test": "N03-1",
+    "estimated_input_tokens": 765,
+    "limit": 260,
+    "status": "ok",
+    "reserve_rub": "0.9816",
+    "seconds": 1.432,
+    "phase": null,
+    "input_tokens": 765,
+    "output_tokens": 53
+  },
+  {
+    "test": "N03-1",
+    "estimated_input_tokens": 459,
+    "limit": 260,
+    "status": "ok",
+    "reserve_rub": "0.6336",
+    "seconds": 2.226,
+    "phase": null,
+    "input_tokens": 459,
+    "output_tokens": 69
+  },
+  {
+    "test": "N03-2",
+    "estimated_input_tokens": 980,
+    "limit": 260,
+    "status": "ok",
+    "reserve_rub": "1.2336",
+    "seconds": 1.955,
+    "phase": null,
+    "input_tokens": 980,
+    "output_tokens": 48
+  },
+  {
+    "test": "N03-2",
+    "estimated_input_tokens": 554,
+    "limit": 260,
+    "status": "ok",
+    "reserve_rub": "0.7404",
+    "seconds": 1.816,
+    "phase": null,
+    "input_tokens": 554,
+    "output_tokens": 63
+  },
+  {
+    "test": "N03-3",
+    "estimated_input_tokens": 1158,
+    "limit": 260,
+    "status": "ok",
+    "reserve_rub": "1.4412",
+    "seconds": 1.466,
+    "phase": null,
+    "input_tokens": 1158,
+    "output_tokens": 43
+  },
+  {
+    "test": "N03-3",
+    "estimated_input_tokens": 613,
+    "limit": 260,
+    "status": "ok",
+    "reserve_rub": "0.8136",
+    "seconds": 1.635,
+    "phase": null,
+    "input_tokens": 613,
+    "output_tokens": 65
+  },
+  {
+    "test": "independent-map",
+    "estimated_input_tokens": 809,
+    "limit": 220,
+    "status": "ok",
+    "reserve_rub": "1.0272",
+    "seconds": 1.147,
+    "phase": null,
+    "input_tokens": 809,
+    "output_tokens": 47
+  },
+  {
+    "test": "independent-map",
+    "estimated_input_tokens": 499,
+    "limit": 220,
+    "status": "ok",
+    "reserve_rub": "0.6780",
+    "seconds": 1.769,
+    "phase": null,
+    "input_tokens": 499,
+    "output_tokens": 66
+  }
+]

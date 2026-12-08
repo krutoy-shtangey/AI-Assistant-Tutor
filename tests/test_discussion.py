@@ -1,0 +1,488 @@
+"""Regressions for the browser's evidence-based discussion path."""
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+from uuid import uuid4
+
+from app.llm import ModelError, RemoteModel
+from app.learning.discussion import DECISION_SECTIONS
+from app.service import Tutor
+from app.storage import Store
+from experiments.adaptive_walkthrough import DIAGNOSTIC_ANSWERS, PRACTICE
+from tests.http_client import Client
+
+
+def change(field, quote, value=None, stage=0, source="current"):
+    return {"field":field,"quote":quote,"value":value or quote,"stage":stage,"source":source}
+
+def extraction(kind, changes):
+    return {"kind":kind, "changes":[dict(item, section=DECISION_SECTIONS[item["stage"]]) for item in changes]}
+
+
+class DiscussionTests(unittest.TestCase):
+    def setUp(self):
+        temporary = TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.model = RemoteModel("fixture-key", "https://example.test", "fixture", 0.2, 1)
+        self.tutor = Tutor(Store(Path(temporary.name)/"test.sqlite3"), self.model)
+        self.client = Client(self.tutor)
+        self.project = self.client.post("/api/projects",{"name":"Лабораторные Python","discussion":True})
+        self.call("diagnostic", answers=DIAGNOSTIC_ANSWERS, practice=PRACTICE)
+
+    def call(self, endpoint, **payload):
+        self.project = self.client.post(f"/api/projects/{self.project['id']}/{endpoint}",
+                                       {"revision":self.project["revision"],"operation":uuid4().hex,**payload})
+        return self.project
+
+    def turn(self, text, *, changes=(), kind="answer", reply="Я понял замысел.", question=None):
+        answer = {"reply":reply,"question":question}
+        def respond(_system, payload, structured=False):
+            if not structured:
+                return reply
+            return json.dumps(answer if "saved_now" in json.loads(payload) else extraction(kind,changes),
+                              ensure_ascii=False)
+        with patch.object(self.model,"send",side_effect=respond) as send:
+            self.call("guide", stage=0, message=text)
+            self.assertLessEqual(send.call_count, 2)
+            self.reply_context = json.loads(send.call_args.args[1])
+        return json.loads(send.call_args_list[0].args[1])
+
+    def test_short_turns_follow_the_repaired_question_and_reject_wrong_semantic_field(self):
+        self.turn("Хочу помощника по музейным памяткам.", changes=[change("purpose", "по музейным памяткам")],
+                  question={"field":"queries","prompt":"Какие задачи ты планируешь решать?"})
+        self.assertEqual(self.project["questions"][0]["field"], "audience")
+        self.turn("Волонтёры.", reply="Записал аудиторию. Давай уточним, какие задачи он должен решать.")
+        self.assertEqual(self.project["questions"][0]["field"], "output")
+        self.assertNotIn("уточним", self.project["messages"][-1]["text"])
+        data = self.turn("Список действий.", changes=[change("queries", "Список действий.")],
+                         question={"field":"queries","prompt":"Какие действия должны быть в списке?"})
+        draft = self.project["steps"][0]["draft"]
+        self.assertEqual(draft["output"], "Список действий")
+        self.assertFalse(draft["queries"])
+        self.assertEqual(data["active_question"]["field"], "output")
+        self.assertEqual(self.reply_context["card"][0]["values"]["output"], "Список действий")
+        self.assertNotEqual((self.project["questions"][0] or {}).get("field"), "output")
+        self.assertIsNone(self.project["questions"][0])
+
+    def test_context_answers_and_references(self):
+        question = {"field":"output","prompt":"Что пользователь получит в ответ?"}
+        options = dict(question, choices=["карточку", "таблицу"], recommended=2)
+        samples = [
+            ({"field":"audience","prompt":"Кто будет пользоваться помощником?"}, "Только для себя", "личного"),
+            (question, "В виде таблицы", "В виде таблицы"),
+            (question, "Кратко", None),
+            (question, "Сначала подсказки", "Сначала подсказки"),
+            (options, "Первый вариант", "карточку"),
+            (options, "Нет, лучше второй", "таблицу"),
+            (options, "Как ты предложил", "таблицу"),
+            (dict(options,allow_multiple=True), "Всё вместе", "карточку и таблицу"),
+            (dict(options,allow_multiple=True), "Оба варианта", "карточку и таблицу"),
+            (options, "Оба варианта", None),
+            (question, "Первый вариант", None),
+            (question, "Как ты предложил", None),
+            (question, "Не знаю", None),
+        ]
+        for ask, answer, expected in samples:
+            with self.subTest(answer=answer, expected=expected):
+                self.project = self.client.post("/api/projects", {"name":"Проект", "discussion":True})
+                self.call("diagnostic", answers=DIAGNOSTIC_ANSWERS, practice=PRACTICE)
+                self.turn("Работаю над идеей проекта.", question=ask)
+                shown = self.project["questions"][0]
+                self.assertEqual(ask["field"], shown["field"])
+                if ask.get("choices"):
+                    self.assertIn("2. таблицу", shown["prompt"])
+                self.turn(answer, changes=[change(field, answer, "Отметка на карте")]
+                          if expected == "Одна отметка на карте" else [])
+                got = self.project["steps"][0]["draft"].get(ask["field"])
+                if expected:
+                    self.assertIn(expected, got)
+                else:
+                    self.assertFalse(got)
+                    if answer not in {"Не знаю", "Кратко"}:
+                        self.assertRegex(self.project["messages"][-1]["text"], r"вариант")
+
+    def test_independent_context_probes(self):
+        for field, prompt, answer, expected in (
+            ("audience", "Кто будет пользоваться помощником на станции?", "Дежурный по куполу", "Дежурный по куполу"),
+            ("output", "Что орнитолог получит в ответ?", "Одна отметка на карте", "Одна отметка на карте"),
+            ("output", "Что наблюдатель получит в ответ?", "Как на предыдущей схеме", None),
+        ):
+            with self.subTest(answer=answer):
+                self.project = self.client.post("/api/projects", {"name":"Наблюдения", "discussion":True})
+                self.call("diagnostic", answers=DIAGNOSTIC_ANSWERS, practice=PRACTICE)
+                self.turn("Собираю проект для наблюдателей.", question={"field":field, "prompt":prompt})
+                self.turn(answer)
+                self.assertEqual(self.project["steps"][0]["draft"].get(field) or None, expected)
+
+    def test_free_example_can_include_question_without_becoming_a_project_decision(self):
+        reply = "Условный пример: «Из какой коллекции этот предмет?»"
+        self.turn("Приведи пример подходящего запроса.", reply=reply)
+        self.assertIn("предмет?", self.project["messages"][-1]["text"])
+        self.assertIsNone(self.project["questions"][0])
+        self.assertFalse(self.project["steps"][0]["draft"])
+
+    def test_lossy_model_summaries_do_not_erase_numbers_negation_or_conditions(self):
+        examples = [
+            ("output", 0, "Одна отметка на карте", "Отметка на карте", "Отметка на карте"),
+            ("limits", 1, "Не больше трёх рекомендаций", "рекомендаций", "Рекомендации"),
+            ("format", 1, "Только на русском языке", "на русском языке", "Русский язык"),
+            ("limits", 1, "Не выполнять задания за студента", "выполнять задания за студента", "Выполнять задания за студента"),
+            ("tools", 3, "Использовать интернет только по моей просьбе", "Использовать интернет", "Использовать интернет"),
+            ("limits", 1, "Не менее 2,5 часа до публикации", "2,5 часа", "2 часа"),
+            ("missing", 3, "Откладывать ответ, если показания расходятся", "Откладывать ответ", "Откладывать ответ"),
+            ("format", 1, "От 2 до 4 строк", "От 2 до 4 строк", "Четыре строки"),
+        ]
+        for field, stage, text, quote, lossy in examples:
+            with self.subTest(text=text):
+                self.project = self.client.post("/api/projects", {"name":"Проект", "discussion":True})
+                self.call("diagnostic", answers=DIAGNOSTIC_ANSWERS, practice=PRACTICE)
+                self.turn(text, changes=[change(field, quote, lossy, stage)])
+                step = self.project["steps"][stage]
+                self.assertEqual(step["draft"][field], text)
+                self.assertEqual(step["evidence"][field]["quote"], text)
+                self.assertEqual(self.reply_context["card"][stage]["values"][field], text)
+                markdown = self.client.get(f"/api/projects/{self.project['id']}/export/md")
+                self.assertIn(text, markdown)
+
+    def test_concise_instruction_does_not_inherit_qualifiers_from_unrelated_clauses(self):
+        self.turn("Проверять подписи. Использовать интернет только по моей просьбе.", changes=[
+            change("functions", "Проверять подписи", "Проверка подписей", 1),
+            change("tools", "Использовать интернет", "Использовать интернет", 3),
+        ])
+        self.assertEqual(self.project["steps"][1]["draft"]["functions"][0]["text"], "Проверка подписей")
+        self.assertEqual(self.project["steps"][3]["draft"]["tools"], "Использовать интернет только по моей просьбе")
+        self.assertFalse(self.project["steps"][0]["draft"])
+
+    def test_model_cannot_add_an_unsupported_exclusivity_marker(self):
+        self.turn("Ответы на русском языке.", changes=[
+            change("format", "Ответы на русском языке", "Только русский язык", 1),
+        ])
+        self.assertEqual(self.project["steps"][1]["draft"]["format"], "Ответы на русском языке")
+
+    def test_separate_protected_rules_in_one_reply_stay_in_the_same_field(self):
+        self.turn("Не сохранять координаты. Публиковать данные только после согласия.", changes=[
+            change("limits", "сохранять координаты", "Хранение координат", 1),
+            change("limits", "Публиковать данные", "Публикация данных", 1),
+        ])
+        step = self.project["steps"][1]
+        self.assertEqual(step["draft"]["limits"].splitlines(),
+                         ["Не сохранять координаты", "Публиковать данные только после согласия"])
+        self.assertEqual(len(step["evidence"]["limits"]), 2)
+
+    def test_conditional_knowledge_strategy_is_not_converted_to_unconditional_yes_or_no(self):
+        text = "Отдельная база нужна, только если документы обновляются."
+        self.turn(text, changes=[change("strategy", "Отдельная база нужна", "Нужна", 3)])
+        self.assertFalse(self.project["steps"][3]["draft"].get("strategy"))
+
+    def test_reworded_question_is_filtered_even_under_another_slot(self):
+        self.turn("Наблюдения за птицами.", question={"field":"inputs","prompt":"Какие полевые данные передадут наблюдатели?"})
+        self.assertTrue(self.project["questions"][0])
+        self.turn("Пока не решил.", kind="incomplete",
+                  question={"field":"reasoning","prompt":"Что наблюдатели передадут: какие полевые данные?"})
+        self.assertIsNone(self.project["questions"][0])
+
+    def test_explanation_uses_context_and_does_not_fill_card(self):
+        self.turn("Помощник для музейных памяток.", changes=[
+            change("purpose", "для музейных памяток", "Помощь с музейными памятками")])
+        before = self.project["steps"][0]["draft"].copy()
+        data = self.turn("Зачем проверять источник подписи?",
+                         reply="Дата на фото и дата распечатки могут отличаться. Сверь исходную этикетку, прежде чем выбрать подпись.")
+        self.assertEqual(data["card"][0]["values"]["purpose"], before["purpose"])
+        self.assertEqual(self.project["steps"][0]["draft"], before)
+        self.assertIn("исходную этикетку", self.project["messages"][-1]["text"])
+        self.assertIsNone(self.project["questions"][0])
+
+    def test_short_answer_uses_same_wording_in_a_different_stage(self):
+        state = self.tutor.store.find(self.project["id"])
+        for step in state["steps"][:3]:
+            step["status"] = "accepted"
+        state["steps"][3]["mentor_question"] = {
+            "field":"sources","prompt":"Какие источники разрешены?","label":"Источники","kind":"text","choices":[],
+        }
+        self.tutor.store.update(state)
+        self.project["revision"] = state["revision"]
+        responses = [json.dumps(extraction("answer", [])), '{"reply":"Понял: используем локальные материалы."}']
+        with patch.object(self.model, "send", side_effect=responses):
+            self.call("guide", stage=3, message="Без интернета")
+        self.assertEqual(self.project["steps"][3]["draft"]["sources"], "Без интернета")
+        self.assertFalse(self.project["steps"][0]["draft"])
+
+    def test_brief_detail_level_and_workflow_answers_use_their_own_fields(self):
+        state = self.tutor.store.find(self.project["id"])
+        state["steps"][0]["status"] = "accepted"
+        state["steps"][1]["mentor_question"] = {
+            "field":"format","prompt":"Насколько подробным должен быть ответ?","label":"Формат",
+            "kind":"text","choices":[],
+        }
+        self.tutor.store.update(state)
+        self.project["revision"] = state["revision"]
+        response = '{"reply":"Договорились."}'
+        with patch.object(self.model, "send", side_effect=[json.dumps(extraction("answer", [])), response]):
+            self.call("guide", stage=1, message="Кратко")
+        self.assertEqual(self.project["steps"][1]["draft"]["format"], "Кратко")
+
+        state = self.tutor.store.find(self.project["id"])
+        state["steps"][1]["status"] = "accepted"
+        state["steps"][2]["mentor_question"] = {
+            "field":"behavior","prompt":"Что делать до показа решения?","label":"Поведение",
+            "kind":"text","choices":[],
+        }
+        self.tutor.store.update(state)
+        self.project["revision"] = state["revision"]
+        with patch.object(self.model, "send", side_effect=[json.dumps(extraction("answer", [])), response]):
+            self.call("guide", stage=2, message="Сначала подсказки")
+        self.assertEqual(self.project["steps"][2]["draft"]["behavior"], "Сначала подсказки")
+
+    def test_saves_extracted_decisions_when_the_teaching_reply_fails(self):
+        result = extraction("answer", [change("audience","студентов","студентов")])
+        with patch.object(self.model, "send", side_effect=[json.dumps(result), ModelError("Временный сбой")]):
+            self.call("guide", stage=0, message="Ассистент для студентов.")
+        self.assertEqual(self.project["steps"][0]["draft"]["audience"], "студентов")
+        self.assertIn("добавлены в карточку", self.project["messages"][-1]["text"])
+
+    def test_placeholder_is_not_a_decision_and_next_answer_can_fill_the_gap(self):
+        self.turn("Хочу помощника по музейным памяткам.", changes=[
+            change("audience","Хочу помощника по музейным памяткам.","не указано")],
+            question={"field":"audience","prompt":"Для кого ты делаешь помощника?"})
+        self.assertFalse(self.project["steps"][0]["draft"].get("audience"))
+        self.assertEqual(self.project["questions"][0]["field"], "audience")
+        self.turn("Волонтёры.", changes=[change("audience","Волонтёры.","Волонтёры")])
+        self.assertEqual(self.project["steps"][0]["draft"]["audience"], "Волонтёры")
+
+    def test_explicit_project_brief_recovers_misclassified_purpose_and_keeps_count(self):
+        self.turn("Хочу помощника для экскурсоводов по музейной коллекции. В ответ нужны два примера.",
+                  changes=[change("purpose", "В ответ нужны два примера", "Примеры"),
+                           change("output", "В ответ нужны два примера", "Примеры")],
+                  question={"field":"queries","prompt":"Какие задачи ты хочешь решать с этим помощником?"})
+        draft = self.project["steps"][0]["draft"]
+        self.assertIn("по музейной коллекции", draft["purpose"])
+        self.assertEqual(draft["output"], "два примера")
+        self.assertIsNone(self.project["questions"][0])
+
+    def test_audience_only_brief_is_not_an_inferred_purpose(self):
+        self.turn("Хочу помощника для экскурсоводов.",
+                  changes=[change("audience", "экскурсоводов", "Экскурсоводы")])
+        self.assertFalse(self.project["steps"][0]["draft"]["purpose"])
+
+    def test_explicit_work_and_contrasting_limit_survive_omitted_model_claims(self):
+        self.turn("Есть идея. Помощник должен раскладывать письма по темам, но не удалять их.")
+        requirements = self.project["steps"][1]["draft"]
+        self.assertEqual(requirements["functions"][0]["text"], "раскладывать письма по темам")
+        self.assertEqual(requirements["limits"], "не удалять их")
+
+    def test_recovery_does_not_save_proposals_in_questions(self):
+        self.turn("Пусть помощник отправляет письма?", kind="question")
+        self.assertFalse(self.project["steps"][1]["draft"])
+
+    def test_reads_full_card_and_saves_current_and_future_decisions_without_templates(self):
+        self.assertIsNone(self.project["questions"][0])
+        self.assertFalse(self.project["ready_for_review"])
+        text = ("Назначение: помогать на лабораторных Python. Для первокурсников. "
+                "Будут присылать код. Результат: объяснение ошибки. Запрещено писать готовую работу.")
+        self.turn(text, changes=[
+            change("purpose","Назначение: помогать на лабораторных Python","Помощь на лабораторных Python"),
+            change("audience","Для первокурсников","Первокурсники"), change("inputs","Будут присылать код","Код"),
+            change("output","Результат: объяснение ошибки","Результат: объяснение ошибки"),
+            change("queries","Результат: объяснение ошибки","Как объяснить ошибку?"),
+            change("functions","Результат: объяснение ошибки","Объяснять ошибки",1),
+            change("limits","Запрещено писать готовую работу",stage=1),
+            change("reasoning","Это придумано моделью"),
+        ], question={"field":"purpose","prompt":"В чём заключается основное назначение?"})
+        scope = self.project["steps"][0]["draft"]
+        self.assertEqual(scope["purpose"],"Помощь на лабораторных Python")
+        self.assertEqual(self.reply_context["card"][0]["values"]["purpose"], scope["purpose"])
+        self.assertEqual(self.reply_context["saved_now"]["0"]["output"], scope["output"])
+        self.assertEqual(scope["output"],"объяснение ошибки")
+        for field in ("problem","queries","reasoning","name"):
+            self.assertFalse(scope[field],field)
+        self.assertEqual(self.project["steps"][1]["draft"]["functions"][0]["text"],"Объяснять ошибки")
+        self.assertIn("готовую работу",self.project["steps"][1]["draft"]["limits"])
+        self.assertIsNone(self.project["questions"][0])
+        self.assertEqual(self.project["current"],0)
+        data = self.turn("А зачем нужны ограничения?",kind="question",reply="Они задают границы самостоятельной работы.",
+                         changes=[change("audience","А зачем нужны ограничения?")])
+        self.assertEqual(data["card"][1]["values"]["limits"],"Запрещено писать готовую работу")
+        self.assertIn("criteria",data)
+        self.assertEqual(self.project["steps"][0]["draft"]["audience"],"Первокурсники")
+        self.assertIsNone(self.project["questions"][0])
+
+    def test_uses_earlier_evidence_and_blocks_same_intent_under_another_key(self):
+        self.turn("Студенты загружают код, помощник объясняет ошибки.",changes=[change("audience","Студенты")])
+        data = self.turn("Нужна памятка для отладки.", changes=[change("inputs","загружают код","Код",source="h0"),
+                                change("purpose","Нужна памятка для отладки","Памятка для отладки")],
+                         question={"field":"output","prompt":"Какую задачу будет решать помощник?"})
+        self.assertIn("загружают код",data["author"][0]["text"])
+        self.assertEqual(self.project["steps"][0]["draft"]["inputs"],"Код")
+        self.assertIsNone(self.project["questions"][0])
+
+    def test_unanswered_question_is_not_rephrased_without_specific_gap(self):
+        self.turn("Проект для учебной лаборатории.", question={"field":"audience","prompt":"Кто будет пользоваться ассистентом?"})
+        self.turn("Пока не решил.", kind="incomplete",
+                  question={"field":"audience","prompt":"Для кого ты делаешь этого помощника?"})
+        self.assertIsNone(self.project["questions"][0])
+        data = self.turn("Студенты.", changes=[change("audience","Студенты.")])
+        self.assertEqual(data["active_question"]["field"],"audience")
+        self.assertEqual(self.project["steps"][0]["draft"]["audience"],"Студенты")
+
+    def test_replacements_are_confirmed_but_new_independent_decisions_saved(self):
+        self.turn("Для преподавателей.",changes=[change("audience","преподавателей")])
+        self.turn("Вместо преподавателей — студенты. Пусть смотрит код.",kind="correction",changes=[
+            change("audience","студенты"),change("inputs","смотрит код","Код")])
+        step = self.project["steps"][0]
+        self.assertEqual(step["draft"]["inputs"],"Код")
+        self.assertEqual(step["draft"]["audience"],"преподавателей")
+        self.assertEqual(len(step["proposal"]["changes"]),1)
+        self.call("confirm",stage=0,proposal=step["proposal"]["id"])
+        self.assertEqual(self.project["steps"][0]["draft"]["audience"],"студенты")
+
+    def test_leading_objection_does_not_invert_or_discard_the_replacement(self):
+        self.turn("Для реставраторов.", changes=[change("audience", "реставраторов")])
+        self.turn("Передумал, для архивистов.", kind="correction", changes=[
+            change("audience", "для архивистов", "архивисты")])
+        self.turn("Нет, аудитория — художники по костюмам.", kind="correction", changes=[
+            change("audience", "Нет, аудитория — художники по костюмам.", "Художники по костюмам")])
+        stage = self.project["steps"][0]
+        self.assertEqual(stage["draft"]["audience"], "реставраторов")
+        self.assertEqual(stage["proposal"]["changes"][0]["value"], "Художники по костюмам")
+
+    def test_mixed_help_preserves_only_stated_details_and_discusses_the_project(self):
+        self.turn("Делаю помощника для метеостанции. Я вообще не понимаю, что такое инструкция.",
+                  changes=[change("purpose", "для метеостанции")],
+                  reply="Это правило на каждый день. Например, всегда записывать время замера.",
+                  question={"field":"audience","prompt":"Кто будет пользоваться помощником?"})
+        self.assertTrue(self.reply_context["teaching"])
+        self.assertEqual(self.reply_context["card"][0]["values"]["purpose"], "для метеостанции")
+        self.assertIn("время замера", self.project["messages"][-1]["text"])
+        self.assertIsNone(self.project["questions"][0])
+        self.assertFalse(self.project["steps"][0]["draft"]["audience"])
+
+    def test_followup_explanation_receives_the_previous_reply(self):
+        self.turn("Объясни, зачем здесь база знаний.", reply="Источники можно обновить независимо от инструкции.")
+        data = self.turn("Объясни проще, я ничего не понял.", reply="Папку с расписанием можно заменить, сохранив правила поиска.")
+        self.assertIn("независимо от инструкции", data["recent"][-1]["text"])
+        self.assertIn("расписанием", self.project["messages"][-1]["text"])
+        self.assertFalse(self.project["steps"][0]["draft"])
+
+    def test_followup_inherits_the_topic_and_receives_the_option_without_a_database(self):
+        self.turn("А зачем мне нужна база знаний?", reply="Она может помочь сверять меняющиеся сведения.")
+        data = self.turn("А что будет, если я этого не сделаю?",
+                         reply="Можно брать данные прямо из запроса и уточнять, если их недостаточно.")
+        self.assertIn("достаточно данных из запроса", data["materials"][0])
+        self.assertIn("А зачем мне нужна база знаний?", data["recent"][0]["text"])
+        self.assertFalse(self.project["steps"][0]["draft"])
+
+    def test_filling_a_missing_passport_field_preserves_future_rules_in_draft_export(self):
+        self.turn("Не сохранять номера телефонов.", changes=[
+            change("limits", "Не сохранять номера телефонов", stage=1)])
+        self.turn("Аудитория: организаторы выставки.", changes=[
+            change("audience", "организаторы выставки")])
+        self.assertEqual(self.project["steps"][1]["status"], "draft")
+        export = self.client.get(f"/api/projects/{self.project['id']}/export/md")
+        self.assertIn("Не сохранять номера телефонов", export)
+        self.turn("Вместо организаторов будут посетители.", kind="correction", changes=[
+            change("audience", "посетители")])
+        proposal = self.project["steps"][0]["proposal"]
+        self.call("confirm", stage=0, proposal=proposal["id"])
+        self.assertEqual(self.project["steps"][1]["status"], "stale")
+
+    def test_stage_criteria_are_server_gates_and_accepted_documents_remain_available(self):
+        self.turn("Хочу объяснять ошибки. Для студентов. Вход — код. Результат — подсказка.",
+                  changes=[change("purpose","объяснять ошибки"),change("audience","студентов"),
+                           change("inputs","код"),change("output","подсказка")])
+        self.assertFalse(self.project["ready_for_review"])
+        self.call("review",stage=0)
+        self.assertEqual(self.project["steps"][0]["review"]["origin"],"formal")
+        self.assertEqual(self.project["current"],0)
+        self.turn("Типичный запрос: «Почему цикл пропускает первый элемент?» Это нужно, чтобы студент сам нашёл причину.",
+                  changes=[change("queries","Почему цикл пропускает первый элемент?"),
+                           change("reasoning","чтобы студент сам нашёл причину.")])
+        self.assertTrue(self.project["ready_for_review"])
+        from app.validation import review_result
+        accepted = review_result("accepted","Понятно, кому и как помогает ассистент.",
+                                 checked=["meaning","reasoning"],passed=["meaning","reasoning"],
+                                 next_action="Следующий этап.")
+        with patch.object(self.model,"review",return_value=accepted):
+            self.call("review",stage=0)
+        self.assertEqual(self.project["current"],1)
+        self.assertIsNone(self.project["questions"][1])
+        export=f"/api/projects/{self.project['id']}/export"
+        self.assertIn("Обоснование решения",self.client.get(export+"/md"))
+        self.assertNotIn("Цель и ожидаемая польза",self.client.get(export+"/json")["sections"][0]["fields"])
+
+    def test_upgrade_archives_generated_placeholders_without_overwriting_user_fields(self):
+        old = self.client.post("/api/projects",{"name":"Старый","adaptive":True})
+        raw = self.tutor.get(old["id"])
+        raw["steps"][0]["draft"] = {"output":"Результат: Разбор","queries":"шаблонный запрос"}
+        raw["steps"][0]["suggestions"] = {"queries":"шаблонный запрос","output":"другой вариант"}
+        self.tutor.store.update(raw)
+        self.project = self.tutor.view(raw)
+        self.call("adapt",discussion=True)
+        self.assertEqual(self.project["steps"][0]["draft"],{"output":"Разбор"})
+        self.assertEqual(self.tutor.get(old["id"])["steps"][0]["legacy_suggestions"]["queries"],"шаблонный запрос")
+        self.assertEqual(self.tutor.get(old["id"])["steps"][0]["legacy_wording"]["output"],"Результат: Разбор")
+
+    def test_scoped_evidence_does_not_turn_output_into_purpose(self):
+        self.turn("Хочу помочь студентам с отладкой. В ответ — объяснение сбоя.",
+                  changes=[change("purpose","В ответ — объяснение сбоя","Объяснять сбой"),
+                           change("output","В ответ — объяснение сбоя","Объяснение сбоя")])
+        draft=self.project["steps"][0]["draft"]
+        self.assertFalse(draft["purpose"])
+        self.assertEqual(draft["output"],"Объяснение сбоя")
+
+    def test_preregistered_natural_dialogues_with_mock_provider(self):
+        plan = Path("coursework_materials/test_results/dialogue_revision/scenarios.json")
+        for spec in json.loads(plan.read_text()):
+            with self.subTest(case=spec["id"]):
+                self.project = self.client.post("/api/projects",{"name":spec["title"],"discussion":True})
+                self.call("diagnostic",answers=DIAGNOSTIC_ANSWERS,practice=PRACTICE)
+                messages=spec["messages"]
+                case=spec["id"]
+                if case=="N01":
+                    self.turn(messages[0],changes=[
+                        change("purpose","Хочу помощника для первокурсников на лабораторных по Python",
+                               "Помощь на лабораторных по Python"),
+                        change("audience","первокурсников","Первокурсники"),change("inputs","условие, свой код и сообщение об ошибке"),
+                        change("output","объяснение причины и одна подсказка"),change("queries","Почему этот цикл пропускает первый элемент?"),
+                        change("reasoning","Я хочу сохранить самостоятельную отладку, поэтому помощник только объясняет."),
+                        change("functions","разбирает их код","Разбор кода",1),
+                        change("limits","не пишет готовую работу за студента",stage=1)])
+                    self.assertTrue(self.project["ready_for_review"])
+                    self.assertIsNone(self.project["questions"][0])
+                elif case=="N02":
+                    self.turn(messages[0],changes=[change("purpose","помощник для сверки подписей"),
+                        change("audience","Архивисты"),change("inputs","сканы этикеток и номер плёнки"),
+                        change("output","карточку с номером и неясными фрагментами"),
+                        change("queries","Разбери подпись конверта ФН-21"),
+                        change("reasoning","Я выбрал этикетку, потому что она остаётся исходным свидетельством.")])
+                    self.assertTrue(self.project["ready_for_review"])
+                elif case=="N03":
+                    self.turn(messages[0],changes=[change("purpose","помощника по музейным памяткам")],
+                              question={"field":"audience","prompt":"Для кого ты делаешь помощника?"})
+                    self.turn(messages[1],changes=[change("audience","Волонтёры.")],
+                              question={"field":"output","prompt":"Какой результат нужен в ответе?"})
+                    self.turn(messages[2],changes=[change("output","Список действий.")])
+                    self.assertEqual(self.project["steps"][0]["draft"]["output"],"Список действий")
+                elif case=="N04":
+                    self.turn(messages[0],changes=[change("audience","новичков")])
+                    for message,value in zip(messages[1:],("сотрудников абонемента","волонтёры читального зала")):
+                        self.turn(message,kind="correction",changes=[change("audience",value)])
+                        self.assertEqual(self.project["steps"][0]["proposal"]["changes"][0]["value"],value)
+                    self.assertEqual(self.project["steps"][0]["draft"]["audience"],"новичков")
+                elif case in {"N05","N06"}:
+                    for message in messages:
+                        self.turn(message,kind="question",reply="Опиши, кому пригодится результат и в какой ситуации.")
+                    self.assertFalse(self.project["steps"][0]["draft"])
+                    self.assertIsNone(self.project["questions"][0])
+                elif case=="N07":
+                    self.turn(messages[0],changes=[change("strategy","Отдельная база не нужна","Не нужна",3),
+                                                  change("tools","внешние действия не нужны",stage=3)])
+                    self.assertEqual(self.project["steps"][3]["draft"]["strategy"],"Не нужна")
+                    self.assertEqual(self.project["current"],0)
+                elif case=="N08":
+                    self.turn(messages[0],changes=[change("functions","отмечать смены без даты",stage=1),
+                        change("functions","группировать записи по неделям",stage=1),
+                        change("limits","Нельзя восстанавливать имена участников или отправлять отчёт.",stage=1)])
+                    self.assertEqual(len(self.project["steps"][1]["draft"]["functions"]),2)
+                    self.assertIn("Нельзя",self.project["steps"][1]["draft"]["limits"])

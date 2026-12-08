@@ -1,0 +1,294 @@
+{
+  "scenario": "N03",
+  "input": "Волонтёры.",
+  "before": {
+    "id": "2f43e442d50344d092785fb2648c4d8c",
+    "name": "Короткие ответы про памятки",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй коротко, почему нужно исправление.",
+      "score": 2
+    },
+    "created": "2026-12-08T15:58:58.395668+00:00",
+    "updated": "2026-12-08T15:59:05.541430+00:00",
+    "revision": 3,
+    "steps": [
+      {
+        "draft": {
+          "name": "",
+          "audience": "не указано",
+          "problem": "",
+          "purpose": "помощник по музейным памяткам",
+          "queries": "",
+          "inputs": "",
+          "output": "",
+          "reasoning": ""
+        },
+        "status": "draft",
+        "review": null,
+        "history": [],
+        "stage": "scope",
+        "cleared_fields": [],
+        "evidence": {
+          "purpose": {
+            "quote": "Хочу помощника по музейным памяткам.",
+            "source": "current",
+            "turn": "247afe6332404036b408a22c77aba4c1"
+          },
+          "audience": {
+            "quote": "Хочу помощника по музейным памяткам.",
+            "source": "current",
+            "turn": "247afe6332404036b408a22c77aba4c1"
+          }
+        },
+        "mentor_question": null,
+        "resume_question": null
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Хочу помощника по музейным памяткам.",
+        "intent": null,
+        "turn": "247afe6332404036b408a22c77aba4c1",
+        "at": "2026-12-08T15:58:58.400208+00:00",
+        "discussion": true,
+        "decision_evidence": true
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "247afe6332404036b408a22c77aba4c1",
+        "message_id": "c88aba5a2d6e4698a6600cae86e9367f",
+        "at": "2026-12-08T15:58:58.401280+00:00",
+        "text": "Для создания эффективного помощника по музейным памяткам необходимо уточнить, кто будет его основным пользователем и какой результат вы ожидаете получить. Это поможет лучше понять, какие функции и возможности должен иметь ассистент.",
+        "sources": []
+      }
+    ],
+    "adaptive": true,
+    "discussion": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "ready_for_review": false
+  },
+  "after": {
+    "id": "2f43e442d50344d092785fb2648c4d8c",
+    "name": "Короткие ответы про памятки",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй коротко, почему нужно исправление.",
+      "score": 2
+    },
+    "created": "2026-12-08T15:58:58.395668+00:00",
+    "updated": "2026-12-08T15:59:10.763515+00:00",
+    "revision": 5,
+    "steps": [
+      {
+        "draft": {
+          "name": "",
+          "audience": "не указано",
+          "problem": "",
+          "purpose": "помощник по музейным памяткам",
+          "queries": "",
+          "inputs": "",
+          "output": "",
+          "reasoning": ""
+        },
+        "status": "draft",
+        "review": null,
+        "history": [],
+        "stage": "scope",
+        "cleared_fields": [],
+        "evidence": {
+          "purpose": {
+            "quote": "Хочу помощника по музейным памяткам.",
+            "source": "current",
+            "turn": "247afe6332404036b408a22c77aba4c1"
+          },
+          "audience": {
+            "quote": "Хочу помощника по музейным памяткам.",
+            "source": "current",
+            "turn": "247afe6332404036b408a22c77aba4c1"
+          }
+        },
+        "mentor_question": null,
+        "resume_question": null,
+        "proposal": {
+          "id": "2d186dfe7f014d748369853460f6076b",
+          "kind": "answer",
+          "changes": [
+            {
+              "stage": 0,
+              "field": "audience",
+              "value": "Волонтёры",
+              "evidence": {
+                "quote": "Волонтёры.",
+                "source": "current",
+                "turn": "4185bbfd20d344eb854c81e725cd9341"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Хочу помощника по музейным памяткам.",
+        "intent": null,
+        "turn": "247afe6332404036b408a22c77aba4c1",
+        "at": "2026-12-08T15:58:58.400208+00:00",
+        "discussion": true,
+        "decision_evidence": true
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "247afe6332404036b408a22c77aba4c1",
+        "message_id": "c88aba5a2d6e4698a6600cae86e9367f",
+        "at": "2026-12-08T15:58:58.401280+00:00",
+        "text": "Для создания эффективного помощника по музейным памяткам необходимо уточнить, кто будет его основным пользователем и какой результат вы ожидаете получить. Это поможет лучше понять, какие функции и возможности должен иметь ассистент.",
+        "sources": []
+      },
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Волонтёры.",
+        "intent": null,
+        "turn": "4185bbfd20d344eb854c81e725cd9341",
+        "at": "2026-12-08T15:59:05.549507+00:00",
+        "discussion": true,
+        "decision_evidence": true
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "4185bbfd20d344eb854c81e725cd9341",
+        "message_id": "05c14de5d5c748df97fdcb88c41ceb14",
+        "at": "2026-12-08T15:59:05.552199+00:00",
+        "text": "Вы определили, что основным пользователем помощника по музейным памяткам будут волонтёры. Это важная информация для разработки функционала ассистента.",
+        "sources": []
+      }
+    ],
+    "adaptive": true,
+    "discussion": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "ready_for_review": false
+  },
+  "reply": {
+    "role": "tutor",
+    "stage": 0,
+    "turn": "4185bbfd20d344eb854c81e725cd9341",
+    "message_id": "05c14de5d5c748df97fdcb88c41ceb14",
+    "at": "2026-12-08T15:59:05.552199+00:00",
+    "text": "Вы определили, что основным пользователем помощника по музейным памяткам будут волонтёры. Это важная информация для разработки функционала ассистента.",
+    "sources": []
+  },
+  "questions": [
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "expected": "Короткие ответы трактуются по предыдущему вопросу, без вынужденного повторения полными фразами.",
+  "generation_requests": 2,
+  "model_response": "{\"reply\": \"Вы определили, что основным пользователем помощника по музейным памяткам будут волонтёры. Это важная информация для разработки функционала ассистента.\", \"question\": {\"field\": \"queries\", \"prompt\": \"Какие задачи волонтёров может решать помощник? Приведите пример типичного запроса к нему.\"}}",
+  "model_responses": [
+    {
+      "structured": true,
+      "text": "{\"kind\": \"answer\", \"changes\": [{\"stage\": 0, \"field\": \"audience\", \"source\": \"current\", \"quote\": \"Волонтёры.\", \"value\": \"Волонтёры\"}]}"
+    },
+    {
+      "structured": true,
+      "text": "{\"reply\": \"Вы определили, что основным пользователем помощника по музейным памяткам будут волонтёры. Это важная информация для разработки функционала ассистента.\", \"question\": {\"field\": \"queries\", \"prompt\": \"Какие задачи волонтёров может решать помощник? Приведите пример типичного запроса к нему.\"}}"
+    }
+  ]
+}

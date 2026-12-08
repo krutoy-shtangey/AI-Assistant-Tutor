@@ -1,0 +1,45 @@
+{
+  "added_rub": "5.1840",
+  "with_reserves": "149.28177652",
+  "requests": 5,
+  "limit_rub": "150",
+  "tokenizer_calls": 6,
+  "preflight": [
+    {
+      "test": "N04.3",
+      "input_tokens": 1119,
+      "output_cap": 260,
+      "reserve_rub": "1.8084"
+    },
+    {
+      "test": "I05.1",
+      "input_tokens": 1080,
+      "output_cap": 260,
+      "reserve_rub": "1.7616"
+    },
+    {
+      "test": "I05.1",
+      "input_tokens": 600,
+      "output_cap": 260,
+      "reserve_rub": "1.1856"
+    },
+    {
+      "test": "I05.2",
+      "input_tokens": 528,
+      "output_cap": 260,
+      "reserve_rub": "1.0992"
+    },
+    {
+      "test": "I05.3",
+      "input_tokens": 611,
+      "output_cap": 260,
+      "reserve_rub": "1.1988"
+    },
+    {
+      "test": "I06.1",
+      "input_tokens": 1077,
+      "output_cap": 260,
+      "reserve_rub": "1.7580"
+    }
+  ]
+}

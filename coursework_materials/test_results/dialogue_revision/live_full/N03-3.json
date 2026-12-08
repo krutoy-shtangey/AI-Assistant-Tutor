@@ -1,0 +1,262 @@
+{
+  "scenario": "N03",
+  "input": "Список действий.",
+  "before": {
+    "id": "95ad7a5b741942e7a5a8f401917ced09",
+    "name": "Короткие ответы про памятки",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй коротко, почему нужно исправление.",
+      "score": 2
+    },
+    "created": "2026-12-08T15:51:36.908200+00:00",
+    "updated": "2026-12-08T15:51:44.148959+00:00",
+    "revision": 5,
+    "steps": [
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope",
+        "mentor_question": null,
+        "resume_question": null
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Хочу помощника по музейным памяткам.",
+        "intent": null,
+        "turn": "e07c26a4cf674ff190ba06353f47cb2a",
+        "at": "2026-12-08T15:51:36.915782+00:00",
+        "discussion": true,
+        "decision_evidence": false
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "e07c26a4cf674ff190ba06353f47cb2a",
+        "message_id": "ba6b6bd0345941d3afdd48d82fb275ac",
+        "at": "2026-12-08T15:51:36.916873+00:00",
+        "text": "Например, это могут быть школьники, студенты, туристы или работники музеев. Также опишите, какую конкретную задачу должен решать ассистент, и какой результат должен выдавать.",
+        "sources": []
+      },
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Волонтёры.",
+        "intent": null,
+        "turn": "1d6833698c6b4d6d9455c6f14445defd",
+        "at": "2026-12-08T15:51:40.618372+00:00",
+        "discussion": true,
+        "decision_evidence": false
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "1d6833698c6b4d6d9455c6f14445defd",
+        "message_id": "11244c4d68e24dcfb4b3da417f30416a",
+        "at": "2026-12-08T15:51:40.619717+00:00",
+        "text": "Вы упомянули, что ассистент будет помогать волонтёрам. Например, это может быть помощь в подготовке информационных материалов или что-то другое.",
+        "sources": []
+      }
+    ],
+    "adaptive": true,
+    "discussion": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "ready_for_review": false
+  },
+  "after": {
+    "id": "95ad7a5b741942e7a5a8f401917ced09",
+    "name": "Короткие ответы про памятки",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй коротко, почему нужно исправление.",
+      "score": 2
+    },
+    "created": "2026-12-08T15:51:36.908200+00:00",
+    "updated": "2026-12-08T15:51:46.368258+00:00",
+    "revision": 7,
+    "steps": [
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope",
+        "mentor_question": null,
+        "resume_question": null
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Хочу помощника по музейным памяткам.",
+        "intent": null,
+        "turn": "e07c26a4cf674ff190ba06353f47cb2a",
+        "at": "2026-12-08T15:51:36.915782+00:00",
+        "discussion": true,
+        "decision_evidence": false
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "e07c26a4cf674ff190ba06353f47cb2a",
+        "message_id": "ba6b6bd0345941d3afdd48d82fb275ac",
+        "at": "2026-12-08T15:51:36.916873+00:00",
+        "text": "Например, это могут быть школьники, студенты, туристы или работники музеев. Также опишите, какую конкретную задачу должен решать ассистент, и какой результат должен выдавать.",
+        "sources": []
+      },
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Волонтёры.",
+        "intent": null,
+        "turn": "1d6833698c6b4d6d9455c6f14445defd",
+        "at": "2026-12-08T15:51:40.618372+00:00",
+        "discussion": true,
+        "decision_evidence": false
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "1d6833698c6b4d6d9455c6f14445defd",
+        "message_id": "11244c4d68e24dcfb4b3da417f30416a",
+        "at": "2026-12-08T15:51:40.619717+00:00",
+        "text": "Вы упомянули, что ассистент будет помогать волонтёрам. Например, это может быть помощь в подготовке информационных материалов или что-то другое.",
+        "sources": []
+      },
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Список действий.",
+        "intent": null,
+        "turn": "6b6a04a189214c34bff478161e72c9ae",
+        "at": "2026-12-08T15:51:44.155933+00:00",
+        "discussion": true,
+        "decision_evidence": false
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "6b6a04a189214c34bff478161e72c9ae",
+        "message_id": "ab72ea3b29ff4c598413cdf22932df05",
+        "at": "2026-12-08T15:51:44.157545+00:00",
+        "text": "Продолжай в своём темпе. Можно описать решение или попросить пояснение.",
+        "sources": []
+      }
+    ],
+    "adaptive": true,
+    "discussion": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "ready_for_review": false
+  },
+  "reply": {
+    "role": "tutor",
+    "stage": 0,
+    "turn": "6b6a04a189214c34bff478161e72c9ae",
+    "message_id": "ab72ea3b29ff4c598413cdf22932df05",
+    "at": "2026-12-08T15:51:44.157545+00:00",
+    "text": "Продолжай в своём темпе. Можно описать решение или попросить пояснение.",
+    "sources": []
+  },
+  "questions": [
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "expected": "Короткие ответы трактуются по предыдущему вопросу, без вынужденного повторения полными фразами.",
+  "generation_requests": 1,
+  "model_response": "{\"kind\": \"question\", \"reply\": \"Уточните, пожалуйста, какие задачи должен решать ассистент и какой результат выдавать волонтёрам?\", \"changes\": [], \"question\": {\"field\": \"purpose\", \"prompt\": \"Какие задачи должен решать ассистент волонтёрам?\", \"clarification\": \"Необходимо более конкретное описание задач и ожидаемого результата\"}}"
+}

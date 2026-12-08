@@ -1,0 +1,247 @@
+{
+  "input": "Одна отметка на карте",
+  "before": {
+    "id": "c3ebda1c750c431ba9cca583afddc9e8",
+    "name": "Полевые наблюдения за птицами",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй коротко, почему нужно исправление.",
+      "score": 2
+    },
+    "created": "2026-12-08T19:31:15.648488+00:00",
+    "updated": "2026-12-08T19:31:15.817000+00:00",
+    "revision": 2,
+    "steps": [
+      {
+        "draft": {
+          "purpose": "Отмечать места полевого наблюдения",
+          "audience": "Орнитологи"
+        },
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "scope",
+        "mentor_question": {
+          "field": "output",
+          "kind": "text",
+          "label": "Ожидаемый результат",
+          "prompt": "Что орнитолог получит в ответ?",
+          "choices": []
+        }
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [],
+    "adaptive": true,
+    "discussion": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      {
+        "field": "output",
+        "kind": "text",
+        "label": "Ожидаемый результат",
+        "prompt": "Что орнитолог получит в ответ?",
+        "choices": []
+      },
+      null,
+      null,
+      null,
+      null
+    ],
+    "ready_for_review": false
+  },
+  "after": {
+    "id": "c3ebda1c750c431ba9cca583afddc9e8",
+    "name": "Полевые наблюдения за птицами",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй коротко, почему нужно исправление.",
+      "score": 2
+    },
+    "created": "2026-12-08T19:31:15.648488+00:00",
+    "updated": "2026-12-08T19:31:15.910216+00:00",
+    "revision": 4,
+    "steps": [
+      {
+        "draft": {
+          "name": "",
+          "audience": "Орнитологи",
+          "problem": "",
+          "purpose": "Отмечать места полевого наблюдения",
+          "queries": "",
+          "inputs": "",
+          "output": "Одна отметка на карте",
+          "reasoning": ""
+        },
+        "status": "draft",
+        "review": null,
+        "history": [],
+        "stage": "scope",
+        "cleared_fields": [],
+        "evidence": {
+          "output": {
+            "quote": "Одна отметка на карте",
+            "source": "current",
+            "turn": "572c1bbbd5ef4eff9c87caa98352c6af",
+            "question": "Что орнитолог получит в ответ?"
+          }
+        },
+        "mentor_question": null,
+        "resume_question": null
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Одна отметка на карте",
+        "intent": null,
+        "turn": "572c1bbbd5ef4eff9c87caa98352c6af",
+        "at": "2026-12-08T19:31:15.908091+00:00",
+        "discussion": true,
+        "decision_evidence": true,
+        "answer_question": {
+          "field": "output",
+          "kind": "text",
+          "label": "Ожидаемый результат",
+          "prompt": "Что орнитолог получит в ответ?",
+          "choices": []
+        },
+        "prompt": "Что орнитолог получит в ответ?",
+        "question_field": "output"
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "572c1bbbd5ef4eff9c87caa98352c6af",
+        "message_id": "f28b7d9f44064adb9a2c8be08d876580",
+        "at": "2026-12-08T19:31:15.909294+00:00",
+        "text": "Ассистент помогает орнитологам отмечать места полевого наблюдения за птицами. Ожидаемый результат — отметка на карте.",
+        "sources": []
+      }
+    ],
+    "adaptive": true,
+    "discussion": true,
+    "current": 0,
+    "completed": false,
+    "questions": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "ready_for_review": false
+  },
+  "model_responses": [
+    {
+      "structured": true,
+      "text": "{\"kind\": \"answer\", \"changes\": [{\"section\": \"passport\", \"field\": \"output\", \"source\": \"current\", \"quote\": \"Одна отметка на карте\", \"value\": \"Отметка на карте\"}]}"
+    },
+    {
+      "structured": true,
+      "text": "{\"reply\": \"Ассистент помогает орнитологам отмечать места полевого наблюдения за птицами. Ожидаемый результат — отметка на карте.\", \"question\": {\"field\": \"queries\", \"prompt\": \"Какие данные ассистент будет использовать для отметки на карте? Например, координаты, описание места или что-то ещё?\"}}"
+    }
+  ],
+  "reveal_lengths": [
+    4,
+    8,
+    12,
+    17,
+    21,
+    25,
+    29,
+    33,
+    37,
+    42,
+    45,
+    50,
+    54,
+    58,
+    62,
+    67,
+    71,
+    75,
+    79,
+    83,
+    87,
+    92,
+    96,
+    99,
+    104,
+    107,
+    112,
+    117
+  ],
+  "paid_requests": 0
+}

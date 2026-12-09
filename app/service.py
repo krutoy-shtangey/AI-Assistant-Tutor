@@ -11,7 +11,10 @@ from app.learning.diagnostics import assess
 from app.learning.decisions import dismiss_proposal, persist_decisions, projected_draft, recover_requirements, remember_unclassified
 from app.learning.course import DIAGNOSTIC_QUESTIONS, DIAGNOSTIC_TASK, LEVELS, STAGES
 from app.learning.dialogue import KINDS, SOURCES, WRITING_KINDS, clarification, learning_hint, meaningless, plan_turn, source_links
-from app.learning.discussion import discussion_plan, finish_discussion, upgrade
+from app.learning.discussion import (
+    asks_for_options, discussion_guidance, discussion_plan, finish_discussion, readiness_issues,
+    unclear_participant_question, upgrade,
+)
 from app.learning.guidance import HELP, fields, next_question
 from app.learning.knowledge import for_stage
 from app.llm import RemoteModel, InvalidModelResponse, ModelError, StreamUnsupported, guarded_message, response_text, validate_review
@@ -110,11 +113,22 @@ class Tutor:
             public["messages"] = [opening_message(project), *project["messages"]]
         if project.get("discussion"):
             public["steps"] = [dict(step,draft=projected_draft(project,i)) for i,step in enumerate(project["steps"])]
-        return self.redact({**public,
-                "current": index, "completed": index == len(STAGES),
-                "questions": [next_question(project, index) for index in range(len(STAGES))],
-                **({"ready_for_review": index < len(STAGES) and not formal(index, public["steps"][index]["draft"], project)}
-                   if project.get("discussion") else {})})
+            public["ready_for_review"] = False
+            if index < len(STAGES):
+                draft = public["steps"][index]["draft"]
+                issues = readiness_issues(project,index,draft)
+                review = project["steps"][index].get("review") or {}
+                needs_revision = (review.get("status") in {"insufficient", "revise"}
+                                  and review.get("origin") != "model_error")
+                public["ready_for_review"] = not (issues or needs_revision)
+                last = next((msg for msg in reversed(project["messages"])
+                             if msg["stage"] == index and msg["role"] == "user"), None)
+                if issues and any(draft.values()) and not (last and (last.get("intent") or asks_for_options(last["text"]))):
+                    public["review_guidance"] = discussion_guidance(project,index,issues)
+        questions = [next_question(project, stage) for stage in range(len(STAGES))]
+        if project.get("discussion") and questions[0] and unclear_participant_question(questions[0]["prompt"]):
+            questions[0] = None
+        return self.redact({**public, "current": index, "completed": index == len(STAGES), "questions": questions})
 
     def save(self, project, op=None):
         if op:
@@ -324,8 +338,12 @@ class Tutor:
             step["draft"] = projected_draft(project,index)
         errors = formal(index, step["draft"], project)
         if errors:
-            result = review_result("insufficient", "Для проверки нужно дополнить задание.",
-                                   remarks=errors, next_action="Исправьте указанные поля.")
+            if project.get("discussion"):
+                result = review_result("insufficient", "Продолжим работу над проектом.",
+                                       remarks=errors, next_action=discussion_guidance(project,index,errors))
+            else:
+                result = review_result("insufficient", "Для проверки нужно дополнить задание.",
+                                       remarks=errors, next_action="Исправьте указанные поля.")
             origin = "formal"
         elif (issues := unambiguous_content_issues(index, step["draft"])):
             result = review_result("revise", "В черновике есть конкретные замечания.",
@@ -416,6 +434,8 @@ class Tutor:
         question = next_question(project, index)
         if project.get("discussion") and question is None:
             question = project["steps"][index].get("resume_question")
+        if project.get("discussion") and index == 0 and question and unclear_participant_question(question["prompt"]):
+            question = None
         retry = payload.get("retry")
         cached_analysis = None
         replaced = None
@@ -431,6 +451,8 @@ class Tutor:
             text, intent, turn = user["text"], user.get("intent"), retry
             if project.get("discussion") and "answer_question" in user:
                 question = user["answer_question"]
+                if index == 0 and question and unclear_participant_question(question["prompt"]):
+                    question = None
             cache = project.get("_guide_retry", {})
             if cache.get("turn") == turn and cache.get("revision") == project["revision"]:
                 cached_analysis = cache.get("analysis")

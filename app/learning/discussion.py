@@ -56,6 +56,24 @@ QUALIFIER = re.compile(
     r"before|after|at least|at most)\b", re.I,
 )
 KNOWLEDGE_NEGATION = re.compile(r"\b(?:не\s+(?:нужн\w*|требу\w*)|без\s+(?:\w+\s+)*базы)\b", re.I)
+ARTIFACT_PARTICIPANT = re.compile(
+    r"\b(?:зрител\w*|читател\w*|слушател\w*|получател\w*|"
+    r"(?:аудитори\w*|посетител\w*|клиент\w*|участник\w*)\s+(?:(?:этого|твоего|вашего|создаваемого)\s+)?"
+    r"(?:продукт\w*|материал\w*|мероприяти\w*|курс\w*|компани\w*|кампани\w*|публикаци\w*|проект\w*))\b", re.I,
+)
+ARTIFACT_ACTIVITY = re.compile(
+    r"\b(?:смотр\w*|чита\w*|слуша\w*|увид\w*|увиж\w*|получ(?:ат|ают|ает|ит|или|ил[аи]?|ить|ать))"
+    r"\s+[^.!?;]{2,}", re.I,
+)
+ASSISTANT_INTERACTION = re.compile(
+    r"\b(?:пользова\w*|работа\w*|обраща\w*|взаимодейств\w*|обща\w*|запрос\w*|вопрос\w*)\b"
+    r"[^.!?;]{0,50}\b(?:ассистент\w*|помощник\w*|бот\w*)\b|"
+    r"\b(?:ассистент\w*|помощник\w*|бот\w*)\s+(?:будет\s+)?(?:использу\w*|пользу\w*|спрашива\w*)", re.I,
+)
+DECISION_HELP = re.compile(
+    r"^(?:я\s+)?(?:не\s+знаю|(?:ещ[её]\s+)?не\s+определил(?:ся|ась)|"
+    r"(?:а\s+)?что\s+(?:ты\s+)?можешь\s+предложить)[.!?\s]*$", re.I,
+)
 EXPLICIT_REQUIREMENT = re.compile(
     r"(?:^|[.!;\n]\s*)(?:пусть\s+|(?:он|ассистент|помощник|бот)\s+должен\s+)"
     r"(?P<function>[^,.!?;\n]+?)(?:,\s*но\s+(?P<limit>не\s+[^.!?;\n]+))?"
@@ -76,6 +94,22 @@ def wording(text):
 
 def wants_explanation(text):
     return bool(LEARNING_REQUEST.search(re.sub(r"«[^»]+»|\"[^\"]+\"", "", text)))
+
+
+def asks_for_options(text):
+    return bool(DECISION_HELP.fullmatch(text.strip()))
+
+
+def artifact_participant(text):
+    """Flag an artifact audience unless the wording also connects it to assistant use."""
+    return isinstance(text, str) and bool(ARTIFACT_PARTICIPANT.search(text) and not ASSISTANT_INTERACTION.search(text))
+
+
+def unclear_participant_question(prompt):
+    return artifact_participant(prompt) or (
+        isinstance(prompt, str) and bool(re.search(r"\bаудитори\w*\b", prompt, re.I))
+        and not ASSISTANT_INTERACTION.search(prompt)
+    )
 
 
 def sources(project, message, turn, intent):
@@ -99,9 +133,30 @@ def decision_fields(index):
 
 def decision_gaps(project, index, draft):
     topics = unresolved_topics(project,index,draft)
-    if topics or formal(index,draft,project):
-        return topics
-    return list(dict.fromkeys(note["field"] for note in unambiguous_content_issues(index,draft)))
+    return list(dict.fromkeys([*topics, *(note["field"] for note in readiness_issues(project,index,draft))]))
+
+
+def readiness_issues(project, index, draft):
+    return formal(index, draft, project) or unambiguous_content_issues(index, draft)
+
+
+def discussion_guidance(project, index, issues):
+    if project["steps"][index].get("decision_conflicts"):
+        return "Выбери, какое из противоречивых правил должно действовать. Можешь объяснить, когда подходит каждый вариант."
+    if index == 0:
+        tips = {
+            "purpose": "Начни с задачи, которую ты хотел бы поручить помощнику. Можно описать черновую идею или попросить помочь с выбором.",
+            "audience": "Представь, кто будет открывать чат и обращаться к помощнику. Это можешь быть ты или кто-то ещё.",
+            "inputs": "Реши, что человек сможет прислать помощнику и что придётся искать отдельно. От этого зависит, понадобятся ли ему внешние источники.",
+            "output": "Представь первый полезный ответ помощника. Опиши, что в нём должно быть, чтобы человек мог сразу воспользоваться результатом.",
+            "queries": "Попробуй написать помощнику так, как обратился бы к нему за первой рабочей задачей. Если трудно начать, попроси составить пример вместе.",
+            "reasoning": "Сравни выбранный результат с другим возможным вариантом. Объясни своими словами, чем твой вариант удобнее тому, кто работает с помощником.",
+        }
+        open_fields = {note["field"] for note in issues}
+        for field in tips:
+            if field in open_fields:
+                return tips[field]
+    return STAGES[index]["hint"]
 
 
 def model_context(project, index, message, question, turn, intent):
@@ -115,6 +170,7 @@ def model_context(project, index, message, question, turn, intent):
         "message": message if intent else None,
         "help": intent, "active_question": question,
         "goal": STAGES[index]["goal"], "assignment": STAGES[index]["task"], "criteria": criteria(index),
+        "assistant_user": projected_draft(project, 0).get("audience") or None,
         "card": [{"stage": i, "status": step["status"],
                   "values": {} if step["status"] == "stale" else {k:v for k,v in projected_draft(project,i).items() if v}}
                  for i, step in enumerate(project["steps"])],
@@ -150,6 +206,8 @@ def question_for(project, index, draft, raw, messages, kind):
         return None
     described = next((key for key, pattern in QUESTION_INTENTS.items() if re.search(pattern, prompt.casefold())), field)
     if described != field:
+        return None
+    if index == 0 and unclear_participant_question(prompt):
         return None
     if index == 0 and field == "queries" and not re.search(
             r"\b(?:запрос\w*|пример\w*|вопрос\w*|спрос\w*|напиш\w*|обрат\w*|сказ\w*)", prompt, re.I):
@@ -304,6 +362,12 @@ def _candidate(change, author, index, kind, current_question=None, selected=None
     if not selected and tentative_quote(author[source],quote):
         return None
     value = change.get("value")
+    if target == 0 and field in {"audience", "queries"} and artifact_participant(quote):
+        direct_answer = (source == "current" and (current_question or {}).get("field") == field
+                         and not unclear_participant_question((current_question or {}).get("prompt", "")))
+        clause = decision_clause(quote, author[source])
+        if artifact_participant(clause) and (not direct_answer or ARTIFACT_ACTIVITY.search(clause)):
+            return None
     if field == "queries" and not (selected or
         "?" in quote or re.search(r"\b(?:типичный запрос|пример запроса|запрос)\s*[:—]|[«\"]", quote, re.I)
         or f"«{quote}»".casefold() in author[source].casefold()
@@ -532,7 +596,7 @@ def discussion_plan(project, index, text, answer, turn, intent, active_question=
     return {"kind":kind,"patches":patches,"evidence":evidence,"proposal":proposal,
             "progress":bool(patches),"discussion":True,"materials":for_stage(index,text),
             "active_question":active_question,"unresolved_reference":reference and not selected,
-            "teaching":bool(intent or wants_explanation(text)), "unknown_decisions":unknown,
+            "teaching":bool(intent or wants_explanation(text) or asks_for_options(text)), "unknown_decisions":unknown,
             "decision_conflicts":{stage:sorted(fields) for stage,fields in conflicts.items()},
             "resolved_conflicts":{stage:sorted(fields) for stage,fields in resolved.items()}}
 
@@ -543,7 +607,7 @@ def repair_passport_question(project, index, draft, plan):
         return None
     added = plan["patches"].get(0, {})
     if set(added) == {"purpose"} and not draft.get("audience"):
-        field, prompt = "audience", "Кто будет пользоваться этим помощником?"
+        field, prompt = "audience", "С этим помощником будешь работать ты, кто-то ещё или вы вместе?"
     elif set(added) == {"audience"} and not draft.get("output"):
         field, prompt = "output", "Что эти пользователи должны получить в ответ?"
     else:
@@ -567,18 +631,24 @@ def finish_discussion(project, index, plan, response):
     question = (question_for(project,index,prospective,response.get("question"),project["messages"],kind)
                 if not plan["proposal"] and not plan["teaching"]
                 and kind not in {"question","explain","example","hint","off_topic"} else None)
-    if not plan["proposal"] and not plan["unresolved_reference"] and not plan["teaching"]:
-        prior = plan["active_question"] or {}
-        if not question or (prior.get("field") == "audience" and question["field"] == "queries"):
-            repair = repair_passport_question(project,index,prospective,plan)
-            question = repair or question
+    if not question and not plan["proposal"] and not plan["unresolved_reference"] and not plan["teaching"]:
+        question = repair_passport_question(project,index,prospective,plan)
     reply = response.get("reply", "")
+    raw_question = response.get("question")
+    if (index == 0 and not plan["teaching"] and isinstance(raw_question, dict)
+            and unclear_participant_question(raw_question.get("prompt")) and artifact_participant(reply)):
+        reply = ("Те, кто увидит готовую работу, могут отличаться от тех, кто будет работать с помощником. "
+                 "На этом этапе важно понять, как именно помощник войдёт в твой рабочий процесс.")
     # Model commentary and a model question are separate. Any interrogative that
     # slips into commentary cannot bypass the validated planning route.
     if kind not in {"explain", "example", "hint"}:
         reply = "\n".join(" ".join(part for part in re.split(r"(?<=[.!?])\s+", line)
                                    if not is_conversation_prompt(part,index,prospective))
                           for line in reply.splitlines()).strip()
+    if readiness_issues(project,index,prospective) or plan["proposal"] or plan["decision_conflicts"]:
+        reply = " ".join(part for part in re.split(r"(?<=[.!?])\s+", reply)
+                         if not re.search(r"\b(?:можно\s+проверить|готов\w*\s+к\s+проверке|"
+                                          r"проверь\s+(?:черновик|этап))\b", part, re.I))
     if plan["decision_conflicts"]:
         reply = "Здесь описаны разные варианты одного правила. Уточни, какой из них должен действовать."
     elif plan["unresolved_reference"]:
@@ -592,7 +662,7 @@ def finish_discussion(project, index, plan, response):
     elif not reply and plan["patches"]:
         reply = "Сведения добавлены в карточку."
     elif not reply:
-        reply = ("Ответы готовы к проверке." if not formal(index,prospective,project)
+        reply = ("Ответы готовы к проверке." if not readiness_issues(project,index,prospective)
                  else "Продолжай в своём темпе. Можно описать решение или попросить пояснение.")
     if (plan["progress"] and not plan["proposal"] and not plan["teaching"] and not plan["decision_conflicts"]
             and not decision_gaps(project,index,prospective) and not formal(index,prospective,project)

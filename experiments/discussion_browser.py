@@ -11,6 +11,10 @@ from experiments.adaptive_walkthrough import DIAGNOSTIC_ANSWERS, PRACTICE
 from experiments.browser_check import server
 
 
+COMICS_BRIEF = ("Ищу необычные сюжеты комиксов для роликов. Зрители канала смотрят мой видеоряд. "
+                "В ответ нужен краткий пересказ сюжета.")
+
+
 class DiscussionFixture(RemoteModel):
     def __init__(self):
         super().__init__("fixture-key","https://example.test","Тестовый адаптер",0,1)
@@ -20,6 +24,15 @@ class DiscussionFixture(RemoteModel):
             return "Аудитория — те, кто будет пользоваться наставником."
         data=json.loads(user)
         current=next((x["text"] for x in data["author"] if x["id"]=="current"),"")
+        if current == COMICS_BRIEF:
+            if "saved_now" in data:
+                return json.dumps({"reply":"Зрители канала важны для проекта.",
+                                   "question":{"field":"queries","prompt":"Какие запросы задают зрители канала?"}})
+            return json.dumps({"kind":"answer","changes":[
+                {"section":"passport","field":field,"source":"current","quote":quote,"value":quote}
+                for field, quote in (("purpose",COMICS_BRIEF.split(".")[0]), ("audience","Зрители канала"),
+                                     ("output","В ответ нужен краткий пересказ сюжета"))
+            ]})
         if current.startswith("Что такое"):
             return json.dumps({"kind":"explain","changes":[]},ensure_ascii=False)
         items=[
@@ -58,16 +71,19 @@ def main():
         errors=[]
         page.on("pageerror",lambda e: errors.append(str(e)))
         with server(Path(tmp)/"discussion.sqlite3",DiscussionFixture()) as base:
-            page.goto(base)
-            page.get_by_role("button",name="Создать ассистента",exact=True).click()
-            page.locator('#modal input[name="name"]').fill("Лабораторные Python — браузерная проверка")
-            page.get_by_role("button",name="Создать проект").click()
-            diagnostic=page.locator('[data-form="diagnostic"]')
-            for answer in DIAGNOSTIC_ANSWERS.values():
-                diagnostic.get_by_role("button",name=answer,exact=True).click()
-            diagnostic.locator('[name="practice"]').fill(PRACTICE)
-            diagnostic.get_by_role("button",name="Завершить диагностику").click()
-            page.get_by_role("button",name="Начать первый этап").click()
+            def start(title):
+                page.goto(base)
+                page.get_by_role("button",name="Создать ассистента",exact=True).click()
+                page.locator('#modal input[name="name"]').fill(title)
+                page.get_by_role("button",name="Создать проект").click()
+                diagnostic=page.locator('[data-form="diagnostic"]')
+                for answer in DIAGNOSTIC_ANSWERS.values():
+                    diagnostic.get_by_role("button",name=answer,exact=True).click()
+                diagnostic.locator('[name="practice"]').fill(PRACTICE)
+                diagnostic.get_by_role("button",name="Завершить диагностику").click()
+                page.get_by_role("button",name="Начать первый этап").click()
+
+            start("Ролики о комиксах")
             box=page.get_by_role("textbox",name="Ваш ответ или вопрос")
             send=page.get_by_role("button",name="Отправить",exact=True)
             def say(text):
@@ -76,6 +92,13 @@ def main():
                     box.press("Enter")
                 assert start.value.ok
                 expect(send).to_be_enabled(timeout=15000)
+            say(COMICS_BRIEF)
+            expect(page.get_by_text("Представь, кто будет открывать чат",exact=False)).to_be_visible()
+            expect(page.get_by_text("Какие запросы задают зрители канала?")).to_have_count(0)
+            expect(page.get_by_role("button",name="Проверить мой ответ")).to_have_count(0)
+            expect(page.get_by_text("Заполните поле",exact=False)).to_have_count(0)
+            page.screenshot(path=args.out/"comics_roles.png",animations="disabled")
+            start("Лабораторные Python — браузерная проверка")
             say("Что такое аудитория?")
             expect(page.get_by_text("Аудитория — те, кто будет пользоваться наставником.",exact=True)).to_be_visible()
             expect(page.get_by_role("button",name="Проверить мой ответ")).to_have_count(0)

@@ -218,14 +218,19 @@ function reportBlock(step) {
       ${button("Подробности в карточке", "open-drawer", "text")}</div></section>`;
   }
   const failed = result.origin === "model_error";
+  if (state.project.discussion && result.origin === "formal") {
+    if (state.project.questions?.[index] || state.project.review_guidance) return "";
+    return assistantMessage(result.next_action);
+  }
   const fields = stageFields(index);
   return `<section class="feedback prompt ${failed ? "failed" : "warn"}">
     <h2 class="result-title">${failed ? "Проверка недоступна" : "Нужно уточнить ответы"}</h2>
     <p>${esc(result.explanation)}</p>
     ${result.remarks?.length ? `<ul>${result.remarks.map(issue => {
       const field = fields.find(([key]) => key === issue.field);
-      return `<li>${esc(issue.message)} ${field ? revisionButton(index, field[0], "Исправить") : ""}</li>`;
+      return `<li>${esc(issue.message)} ${field && !state.project.discussion ? revisionButton(index, field[0], "Исправить") : ""}</li>`;
     }).join("")}</ul>` : ""}
+    ${state.project.discussion && !failed && result.next_action ? `<p>${esc(result.next_action)}</p>` : ""}
     ${failed ? `<div>${button("Повторить проверку", "review", "", busy())}</div>` : ""}
   </section>`;
 }
@@ -256,8 +261,9 @@ function guidanceBlock(step) {
     const last = state.project.messages.findLast(item => item.stage === index && item.question_field);
     const prompt = question && (last?.question_field !== question.field || last?.prompt !== question.prompt)
       ? assistantMessage(question.prompt) : "";
-    const hasDraft = Object.values(step.draft).some(value => value?.length);
-    return prompt + (state.project.ready_for_review || (!question && hasDraft) ? ready : "");
+    if (state.project.ready_for_review && index === state.project.current) return ready;
+    return prompt || (!question && index === state.project.current && state.project.review_guidance
+      ? assistantMessage(state.project.review_guidance) : "");
   }
   if (!question) {
     return ready;

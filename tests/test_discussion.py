@@ -49,6 +49,56 @@ class DiscussionTests(unittest.TestCase):
             self.reply_context = json.loads(send.call_args.args[1])
         return json.loads(send.call_args_list[0].args[1])
 
+    def test_artifact_audience_neither_populates_card_nor_drives_scope_questions(self):
+        examples = (
+            ("Ищу необычные сюжеты комиксов для краткого пересказа", "Зрители канала", "смотрят ролики"),
+            ("Помощник предложит преподавателю задания по истории", "Участники курса", "получат задания"),
+            ("Помощник подготовит дизайнеру варианты макета", "Получатели макетов", "увидят готовую работу"),
+            ("Помощник подготовит маркетологу идеи рассылки", "Аудитория кампании", "прочитает письма"),
+        )
+        for purpose, audience, activity in examples:
+            with self.subTest(audience=audience):
+                self.project = self.client.post("/api/projects", {"name":"Рабочий помощник", "discussion":True})
+                self.call("diagnostic", answers=DIAGNOSTIC_ANSWERS, practice=PRACTICE)
+                prompt = ("Какие запросы будут типичными для аудитории?" if audience == "Аудитория кампании"
+                          else f"Какие запросы будут задавать {audience.lower()}?")
+                self.turn(f"{purpose}. {audience} {activity}.",
+                          changes=[change("purpose",purpose), change("audience",audience)],
+                          reply=f"{audience} важны для проекта.",
+                          question={"field":"queries","prompt":prompt})
+                draft = self.project["steps"][0]["draft"]
+                self.assertEqual(draft["purpose"], purpose)
+                self.assertFalse(draft.get("audience"))
+                self.assertFalse(draft.get("queries"))
+                self.assertEqual(self.project["questions"][0]["field"], "audience")
+                self.assertFalse(self.project["ready_for_review"])
+                self.assertIn("рабочий процесс", self.project["messages"][-1]["text"])
+                self.call("review",stage=0)
+                self.assertEqual(self.project["current"], 0)
+                self.assertEqual(self.project["steps"][0]["review"]["origin"], "formal")
+
+    def test_artifact_audience_can_also_be_assistant_users_when_explicit(self):
+        group = "Читатели подписки"
+        self.turn(f"{group} будут напрямую задавать вопросы ассистенту.",
+                  changes=[change("audience",group)])
+        self.assertEqual(self.project["steps"][0]["draft"]["audience"], group)
+        self.assertEqual(self.reply_context["assistant_user"], group)
+
+    def test_uncertainty_requests_comparison_without_saving_a_decision(self):
+        self.turn("Есть идея помощника.", question={"field":"inputs","prompt":"Что ты будешь отправлять помощнику?"})
+        for text in ("Не знаю", "Я ещё не определился", "Что ты можешь предложить?"):
+            with self.subTest(text=text):
+                reply = ("Ты можешь сам присылать материалы, чтобы контролировать источники. "
+                         "Или помощник сможет подбирать их через подключённый поиск, тогда придётся проверять результаты.")
+                with patch.object(self.model,"send",return_value=reply) as send:
+                    self.call("guide", stage=0, message=text)
+                self.assertEqual(send.call_count, 1)
+                self.assertIn("объясни практическую разницу", send.call_args.args[0])
+                self.assertEqual(json.loads(send.call_args.args[1])["active_question"]["field"], "inputs")
+                self.assertEqual(self.project["messages"][-1]["text"], reply)
+                self.assertFalse(self.project["steps"][0]["draft"].get("inputs"))
+                self.assertFalse(self.project["ready_for_review"])
+
     def test_short_turns_follow_the_repaired_question_and_reject_wrong_semantic_field(self):
         self.turn("Хочу помощника по музейным памяткам.", changes=[change("purpose", "по музейным памяткам")],
                   question={"field":"queries","prompt":"Какие задачи ты планируешь решать?"})
@@ -412,7 +462,17 @@ class DiscussionTests(unittest.TestCase):
                   changes=[change("queries","Почему цикл пропускает первый элемент?"),
                            change("reasoning","чтобы студент сам нашёл причину.")])
         self.assertTrue(self.project["ready_for_review"])
-        from app.validation import review_result
+        from app.validation import issue, review_result
+        revise = review_result("revise","Нужно точнее объяснить выбор подсказки.",
+                               checked=["meaning","reasoning"],passed=["meaning"],
+                               remarks=[issue("reasoning","Неясно, чем подсказка полезнее готового ответа.")],
+                               next_action="Сравни подсказку и готовый ответ.")
+        with patch.object(self.model,"review",return_value=revise):
+            self.call("review",stage=0)
+        self.assertFalse(self.project["ready_for_review"])
+        self.call("save",stage=0,draft={**self.project["steps"][0]["draft"],
+                  "reasoning":"Подсказка позволяет студенту найти ошибку, а готовый ответ скрывает ход отладки."})
+        self.assertTrue(self.project["ready_for_review"])
         accepted = review_result("accepted","Понятно, кому и как помогает ассистент.",
                                  checked=["meaning","reasoning"],passed=["meaning","reasoning"],
                                  next_action="Следующий этап.")

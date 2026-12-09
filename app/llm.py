@@ -14,10 +14,18 @@ from app.learning.adaptive import clean_decision, knowledge_decision, open_decis
 from app.learning.course import LEVELS, STAGES, criteria
 from app.learning.decisions import teaching_history
 from app.learning.dialogue import KINDS
-from app.learning.discussion import DECISION_SECTIONS, model_context
+from app.learning.discussion import DECISION_SECTIONS, asks_for_options, model_context
 from app.learning.guidance import fields
 from app.learning.knowledge import for_stage
 from app.validation import issue, review_result
+
+PARTICIPANTS = (
+    "Для каждого человека или группы различай, кто работает с ассистентом, кто получает результат его работы "
+    "и для кого предназначен продукт, созданный с его помощью. Одна группа может иметь несколько ролей "
+    "только если это следует из слов автора. Предмет работы проекта — отдельный контекст. "
+    "Аудитория в карточке и примеры обращений — только те, кто сам обращается к ассистенту. "
+    "Не переноси группу из описания продукта в эту роль без подтверждения. "
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 PROMPT = (ROOT / "prompts/tutor.txt").read_text(encoding="utf-8")
@@ -343,6 +351,10 @@ class RemoteModel:
             "Копируй идентификаторы точно, без переводов, пояснений и подстановки текста критерия. "
             "explanation и next_action всегда заполняй короткими строками."
         )
+        if project.get("discussion"):
+            task += (" Обращайся к ученику как наставник. Объясни, какое решение нужно принять, "
+                     "почему это повлияет на работу ассистента, и предложи выполнимый следующий шаг. "
+                     "Не предлагай заполнить поля и не называй их коды. " + PARTICIPANTS)
         for attempt in range(2):
             try:
                 request = json.dumps(data, ensure_ascii=False)
@@ -473,8 +485,10 @@ class RemoteModel:
                           and (question or {}).get("field") not in {"queries", "cases"})
         clear_help = re.match(r"^(?:а\s+)?(?:можешь\s+|пожалуйста\s+)?(?:приведи|приведите|покажи|объясни|подскажи)\b[^.!;\n]*[.!?]?$",
                               message, re.I)
-        if intent or clear_question or clear_help:
-            help_data = {key: data[key] for key in ("project", "level", "goal", "criteria", "card", "active_question", "pending")}
+        options = asks_for_options(message)
+        if intent or clear_question or clear_help or options:
+            help_data = {key: data[key] for key in ("project", "level", "goal", "criteria", "card", "active_question",
+                                                   "pending", "assistant_user", "open_decisions")}
             help_data["request"] = message
             help_data["materials"] = [m["content"][:500] for m in data["course_materials"][:1]]
             help_data["author"] = data["author"][-4:]
@@ -488,8 +502,12 @@ class RemoteModel:
                     "Если выбор зависит от неизвестного условия, скажи какого и покажи, как ученик может сам это проверить. "
                     "Опирайся на факты автора, не выбирай решения за него. Не продолжай опрос.")
             if index == 0:
-                task += (" Если ученик просит помочь придумать ассистента, оттолкнись от его интересов "
+                task += (" " + PARTICIPANTS + "Если ученик просит помочь придумать ассистента, оттолкнись от его интересов "
                          "или повседневных задач и предложи несколько простых направлений на выбор.")
+            if options:
+                task += (" Ученик пока не выбрал. Предложи два уместных варианта и объясни практическую разницу "
+                         "и когда годится каждый. Используй текущий вопрос или последнюю обсуждаемую задачу. "
+                         "Оставь выбор ученику и не повторяй вопрос без помощи.")
             return {"kind":"explain","reply":self.send(task,json.dumps(help_data,ensure_ascii=False)),
                     "changes":[],"question":None}
         task = (
@@ -517,7 +535,8 @@ class RemoteModel:
             "knowledge: strategy — «Нужна» или «Не нужна», sources — на чём основан ответ, tools — в том числе явный отказ. "
             "Для tests.cases value — {requirement,kind,query,conditions,expected,success}. "
             "Не записывай вместо аудитории людей, выведенных из тематики проекта. "
-            "Пропускай неизвестные поля. Не возвращай «не указано», догадки, вопросы без ответа или примеры наставника."
+            "Пропускай неизвестные поля. Не возвращай «не указано», догадки, вопросы без ответа или примеры наставника. "
+            + PARTICIPANTS
         )
         result = self.discussion_json(task, data)
         claims, decisions = result.get("changes", []), result.get("decisions", [])
@@ -553,7 +572,7 @@ class RemoteModel:
             for stage, step in enumerate(project["steps"])
         ]
         context = model_context(prospective, index, message, question, turn, None)
-        data = {key:context[key] for key in ("project", "level", "goal", "author", "card", "pending",
+        data = {key:context[key] for key in ("project", "level", "goal", "author", "card", "pending", "assistant_user",
                                             "active_question", "open_decisions", "decisions", "prior_questions")}
         data["new_evidence"] = plan["evidence"]
         data["saved_now"] = plan["patches"]
@@ -585,12 +604,16 @@ class RemoteModel:
         )
         if index == 0:
             task += (
-                " В начале разговора познакомься с общей идеей. Пока её нет, не проси описывать "
+                " " + PARTICIPANTS + "В начале разговора познакомься с общей идеей. Пока её нет, не проси описывать "
                 "реализацию или конкретный сценарий. Если ученик ещё не определился, помоги ему найти "
                 "идею через знакомые задачи, оставив выбор за ним. Когда идея понятна из author, card "
                 "или decisions, развивай её: обсуждай подходящие варианты, их различия и то, какое решение "
                 "сейчас полезно принять. Назначение, аудиторию и ожидаемый результат обсуждай по мере "
-                "необходимости. Учитывай то, что ученик сообщил сам, даже если ты об этом не спрашивал."
+                "необходимости. Спроси, кто будет работать с ассистентом, если это действительно неясно. "
+                "Предпочти вопрос, который меняет рабочий процесс или объём результата. "
+                "Пример обращения можно сформулировать вместе с учеником на основе его работы. "
+                "Объясни последствия выбора, прежде чем просить обосновать его. Не называй внутренние поля. "
+                "Учитывай то, что ученик сообщил сам, даже если ты об этом не спрашивал."
             )
         result = self.discussion_json(task, data)
         if not response_text(result.get("reply")):

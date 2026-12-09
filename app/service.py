@@ -8,7 +8,7 @@ from uuid import uuid4
 
 from app.learning.adaptive import EXTRA_FIELDS, clean_decision, contextual_question, draft_suggestions
 from app.learning.diagnostics import assess
-from app.learning.decisions import persist_decisions, projected_draft, recover_requirements
+from app.learning.decisions import dismiss_proposal, persist_decisions, projected_draft, recover_requirements, remember_unclassified
 from app.learning.course import DIAGNOSTIC_QUESTIONS, DIAGNOSTIC_TASK, LEVELS, STAGES
 from app.learning.dialogue import KINDS, SOURCES, WRITING_KINDS, clarification, learning_hint, meaningless, plan_turn, source_links
 from app.learning.discussion import discussion_plan, finish_discussion, upgrade
@@ -31,6 +31,19 @@ def current(project):
 
 def instruction(draft):
     return "\n\n".join(f"{label}\n{draft.get(key, '')}" for key, label in STAGES[2]["fields"] if draft.get(key))
+
+
+def opening_message(project):
+    draft = projected_draft(project, 0) if project.get("discussion") else project["steps"][0]["draft"]
+    idea = draft.get("purpose") or project.get("idea") or ""
+    if idea and clean_decision("purpose", idea) and not meaningless(idea):
+        start = ("Задача уже записана. Давай разовьём твою идею. "
+                 "Можешь добавить то, что для тебя важно, или попросить показать возможные варианты.")
+    else:
+        start = ("Давай начнём с твоей идеи! Какого ИИ-ассистента ты хочешь создать?\n\n"
+                 "Расскажи своими словами. Пока можно не продумывать функции и техническую реализацию — "
+                 "с этим я помогу. Если идеи ещё нет, подберём её вместе.")
+    return {"role":"tutor", "stage":0, "kind":"opening", "text":start}
 
 class Tutor:
     def __init__(self, store, model):
@@ -93,6 +106,8 @@ class Tutor:
     def view(self, project):
         index = current(project)
         public = {key:value for key,value in project.items() if key not in {"operations", "_guide_retry"}}
+        if project["level"] in LEVELS and not any(message["stage"] == 0 for message in project["messages"]):
+            public["messages"] = [opening_message(project), *project["messages"]]
         if project.get("discussion"):
             public["steps"] = [dict(step,draft=projected_draft(project,i)) for i,step in enumerate(project["steps"])]
         return self.redact({**public,
@@ -148,6 +163,8 @@ class Tutor:
             return self.view(project)
         if action == "diagnostic":
             self.diagnostic(project, payload)
+            if not any(message["stage"] == 0 for message in project["messages"]):
+                project["messages"].append(opening_message(project))
             self.save(project, op)
             return self.view(project)
         index = payload.get("stage")
@@ -277,13 +294,17 @@ class Tutor:
             return
         revises_decision = (not project.get("discussion") or step["status"] == "accepted"
                             or any(step["draft"].get(key) for key in changed))
-        step.update(draft=draft, status="draft", review=None)
-        step.pop("proposal", None)
+        status = "stale" if project.get("discussion") and step["status"] == "stale" else "draft"
+        step.update(draft=draft, status=status, review=None)
+        dismiss_proposal(project,step)
         for later in project["steps"][index + 1:]:
-            later.pop("proposal", None)
+            dismiss_proposal(project,later)
             if later["draft"] and revises_decision:
                 later["status"] = "stale"
                 later["review"] = None
+                if project.get("discussion"):
+                    later.pop("mentor_question", None)
+                    later.pop("resume_question", None)
         if index <= 2:
             for version in project["versions"]:
                 version["active"] = False
@@ -317,7 +338,8 @@ class Tutor:
             except ModelError as error:
                 result = review_result("insufficient", str(error), next_action="Попробуйте проверить снова.")
                 origin = "model_error"
-        step["status"] = result["status"]
+        if not project.get("discussion") or step["status"] != "stale" or result["status"] == "accepted":
+            step["status"] = result["status"]
         entry = {**self.redact(result), "origin": origin, "at": now()}
         step["review"] = entry
         step["history"].append(entry)
@@ -364,7 +386,7 @@ class Tutor:
             if not proposal or payload.get("proposal") != proposal["id"]:
                 raise Problem(409, "Это предложение уже изменилось. Откройте текущий вопрос.")
             if action == "dismiss":
-                step.pop("proposal")
+                dismiss_proposal(project,step)
                 return
             changes = proposal.get("changes") or [
                 {"stage": index, "field": proposal.get("field"), "value": proposal.get("value")},
@@ -389,6 +411,8 @@ class Tutor:
 
     def guide(self, project, index, payload, op, deliver, cancelled):
         messages = project["messages"]
+        if index == 0 and not any(message["stage"] == 0 for message in messages):
+            messages.append(opening_message(project))
         question = next_question(project, index)
         if project.get("discussion") and question is None:
             question = project["steps"][index].get("resume_question")
@@ -584,19 +608,20 @@ class Tutor:
             for target, patch in plan["patches"].items():
                 self.save_draft(project, target, {**project["steps"][target]["draft"], **patch})
             if plan["proposal"]:
+                dismiss_proposal(project,project["steps"][index])
                 project["steps"][index]["proposal"] = plan["proposal"]
             following = plan["next_question"]
             if plan.get("discussion"):
                 step = project["steps"][index]
-                if plan["unknown_decisions"]:
-                    project.setdefault("decisions", []).extend(plan["unknown_decisions"])
+                remember_unclassified(project,plan["unknown_decisions"])
                 for target, patch in plan["patches"].items():
                     persist_decisions(project,target,patch,plan["evidence"].get(target, {}))
-                if plan["decision_conflicts"] or 1 in plan["patches"]:
-                    requirements = project["steps"][1]
-                    requirements["decision_conflicts"] = sorted(
-                        (set(requirements.get("decision_conflicts", [])) - plan["patches"].get(1, {}).keys())
-                        | set(plan["decision_conflicts"]))
+                for target in plan["patches"].keys() | plan["decision_conflicts"].keys() | plan["resolved_conflicts"].keys():
+                    target_step = project["steps"][target]
+                    target_step["decision_conflicts"] = sorted(
+                        (set(target_step.get("decision_conflicts", [])) - plan["patches"].get(target, {}).keys())
+                        - set(plan["resolved_conflicts"].get(target, ()))
+                        | set(plan["decision_conflicts"].get(target, ())))
                 for target, proof in plan["evidence"].items():
                     project["steps"][target].setdefault("evidence", {}).update(proof)
                 step["mentor_question"] = following

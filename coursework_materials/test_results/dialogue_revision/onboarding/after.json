@@ -1,0 +1,251 @@
+{
+  "checks": [
+    {
+      "level": "Начальный",
+      "simulated_http_error": 503,
+      "opening_count": 1,
+      "retried": true
+    },
+    {
+      "level": "Базовый",
+      "simulated_http_error": 429,
+      "opening_count": 1,
+      "retried": true
+    },
+    {
+      "level": "Продвинутый",
+      "simulated_http_error": null,
+      "opening_count": 1,
+      "retried": false
+    }
+  ],
+  "requests": [
+    [
+      "GET",
+      "/api/course",
+      200
+    ],
+    [
+      "GET",
+      "/api/projects",
+      200
+    ],
+    [
+      "POST",
+      "/api/projects",
+      201
+    ],
+    [
+      "GET",
+      "/api/projects/10d1669e92144565b34a30fd374fb301",
+      200
+    ],
+    [
+      "POST",
+      "/api/projects/10d1669e92144565b34a30fd374fb301/diagnostic",
+      200
+    ],
+    [
+      "POST",
+      "/api/projects/10d1669e92144565b34a30fd374fb301/guide-stream",
+      200
+    ],
+    [
+      "POST",
+      "/api/projects/10d1669e92144565b34a30fd374fb301/guide-stream",
+      200
+    ],
+    [
+      "GET",
+      "/api/course",
+      200
+    ],
+    [
+      "GET",
+      "/api/projects/10d1669e92144565b34a30fd374fb301",
+      200
+    ],
+    [
+      "GET",
+      "/api/projects",
+      200
+    ],
+    [
+      "GET",
+      "/api/projects/10d1669e92144565b34a30fd374fb301",
+      200
+    ],
+    [
+      "GET",
+      "/api/course",
+      200
+    ],
+    [
+      "GET",
+      "/api/projects",
+      200
+    ],
+    [
+      "POST",
+      "/api/projects",
+      201
+    ],
+    [
+      "GET",
+      "/api/projects/36c3a82ff962490eb7a2320237331286",
+      200
+    ],
+    [
+      "POST",
+      "/api/projects/36c3a82ff962490eb7a2320237331286/diagnostic",
+      200
+    ],
+    [
+      "POST",
+      "/api/projects/36c3a82ff962490eb7a2320237331286/guide-stream",
+      200
+    ],
+    [
+      "POST",
+      "/api/projects/36c3a82ff962490eb7a2320237331286/guide-stream",
+      200
+    ],
+    [
+      "GET",
+      "/api/course",
+      200
+    ],
+    [
+      "GET",
+      "/api/projects/36c3a82ff962490eb7a2320237331286",
+      200
+    ],
+    [
+      "GET",
+      "/api/projects",
+      200
+    ],
+    [
+      "GET",
+      "/api/projects/36c3a82ff962490eb7a2320237331286",
+      200
+    ],
+    [
+      "GET",
+      "/api/course",
+      200
+    ],
+    [
+      "GET",
+      "/api/projects",
+      200
+    ],
+    [
+      "POST",
+      "/api/projects",
+      201
+    ],
+    [
+      "GET",
+      "/api/projects/2c720ad189374571888ceeaf2bb2cecb",
+      200
+    ],
+    [
+      "POST",
+      "/api/projects/2c720ad189374571888ceeaf2bb2cecb/diagnostic",
+      200
+    ],
+    [
+      "POST",
+      "/api/projects/2c720ad189374571888ceeaf2bb2cecb/guide-stream",
+      200
+    ],
+    [
+      "GET",
+      "/api/course",
+      200
+    ],
+    [
+      "GET",
+      "/api/projects/2c720ad189374571888ceeaf2bb2cecb",
+      200
+    ],
+    [
+      "GET",
+      "/api/projects",
+      200
+    ],
+    [
+      "GET",
+      "/api/projects/2c720ad189374571888ceeaf2bb2cecb",
+      200
+    ]
+  ],
+  "server_log": [
+    "\"GET / HTTP/1.1\" 200 -",
+    "\"GET /style.css HTTP/1.1\" 200 -",
+    "\"GET /app.js HTTP/1.1\" 200 -",
+    "\"GET /conversation.js HTTP/1.1\" 200 -",
+    "\"GET /api/course HTTP/1.1\" 200 -",
+    "\"GET /api/projects HTTP/1.1\" 200 -",
+    "\"GET /favicon.ico HTTP/1.1\" 404 -",
+    "\"POST /api/projects HTTP/1.1\" 201 -",
+    "\"GET /api/projects/10d1669e92144565b34a30fd374fb301 HTTP/1.1\" 200 -",
+    "\"POST /api/projects/10d1669e92144565b34a30fd374fb301/diagnostic HTTP/1.1\" 200 -",
+    "\"POST /api/projects/10d1669e92144565b34a30fd374fb301/guide-stream HTTP/1.1\" 200 -",
+    "\"POST /api/projects/10d1669e92144565b34a30fd374fb301/guide-stream HTTP/1.1\" 200 -",
+    "\"GET / HTTP/1.1\" 200 -",
+    "\"GET /conversation.js HTTP/1.1\" 200 -",
+    "\"GET /style.css HTTP/1.1\" 200 -",
+    "\"GET /app.js HTTP/1.1\" 200 -",
+    "\"GET /api/course HTTP/1.1\" 200 -",
+    "\"GET /api/projects/10d1669e92144565b34a30fd374fb301 HTTP/1.1\" 200 -",
+    "\"GET /api/projects HTTP/1.1\" 200 -",
+    "\"GET /api/projects/10d1669e92144565b34a30fd374fb301 HTTP/1.1\" 200 -",
+    "\"GET / HTTP/1.1\" 200 -",
+    "\"GET /style.css HTTP/1.1\" 200 -",
+    "\"GET /conversation.js HTTP/1.1\" 200 -",
+    "\"GET /app.js HTTP/1.1\" 200 -",
+    "\"GET /api/course HTTP/1.1\" 200 -",
+    "\"GET /api/projects HTTP/1.1\" 200 -",
+    "\"POST /api/projects HTTP/1.1\" 201 -",
+    "\"GET /api/projects/36c3a82ff962490eb7a2320237331286 HTTP/1.1\" 200 -",
+    "\"POST /api/projects/36c3a82ff962490eb7a2320237331286/diagnostic HTTP/1.1\" 200 -",
+    "\"POST /api/projects/36c3a82ff962490eb7a2320237331286/guide-stream HTTP/1.1\" 200 -",
+    "\"POST /api/projects/36c3a82ff962490eb7a2320237331286/guide-stream HTTP/1.1\" 200 -",
+    "\"GET / HTTP/1.1\" 200 -",
+    "\"GET /style.css HTTP/1.1\" 200 -",
+    "\"GET /conversation.js HTTP/1.1\" 200 -",
+    "\"GET /app.js HTTP/1.1\" 200 -",
+    "\"GET /api/course HTTP/1.1\" 200 -",
+    "\"GET /api/projects/36c3a82ff962490eb7a2320237331286 HTTP/1.1\" 200 -",
+    "\"GET /api/projects HTTP/1.1\" 200 -",
+    "\"GET /api/projects/36c3a82ff962490eb7a2320237331286 HTTP/1.1\" 200 -",
+    "\"GET / HTTP/1.1\" 200 -",
+    "\"GET /conversation.js HTTP/1.1\" 200 -",
+    "\"GET /style.css HTTP/1.1\" 200 -",
+    "\"GET /app.js HTTP/1.1\" 200 -",
+    "\"GET /api/course HTTP/1.1\" 200 -",
+    "\"GET /api/projects HTTP/1.1\" 200 -",
+    "\"POST /api/projects HTTP/1.1\" 201 -",
+    "\"GET /api/projects/2c720ad189374571888ceeaf2bb2cecb HTTP/1.1\" 200 -",
+    "\"POST /api/projects/2c720ad189374571888ceeaf2bb2cecb/diagnostic HTTP/1.1\" 200 -",
+    "\"POST /api/projects/2c720ad189374571888ceeaf2bb2cecb/guide-stream HTTP/1.1\" 200 -",
+    "\"GET / HTTP/1.1\" 200 -",
+    "\"GET /conversation.js HTTP/1.1\" 200 -",
+    "\"GET /style.css HTTP/1.1\" 200 -",
+    "\"GET /app.js HTTP/1.1\" 200 -",
+    "\"GET /api/course HTTP/1.1\" 200 -",
+    "\"GET /api/projects/2c720ad189374571888ceeaf2bb2cecb HTTP/1.1\" 200 -",
+    "\"GET /api/projects HTTP/1.1\" 200 -",
+    "\"GET /api/projects/2c720ad189374571888ceeaf2bb2cecb HTTP/1.1\" 200 -"
+  ],
+  "uncaught_errors": [],
+  "console_errors": [
+    {
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "/favicon.ico"
+    }
+  ],
+  "paid_calls": 0
+}

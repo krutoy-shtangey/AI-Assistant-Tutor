@@ -3,8 +3,10 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
+from uuid import uuid4
 
 from app.learning.decisions import active_decisions
+from app.learning.discussion import model_context
 from app.llm import RemoteModel
 from app.service import Tutor
 from app.storage import Store
@@ -107,3 +109,99 @@ class SemanticDecisionsTests(unittest.TestCase):
         verify.assert_called_once()
         self.assertEqual(self.project["current"],2)
         self.assertIn("запрашивает",self.project["steps"][1]["draft"]["missing"])
+
+    def test_confirm_and_dismiss_leave_only_the_current_rule_in_learning_context(self):
+        first = "Если не указано время, ассистент запросит его."
+        second = "Если не указано время, остановит обработку."
+        rejected = "Если не указано время, сообщит о пропуске."
+        independent = "На посторонние темы не отвечает."
+        self.guide(f"{first} {independent}")
+        self.guide(second,kind="correction")
+        proposal = self.project["steps"][1]["proposal"]["id"]
+        self.project = call(self.client,self.project,"confirm",stage=1,proposal=proposal)
+        self.guide(rejected,kind="correction")
+        proposal = self.project["steps"][1]["proposal"]["id"]
+        self.project = call(self.client,self.project,"dismiss",stage=1,proposal=proposal)
+        state = self.tutor.get(self.project["id"])
+        self.assertEqual(self.project["steps"][1]["draft"]["missing"],second.rstrip("."))
+        export = self.client.get(f"/api/projects/{self.project['id']}/export/md")
+        context = model_context(state,1,"Продолжим",None,"new-turn",None)
+        facts = json.dumps(context,ensure_ascii=False)
+        for obsolete in (first.rstrip("."), rejected.rstrip(".")):
+            self.assertNotIn(obsolete,facts)
+            self.assertNotIn(obsolete,export)
+        self.assertIn(second.rstrip("."),facts)
+        self.assertIn(second.rstrip("."),export)
+        self.assertIn(independent, facts)
+        with self.assertRaisesRegex(AssertionError,"409"):
+            call(self.client,self.project,"confirm",stage=1,proposal=proposal)
+
+    def test_duplicate_operation_and_unclassified_claim_after_restart_and_project_isolation(self):
+        text = "Модуль запускается по воскресеньям."
+        answer = {"kind":"answer","decisions":[{"source":"current","quote":text,"criteria":[]}]}
+        operation = uuid4().hex
+        route = f"/api/projects/{self.project['id']}/guide"
+        request = {"revision":self.project["revision"],"operation":operation,"stage":1,"message":text}
+        with patch.object(self.model,"send",side_effect=[json.dumps(answer),'{"reply":"Услышал."}']):
+            first = self.client.post(route,request)
+        self.tutor = Tutor(Store(self.tutor.store.path),self.model)
+        self.client = Client(self.tutor)
+        with patch.object(self.model,"send",side_effect=AssertionError("дубликат не вызывает модель")):
+            replay = self.client.post(route,request)
+        self.assertEqual(replay["decisions"],first["decisions"])
+        self.assertEqual(replay["messages"],first["messages"])
+        self.project = replay
+        self.guide(text,decisions=answer["decisions"])
+        self.assertEqual(len(self.project["decisions"]),1)
+        other = self.client.post("/api/projects",{"name":"Другой проект","discussion":True})
+        self.assertFalse(other.get("decisions"))
+        self.assertNotIn(text,self.client.get(f"/api/projects/{other['id']}/export/md"))
+
+    def test_hypothesis_disguised_as_a_sourced_change_does_not_close_formal_review(self):
+        draft = {"functions":[{"code":"R1","text":"Предлагает точку наблюдения"}],
+                 "limits":"Не меняет координаты.", "offtopic":"Не отвечает на посторонние темы.",
+                 "reasoning":"Без координат тест покажет, выдаёт ли помощник необоснованную точку."}
+        self.project = call(self.client,self.project,"save",stage=1,draft=draft)
+        self.guide("Возможно, если не указано время, помощник запросит его.",changes=[{
+            "section":"requirements","field":"missing","source":"current",
+            "quote":"если не указано время, помощник запросит его","value":"Если не указано время, помощник запросит его"}])
+        self.assertFalse(self.project["steps"][1]["draft"]["missing"])
+        with patch.object(self.model,"review") as reviewer:
+            self.project = call(self.client,self.project,"review",stage=1)
+        reviewer.assert_not_called()
+        self.assertEqual(self.project["current"],1)
+
+    def test_partial_edit_does_not_reactivate_a_stale_section_before_review(self):
+        statement = "Если не указано время, ассистент запросит его."
+        self.guide(statement)
+        self.project = call(self.client,self.project,"edit",stage=0,field="purpose",value="Учебные замеры погоды")
+        stale = self.project["steps"][1]
+        self.assertEqual(stale["status"],"stale")
+        # Reopen the dependent stage after checking the revised passport.
+        state = self.tutor.get(self.project["id"])
+        state["steps"][0]["status"] = "accepted"
+        self.tutor.save(state)
+        self.project = call(self.client,self.tutor.view(state),"edit",stage=1,field="limits",value="Не меняет записи.")
+        self.project = call(self.client,self.project,"review",stage=1)
+        self.assertEqual(self.project["steps"][1]["status"],"stale")
+        self.assertEqual(self.project["steps"][1]["review"]["origin"],"formal")
+        self.assertNotIn(statement.rstrip("."),self.client.get(f"/api/projects/{self.project['id']}/export/md"))
+        context = model_context(self.tutor.get(self.project["id"]),1,"Продолжим",None,"new-turn",None)
+        self.assertNotIn(statement.rstrip("."),json.dumps(context,ensure_ascii=False))
+
+    def test_incompatible_source_strategies_do_not_silently_displace_each_other(self):
+        self.guide("Нужна отдельная база. Без отдельной базы.", changes=[
+            {"section":"knowledge","field":"strategy","source":"current","quote":quote,"value":value}
+            for quote,value in (("Нужна отдельная база","Нужна"),("Без отдельной базы","Не нужна"))])
+        knowledge = self.project["steps"][3]
+        self.assertIn("strategy",knowledge["decision_conflicts"])
+        self.assertFalse(knowledge["draft"].get("strategy"))
+
+    def test_explicit_restatement_of_current_rule_clears_a_conflict_without_duplicate(self):
+        agreed = "Если не указано время, ассистент запросит его."
+        self.guide(agreed)
+        self.guide(agreed + " Если не указано время, остановит обработку.")
+        self.assertIn("missing",self.project["steps"][1]["decision_conflicts"])
+        self.guide(agreed)
+        self.assertNotIn("missing",self.project["steps"][1]["decision_conflicts"])
+        self.assertEqual(len([r for r in self.project["decisions"] if r["destination"] == "missing"]),1)

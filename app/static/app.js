@@ -409,8 +409,8 @@ function renderDrawer(expand = []) {
     ${project.steps.map((step, index) => `<details class="details" data-details="${index}" ${chosen.has(String(index)) ? "open" : ""}>
       <summary>${drawerSections[index]}</summary>
       ${step.status === "stale" ? '<p class="small muted">Понадобится повторная проверка.</p>' : ""}
-      ${Object.values(step.draft).some(value => value?.length) ? drawerSection(index)
-        : '<p class="small muted">Будет заполнено на следующем этапе.</p>'}
+      ${step.status === "stale" && project.discussion ? "" : Object.values(step.draft).some(value => value?.length)
+        ? drawerSection(index) : '<p class="small muted">Будет заполнено на следующем этапе.</p>'}
       ${index <= project.current ? button("Редактировать раздел", "edit-section", "text", `data-index="${index}"`) : ""}</details>`).join("")}
     ${notes.length ? `<details class="details" data-details="notes" ${chosen.has("notes") ? "open" : ""}><summary>Замечания · ${notes.length}</summary>
       <ul>${notes.map(note => `<li class="small">${esc(note.message)}

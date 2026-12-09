@@ -41,6 +41,30 @@ class ApplicationTests(unittest.TestCase):
         self.assertEqual([fresh(self.client, i)["level"] for i in range(3)],
                          ["Начальный", "Базовый", "Продвинутый"])
 
+    def test_diagnostic_saves_one_opening_in_first_stage(self):
+        project = fresh(self.client, 0)
+        messages = self.store.find(project["id"])["messages"]
+        self.assertEqual(len(messages), 1)
+        opening = messages[0]
+        self.assertEqual((opening["role"], opening["stage"], opening["kind"]), ("tutor", 0, "opening"))
+        self.assertIn("Задача уже записана", opening["text"])
+        self.assertNotIn(project["name"], opening["text"])
+        self.assertNotIn("Какого ИИ-ассистента", opening["text"])
+        self.assertEqual(self.client.get(f"/api/projects/{project['id']}")["messages"], messages)
+
+    def test_existing_diagnosed_project_with_empty_chat_can_resume(self):
+        project = fresh(self.client, 1)
+        persisted = self.store.find(project["id"])
+        persisted["messages"] = []
+        self.store.update(persisted)
+
+        reopened = self.client.get(f"/api/projects/{project['id']}")
+        self.assertIn("Задача уже записана", reopened["messages"][0]["text"])
+        self.assertEqual(self.store.find(project["id"])["messages"], [])
+        call(self.client, reopened, "guide", stage=0, message="Что такое аудитория?")
+        messages = self.store.find(project["id"])["messages"]
+        self.assertEqual(sum(m.get("kind") == "opening" for m in messages), 1)
+
     def test_stage_skip_is_rejected_by_http(self):
         p = fresh(self.client, 1)
         st, _, _ = request(self.tutor, "POST", f"/api/projects/{p['id']}/review",

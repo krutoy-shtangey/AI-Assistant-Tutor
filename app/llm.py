@@ -12,6 +12,7 @@ from urllib.request import HTTPHandler, HTTPRedirectHandler, HTTPSHandler, Reque
 
 from app.learning.adaptive import clean_decision, knowledge_decision, open_decisions
 from app.learning.course import LEVELS, STAGES, criteria
+from app.learning.decisions import teaching_history
 from app.learning.dialogue import KINDS
 from app.learning.discussion import DECISION_SECTIONS, model_context
 from app.learning.guidance import fields
@@ -118,7 +119,7 @@ def load_model():
 def context(project, index, message="", *, include_materials=True):
     stage = STAGES[index]
     adaptive = project.get("adaptive")
-    in_stage = [m for m in project["messages"] if m.get("stage") == index]
+    in_stage = [m for m in teaching_history(project) if m.get("stage") == index]
     if message and in_stage and in_stage[-1]["role"] == "user" and in_stage[-1]["text"] == message:
         in_stage.pop()
     recent = in_stage[-16:] if adaptive else in_stage[-4:]
@@ -486,6 +487,9 @@ class RemoteModel:
                     "Для вопроса о необходимости сравни варианты, их цену в усилиях и риск для конкретной задачи. "
                     "Если выбор зависит от неизвестного условия, скажи какого и покажи, как ученик может сам это проверить. "
                     "Опирайся на факты автора, не выбирай решения за него. Не продолжай опрос.")
+            if index == 0:
+                task += (" Если ученик просит помочь придумать ассистента, оттолкнись от его интересов "
+                         "или повседневных задач и предложи несколько простых направлений на выбор.")
             return {"kind":"explain","reply":self.send(task,json.dumps(help_data,ensure_ascii=False)),
                     "changes":[],"question":None}
         task = (
@@ -579,6 +583,15 @@ class RemoteModel:
             "При неполном ответе поясни на примере проекта, какой информации не хватает. "
             "Если уточнение не нужно, question=null."
         )
+        if index == 0:
+            task += (
+                " В начале разговора познакомься с общей идеей. Пока её нет, не проси описывать "
+                "реализацию или конкретный сценарий. Если ученик ещё не определился, помоги ему найти "
+                "идею через знакомые задачи, оставив выбор за ним. Когда идея понятна из author, card "
+                "или decisions, развивай её: обсуждай подходящие варианты, их различия и то, какое решение "
+                "сейчас полезно принять. Назначение, аудиторию и ожидаемый результат обсуждай по мере "
+                "необходимости. Учитывай то, что ученик сообщил сам, даже если ты об этом не спрашивал."
+            )
         result = self.discussion_json(task, data)
         if not response_text(result.get("reply")):
             raise InvalidModelResponse("Модель не вернула пояснение.")

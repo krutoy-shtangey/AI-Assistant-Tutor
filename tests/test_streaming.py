@@ -136,7 +136,7 @@ class StreamingTests(unittest.TestCase):
         self.assertEqual(opener.call_count, 3)
         self.assertTrue(events[0][1]["retry"])
         project = events[-1][1]
-        self.assertEqual([m["role"] for m in project["messages"]], ["user", "tutor"])
+        self.assertEqual([m["role"] for m in project["messages"] if m.get("turn")], ["user", "tutor"])
         self.assertEqual(project["steps"][0]["draft"]["purpose"], "Консультант по каталогу")
         self.assertNotIn("_guide_retry", self.store.find(project["id"]))
 

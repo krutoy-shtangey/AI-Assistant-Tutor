@@ -6,7 +6,7 @@ from uuid import uuid4
 from app.learning.adaptive import clean_decision, knowledge_decision
 from app.learning.decisions import (
     active_decisions, criterion_id, learning_criteria, make_decision, projected_draft, requirement_claims,
-    route_decisions, unresolved_topics,
+    route_decisions, teaching_history, tentative_quote, unresolved_topics,
 )
 from app.learning.course import STAGES, TEST_KINDS, criteria
 from app.learning.guidance import fields
@@ -80,7 +80,7 @@ def wants_explanation(text):
 
 def sources(project, message, turn, intent):
     """Keep opening context and recent distinct learner statements across stages."""
-    older = [m for m in project["messages"] if m["role"] == "user" and m.get("turn") != turn
+    older = [m for m in teaching_history(project) if m["role"] == "user" and m.get("turn") != turn
              and not m.get("intent") and (not m.get("discussion") or m.get("decision_evidence") is not False)]
     pool = {}
     for entry in older[:3] + older[-18:]:
@@ -106,8 +106,8 @@ def decision_gaps(project, index, draft):
 
 def model_context(project, index, message, question, turn, intent):
     stage = project["steps"][index]
-    recent = [{"role": m["role"], "text": m["text"][:600]} for m in project["messages"][-5:]
-              if m.get("turn") != turn and not m.get("error")]
+    recent = [{"role": m["role"], "text": m["text"][:600]} for m in teaching_history(project)[-5:]
+              if m.get("turn") != turn and not m.get("error") and m.get("kind") != "opening"]
     earlier_question = next((m["text"] for m in reversed(recent)
                              if m["role"] == "user" and wants_explanation(m["text"])), "")
     return {
@@ -115,12 +115,14 @@ def model_context(project, index, message, question, turn, intent):
         "message": message if intent else None,
         "help": intent, "active_question": question,
         "goal": STAGES[index]["goal"], "assignment": STAGES[index]["task"], "criteria": criteria(index),
-        "card": [{"stage": i, "status": step["status"], "values": {k:v for k,v in projected_draft(project,i).items() if v}}
+        "card": [{"stage": i, "status": step["status"],
+                  "values": {} if step["status"] == "stale" else {k:v for k,v in projected_draft(project,i).items() if v}}
                  for i, step in enumerate(project["steps"])],
         "pending": [{"stage": change["stage"], "field": change["field"], "value": change["value"]}
                     for step in project["steps"] for change in (step.get("proposal") or {}).get("changes", [])],
         "author": sources(project, message, turn, intent),
-        "evidence": {str(i): step["evidence"] for i, step in enumerate(project["steps"]) if step.get("evidence")},
+        "evidence": {str(i):step["evidence"] for i,step in enumerate(project["steps"])
+                     if step["status"] != "stale" and step.get("evidence")},
         "prior_questions": stage.get("asked_decisions", [])[-12:],
         "recent_dialogue": recent,
         "decision_keys": {section:list(decision_fields(i)) for i, section in enumerate(DECISION_SECTIONS)},
@@ -299,6 +301,8 @@ def _candidate(change, author, index, kind, current_question=None, selected=None
         return None
     if target < index and (source != "current" or kind not in {"correction","conflict"}):
         return None
+    if not selected and tentative_quote(author[source],quote):
+        return None
     value = change.get("value")
     if field == "queries" and not (selected or
         "?" in quote or re.search(r"\b(?:типичный запрос|пример запроса|запрос)\s*[:—]|[«\"]", quote, re.I)
@@ -454,9 +458,14 @@ def discussion_plan(project, index, text, answer, turn, intent, active_question=
                 candidates.append((found, True))
     conflicting = {}
     for (target, field, value, proof), recovery in candidates:
-        if not recovery and proof.get("roles") and field in {"missing", "offtopic"}:
+        single_choice = (target, field) == (3, "strategy")
+        explicit_policy = proof.get("roles") and field in {"missing", "offtopic"}
+        if not recovery and proof["source"] == "current" and (single_choice or explicit_policy):
             conflicting.setdefault((target, field), set()).add(normalized(value))
-    conflicts = {field for (_, field), values in conflicting.items() if len(values) > 1}
+    conflicts = {}
+    for (target, field), values in conflicting.items():
+        if len(values) > 1:
+            conflicts.setdefault(target, set()).add(field)
     unknown = []
     if not intent and not reference and kind in CHANGE_KINDS:
         used_quotes = [found[3]["quote"].casefold() for found, _ in candidates]
@@ -468,9 +477,10 @@ def discussion_plan(project, index, text, answer, turn, intent, active_question=
                 record = make_decision(index, "unclassified", quote, proof, "unclassified")
                 record["criteria"] = []
                 unknown.append(record)
+    resolved = {}
     for found, recovery in candidates:
         target, field, value, proof = found
-        if target == 1 and field in conflicts:
+        if field in conflicts.get(target, ()):
             continue
         if turns.get(proof["source"]):
             proof["turn"] = turns[proof["source"]]
@@ -508,6 +518,9 @@ def discussion_plan(project, index, text, answer, turn, intent, active_question=
         elif field in RULE_FIELDS and kind == "answer" and field in patches.get(target, {}):
             value, proof = append_rules(existing, value, evidence[target][field], proof)
         if value == existing:
+            if (proof["source"] == "current" and kind in {"answer", "correction"}
+                    and field in step.get("decision_conflicts", [])):
+                resolved.setdefault(target, set()).add(field)
             continue
         if (kind == "conflict" or target < index or step["status"] == "accepted"
                 or (old and not collection)):
@@ -520,7 +533,8 @@ def discussion_plan(project, index, text, answer, turn, intent, active_question=
             "progress":bool(patches),"discussion":True,"materials":for_stage(index,text),
             "active_question":active_question,"unresolved_reference":reference and not selected,
             "teaching":bool(intent or wants_explanation(text)), "unknown_decisions":unknown,
-            "decision_conflicts":sorted(conflicts)}
+            "decision_conflicts":{stage:sorted(fields) for stage,fields in conflicts.items()},
+            "resolved_conflicts":{stage:sorted(fields) for stage,fields in resolved.items()}}
 
 
 def repair_passport_question(project, index, draft, plan):

@@ -25,7 +25,8 @@ LEARNING_GOALS = (
 )
 
 CLAUSES = re.compile(r"(?<=[.!?;])\s+|\n|,\s*(?=(?:сам\b|(?:он|она|ассистент|помощник)\s+(?:не|никогда)\b))", re.I)
-UNDECIDED = re.compile(r"^(?:возможно|наверное|может быть|не знаю|не уверен\w*|предположим|например)\b", re.I)
+TENTATIVE = re.compile(r"^(?:я\s+)?(?:возможно|наверное|может быть|не знаю|не уверен\w*|предположим|если бы)\b", re.I)
+UNDECIDED = re.compile(r"^(?:например)\b", re.I)
 MISSING = re.compile(r"\b(?:нет\s+\w+|без\s+\w+|не\s+(?:хватает|указан\w*|назван\w*|предоставл\w*|извест\w*)|"
                      r"нехватк\w*|недостат\w*|отсутств\w*|пропущен\w*)\b", re.I)
 OFFTOPIC = re.compile(r"\b(?:вне\s+(?:темы|задачи|области)|не\s+по\s+тем[еы]|не\s+относится\s+к|"
@@ -43,7 +44,7 @@ def key(text):
 
 def classify_rule(text):
     """Recognize explicit condition/response rules without knowing their field."""
-    if "?" in text or UNDECIDED.match(text):
+    if "?" in text or UNDECIDED.match(text) or TENTATIVE.match(text):
         return ()
     missing, off_topic = MISSING.search(text), OFFTOPIC.search(text)
     if REACTION.search(text):
@@ -69,6 +70,10 @@ def clauses(text):
         yield part
 
 
+def tentative_quote(text, quote):
+    return any(quote.casefold() in part.casefold() and TENTATIVE.match(part) for part in clauses(text))
+
+
 def requirement_claims(claims, author, text, index, kind):
     """Project supported clauses, with the original wording, independent of model labels."""
     if index > 1 or kind not in {"answer", "correction", "conflict"}:
@@ -92,7 +97,7 @@ def requirement_claims(claims, author, text, index, kind):
                 # The verification exercise can itself document the condition,
                 # but a separate explicit operational rule takes precedence.
                 recognized.append((source, part, roles))
-            elif BOUNDARY.search(part) and not UNDECIDED.match(part) and "?" not in part:
+            elif BOUNDARY.search(part) and not (UNDECIDED.match(part) or TENTATIVE.match(part)) and "?" not in part:
                 recognized.append((source, part, ("project_boundary",)))
     if index == 1:
         for part in clauses(text):
@@ -159,6 +164,27 @@ def persist_decisions(project, stage, changed, evidence):
             records.append(make_decision(stage, field, value, evidence.get(field)))
 
 
+def remember_unclassified(project, incoming):
+    if not incoming:
+        return
+    records = project.setdefault("decisions", [])
+    known = {(record["stage"], key(record["meaning"])) for record in records if record["status"] == "unclassified"}
+    for record in incoming:
+        identity = record["stage"],key(record["meaning"])
+        if identity not in known:
+            records.append(record)
+            known.add(identity)
+
+
+def dismiss_proposal(project, step):
+    proposal = step.pop("proposal", None)
+    if not project.get("discussion") or not proposal or not proposal.get("changes"):
+        return
+    for change in proposal["changes"]:
+        project.setdefault("decisions", []).append(make_decision(
+            change["stage"],change["field"],change["value"],change.get("evidence"),"dismissed"))
+
+
 def active_decisions(project):
     result = []
     for record in project.get("decisions", []):
@@ -171,6 +197,38 @@ def active_decisions(project):
             record["id"] = step["proposal"]["id"] + "." + str(proposal["stage"]) + "." + proposal["field"]
             result.append(dict(record, current=False))
     return result
+
+
+def teaching_history(project):
+    """Keep the transcript intact and remove retired evidence from model input."""
+    if not project.get("discussion"):
+        return project["messages"]
+    inactive, current = {}, set()
+    for record in active_decisions(project):
+        if record["status"] == "unclassified":
+            continue
+        for item in record["source"]:
+            turn, quote = item.get("turn"), item.get("quote")
+            if not turn or not isinstance(quote, str) or not quote:
+                continue
+            if record["current"]:
+                current.add((turn,key(quote)))
+            else:
+                inactive.setdefault(turn,set()).add(quote)
+    history = []
+    for message in project["messages"]:
+        turn = message.get("turn")
+        quotes = [quote for quote in inactive.get(turn, ()) if (turn,key(quote)) not in current]
+        if not quotes:
+            history.append(message)
+        elif message["role"] == "user":
+            text = message["text"]
+            for quote in sorted(quotes,key=lambda quote:(-len(quote),quote)):
+                text = re.sub(re.escape(quote)," ",text,flags=re.I)
+            text = text.strip(" \t\n,;:.!?–—")
+            if has_content(text):
+                history.append(dict(message,text=text))
+    return history
 
 
 def projected_draft(project, index):
@@ -215,7 +273,7 @@ def recover_requirements(project):
             if item.get("turn"):
                 cited_turns.add(item["turn"])
     candidates = {}
-    for message in project["messages"]:
+    for message in teaching_history(project):
         origin = message.get("turn")
         if (message.get("role") != "user" or not message.get("decision_evidence")
                 or origin not in cited_turns):

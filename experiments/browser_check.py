@@ -141,11 +141,13 @@ def main():
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=Path("coursework_materials/screenshots"))
+    parser.add_argument("--channel", choices=("chrome",))
+    parser.add_argument("--route-only", action="store_true")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory() as folder, sync_playwright() as p:
         db = Path(folder) / "browser.sqlite3"
-        engine = p.chromium.launch()
+        engine = p.chromium.launch(channel=args.channel)
         browser = engine.new_context(viewport={"width": 1440, "height": 900})
         page = browser.new_page()
         page_errors = []
@@ -207,6 +209,10 @@ def main():
             page.goto(restarted + "/#" + project_hash)
             expect(page.get_by_role("heading", name="Итог обучения")).to_be_visible()
             shot("12_restored")
+        if args.route_only:
+            assert not page_errors, page_errors
+            print(f"Пять этапов, скачивание Markdown и восстановление проекта проверены. Скриншоты в {args.out}")
+            return
         with server(Path(folder) / "streaming.sqlite3", StreamingFixture()) as base:
             page.goto(base)
             verify_stream(page, expect)

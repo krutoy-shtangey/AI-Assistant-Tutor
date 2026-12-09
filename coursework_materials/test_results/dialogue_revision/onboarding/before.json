@@ -1,0 +1,34 @@
+{
+  "messages": 0,
+  "sqlite_messages": 0,
+  "level": "Базовый",
+  "console_errors": [],
+  "requests": [
+    [
+      "GET",
+      "/api/course",
+      200
+    ],
+    [
+      "GET",
+      "/api/projects",
+      200
+    ],
+    [
+      "POST",
+      "/api/projects",
+      201
+    ],
+    [
+      "GET",
+      "/api/projects/429454fd0a364576ac1276b55621941c",
+      200
+    ],
+    [
+      "POST",
+      "/api/projects/429454fd0a364576ac1276b55621941c/diagnostic",
+      200
+    ]
+  ],
+  "decision_count": 0
+}

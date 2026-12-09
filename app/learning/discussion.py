@@ -112,6 +112,75 @@ def unclear_participant_question(prompt):
     )
 
 
+PERSONAL_USER = "Автор проекта (для личного использования)"
+PERSONAL_USE = re.compile(
+    r"\b(?:пользоваться|работать\s+с\s+(?:ним|ней|помощником|ассистентом)|"
+    r"использовать(?:\s+(?:его|её|ассистента|помощника))?)\s+буду\s+(?:только\s+)?я\b|"
+    r"\bя\s+(?:буду|сам\s+буду|сама\s+буду)\s+(?:им\s+)?(?:пользоваться|использовать)\b|"
+    r"\b(?:созда\w*|дела\w*|хочу|нужен|нужна)\b[^.!?;]{0,80}\b(?:ассистент\w*|помощник\w*|бот\w*)"
+    r"\s+(?:(?:исключительно|только)\s+)?для\s+себя\b|"
+    r"\b(?:ассистент\w*|помощник\w*|бот\w*)\s+(?:будет\s+)?(?:только|исключительно)\s+для\s+меня\b", re.I,
+)
+AUTHOR_HELP = re.compile(
+    r"\b(?:ассистент\w*|помощник\w*|бот\w*)\b[^.!?;]{0,80}?"
+    r"\b(?:помога\w*\s+мне|мне\s+помога\w*)\b(?!\s+и\s+(?:моим|коллегам|друзьям|другим|команде))", re.I,
+)
+SHARED_USE = re.compile(
+    r"\b(?:я|мне|для\s+себя)\s*,?\s+и\s+\w+|\bмы\s+будем\s+(?:им\s+)?(?:пользоваться|использовать)|"
+    r"\b(?:ещ[её]|тоже|также)\s+будут\s+(?:им\s+)?пользоваться|"
+    r"\b(?:пользоваться|использовать(?:\s+его)?)\s+будем\b", re.I,
+)
+OTHER_USERS = re.compile(r"\b(?:друг(?:ие|их)\s+пользовател\w*|они\s+будут|что\s+они\s+"
+                         r"(?:отправ\w*|получ\w*|спрашива\w*)|(?:эти|твои|ваши)\s+пользовател\w*|"
+                         r"кто\s+ещ[её]\b[^.!?;]{0,40}\b(?:пользова\w*|обраща\w*)|"
+                         r"(?:запрос\w*|потребност\w*|ожидани\w*)\s+пользовател\w*|"
+                         r"(?:клиентск\w*|пользовательск\w*)\s+сценари\w*)\b", re.I)
+
+
+def personal_project(audience):
+    return isinstance(audience, str) and not SHARED_USE.search(audience) and (
+        normalized(audience) in PERSONAL_AUDIENCE | {
+            normalized(PERSONAL_USER), "автор проекта", "личное использование", "для личного использования",
+        }
+        or bool(PERSONAL_USE.search(audience))
+    )
+
+
+def unsuitable_question(prompt, personal, index):
+    return ((index == 0 and unclear_participant_question(prompt))
+            or (personal and (artifact_participant(prompt) or bool(OTHER_USERS.search(prompt)))))
+
+
+def recover_personal_audience(project):
+    """Return exact author evidence only when it can clarify who uses the tool."""
+    scope = project["steps"][0]
+    audience = projected_draft(project, 0).get("audience")
+    old_proof = scope.get("evidence", {}).get("audience", {})
+    if not isinstance(old_proof, dict):
+        return None
+    external_question = unclear_participant_question(old_proof.get("question"))
+    if (audience and (personal_project(audience) or not external_question)) or "audience" in scope.get("cleared_fields", []):
+        return None
+    for msg in reversed(project["messages"]):
+        if msg["role"] != "user" or msg.get("intent") or msg["stage"] != 0:
+            continue
+        text = msg["text"]
+        if SHARED_USE.search(text):
+            return None
+        question = msg.get("answer_question") or {}
+        if question.get("field") in {"queries", "cases"}:
+            continue
+        for clause in re.split(r"(?<=[.!?;])\s+|\n", text):
+            if re.search(r'[?«»"“”]|\b(?:если|может быть|возможно|не собираюсь|не буду|не я)\b', clause, re.I):
+                continue
+            short = (normalized(clause) in PERSONAL_AUDIENCE
+                     and (question.get("field") == "audience"
+                          or (not question and normalized(clause) in {"для себя", "только для себя"})))
+            if short or PERSONAL_USE.search(clause) or (external_question and AUTHOR_HELP.search(clause)):
+                return {"quote":clause.strip(),"source":"current","turn":msg.get("turn")}
+    return None
+
+
 def sources(project, message, turn, intent):
     """Keep opening context and recent distinct learner statements across stages."""
     older = [m for m in teaching_history(project) if m["role"] == "user" and m.get("turn") != turn
@@ -124,6 +193,17 @@ def sources(project, message, turn, intent):
     if not intent:
         rows.append({"id": "current", "text": message})
     return rows
+
+
+def discussion_history(project):
+    history = teaching_history(project)
+    if not personal_project(projected_draft(project, 0).get("audience")):
+        return history
+    return [msg for msg in history if msg["role"] != "tutor" or (
+        msg.get("question_field") != "audience"
+        and not unsuitable_question(msg.get("prompt", ""), True, msg["stage"])
+        and not unsuitable_question(msg["text"], True, msg["stage"])
+    )]
 
 
 def decision_fields(index):
@@ -144,13 +224,22 @@ def discussion_guidance(project, index, issues):
     if project["steps"][index].get("decision_conflicts"):
         return "Выбери, какое из противоречивых правил должно действовать. Можешь объяснить, когда подходит каждый вариант."
     if index == 0:
+        scope = projected_draft(project, 0)
+        personal = personal_project(scope.get("audience"))
+        description = scope.get("output") or scope.get("purpose") or ""
+        anchor = f"Для задачи «{description.rstrip('.')}»" if 0 < len(description) <= 120 else "В твоём проекте"
         tips = {
             "purpose": "Начни с задачи, которую ты хотел бы поручить помощнику. Можно описать черновую идею или попросить помочь с выбором.",
             "audience": "Представь, кто будет открывать чат и обращаться к помощнику. Это можешь быть ты или кто-то ещё.",
-            "inputs": "Реши, что человек сможет прислать помощнику и что придётся искать отдельно. От этого зависит, понадобятся ли ему внешние источники.",
-            "output": "Представь первый полезный ответ помощника. Опиши, что в нём должно быть, чтобы человек мог сразу воспользоваться результатом.",
+            "inputs": (f"{anchor} можно самому присылать материалы или поручить помощнику их поиск. "
+                       "В первом случае ты выбираешь источники. Во втором ему понадобится доступ к поиску, "
+                       "а найденное нужно будет проверять. Можно совместить оба подхода. Что тебе удобнее?"),
+            "output": ("Представь, что ты уже обратился к помощнику. Что тебе было бы удобно получить в ответ, "
+                       "чтобы сразу использовать результат?"),
             "queries": "Попробуй написать помощнику так, как обратился бы к нему за первой рабочей задачей. Если трудно начать, попроси составить пример вместе.",
-            "reasoning": "Сравни выбранный результат с другим возможным вариантом. Объясни своими словами, чем твой вариант удобнее тому, кто работает с помощником.",
+            "reasoning": ("Что в выбранном варианте облегчает твою работу? Сравни его с ближайшей альтернативой, "
+                          "например по времени, усилиям или возможности проверить результат." if personal else
+                          "Сравни выбранный результат с другим вариантом. Как он поможет человеку, который будет работать с помощником?"),
         }
         open_fields = {note["field"] for note in issues}
         for field in tips:
@@ -161,7 +250,11 @@ def discussion_guidance(project, index, issues):
 
 def model_context(project, index, message, question, turn, intent):
     stage = project["steps"][index]
-    recent = [{"role": m["role"], "text": m["text"][:600]} for m in teaching_history(project)[-5:]
+    audience = projected_draft(project, 0).get("audience")
+    personal = personal_project(audience)
+    draft = projected_draft(project, index)
+    issues = readiness_issues(project, index, draft)
+    recent = [{"role": m["role"], "text": m["text"][:600]} for m in discussion_history(project)[-5:]
               if m.get("turn") != turn and not m.get("error") and m.get("kind") != "opening"]
     earlier_question = next((m["text"] for m in reversed(recent)
                              if m["role"] == "user" and wants_explanation(m["text"])), "")
@@ -170,7 +263,9 @@ def model_context(project, index, message, question, turn, intent):
         "message": message if intent else None,
         "help": intent, "active_question": question,
         "goal": STAGES[index]["goal"], "assignment": STAGES[index]["task"], "criteria": criteria(index),
-        "assistant_user": projected_draft(project, 0).get("audience") or None,
+        "assistant_user": audience or None,
+        "personal_use": personal,
+        "next_decision_context": discussion_guidance(project,index,issues) if not question and issues and draft else None,
         "card": [{"stage": i, "status": step["status"],
                   "values": {} if step["status"] == "stale" else {k:v for k,v in projected_draft(project,i).items() if v}}
                  for i, step in enumerate(project["steps"])],
@@ -179,13 +274,14 @@ def model_context(project, index, message, question, turn, intent):
         "author": sources(project, message, turn, intent),
         "evidence": {str(i):step["evidence"] for i,step in enumerate(project["steps"])
                      if step["status"] != "stale" and step.get("evidence")},
-        "prior_questions": stage.get("asked_decisions", [])[-12:],
+        "prior_questions": [item for item in stage.get("asked_decisions", [])
+                            if not unsuitable_question(item["prompt"], personal, index)][-12:],
         "recent_dialogue": recent,
         "decision_keys": {section:list(decision_fields(i)) for i, section in enumerate(DECISION_SECTIONS)},
         "learning_criteria": learning_criteria(),
-        "open_criteria": decision_gaps(project, index, projected_draft(project,index)),
+        "open_criteria": decision_gaps(project, index, draft),
         "open_decisions": [{"criterion":criterion_id(index, field), "topic":decision_fields(index).get(field, field)}
-                           for field in decision_gaps(project, index, projected_draft(project,index))],
+                           for field in decision_gaps(project, index, draft)],
         "decisions": [item for item in active_decisions(project)
                       if item["current"] or item["status"] in {"pending", "unclassified"}][-24:],
         "course_materials": for_stage(index, message, earlier_question)[:2] if intent or wants_explanation(message) else [],
@@ -207,7 +303,8 @@ def question_for(project, index, draft, raw, messages, kind):
     described = next((key for key, pattern in QUESTION_INTENTS.items() if re.search(pattern, prompt.casefold())), field)
     if described != field:
         return None
-    if index == 0 and unclear_participant_question(prompt):
+    audience = (draft if index == 0 else projected_draft(project, 0)).get("audience")
+    if unsuitable_question(prompt, personal_project(audience), index):
         return None
     if index == 0 and field == "queries" and not re.search(
             r"\b(?:запрос\w*|пример\w*|вопрос\w*|спрос\w*|напиш\w*|обрат\w*|сказ\w*)", prompt, re.I):
@@ -223,7 +320,9 @@ def question_for(project, index, draft, raw, messages, kind):
     clarification = raw.get("clarification")
     retry = (kind in {"conflict", "uncertain", "incomplete"} and isinstance(clarification, str)
              and len(clarification.strip()) >= 12)
-    asked = project["steps"][index].get("asked_decisions", [])
+    personal = personal_project(audience)
+    asked = [item for item in project["steps"][index].get("asked_decisions", [])
+             if not unsuitable_question(item["prompt"], personal, index)]
     gaps = decision_gaps(project, index, draft)
     if field not in gaps:
         return None
@@ -238,7 +337,8 @@ def question_for(project, index, draft, raw, messages, kind):
             if len(previous) >= 3 and len(terms & previous) / len(terms | previous) >= 0.8:
                 return None
     # Compare intent keys and wording from the legacy turns as well.
-    if not retry and any(m.get("stage") == index and m.get("question_field") == field for m in messages):
+    if not retry and any(m.get("stage") == index and m.get("question_field") == field
+                         and not unsuitable_question(m.get("prompt", ""), personal, index) for m in messages):
         return None
     question = {"field":field, "criterion":criterion_id(index,field), "label":decision_fields(index)[field],
                 "prompt":prompt, "kind":"text", "choices":[]}
@@ -609,7 +709,9 @@ def repair_passport_question(project, index, draft, plan):
     if set(added) == {"purpose"} and not draft.get("audience"):
         field, prompt = "audience", "С этим помощником будешь работать ты, кто-то ещё или вы вместе?"
     elif set(added) == {"audience"} and not draft.get("output"):
-        field, prompt = "output", "Что эти пользователи должны получить в ответ?"
+        field = "output"
+        prompt = ("Что тебе было бы удобно получить от помощника в ответ?" if personal_project(draft.get("audience"))
+                  else "Что эти пользователи должны получить в ответ?")
     else:
         return None
     return question_for(project, index, draft, {"field":field, "prompt":prompt}, project["messages"], "answer")
@@ -645,6 +747,10 @@ def finish_discussion(project, index, plan, response):
         reply = "\n".join(" ".join(part for part in re.split(r"(?<=[.!?])\s+", line)
                                    if not is_conversation_prompt(part,index,prospective))
                           for line in reply.splitlines()).strip()
+    scope = prospective if index == 0 else projected_draft(project, 0)
+    if personal_project(scope.get("audience")) and not plan["teaching"]:
+        reply = " ".join(part for part in re.split(r"(?<=[.!?])\s+", reply)
+                         if not unsuitable_question(part, True, index))
     if readiness_issues(project,index,prospective) or plan["proposal"] or plan["decision_conflicts"]:
         reply = " ".join(part for part in re.split(r"(?<=[.!?])\s+", reply)
                          if not re.search(r"\b(?:можно\s+проверить|готов\w*\s+к\s+проверке|"

@@ -12,9 +12,11 @@ from urllib.request import HTTPHandler, HTTPRedirectHandler, HTTPSHandler, Reque
 
 from app.learning.adaptive import clean_decision, knowledge_decision, open_decisions
 from app.learning.course import LEVELS, STAGES, criteria
-from app.learning.decisions import teaching_history
+from app.learning.decisions import projected_draft, teaching_history
 from app.learning.dialogue import KINDS
-from app.learning.discussion import DECISION_SECTIONS, asks_for_options, model_context
+from app.learning.discussion import (
+    DECISION_SECTIONS, asks_for_options, discussion_history, model_context, personal_project,
+)
 from app.learning.guidance import fields
 from app.learning.knowledge import for_stage
 from app.validation import issue, review_result
@@ -25,6 +27,11 @@ PARTICIPANTS = (
     "только если это следует из слов автора. Предмет работы проекта — отдельный контекст. "
     "Аудитория в карточке и примеры обращений — только те, кто сам обращается к ассистенту. "
     "Не переноси группу из описания продукта в эту роль без подтверждения. "
+)
+PERSONAL_TUTOR = (
+    "Для personal_use=true обращайся к автору на «ты» как к человеку, который будет работать с помощником. "
+    "Разбирай его собственные действия, материалы и желаемый результат. Не вводи других пользователей "
+    "и не приписывай аудитории готовой работы обращения к ассистенту. Примеры обращений — от лица автора. "
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -127,7 +134,8 @@ def load_model():
 def context(project, index, message="", *, include_materials=True):
     stage = STAGES[index]
     adaptive = project.get("adaptive")
-    in_stage = [m for m in teaching_history(project) if m.get("stage") == index]
+    history = discussion_history(project) if project.get("discussion") else teaching_history(project)
+    in_stage = [m for m in history if m.get("stage") == index]
     if message and in_stage and in_stage[-1]["role"] == "user" and in_stage[-1]["text"] == message:
         in_stage.pop()
     recent = in_stage[-16:] if adaptive else in_stage[-4:]
@@ -146,6 +154,9 @@ def context(project, index, message="", *, include_materials=True):
         "draft": project["steps"][index]["draft"],
         "recent": recent,
     }
+    if project.get("discussion"):
+        data["assistant_user"] = projected_draft(project, 0).get("audience") or None
+        data["personal_use"] = personal_project(data["assistant_user"])
     if include_materials:
         data["materials"] = for_stage(index, message)
     return data
@@ -354,7 +365,7 @@ class RemoteModel:
         if project.get("discussion"):
             task += (" Обращайся к ученику как наставник. Объясни, какое решение нужно принять, "
                      "почему это повлияет на работу ассистента, и предложи выполнимый следующий шаг. "
-                     "Не предлагай заполнить поля и не называй их коды. " + PARTICIPANTS)
+                     "Не предлагай заполнить поля и не называй их коды. " + PARTICIPANTS + PERSONAL_TUTOR)
         for attempt in range(2):
             try:
                 request = json.dumps(data, ensure_ascii=False)
@@ -488,7 +499,8 @@ class RemoteModel:
         options = asks_for_options(message)
         if intent or clear_question or clear_help or options:
             help_data = {key: data[key] for key in ("project", "level", "goal", "criteria", "card", "active_question",
-                                                   "pending", "assistant_user", "open_decisions")}
+                                                   "pending", "assistant_user", "personal_use", "open_decisions",
+                                                   "next_decision_context")}
             help_data["request"] = message
             help_data["materials"] = [m["content"][:500] for m in data["course_materials"][:1]]
             help_data["author"] = data["author"][-4:]
@@ -506,8 +518,10 @@ class RemoteModel:
                          "или повседневных задач и предложи несколько простых направлений на выбор.")
             if options:
                 task += (" Ученик пока не выбрал. Предложи два уместных варианта и объясни практическую разницу "
-                         "и когда годится каждый. Используй текущий вопрос или последнюю обсуждаемую задачу. "
+                         "и когда годится каждый. Используй текущий вопрос, последнюю обсуждаемую задачу "
+                         "или next_decision_context, если они не дают направления. "
                          "Оставь выбор ученику и не повторяй вопрос без помощи.")
+            task += " " + PERSONAL_TUTOR
             return {"kind":"explain","reply":self.send(task,json.dumps(help_data,ensure_ascii=False)),
                     "changes":[],"question":None}
         task = (
@@ -515,6 +529,8 @@ class RemoteModel:
             "Верни JSON {kind, decisions, changes}. kind описывает РЕПЛИКУ ПОЛЬЗОВАТЕЛЯ, не действие наставника: "
             "answer (включая первое описание или короткий ответ), correction, conflict, uncertain, question, off_topic. "
             "Текущий ввод author[id=current]. Короткую реплику сначала трактуй как ответ на active_question. "
+            "Если активного вопроса нет, next_decision_context поясняет, какое решение сейчас обсуждается. "
+            "Этот текст сам по себе не подтверждает ни один вариант. "
             "Если соответствует вопросу, используй именно его field, без перефразирования короткой реплики. "
             "Не сохраняй ссылки на номера вариантов или догадки. pending — предложения без подтверждения. "
             "Даже если реплика заканчивается вопросом, извлеки решения из утверждений как answer. "
@@ -536,7 +552,7 @@ class RemoteModel:
             "Для tests.cases value — {requirement,kind,query,conditions,expected,success}. "
             "Не записывай вместо аудитории людей, выведенных из тематики проекта. "
             "Пропускай неизвестные поля. Не возвращай «не указано», догадки, вопросы без ответа или примеры наставника. "
-            + PARTICIPANTS
+            + PARTICIPANTS + PERSONAL_TUTOR
         )
         result = self.discussion_json(task, data)
         claims, decisions = result.get("changes", []), result.get("decisions", [])
@@ -572,7 +588,7 @@ class RemoteModel:
             for stage, step in enumerate(project["steps"])
         ]
         context = model_context(prospective, index, message, question, turn, None)
-        data = {key:context[key] for key in ("project", "level", "goal", "author", "card", "pending", "assistant_user",
+        data = {key:context[key] for key in ("project", "level", "goal", "author", "card", "pending", "assistant_user", "personal_use",
                                             "active_question", "open_decisions", "decisions", "prior_questions")}
         data["new_evidence"] = plan["evidence"]
         data["saved_now"] = plan["patches"]
@@ -600,7 +616,8 @@ class RemoteModel:
             "Если предлагаешь выбор, передай варианты в question.choices в порядке показа; "
             "question.recommended — номер явной рекомендации, question.allow_multiple=true только если совместимы и можно выбрать оба. "
             "При неполном ответе поясни на примере проекта, какой информации не хватает. "
-            "Если уточнение не нужно, question=null."
+            "Если решение требует технических знаний, сравни выполнимые варианты на задаче ученика и объясни последствия выбора. "
+            "Если уточнение не нужно, question=null. " + PERSONAL_TUTOR
         )
         if index == 0:
             task += (

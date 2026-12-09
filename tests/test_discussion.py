@@ -7,6 +7,7 @@ from unittest.mock import patch
 from uuid import uuid4
 
 from app.llm import ModelError, RemoteModel
+from app.learning.decisions import persist_decisions
 from app.learning.discussion import DECISION_SECTIONS
 from app.service import Tutor
 from app.storage import Store
@@ -83,6 +84,78 @@ class DiscussionTests(unittest.TestCase):
                   changes=[change("audience",group)])
         self.assertEqual(self.project["steps"][0]["draft"]["audience"], group)
         self.assertEqual(self.reply_context["assistant_user"], group)
+
+    def test_personal_use_informs_guidance_extraction_and_help(self):
+        examples = (
+            ("Создаю помощника для себя", "Помогать готовить видео", "План короткого ролика"),
+            ("Пользоваться буду я", "Разбирать ошибки в коде", "Подсказка к упражнению по Python"),
+            ("Я буду пользоваться", "Распределять дела по времени", "Список личных задач на завтра"),
+            ("Бот только для меня", "Тренировать произношение", "Примеры произношения слов"),
+            ("Я сама буду использовать его", "Искать записи по теме", "Подборка по моим заметкам"),
+        )
+        for personal, purpose, output in examples:
+            with self.subTest(output=output):
+                self.project = self.client.post("/api/projects", {"name":"Рабочий помощник", "discussion":True})
+                self.call("diagnostic", answers=DIAGNOSTIC_ANSWERS, practice=PRACTICE)
+                data = self.turn(f"{personal}. {purpose}. В ответ нужен {output}.",
+                                 changes=[change("purpose",purpose), change("output",f"В ответ нужен {output}", output)],
+                                 question={"field":"queries","prompt":"Какие запросы сделают твои пользователи?"})
+                self.assertTrue(data["personal_use"])
+                self.assertTrue(self.reply_context["personal_use"])
+                self.assertIsNone(self.project["questions"][0])
+                self.assertIn(output, self.project["review_guidance"])
+                self.assertIn("понадобится доступ к поиску", self.project["review_guidance"])
+                self.assertEqual(self.project["decisions"][0]["source"][0]["quote"], personal + ".")
+                with patch.object(self.model, "send", return_value="Обсудим варианты.") as send:
+                    self.call("guide", stage=0, message="Не знаю")
+                help_data = json.loads(send.call_args.args[1])
+                self.assertTrue(help_data["personal_use"])
+                self.assertIn(output, help_data["next_decision_context"])
+
+    def test_legacy_audience_of_product_is_retired_but_transcript_is_preserved(self):
+        stored = self.tutor.store.find(self.project["id"])
+        scope = stored["steps"][0]
+        audience = "родители выпускников"
+        purpose = "Создаю помощника, который будет помогать мне писать объявления для выпускного."
+        question = {"field":"audience","prompt":"Кто целевая аудитория мероприятия?"}
+        proof = {"quote":audience,"source":"current","turn":"old-answer","question":question["prompt"]}
+        scope["draft"].update(audience=audience,purpose=purpose)
+        scope["evidence"] = {"audience":proof}
+        scope["resume_question"] = {"field":"queries","prompt":"Какие запросы будут у вашей аудитории?"}
+        persist_decisions(stored, 0, {"audience":audience}, {"audience":proof})
+        stored["messages"].extend([
+            {"role":"user","stage":0,"text":purpose,"turn":"original"},
+            {"role":"tutor","stage":0,"text":question["prompt"],"question_field":"audience","prompt":question["prompt"]},
+            {"role":"user","stage":0,"text":audience,"turn":"old-answer"},
+        ])
+        self.tutor.store.update(stored)
+        url = f"/api/projects/{stored['id']}"
+        self.project = self.client.get(url)
+        self.assertIn("личного использования", self.project["steps"][0]["draft"]["audience"])
+        self.assertEqual(self.project["messages"], stored["messages"])
+        self.assertNotIn(audience, self.client.get(url + "/export/md"))
+        with patch.object(self.model, "send", return_value="Можно проверить два способа.") as send:
+            self.call("guide", stage=0, message="Что ты можешь предложить?")
+        context = json.loads(send.call_args.args[1])
+        self.assertTrue(context["personal_use"])
+        self.assertNotIn(audience, send.call_args.args[1])
+        self.assertIsNone(context["active_question"])
+        self.assertEqual([d["status"] for d in self.tutor.store.find(stored["id"])["decisions"]
+                          if d["destination"] == "audience"], ["superseded","agreed"])
+
+    def test_explicit_multi_user_scope_is_not_rewritten(self):
+        self.turn("Им будут пользоваться редакторы и дизайнеры.",
+                  changes=[change("audience","редакторы и дизайнеры")])
+        data = self.turn("Я буду пользоваться им для своих макетов.")
+        self.assertFalse(data["personal_use"])
+        self.assertEqual(self.project["steps"][0]["draft"]["audience"], "редакторы и дизайнеры")
+
+    def test_author_plus_colleagues_is_not_personal_use_in_a_new_project(self):
+        data = self.turn("Пользоваться буду я и коллеги из отдела.",
+                         changes=[change("audience","я и коллеги из отдела")])
+        self.assertFalse(data["personal_use"])
+        self.assertFalse(self.reply_context["personal_use"])
+        self.assertEqual(self.project["steps"][0]["draft"]["audience"], "я и коллеги из отдела")
 
     def test_uncertainty_requests_comparison_without_saving_a_decision(self):
         self.turn("Есть идея помощника.", question={"field":"inputs","prompt":"Что ты будешь отправлять помощнику?"})

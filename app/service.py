@@ -12,8 +12,8 @@ from app.learning.decisions import dismiss_proposal, persist_decisions, projecte
 from app.learning.course import DIAGNOSTIC_QUESTIONS, DIAGNOSTIC_TASK, LEVELS, STAGES
 from app.learning.dialogue import KINDS, SOURCES, WRITING_KINDS, clarification, learning_hint, meaningless, plan_turn, source_links
 from app.learning.discussion import (
-    asks_for_options, discussion_guidance, discussion_plan, finish_discussion, readiness_issues,
-    unclear_participant_question, upgrade,
+    PERSONAL_USER, asks_for_options, discussion_guidance, discussion_plan, finish_discussion, personal_project,
+    readiness_issues, recover_personal_audience, unsuitable_question, upgrade,
 )
 from app.learning.guidance import HELP, fields, next_question
 from app.learning.knowledge import for_stage
@@ -104,7 +104,23 @@ class Tutor:
         project = self.store.find(project_id)
         if project is None:
             raise Problem(404, "Проект не найден.")
+        if project.get("discussion"):
+            self.restore_personal_audience(project)
         return project
+
+    def restore_personal_audience(self, project):
+        proof = recover_personal_audience(project)
+        if not proof:
+            return
+        scope = project["steps"][0]
+        self.save_draft(project, 0, {**scope["draft"], "audience": PERSONAL_USER})
+        persist_decisions(project, 0, {"audience": PERSONAL_USER}, {"audience": proof})
+        scope.setdefault("evidence", {})["audience"] = proof
+        scope["decision_conflicts"] = [field for field in scope.get("decision_conflicts", []) if field != "audience"]
+        for index, step in enumerate(project["steps"]):
+            for key in ("mentor_question", "resume_question"):
+                if (question := step.get(key)) and unsuitable_question(question["prompt"], True, index):
+                    step.pop(key)
 
     def view(self, project):
         index = current(project)
@@ -126,8 +142,10 @@ class Tutor:
                 if issues and any(draft.values()) and not (last and (last.get("intent") or asks_for_options(last["text"]))):
                     public["review_guidance"] = discussion_guidance(project,index,issues)
         questions = [next_question(project, stage) for stage in range(len(STAGES))]
-        if project.get("discussion") and questions[0] and unclear_participant_question(questions[0]["prompt"]):
-            questions[0] = None
+        if project.get("discussion"):
+            personal = personal_project(public["steps"][0]["draft"].get("audience"))
+            questions = [None if q and unsuitable_question(q["prompt"], personal, stage) else q
+                         for stage, q in enumerate(questions)]
         return self.redact({**public, "current": index, "completed": index == len(STAGES), "questions": questions})
 
     def save(self, project, op=None):
@@ -434,8 +452,10 @@ class Tutor:
         question = next_question(project, index)
         if project.get("discussion") and question is None:
             question = project["steps"][index].get("resume_question")
-        if project.get("discussion") and index == 0 and question and unclear_participant_question(question["prompt"]):
-            question = None
+        if project.get("discussion"):
+            personal = personal_project(projected_draft(project, 0).get("audience"))
+            if question and unsuitable_question(question["prompt"], personal, index):
+                question = None
         retry = payload.get("retry")
         cached_analysis = None
         replaced = None
@@ -451,7 +471,7 @@ class Tutor:
             text, intent, turn = user["text"], user.get("intent"), retry
             if project.get("discussion") and "answer_question" in user:
                 question = user["answer_question"]
-                if index == 0 and question and unclear_participant_question(question["prompt"]):
+                if question and unsuitable_question(question["prompt"], personal, index):
                     question = None
             cache = project.get("_guide_retry", {})
             if cache.get("turn") == turn and cache.get("revision") == project["revision"]:
@@ -474,6 +494,8 @@ class Tutor:
                              question["prompt"] != last_prompt.get("prompt")):
                 user.update(prompt=question["prompt"], question_field=question["field"])
             messages.append(user)
+            if project.get("discussion"):
+                self.restore_personal_audience(project)
         self.save(project, op)
 
         if deliver:

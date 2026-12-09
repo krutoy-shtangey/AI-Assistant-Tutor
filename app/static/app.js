@@ -219,7 +219,8 @@ function reportBlock(step) {
   }
   const failed = result.origin === "model_error";
   if (state.project.discussion && result.origin === "formal") {
-    if (state.project.questions?.[index] || state.project.review_guidance) return "";
+    const lastMentor = state.project.messages.findLast(item => item.stage === index && item.role === "tutor");
+    if (state.project.questions?.[index] || (!lastMentor?.discussion_turn && state.project.review_guidance)) return "";
     return assistantMessage(result.next_action);
   }
   const fields = stageFields(index);
@@ -259,10 +260,11 @@ function guidanceBlock(step) {
     ${button("Посмотреть черновик", "open-drawer", "text")}</div></section>`;
   if (state.project.discussion) {
     const last = state.project.messages.findLast(item => item.stage === index && item.question_field);
+    const lastMentor = state.project.messages.findLast(item => item.stage === index && item.role === "tutor");
     const prompt = question && (last?.question_field !== question.field || last?.prompt !== question.prompt)
       ? assistantMessage(question.prompt) : "";
     if (state.project.ready_for_review && index === state.project.current) return ready;
-    return prompt || (!question && index === state.project.current && state.project.review_guidance
+    return prompt || (!lastMentor?.discussion_turn && !question && index === state.project.current && state.project.review_guidance
       ? assistantMessage(state.project.review_guidance) : "");
   }
   if (!question) {

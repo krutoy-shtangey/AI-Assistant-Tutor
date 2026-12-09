@@ -238,6 +238,9 @@ def projected_draft(project, index):
     if index == 1 and project.get("discussion"):
         recovered, _ = recover_requirements(project)
         draft = recovered | {key:value for key,value in draft.items() if value or key not in recovered}
+    if index == 2 and project.get("discussion") and not draft.get("audience"):
+        if project["steps"][0]["status"] == "accepted" and (audience := projected_draft(project, 0).get("audience")):
+            draft["audience"] = audience
     return draft
 
 

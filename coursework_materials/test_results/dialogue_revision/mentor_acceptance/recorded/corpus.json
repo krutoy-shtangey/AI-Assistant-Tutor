@@ -1,0 +1,1230 @@
+[
+  {
+    "source": "comprehensive/chrome/A-01-guide.json",
+    "status": "exact_packets",
+    "remaining_packets": 0,
+    "adaptations": [],
+    "error": null,
+    "question": {
+      "field": "inputs",
+      "criterion": "scope.inputs",
+      "label": "Входные данные",
+      "prompt": "Какие конкретные действия по уходу за улитками можно рекомендовать дежурным новичкам?",
+      "kind": "text",
+      "choices": []
+    },
+    "changed_sections": [
+      0,
+      1
+    ]
+  },
+  {
+    "source": "comprehensive/chrome/A-04-guide.json",
+    "status": "exact_packets",
+    "remaining_packets": 0,
+    "adaptations": [],
+    "error": null,
+    "question": null,
+    "changed_sections": [
+      0
+    ]
+  },
+  {
+    "source": "comprehensive/chrome/A-07-guide.json",
+    "status": "exact_packets",
+    "remaining_packets": 0,
+    "adaptations": [],
+    "error": null,
+    "question": null,
+    "changed_sections": [
+      2
+    ]
+  },
+  {
+    "source": "comprehensive/chrome/B-02-guide.json",
+    "status": "exact_packets",
+    "remaining_packets": 0,
+    "adaptations": [],
+    "error": null,
+    "question": null,
+    "changed_sections": [
+      0
+    ]
+  },
+  {
+    "source": "comprehensive/chrome/B-03-guide.json",
+    "status": "exact_packets",
+    "remaining_packets": 0,
+    "adaptations": [],
+    "error": null,
+    "question": null,
+    "changed_sections": [
+      0
+    ]
+  },
+  {
+    "source": "comprehensive/chrome/B-08-guide.json",
+    "status": "exact_packets",
+    "remaining_packets": 0,
+    "adaptations": [],
+    "error": null,
+    "question": null,
+    "changed_sections": [
+      1,
+      2
+    ]
+  },
+  {
+    "source": "comprehensive/pilot/I01-1.json",
+    "status": "exact_packets",
+    "remaining_packets": 0,
+    "adaptations": [],
+    "error": null,
+    "question": null,
+    "changed_sections": [
+      0
+    ]
+  },
+  {
+    "source": "comprehensive/pilot/N01-1.json",
+    "status": "exact_packets",
+    "remaining_packets": 0,
+    "adaptations": [],
+    "error": null,
+    "question": null,
+    "changed_sections": [
+      0,
+      1
+    ]
+  },
+  {
+    "source": "comprehensive/pilot/N03-1.json",
+    "status": "exact_packets",
+    "remaining_packets": 0,
+    "adaptations": [],
+    "error": null,
+    "question": {
+      "field": "audience",
+      "criterion": "scope.audience",
+      "label": "Целевая аудитория",
+      "prompt": "Для кого предназначен помощник по музейным памяткам?",
+      "kind": "text",
+      "choices": []
+    },
+    "changed_sections": [
+      0
+    ]
+  },
+  {
+    "source": "comprehensive/pilot/N03-2.json",
+    "status": "exact_packets",
+    "remaining_packets": 0,
+    "adaptations": [],
+    "error": null,
+    "question": {
+      "field": "output",
+      "criterion": "scope.output",
+      "label": "Ожидаемый результат",
+      "prompt": "Что эти пользователи должны получить в ответ?",
+      "kind": "text",
+      "choices": []
+    },
+    "changed_sections": [
+      0
+    ]
+  },
+  {
+    "source": "comprehensive/pilot/N03-3.json",
+    "status": "exact_packets",
+    "remaining_packets": 0,
+    "adaptations": [],
+    "error": null,
+    "question": {
+      "field": "inputs",
+      "criterion": "scope.inputs",
+      "label": "Входные данные",
+      "kind": "text",
+      "origin": "local",
+      "prompt": "Для задачи «Список действий» что тебе удобнее? Если присылаешь материалы сам, ты выбираешь источники. Для самостоятельного поиска помощнику понадобится доступ к поиску, а найденное нужно проверять.\n\n1. Я сам присылаю материалы\n2. Помощник сам ищет материалы\n\nМожно выбрать оба подхода или описать свой.",
+      "choices": [
+        "Я сам присылаю материалы",
+        "Помощник сам ищет материалы"
+      ],
+      "question_text": "Для задачи «Список действий» что тебе удобнее? Если присылаешь материалы сам, ты выбираешь источники. Для самостоятельного поиска помощнику понадобится доступ к поиску, а найденное нужно проверять.",
+      "allow_multiple": true
+    },
+    "changed_sections": [
+      0
+    ]
+  },
+  {
+    "source": "comprehensive/pilot/N06-1.json",
+    "status": "exact_packets",
+    "remaining_packets": 0,
+    "adaptations": [],
+    "error": null,
+    "question": null,
+    "changed_sections": []
+  },
+  {
+    "source": "comprehensive/remaining/N02-1.json",
+    "status": "exact_packets",
+    "remaining_packets": 0,
+    "adaptations": [],
+    "error": null,
+    "question": null,
+    "changed_sections": [
+      0
+    ]
+  },
+  {
+    "source": "comprehensive/remaining/N04-1.json",
+    "status": "exact_packets",
+    "remaining_packets": 0,
+    "adaptations": [],
+    "error": null,
+    "question": {
+      "field": "purpose",
+      "criterion": "scope.purpose",
+      "label": "Назначение",
+      "prompt": "Какие задачи должен выполнять ассистент, чтобы помочь новичкам в библиотеке?",
+      "kind": "text",
+      "choices": []
+    },
+    "changed_sections": [
+      0
+    ]
+  },
+  {
+    "source": "comprehensive/remaining/N04-2.json",
+    "status": "exact_packets",
+    "remaining_packets": 0,
+    "adaptations": [],
+    "error": null,
+    "question": null,
+    "changed_sections": []
+  },
+  {
+    "source": "comprehensive/remaining/N04-3.json",
+    "status": "exact_packets",
+    "remaining_packets": 1,
+    "adaptations": [],
+    "error": null,
+    "question": null,
+    "changed_sections": []
+  },
+  {
+    "source": "comprehensive/remaining/N05-1.json",
+    "status": "exact_packets",
+    "remaining_packets": 0,
+    "adaptations": [],
+    "error": null,
+    "question": {
+      "field": "audience",
+      "criterion": "scope.audience",
+      "label": "Целевая аудитория",
+      "prompt": "Для кого предназначены исторические подписи?",
+      "kind": "text",
+      "choices": []
+    },
+    "changed_sections": [
+      0
+    ]
+  },
+  {
+    "source": "comprehensive/remaining/N05-2.json",
+    "status": "exact_packets",
+    "remaining_packets": 0,
+    "adaptations": [],
+    "error": null,
+    "question": null,
+    "changed_sections": []
+  },
+  {
+    "source": "comprehensive/remaining/N05-3.json",
+    "status": "exact_packets",
+    "remaining_packets": 0,
+    "adaptations": [],
+    "error": null,
+    "question": null,
+    "changed_sections": []
+  },
+  {
+    "source": "comprehensive/remaining/N07-1.json",
+    "status": "exact_packets",
+    "remaining_packets": 0,
+    "adaptations": [],
+    "error": null,
+    "question": {
+      "field": "reasoning",
+      "criterion": "scope.reasoning",
+      "label": "Обоснование решения",
+      "prompt": "По каким критериям ассистент должен определять непроверенные утверждения?",
+      "kind": "text",
+      "choices": []
+    },
+    "changed_sections": [
+      0,
+      3
+    ]
+  },
+  {
+    "source": "comprehensive/remaining/N08-1.json",
+    "status": "exact_packets",
+    "remaining_packets": 0,
+    "adaptations": [],
+    "error": null,
+    "question": null,
+    "changed_sections": [
+      0,
+      1
+    ]
+  },
+  {
+    "source": "comprehensive/targeted/I05-1.json",
+    "status": "exact_packets",
+    "remaining_packets": 0,
+    "adaptations": [],
+    "error": null,
+    "question": null,
+    "changed_sections": [
+      0
+    ]
+  },
+  {
+    "source": "comprehensive/targeted/I05-2.json",
+    "status": "exact_packets",
+    "remaining_packets": 0,
+    "adaptations": [],
+    "error": null,
+    "question": {
+      "field": "inputs",
+      "criterion": "scope.inputs",
+      "label": "Входные данные",
+      "kind": "text",
+      "origin": "local",
+      "prompt": "Для задачи «помощь в обмене семенами на районной ярмарке» что тебе удобнее? Если присылаешь материалы сам, ты выбираешь источники. Для самостоятельного поиска помощнику понадобится доступ к поиску, а найденное нужно проверять.\n\n1. Я сам присылаю материалы\n2. Помощник сам ищет материалы\n\nМожно выбрать оба подхода или описать свой.",
+      "choices": [
+        "Я сам присылаю материалы",
+        "Помощник сам ищет материалы"
+      ],
+      "question_text": "Для задачи «помощь в обмене семенами на районной ярмарке» что тебе удобнее? Если присылаешь материалы сам, ты выбираешь источники. Для самостоятельного поиска помощнику понадобится доступ к поиску, а найденное нужно проверять.",
+      "allow_multiple": true
+    },
+    "changed_sections": []
+  },
+  {
+    "source": "comprehensive/targeted/I05-3.json",
+    "status": "exact_packets",
+    "remaining_packets": 0,
+    "adaptations": [],
+    "error": null,
+    "question": {
+      "field": "inputs",
+      "criterion": "scope.inputs",
+      "label": "Входные данные",
+      "kind": "text",
+      "origin": "local",
+      "prompt": "Для задачи «помощь в обмене семенами на районной ярмарке» что тебе удобнее? Если присылаешь материалы сам, ты выбираешь источники. Для самостоятельного поиска помощнику понадобится доступ к поиску, а найденное нужно проверять.\n\n1. Я сам присылаю материалы\n2. Помощник сам ищет материалы\n\nМожно выбрать оба подхода или описать свой.",
+      "choices": [
+        "Я сам присылаю материалы",
+        "Помощник сам ищет материалы"
+      ],
+      "question_text": "Для задачи «помощь в обмене семенами на районной ярмарке» что тебе удобнее? Если присылаешь материалы сам, ты выбираешь источники. Для самостоятельного поиска помощнику понадобится доступ к поиску, а найденное нужно проверять.",
+      "allow_multiple": true
+    },
+    "changed_sections": []
+  },
+  {
+    "source": "comprehensive/targeted/I06-1.json",
+    "status": "raw_packets_missing"
+  },
+  {
+    "source": "comprehensive/targeted/N04-3.json",
+    "status": "exact_packets",
+    "remaining_packets": 0,
+    "adaptations": [],
+    "error": null,
+    "question": null,
+    "changed_sections": []
+  },
+  {
+    "source": "live/N01-1.json",
+    "status": "raw_packets_missing"
+  },
+  {
+    "source": "live/N05-1.json",
+    "status": "raw_packets_missing"
+  },
+  {
+    "source": "live_brief/N01-1.json",
+    "status": "exact_packets",
+    "remaining_packets": 0,
+    "adaptations": [],
+    "error": null,
+    "question": null,
+    "changed_sections": [
+      0,
+      1
+    ]
+  },
+  {
+    "source": "live_brief/N03-1.json",
+    "status": "exact_packets",
+    "remaining_packets": 0,
+    "adaptations": [],
+    "error": null,
+    "question": {
+      "field": "audience",
+      "criterion": "scope.audience",
+      "label": "Целевая аудитория",
+      "prompt": "С этим помощником будешь работать ты, кто-то ещё или вы вместе?",
+      "kind": "text",
+      "choices": []
+    },
+    "changed_sections": [
+      0
+    ]
+  },
+  {
+    "source": "live_brief/N03-2.json",
+    "status": "exact_packets",
+    "remaining_packets": 0,
+    "adaptations": [],
+    "error": null,
+    "question": {
+      "field": "output",
+      "criterion": "scope.output",
+      "label": "Ожидаемый результат",
+      "prompt": "Что эти пользователи должны получить в ответ?",
+      "kind": "text",
+      "choices": []
+    },
+    "changed_sections": [
+      0
+    ]
+  },
+  {
+    "source": "live_brief/N03-3.json",
+    "status": "exact_packets",
+    "remaining_packets": 0,
+    "adaptations": [],
+    "error": null,
+    "question": null,
+    "changed_sections": []
+  },
+  {
+    "source": "live_claims/N01-1.json",
+    "status": "exact_packets",
+    "remaining_packets": 0,
+    "adaptations": [],
+    "error": null,
+    "question": null,
+    "changed_sections": [
+      0,
+      1
+    ]
+  },
+  {
+    "source": "live_claims/N02-1.json",
+    "status": "exact_packets",
+    "remaining_packets": 0,
+    "adaptations": [],
+    "error": null,
+    "question": null,
+    "changed_sections": [
+      0
+    ]
+  },
+  {
+    "source": "live_claims/N03-1.json",
+    "status": "exact_packets",
+    "remaining_packets": 0,
+    "adaptations": [],
+    "error": null,
+    "question": {
+      "field": "audience",
+      "criterion": "scope.audience",
+      "label": "Целевая аудитория",
+      "prompt": "С этим помощником будешь работать ты, кто-то ещё или вы вместе?",
+      "kind": "text",
+      "choices": []
+    },
+    "changed_sections": [
+      0
+    ]
+  },
+  {
+    "source": "live_claims/N03-2.json",
+    "status": "exact_packets",
+    "remaining_packets": 0,
+    "adaptations": [],
+    "error": null,
+    "question": {
+      "field": "output",
+      "criterion": "scope.output",
+      "label": "Ожидаемый результат",
+      "prompt": "Что эти пользователи должны получить в ответ?",
+      "kind": "text",
+      "choices": []
+    },
+    "changed_sections": [
+      0
+    ]
+  },
+  {
+    "source": "live_claims/N03-3.json",
+    "status": "exact_packets",
+    "remaining_packets": 0,
+    "adaptations": [],
+    "error": null,
+    "question": null,
+    "changed_sections": []
+  },
+  {
+    "source": "live_claims/N04-1.json",
+    "status": "exact_packets",
+    "remaining_packets": 0,
+    "adaptations": [],
+    "error": null,
+    "question": {
+      "field": "inputs",
+      "criterion": "scope.inputs",
+      "label": "Входные данные",
+      "kind": "text",
+      "origin": "local",
+      "prompt": "Для задачи «Ориентирование новичков в библиотеке» что тебе удобнее? Если присылаешь материалы сам, ты выбираешь источники. Для самостоятельного поиска помощнику понадобится доступ к поиску, а найденное нужно проверять.\n\n1. Я сам присылаю материалы\n2. Помощник сам ищет материалы\n\nМожно выбрать оба подхода или описать свой.",
+      "choices": [
+        "Я сам присылаю материалы",
+        "Помощник сам ищет материалы"
+      ],
+      "question_text": "Для задачи «Ориентирование новичков в библиотеке» что тебе удобнее? Если присылаешь материалы сам, ты выбираешь источники. Для самостоятельного поиска помощнику понадобится доступ к поиску, а найденное нужно проверять.",
+      "allow_multiple": true
+    },
+    "changed_sections": [
+      0
+    ]
+  },
+  {
+    "source": "live_claims/N04-2.json",
+    "status": "exact_packets",
+    "remaining_packets": 0,
+    "adaptations": [],
+    "error": null,
+    "question": null,
+    "changed_sections": []
+  },
+  {
+    "source": "live_claims/N04-3.json",
+    "status": "exact_packets",
+    "remaining_packets": 0,
+    "adaptations": [],
+    "error": null,
+    "question": null,
+    "changed_sections": []
+  },
+  {
+    "source": "live_claims/N05-1.json",
+    "status": "exact_packets",
+    "remaining_packets": 0,
+    "adaptations": [],
+    "error": null,
+    "question": {
+      "field": "audience",
+      "criterion": "scope.audience",
+      "label": "Целевая аудитория",
+      "prompt": "С этим помощником будешь работать ты, кто-то ещё или вы вместе?",
+      "kind": "text",
+      "choices": []
+    },
+    "changed_sections": [
+      0
+    ]
+  },
+  {
+    "source": "live_claims/N05-2.json",
+    "status": "exact_packets",
+    "remaining_packets": 0,
+    "adaptations": [],
+    "error": null,
+    "question": null,
+    "changed_sections": []
+  },
+  {
+    "source": "live_claims/N05-3.json",
+    "status": "exact_packets",
+    "remaining_packets": 0,
+    "adaptations": [],
+    "error": null,
+    "question": null,
+    "changed_sections": []
+  },
+  {
+    "source": "live_claims/N06-1.json",
+    "status": "exact_packets",
+    "remaining_packets": 0,
+    "adaptations": [],
+    "error": null,
+    "question": null,
+    "changed_sections": []
+  },
+  {
+    "source": "live_claims/N07-1.json",
+    "status": "exact_packets",
+    "remaining_packets": 0,
+    "adaptations": [],
+    "error": null,
+    "question": null,
+    "changed_sections": [
+      0,
+      3
+    ]
+  },
+  {
+    "source": "live_claims/N08-1.json",
+    "status": "exact_packets",
+    "remaining_packets": 0,
+    "adaptations": [],
+    "error": null,
+    "question": null,
+    "changed_sections": [
+      0,
+      1
+    ]
+  },
+  {
+    "source": "live_context_chrome/N03-1.json",
+    "status": "exact_packets",
+    "remaining_packets": 0,
+    "adaptations": [],
+    "error": null,
+    "question": {
+      "field": "audience",
+      "criterion": "scope.audience",
+      "label": "Целевая аудитория",
+      "prompt": "С этим помощником будешь работать ты, кто-то ещё или вы вместе?",
+      "kind": "text",
+      "choices": []
+    },
+    "changed_sections": [
+      0
+    ]
+  },
+  {
+    "source": "live_context_chrome/N03-2.json",
+    "status": "exact_packets",
+    "remaining_packets": 0,
+    "adaptations": [],
+    "error": null,
+    "question": {
+      "field": "queries",
+      "criterion": "scope.queries",
+      "label": "Типичные запросы",
+      "prompt": "Какие вопросы или задачи должен решать помощник по музейным памяткам для волонтёров?",
+      "kind": "text",
+      "choices": []
+    },
+    "changed_sections": [
+      0
+    ]
+  },
+  {
+    "source": "live_context_chrome/N03-3.json",
+    "status": "exact_packets",
+    "remaining_packets": 0,
+    "adaptations": [],
+    "error": null,
+    "question": {
+      "field": "inputs",
+      "criterion": "scope.inputs",
+      "label": "Входные данные",
+      "kind": "text",
+      "origin": "local",
+      "prompt": "Для задачи «Список действий» что тебе удобнее? Если присылаешь материалы сам, ты выбираешь источники. Для самостоятельного поиска помощнику понадобится доступ к поиску, а найденное нужно проверять.\n\n1. Я сам присылаю материалы\n2. Помощник сам ищет материалы\n\nМожно выбрать оба подхода или описать свой.",
+      "choices": [
+        "Я сам присылаю материалы",
+        "Помощник сам ищет материалы"
+      ],
+      "question_text": "Для задачи «Список действий» что тебе удобнее? Если присылаешь материалы сам, ты выбираешь источники. Для самостоятельного поиска помощнику понадобится доступ к поиску, а найденное нужно проверять.",
+      "allow_multiple": true
+    },
+    "changed_sections": [
+      0
+    ]
+  },
+  {
+    "source": "live_context_chrome/independent-map.json",
+    "status": "exact_packets",
+    "remaining_packets": 0,
+    "adaptations": [],
+    "error": null,
+    "question": {
+      "field": "inputs",
+      "criterion": "scope.inputs",
+      "label": "Входные данные",
+      "kind": "text",
+      "origin": "local",
+      "prompt": "Для задачи «Одна отметка на карте» что тебе удобнее? Если присылаешь материалы сам, ты выбираешь источники. Для самостоятельного поиска помощнику понадобится доступ к поиску, а найденное нужно проверять.\n\n1. Я сам присылаю материалы\n2. Помощник сам ищет материалы\n\nМожно выбрать оба подхода или описать свой.",
+      "choices": [
+        "Я сам присылаю материалы",
+        "Помощник сам ищет материалы"
+      ],
+      "question_text": "Для задачи «Одна отметка на карте» что тебе удобнее? Если присылаешь материалы сам, ты выбираешь источники. Для самостоятельного поиска помощнику понадобится доступ к поиску, а найденное нужно проверять.",
+      "allow_multiple": true
+    },
+    "changed_sections": [
+      0
+    ]
+  },
+  {
+    "source": "live_extraction/N01-1.json",
+    "status": "adapted",
+    "remaining_packets": 0,
+    "adaptations": [
+      "grouped to flat"
+    ],
+    "error": null,
+    "question": {
+      "field": "inputs",
+      "criterion": "scope.inputs",
+      "label": "Входные данные",
+      "kind": "text",
+      "origin": "local",
+      "prompt": "Для задачи «помощника для первокурсников на лабораторных по Python» что тебе удобнее? Если присылаешь материалы сам, ты выбираешь источники. Для самостоятельного поиска помощнику понадобится доступ к поиску, а найденное нужно проверять.\n\n1. Я сам присылаю материалы\n2. Помощник сам ищет материалы\n\nМожно выбрать оба подхода или описать свой.",
+      "choices": [
+        "Я сам присылаю материалы",
+        "Помощник сам ищет материалы"
+      ],
+      "question_text": "Для задачи «помощника для первокурсников на лабораторных по Python» что тебе удобнее? Если присылаешь материалы сам, ты выбираешь источники. Для самостоятельного поиска помощнику понадобится доступ к поиску, а найденное нужно проверять.",
+      "allow_multiple": true
+    },
+    "changed_sections": [
+      0,
+      1
+    ]
+  },
+  {
+    "source": "live_extraction/N02-1.json",
+    "status": "adapted",
+    "remaining_packets": 0,
+    "adaptations": [
+      "grouped to flat"
+    ],
+    "error": null,
+    "question": {
+      "field": "purpose",
+      "criterion": "scope.purpose",
+      "label": "Назначение",
+      "prompt": "Какие конкретные задачи должен решать ассистент при обработке запросов?",
+      "kind": "text",
+      "choices": []
+    },
+    "changed_sections": [
+      0
+    ]
+  },
+  {
+    "source": "live_extraction/N03-1.json",
+    "status": "adapted",
+    "remaining_packets": 0,
+    "adaptations": [
+      "grouped to flat"
+    ],
+    "error": null,
+    "question": {
+      "field": "inputs",
+      "criterion": "scope.inputs",
+      "label": "Входные данные",
+      "kind": "text",
+      "origin": "local",
+      "prompt": "Для задачи «помощника по музейным памяткам» что тебе удобнее? Если присылаешь материалы сам, ты выбираешь источники. Для самостоятельного поиска помощнику понадобится доступ к поиску, а найденное нужно проверять.\n\n1. Я сам присылаю материалы\n2. Помощник сам ищет материалы\n\nМожно выбрать оба подхода или описать свой.",
+      "choices": [
+        "Я сам присылаю материалы",
+        "Помощник сам ищет материалы"
+      ],
+      "question_text": "Для задачи «помощника по музейным памяткам» что тебе удобнее? Если присылаешь материалы сам, ты выбираешь источники. Для самостоятельного поиска помощнику понадобится доступ к поиску, а найденное нужно проверять.",
+      "allow_multiple": true
+    },
+    "changed_sections": [
+      0
+    ]
+  },
+  {
+    "source": "live_extraction/N03-2.json",
+    "status": "raw_packets_missing"
+  },
+  {
+    "source": "live_final/N01-1.json",
+    "status": "raw_packets_missing"
+  },
+  {
+    "source": "live_full/N01-1.json",
+    "status": "adapted",
+    "remaining_packets": 0,
+    "adaptations": [
+      "numeric stage to section",
+      "numeric stage to section",
+      "numeric stage to section",
+      "numeric stage to section",
+      "numeric stage to section",
+      "legacy combined packet"
+    ],
+    "error": null,
+    "question": {
+      "field": "inputs",
+      "criterion": "scope.inputs",
+      "label": "Входные данные",
+      "kind": "text",
+      "origin": "local",
+      "prompt": "Для задачи «помощника для первокурсников на лабораторных по Python» что тебе удобнее? Если присылаешь материалы сам, ты выбираешь источники. Для самостоятельного поиска помощнику понадобится доступ к поиску, а найденное нужно проверять.\n\n1. Я сам присылаю материалы\n2. Помощник сам ищет материалы\n\nМожно выбрать оба подхода или описать свой.",
+      "choices": [
+        "Я сам присылаю материалы",
+        "Помощник сам ищет материалы"
+      ],
+      "question_text": "Для задачи «помощника для первокурсников на лабораторных по Python» что тебе удобнее? Если присылаешь материалы сам, ты выбираешь источники. Для самостоятельного поиска помощнику понадобится доступ к поиску, а найденное нужно проверять.",
+      "allow_multiple": true
+    },
+    "changed_sections": [
+      0,
+      1
+    ]
+  },
+  {
+    "source": "live_full/N02-1.json",
+    "status": "adapted",
+    "remaining_packets": 0,
+    "adaptations": [
+      "numeric stage to section",
+      "numeric stage to section",
+      "numeric stage to section",
+      "numeric stage to section",
+      "numeric stage to section",
+      "legacy combined packet"
+    ],
+    "error": null,
+    "question": {
+      "field": "reasoning",
+      "criterion": "scope.reasoning",
+      "label": "Обоснование решения",
+      "prompt": "Почему вы решили, что ассистент должен выдавать карточку именно с неясными фрагментами и номером?",
+      "kind": "text",
+      "choices": []
+    },
+    "changed_sections": [
+      0,
+      1
+    ]
+  },
+  {
+    "source": "live_full/N03-1.json",
+    "status": "adapted",
+    "remaining_packets": 0,
+    "adaptations": [
+      "legacy combined packet"
+    ],
+    "error": null,
+    "question": null,
+    "changed_sections": []
+  },
+  {
+    "source": "live_full/N03-2.json",
+    "status": "adapted",
+    "remaining_packets": 0,
+    "adaptations": [
+      "legacy combined packet"
+    ],
+    "error": null,
+    "question": null,
+    "changed_sections": []
+  },
+  {
+    "source": "live_full/N03-3.json",
+    "status": "adapted",
+    "remaining_packets": 0,
+    "adaptations": [
+      "legacy combined packet"
+    ],
+    "error": null,
+    "question": null,
+    "changed_sections": []
+  },
+  {
+    "source": "live_full/N04-1.json",
+    "status": "adapted",
+    "remaining_packets": 0,
+    "adaptations": [
+      "legacy combined packet"
+    ],
+    "error": null,
+    "question": null,
+    "changed_sections": []
+  },
+  {
+    "source": "live_full/N04-2.json",
+    "status": "adapted",
+    "remaining_packets": 0,
+    "adaptations": [
+      "legacy combined packet"
+    ],
+    "error": null,
+    "question": null,
+    "changed_sections": []
+  },
+  {
+    "source": "live_full/N04-3.json",
+    "status": "adapted",
+    "remaining_packets": 0,
+    "adaptations": [
+      "legacy combined packet"
+    ],
+    "error": null,
+    "question": null,
+    "changed_sections": []
+  },
+  {
+    "source": "live_full/N05-1.json",
+    "status": "adapted",
+    "remaining_packets": 0,
+    "adaptations": [
+      "legacy combined packet"
+    ],
+    "error": null,
+    "question": null,
+    "changed_sections": []
+  },
+  {
+    "source": "live_full/N05-2.json",
+    "status": "exact_packets",
+    "remaining_packets": 0,
+    "adaptations": [],
+    "error": null,
+    "question": null,
+    "changed_sections": []
+  },
+  {
+    "source": "live_full/N05-3.json",
+    "status": "exact_packets",
+    "remaining_packets": 0,
+    "adaptations": [],
+    "error": null,
+    "question": null,
+    "changed_sections": []
+  },
+  {
+    "source": "live_full/N06-1.json",
+    "status": "adapted",
+    "remaining_packets": 0,
+    "adaptations": [
+      "legacy combined packet"
+    ],
+    "error": null,
+    "question": null,
+    "changed_sections": []
+  },
+  {
+    "source": "live_full/N07-1.json",
+    "status": "adapted",
+    "remaining_packets": 0,
+    "adaptations": [
+      "numeric stage to section",
+      "numeric stage to section",
+      "numeric stage to section",
+      "numeric stage to section",
+      "numeric stage to section",
+      "legacy combined packet"
+    ],
+    "error": null,
+    "question": {
+      "field": "inputs",
+      "criterion": "scope.inputs",
+      "label": "Входные данные",
+      "kind": "text",
+      "origin": "local",
+      "prompt": "Для задачи «Список непроверенных утверждений» что тебе удобнее? Если присылаешь материалы сам, ты выбираешь источники. Для самостоятельного поиска помощнику понадобится доступ к поиску, а найденное нужно проверять.\n\n1. Я сам присылаю материалы\n2. Помощник сам ищет материалы\n\nМожно выбрать оба подхода или описать свой.",
+      "choices": [
+        "Я сам присылаю материалы",
+        "Помощник сам ищет материалы"
+      ],
+      "question_text": "Для задачи «Список непроверенных утверждений» что тебе удобнее? Если присылаешь материалы сам, ты выбираешь источники. Для самостоятельного поиска помощнику понадобится доступ к поиску, а найденное нужно проверять.",
+      "allow_multiple": true
+    },
+    "changed_sections": [
+      0
+    ]
+  },
+  {
+    "source": "live_full/N08-1.json",
+    "status": "adapted",
+    "remaining_packets": 0,
+    "adaptations": [
+      "numeric stage to section",
+      "numeric stage to section",
+      "legacy combined packet"
+    ],
+    "error": null,
+    "question": {
+      "field": "purpose",
+      "criterion": "scope.purpose",
+      "label": "Назначение",
+      "prompt": "Можете ли вы уточнить, почему выбран именно такой формат результата для волонтёров?",
+      "kind": "text",
+      "choices": []
+    },
+    "changed_sections": [
+      1
+    ]
+  },
+  {
+    "source": "live_help/N05-2.json",
+    "status": "raw_packets_missing"
+  },
+  {
+    "source": "live_literal/N01-1.json",
+    "status": "exact_packets",
+    "remaining_packets": 0,
+    "adaptations": [],
+    "error": null,
+    "question": null,
+    "changed_sections": [
+      0,
+      1
+    ]
+  },
+  {
+    "source": "live_recheck/N01-1.json",
+    "status": "raw_packets_missing"
+  },
+  {
+    "source": "live_reconciled/N01-1.json",
+    "status": "adapted",
+    "remaining_packets": 0,
+    "adaptations": [
+      "numeric stage to section",
+      "numeric stage to section",
+      "numeric stage to section",
+      "numeric stage to section",
+      "numeric stage to section",
+      "numeric stage to section",
+      "numeric stage to section"
+    ],
+    "error": null,
+    "question": null,
+    "changed_sections": [
+      0,
+      1
+    ]
+  },
+  {
+    "source": "live_reconciled/N02-1.json",
+    "status": "adapted",
+    "remaining_packets": 0,
+    "adaptations": [
+      "numeric stage to section",
+      "numeric stage to section",
+      "numeric stage to section",
+      "numeric stage to section",
+      "numeric stage to section",
+      "numeric stage to section"
+    ],
+    "error": null,
+    "question": null,
+    "changed_sections": [
+      0
+    ]
+  },
+  {
+    "source": "live_reconciled/N03-1.json",
+    "status": "adapted",
+    "remaining_packets": 0,
+    "adaptations": [
+      "numeric stage to section",
+      "numeric stage to section"
+    ],
+    "error": null,
+    "question": {
+      "field": "audience",
+      "criterion": "scope.audience",
+      "label": "Целевая аудитория",
+      "prompt": "Для кого будет предназначен помощник по музейным памяткам?",
+      "kind": "text",
+      "choices": []
+    },
+    "changed_sections": [
+      0
+    ]
+  },
+  {
+    "source": "live_reconciled/N03-2.json",
+    "status": "adapted",
+    "remaining_packets": 1,
+    "adaptations": [
+      "numeric stage to section"
+    ],
+    "error": null,
+    "question": null,
+    "changed_sections": []
+  },
+  {
+    "source": "live_reconciled/N03-3.json",
+    "status": "adapted",
+    "remaining_packets": 0,
+    "adaptations": [
+      "numeric stage to section",
+      "numeric stage to section",
+      "numeric stage to section",
+      "numeric stage to section"
+    ],
+    "error": null,
+    "question": null,
+    "changed_sections": [
+      1
+    ]
+  },
+  {
+    "source": "live_reconciled/N04-1.json",
+    "status": "adapted",
+    "remaining_packets": 0,
+    "adaptations": [
+      "numeric stage to section"
+    ],
+    "error": null,
+    "question": {
+      "field": "purpose",
+      "criterion": "scope.purpose",
+      "label": "Назначение",
+      "prompt": "Какую цель должен преследовать помощник для новичков в библиотеке?",
+      "kind": "text",
+      "choices": []
+    },
+    "changed_sections": [
+      0
+    ]
+  },
+  {
+    "source": "live_reconciled/N04-2.json",
+    "status": "adapted",
+    "remaining_packets": 1,
+    "adaptations": [
+      "numeric stage to section"
+    ],
+    "error": null,
+    "question": null,
+    "changed_sections": []
+  },
+  {
+    "source": "live_reconciled/N04-3.json",
+    "status": "adapted",
+    "remaining_packets": 1,
+    "adaptations": [
+      "numeric stage to section"
+    ],
+    "error": null,
+    "question": null,
+    "changed_sections": []
+  },
+  {
+    "source": "live_reconciled/N05-1.json",
+    "status": "adapted",
+    "remaining_packets": 0,
+    "adaptations": [
+      "numeric stage to section"
+    ],
+    "error": null,
+    "question": {
+      "field": "audience",
+      "criterion": "scope.audience",
+      "label": "Целевая аудитория",
+      "prompt": "Для кого предназначен помощник с историческими подписями?",
+      "kind": "text",
+      "choices": []
+    },
+    "changed_sections": [
+      0
+    ]
+  },
+  {
+    "source": "live_reconciled/N05-2.json",
+    "status": "exact_packets",
+    "remaining_packets": 0,
+    "adaptations": [],
+    "error": null,
+    "question": null,
+    "changed_sections": []
+  },
+  {
+    "source": "live_reconciled/N05-3.json",
+    "status": "exact_packets",
+    "remaining_packets": 0,
+    "adaptations": [],
+    "error": null,
+    "question": null,
+    "changed_sections": []
+  },
+  {
+    "source": "live_reconciled/N06-1.json",
+    "status": "exact_packets",
+    "remaining_packets": 0,
+    "adaptations": [],
+    "error": null,
+    "question": null,
+    "changed_sections": []
+  },
+  {
+    "source": "live_reconciled/N07-1.json",
+    "status": "adapted",
+    "remaining_packets": 0,
+    "adaptations": [
+      "numeric stage to section",
+      "numeric stage to section",
+      "numeric stage to section",
+      "numeric stage to section",
+      "numeric stage to section"
+    ],
+    "error": null,
+    "question": {
+      "field": "inputs",
+      "criterion": "scope.inputs",
+      "label": "Входные данные",
+      "kind": "text",
+      "origin": "local",
+      "prompt": "Для задачи «Перечень непроверенных утверждений» что тебе удобнее? Если присылаешь материалы сам, ты выбираешь источники. Для самостоятельного поиска помощнику понадобится доступ к поиску, а найденное нужно проверять.\n\n1. Я сам присылаю материалы\n2. Помощник сам ищет материалы\n\nМожно выбрать оба подхода или описать свой.",
+      "choices": [
+        "Я сам присылаю материалы",
+        "Помощник сам ищет материалы"
+      ],
+      "question_text": "Для задачи «Перечень непроверенных утверждений» что тебе удобнее? Если присылаешь материалы сам, ты выбираешь источники. Для самостоятельного поиска помощнику понадобится доступ к поиску, а найденное нужно проверять.",
+      "allow_multiple": true
+    },
+    "changed_sections": [
+      0,
+      3
+    ]
+  },
+  {
+    "source": "live_reconciled/N08-1.json",
+    "status": "adapted",
+    "remaining_packets": 0,
+    "adaptations": [
+      "numeric stage to section",
+      "numeric stage to section",
+      "numeric stage to section",
+      "numeric stage to section",
+      "numeric stage to section",
+      "numeric stage to section",
+      "numeric stage to section"
+    ],
+    "error": null,
+    "question": {
+      "field": "queries",
+      "criterion": "scope.queries",
+      "label": "Типичные запросы",
+      "prompt": "Приведите, пожалуйста, пример типичного запроса, который будет делать пользователь к помощнику?",
+      "kind": "text",
+      "choices": []
+    },
+    "changed_sections": [
+      0,
+      1
+    ]
+  }
+]

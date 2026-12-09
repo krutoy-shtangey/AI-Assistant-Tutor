@@ -357,9 +357,8 @@ class Tutor:
                 self.save_draft(project,index,{**step["draft"], **patch})
                 step.setdefault("evidence", {}).update(proof)
                 persist_decisions(project,index,patch,proof)
-        if project.get("discussion"):
-            step["draft"] = projected_draft(project,index)
-        errors = formal(index, step["draft"], project)
+        draft = projected_draft(project,index) if project.get("discussion") else step["draft"]
+        errors = formal(index, draft, project)
         if errors:
             if project.get("discussion"):
                 result = review_result("insufficient", "Продолжим работу над проектом.",
@@ -368,14 +367,16 @@ class Tutor:
                 result = review_result("insufficient", "Для проверки нужно дополнить задание.",
                                        remarks=errors, next_action="Исправьте указанные поля.")
             origin = "formal"
-        elif (issues := unambiguous_content_issues(index, step["draft"])):
+        elif (issues := unambiguous_content_issues(index, draft)):
             result = review_result("revise", "В черновике есть конкретные замечания.",
                                    remarks=issues, next_action="Уточните отмеченные решения и повторите проверку.")
             origin = "rules"
         else:
             origin = self.model.mode
             try:
-                result = validate_review(self.model.review(project, index), index)
+                review_project = dict(project, steps=list(project["steps"]))
+                review_project["steps"][index] = dict(step,draft=draft)
+                result = validate_review(self.model.review(review_project, index), index)
             except ModelError as error:
                 result = review_result("insufficient", str(error), next_action="Попробуйте проверить снова.")
                 origin = "model_error"
@@ -385,7 +386,7 @@ class Tutor:
         step["review"] = entry
         step["history"].append(entry)
         if step["status"] == "accepted" and index == 2:
-            final = instruction(step["draft"])
+            final = instruction(draft)
             for version in project["versions"]:
                 version["active"] = False
             project["versions"].append({"number": len(project["versions"]) + 1, "text": final,
@@ -674,6 +675,7 @@ class Tutor:
                 project["steps"][index]["proposal"] = plan["proposal"]
             following = plan["next_question"]
             if plan.get("discussion"):
+                entry["discussion_turn"] = True
                 step = project["steps"][index]
                 remember_unclassified(project,plan["unknown_decisions"])
                 for target, patch in plan["patches"].items():
@@ -728,7 +730,7 @@ class Tutor:
         data = self.redact({
             "title": project["steps"][0]["draft"].get("name") or project["name"],
             "status": "Завершён" if complete else "Черновик",
-            "sections": sections, "system_instruction": (instruction(project["steps"][2]["draft"])
+            "sections": sections, "system_instruction": (instruction(projected_draft(project,2))
                                                          if project["steps"][2]["status"] == "accepted" else ""),
             "recommendations": [
                 "Перенесите системную инструкцию в настройки выбранной платформы.",

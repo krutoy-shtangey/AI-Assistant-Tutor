@@ -418,7 +418,23 @@ class DiscussionTests(unittest.TestCase):
         with patch.object(self.model, "send", side_effect=[json.dumps(result), ModelError("Временный сбой")]):
             self.call("guide", stage=0, message="Ассистент для студентов.")
         self.assertEqual(self.project["steps"][0]["draft"]["audience"], "студентов")
-        self.assertIn("добавлены в карточку", self.project["messages"][-1]["text"])
+        self.assertIn("задачи", self.project["messages"][-1]["text"])
+
+    def test_instruction_in_place_of_query_gets_an_example_without_inventing_a_decision(self):
+        self.turn("Создаю помощника для себя. Он сравнивает отчёты об экскурсиях.",
+                  changes=[change("purpose", "сравнивает отчёты об экскурсиях")])
+        self.turn("Второй вариант")
+        task = "сравнивать отзывы об экскурсиях"
+        self.turn(f"Ты аналитик музея. Твоя задача {task}. После этого предлагай, что улучшить.",
+                  changes=[change("queries",task)],
+                  reply="Ты хочешь, чтобы помощник сравнивал отзывы.",
+                  question={"field":"queries","prompt":"Ты можешь написать типичный запрос?"})
+        draft = self.project["steps"][0]["draft"]
+        reply = self.project["messages"][-1]["text"]
+        self.assertFalse(draft["queries"])
+        self.assertIn("постоянную инструкцию", reply)
+        self.assertIn(f"Найди открытые материалы об одном конкретном случае и используй их, чтобы {task}", reply)
+        self.assertIsNone(self.project["questions"][0])
 
     def test_placeholder_is_not_a_decision_and_next_answer_can_fill_the_gap(self):
         self.turn("Хочу помощника по музейным памяткам.", changes=[

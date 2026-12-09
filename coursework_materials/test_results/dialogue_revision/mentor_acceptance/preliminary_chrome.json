@@ -1,0 +1,11 @@
+{
+  "comics": "passed",
+  "python": "passed",
+  "teacher": {
+    "error": "Locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for get_by_role(\"button\", name=\"Постановка задачи\", exact=True)\n",
+    "url": "http://127.0.0.1:63795/#project/54b3095b0c2d428ea3d430997303cfe1"
+  },
+  "shop": "passed",
+  "documents": "passed",
+  "undecided": "passed"
+}

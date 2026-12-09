@@ -47,8 +47,8 @@ class DiscussionTests(unittest.TestCase):
         with patch.object(self.model,"send",side_effect=respond) as send:
             self.call("guide", stage=0, message=text)
             self.assertLessEqual(send.call_count, 2)
-            self.reply_context = json.loads(send.call_args.args[1])
-        return json.loads(send.call_args_list[0].args[1])
+            self.reply_context = json.loads(send.call_args.args[1]) if send.called else {}
+        return json.loads(send.call_args_list[0].args[1]) if send.called else {}
 
     def test_artifact_audience_neither_populates_card_nor_drives_scope_questions(self):
         examples = (
@@ -102,7 +102,7 @@ class DiscussionTests(unittest.TestCase):
                                  question={"field":"queries","prompt":"Какие запросы сделают твои пользователи?"})
                 self.assertTrue(data["personal_use"])
                 self.assertTrue(self.reply_context["personal_use"])
-                self.assertIsNone(self.project["questions"][0])
+                self.assertEqual(self.project["questions"][0]["origin"], "local")
                 self.assertIn(output, self.project["review_guidance"])
                 self.assertIn("понадобится доступ к поиску", self.project["review_guidance"])
                 self.assertEqual(self.project["decisions"][0]["source"][0]["quote"], personal + ".")
@@ -110,7 +110,7 @@ class DiscussionTests(unittest.TestCase):
                     self.call("guide", stage=0, message="Не знаю")
                 help_data = json.loads(send.call_args.args[1])
                 self.assertTrue(help_data["personal_use"])
-                self.assertIn(output, help_data["next_decision_context"])
+                self.assertIn(output, help_data["active_question"]["prompt"])
 
     def test_legacy_audience_of_product_is_retired_but_transcript_is_preserved(self):
         stored = self.tutor.store.find(self.project["id"])
@@ -139,7 +139,7 @@ class DiscussionTests(unittest.TestCase):
         context = json.loads(send.call_args.args[1])
         self.assertTrue(context["personal_use"])
         self.assertNotIn(audience, send.call_args.args[1])
-        self.assertIsNone(context["active_question"])
+        self.assertEqual(context["active_question"]["origin"], "local")
         self.assertEqual([d["status"] for d in self.tutor.store.find(stored["id"])["decisions"]
                           if d["destination"] == "audience"], ["superseded","agreed"])
 
@@ -187,7 +187,7 @@ class DiscussionTests(unittest.TestCase):
         self.assertEqual(data["active_question"]["field"], "output")
         self.assertEqual(self.reply_context["card"][0]["values"]["output"], "Список действий")
         self.assertNotEqual((self.project["questions"][0] or {}).get("field"), "output")
-        self.assertIsNone(self.project["questions"][0])
+        self.assertEqual(self.project["questions"][0]["origin"], "local")
 
     def test_context_answers_and_references(self):
         question = {"field":"output","prompt":"Что пользователь получит в ответ?"}
@@ -225,6 +225,61 @@ class DiscussionTests(unittest.TestCase):
                     self.assertFalse(got)
                     if answer not in {"Не знаю", "Кратко"}:
                         self.assertRegex(self.project["messages"][-1]["text"], r"вариант")
+
+    def test_local_choices_match_the_displayed_order_and_survive_reopening(self):
+        samples = {
+            "Первый вариант":[0],"Второй вариант":[1],"Последний":[1],"Давай второй":[1],
+            "Оба":[0,1],"Всё вместе":[0,1],"Нет, лучше первый":[0],"Тот, где он сам всё ищет":[1],
+        }
+        for answer, positions in samples.items():
+            with self.subTest(answer=answer):
+                self.project = self.client.post("/api/projects", {"name":"Эскизы", "discussion":True})
+                self.call("diagnostic", answers=DIAGNOSTIC_ANSWERS, practice=PRACTICE)
+                self.turn("Создаю помощника для себя. Собираю примеры оформления афиш.",
+                          changes=[change("purpose","Собираю примеры оформления афиш")])
+                offered = self.project["questions"][0]
+                self.assertEqual(self.tutor.store.find(self.project["id"])["steps"][0]["mentor_question"], offered)
+                self.client = Client(Tutor(Store(self.tutor.store.path), self.model))
+                self.project = self.client.get(f"/api/projects/{self.project['id']}")
+                self.assertEqual(self.project["questions"][0], offered)
+                with patch.object(self.model,"send") as send:
+                    self.call("guide", stage=0, message=answer)
+                send.assert_not_called()
+                selected = [offered["choices"][i] for i in positions]
+                draft = self.project["steps"][0]["draft"]
+                self.assertEqual(draft["inputs"], " и ".join(selected))
+                self.assertEqual(self.project["messages"][-2]["answer_question"], offered)
+                if answer == "Второй вариант":
+                    self.turn("Нет, лучше первый")
+                    proposal = self.project["steps"][0]["proposal"]
+                    self.assertEqual(proposal["changes"][0]["value"],offered["choices"][0])
+                    self.call("confirm",stage=0,proposal=proposal["id"])
+                    self.assertEqual(self.project["steps"][0]["draft"]["inputs"],offered["choices"][0])
+                    self.assertEqual([d["status"] for d in self.project["decisions"] if d["destination"] == "inputs"],
+                                     ["superseded","agreed"])
+
+    def test_explanation_can_offer_one_structured_choice_and_reject_ambiguous_reference(self):
+        self.turn("Нужен помощник.", question={"field":"output","prompt":"Что ты хочешь получить в ответ?"})
+        suggested = {"reply":"Таблицу легче сравнить, а сводку удобно быстро прочитать.",
+                     "question":{"criterion":"scope.output","prompt":"Какой формат результата будет полезнее?",
+                                 "choices":["Таблица","Краткая сводка"],"recommended":2}}
+        with patch.object(self.model,"send",return_value=json.dumps(suggested)) as send:
+            self.call("guide",stage=0,message="Что ты можешь предложить?")
+        self.assertTrue(send.call_args.kwargs["structured"])
+        shown = self.project["questions"][0]
+        self.assertEqual(shown["choices"],suggested["question"]["choices"])
+        self.assertEqual(self.project["messages"][-1]["question"], shown)
+        size = len(self.project["messages"])
+        self.turn("Оба")
+        self.assertEqual(len(self.project["messages"]),size+2)
+        self.assertNotIn("prompt",self.project["messages"][-1])
+        self.assertEqual(self.project["messages"][-1]["text"].count("?"),1)
+        self.assertFalse(self.project["steps"][0]["draft"].get("output"))
+        self.turn("Как ты предложил")
+        self.assertEqual(self.project["steps"][0]["draft"]["output"], "Краткая сводка")
+        self.turn("Первый вариант")
+        self.assertIsNone(self.project["messages"][-2]["answer_question"])
+        self.assertEqual(self.project["steps"][0]["draft"]["output"], "Краткая сводка")
 
     def test_independent_context_probes(self):
         for field, prompt, answer, expected in (

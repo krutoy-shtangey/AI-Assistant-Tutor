@@ -12,7 +12,8 @@ from app.learning.decisions import dismiss_proposal, persist_decisions, projecte
 from app.learning.course import DIAGNOSTIC_QUESTIONS, DIAGNOSTIC_TASK, LEVELS, STAGES
 from app.learning.dialogue import KINDS, SOURCES, WRITING_KINDS, clarification, learning_hint, meaningless, plan_turn, source_links
 from app.learning.discussion import (
-    PERSONAL_USER, asks_for_options, discussion_guidance, discussion_plan, finish_discussion, personal_project,
+    PERSONAL_USER, asks_for_options, contextual_answer, discussion_guidance, discussion_plan,
+    displayed_discussion_question, finish_discussion, personal_project, previous_choice_for_revision,
     readiness_issues, recover_personal_audience, unsuitable_question, upgrade,
 )
 from app.learning.guidance import HELP, fields, next_question
@@ -141,16 +142,17 @@ class Tutor:
                              if msg["stage"] == index and msg["role"] == "user"), None)
                 if issues and any(draft.values()) and not (last and (last.get("intent") or asks_for_options(last["text"]))):
                     public["review_guidance"] = discussion_guidance(project,index,issues)
-        questions = [next_question(project, stage) for stage in range(len(STAGES))]
-        if project.get("discussion"):
-            personal = personal_project(public["steps"][0]["draft"].get("audience"))
-            questions = [None if q and unsuitable_question(q["prompt"], personal, stage) else q
-                         for stage, q in enumerate(questions)]
+        question_for_stage = displayed_discussion_question if project.get("discussion") else next_question
+        questions = [question_for_stage(project, stage) for stage in range(len(STAGES))]
         return self.redact({**public, "current": index, "completed": index == len(STAGES), "questions": questions})
 
     def save(self, project, op=None):
         if op:
             project["operations"] = (project["operations"] + [op])[-100:]
+        if project.get("discussion") and current(project) == 0:
+            question = displayed_discussion_question(project, 0)
+            if question and question.get("origin") == "local":
+                project["steps"][0]["mentor_question"] = question
         project["updated"] = now()
         self.store.update(project)
 
@@ -316,8 +318,11 @@ class Tutor:
                 persist_decisions(project,index,changed_manual,{key:{"source":"editor","quote":value}
                                                                  for key,value in changed_manual.items()})
             for key in ("mentor_question", "resume_question"):
-                if (question := step.get(key)) and draft.get(question["field"]):
-                    step.pop(key, None)
+                if question := step.get(key):
+                    changed_anchor = (question.get("origin") == "local" and
+                                      any(draft.get(name) != step["draft"].get(name) for name in ("purpose","output")))
+                    if draft.get(question["field"]) or changed_anchor:
+                        step.pop(key, None)
         if step["draft"] == draft:
             return
         changed = {key for key, value in draft.items() if step["draft"].get(key) != value}
@@ -449,13 +454,11 @@ class Tutor:
         messages = project["messages"]
         if index == 0 and not any(message["stage"] == 0 for message in messages):
             messages.append(opening_message(project))
-        question = next_question(project, index)
-        if project.get("discussion") and question is None:
-            question = project["steps"][index].get("resume_question")
+        question = (displayed_discussion_question(project,index) if project.get("discussion")
+                    else next_question(project,index))
+        displayed = question
         if project.get("discussion"):
             personal = personal_project(projected_draft(project, 0).get("audience"))
-            if question and unsuitable_question(question["prompt"], personal, index):
-                question = None
         retry = payload.get("retry")
         cached_analysis = None
         replaced = None
@@ -488,9 +491,18 @@ class Tutor:
             text, turn = text.strip(), uuid4().hex
             user = {"role": "user", "stage": index, "text": text, "intent": intent, "turn": turn, "at": now()}
             if project.get("discussion"):
+                previous = (previous_choice_for_revision(project,index,text)
+                            if not intent and not (displayed or {}).get("choices") else None)
+                if previous and not unsuitable_question(previous["prompt"], personal, index):
+                    question = previous
+                elif not question and not contextual_answer(text, None)[1] and not project["steps"][index].get("proposal"):
+                    resume = project["steps"][index].get("resume_question")
+                    if (resume and not resume.get("choices") and not unsuitable_question(resume["prompt"], personal,index)
+                            and not projected_draft(project,index).get(resume["field"])):
+                        question = resume
                 user.update(discussion=True, decision_evidence=False, answer_question=question)
             last_prompt = next((m for m in reversed(messages) if m["stage"] == index and m.get("question_field")), {})
-            if question and (question["field"] != last_prompt.get("question_field") or
+            if question and (not project.get("discussion") or question == displayed) and (question["field"] != last_prompt.get("question_field") or
                              question["prompt"] != last_prompt.get("prompt")):
                 user.update(prompt=question["prompt"], question_field=question["field"])
             messages.append(user)
@@ -525,18 +537,24 @@ class Tutor:
                 guarded = guarded_message(text) if not intent else None
                 if guarded:
                     append(guarded)
-                elif not intent and meaningless(text):
+                elif not intent and meaningless(text) and not (
+                    project.get("discussion") and contextual_answer(text,question)[0]
+                ):
                     append(clarification(question))
                     if question and question["field"] == "inputs":
                         entry["question_field"] = "inputs"
                 elif project.get("discussion") and isinstance(self.model, RemoteModel):
-                    analysis = cached_analysis or self.model.discuss(self.redact(project), index, text, question, turn, intent)
+                    selected, reference = contextual_answer(text,question) if not intent else (None,False)
+                    if reference:
+                        analysis = {"kind":"answer" if selected else "uncertain","changes":[]}
+                    else:
+                        analysis = cached_analysis or self.model.discuss(self.redact(project), index, text, question, turn, intent)
                     plan = discussion_plan(project, index, text, self.redact(analysis), turn, intent, question)
                     response = analysis
                     if plan["proposal"] and not plan["teaching"]:
                         response = {"reply":"Сравни предлагаемую правку с текущим решением в карточке. "
                                             "Подтверди её, если хочешь применить."}
-                    elif (not plan["unresolved_reference"] and plan["kind"] not in {"off_topic", "explain"}
+                    elif (not reference and not plan["unresolved_reference"] and plan["kind"] not in {"off_topic", "explain"}
                           and not cancelled()):
                         try:
                             response = self.model.respond_to_discussion(self.redact(project), index, text, question, turn, plan)
@@ -668,7 +686,9 @@ class Tutor:
                         | set(plan["decision_conflicts"].get(target, ())))
                 for target, proof in plan["evidence"].items():
                     project["steps"][target].setdefault("evidence", {}).update(proof)
-                step["mentor_question"] = following
+                keep_choice = (question if question and question.get("choices") and
+                               (plan["teaching"] or plan["unresolved_reference"]) else None)
+                step["mentor_question"] = following or keep_choice
                 step["resume_question"] = following or (
                     question if question and not step["draft"].get(question["field"]) else None
                 )
@@ -678,6 +698,8 @@ class Tutor:
                 project["steps"][index]["mentor_question"] = following
             if (plan["progress"] or plan["contextual"]) and following and following != question:
                 entry.update(prompt=following["prompt"], question_field=following["field"])
+                if project.get("discussion"):
+                    entry["question"] = following
 
         entry["text"] = "".join(chunks).strip()
         if plan:

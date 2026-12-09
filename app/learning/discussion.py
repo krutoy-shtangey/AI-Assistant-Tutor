@@ -220,20 +220,57 @@ def readiness_issues(project, index, draft):
     return formal(index, draft, project) or unambiguous_content_issues(index, draft)
 
 
+def add_choices(question, choices, allow_multiple=False, recommended=None):
+    question.update(choices=choices, question_text=question["prompt"], allow_multiple=allow_multiple)
+    question["prompt"] += "\n\n" + "\n".join(f"{i}. {item}" for i, item in enumerate(choices, 1))
+    if allow_multiple and len(choices) > 1:
+        question["prompt"] += ("\n\nМожно выбрать оба подхода или описать свой." if len(choices) == 2
+                               else "\n\nМожно выбрать все варианты или описать свой подход.")
+    if type(recommended) is int and 1 <= recommended <= len(choices):
+        question["recommended"] = recommended
+        question["prompt"] += f"\n\nЯ бы начал с варианта {recommended}."
+    return question
+
+
+def input_choices(draft):
+    description = draft.get("output") or draft.get("purpose") or ""
+    anchor = f"Для задачи «{description.rstrip('.')}»" if 0 < len(description) <= 120 else "В твоём проекте"
+    return add_choices({
+        "field":"inputs", "criterion":criterion_id(0,"inputs"), "label":decision_fields(0)["inputs"],
+        "kind":"text", "origin":"local",
+        "prompt":f"{anchor} что тебе удобнее? Если присылаешь материалы сам, ты выбираешь источники. "
+                 "Для самостоятельного поиска помощнику понадобится доступ к поиску, а найденное нужно проверять.",
+    }, ["Я сам присылаю материалы", "Помощник сам ищет материалы"], allow_multiple=True)
+
+
+def displayed_discussion_question(project, index):
+    step = project["steps"][index]
+    if step["status"] == "accepted" or step.get("proposal"):
+        return None
+    draft = projected_draft(project,index)
+    personal = personal_project(projected_draft(project,0).get("audience"))
+    if (question := step.get("mentor_question")) and question.get("origin") != "local" and not (
+        (draft.get(question["field"]) and question["field"] not in decision_gaps(project,index,draft))
+        or unsuitable_question(question["prompt"],personal,index)
+    ):
+        return question
+    if index == 0 and draft.get("audience") and draft.get("purpose") and not draft.get("inputs") and not step.get("decision_conflicts"):
+        if question and question.get("origin") == "local":
+            return question
+        return input_choices(draft)
+    return None
+
+
 def discussion_guidance(project, index, issues):
     if project["steps"][index].get("decision_conflicts"):
         return "Выбери, какое из противоречивых правил должно действовать. Можешь объяснить, когда подходит каждый вариант."
     if index == 0:
         scope = projected_draft(project, 0)
         personal = personal_project(scope.get("audience"))
-        description = scope.get("output") or scope.get("purpose") or ""
-        anchor = f"Для задачи «{description.rstrip('.')}»" if 0 < len(description) <= 120 else "В твоём проекте"
         tips = {
             "purpose": "Начни с задачи, которую ты хотел бы поручить помощнику. Можно описать черновую идею или попросить помочь с выбором.",
             "audience": "Представь, кто будет открывать чат и обращаться к помощнику. Это можешь быть ты или кто-то ещё.",
-            "inputs": (f"{anchor} можно самому присылать материалы или поручить помощнику их поиск. "
-                       "В первом случае ты выбираешь источники. Во втором ему понадобится доступ к поиску, "
-                       "а найденное нужно будет проверять. Можно совместить оба подхода. Что тебе удобнее?"),
+            "inputs": input_choices(scope)["prompt"],
             "output": ("Представь, что ты уже обратился к помощнику. Что тебе было бы удобно получить в ответ, "
                        "чтобы сразу использовать результат?"),
             "queries": "Попробуй написать помощнику так, как обратился бы к нему за первой рабочей задачей. Если трудно начать, попроси составить пример вместе.",
@@ -343,16 +380,11 @@ def question_for(project, index, draft, raw, messages, kind):
     question = {"field":field, "criterion":criterion_id(index,field), "label":decision_fields(index)[field],
                 "prompt":prompt, "kind":"text", "choices":[]}
     choices = raw.get("choices")
-    if (isinstance(choices, list) and 1 <= len(choices) <= 4
+    if (field not in {"functions", "cases"} and isinstance(choices, list) and 1 <= len(choices) <= 4
             and all(has_content(item) and len(item) <= 120 and not re.search(r"[?\n]", item) for item in choices)
             and len({normalized(item) for item in choices}) == len(choices)):
-        question.update(choices=[item.strip() for item in choices], question_text=prompt,
-                        allow_multiple=raw.get("allow_multiple") is True)
-        question["prompt"] += "\n" + "\n".join(f"{i}. {item}" for i, item in enumerate(question["choices"], 1))
-        recommended = raw.get("recommended")
-        if type(recommended) is int and 1 <= recommended <= len(choices):
-            question["recommended"] = recommended
-            question["prompt"] += f"\nЯ бы начал с варианта {recommended}."
+        add_choices(question, [item.strip() for item in choices],
+                    raw.get("allow_multiple") is True, raw.get("recommended"))
     return question
 
 
@@ -364,11 +396,13 @@ def question_terms(prompt):
     return {word[:5] for word in normalized(prompt).split() if len(word) >= 4 and word not in QUESTION_FILLER}
 
 
-ORDINAL = re.compile(r"^(?:(?:нет|да)\s+)?(?:лучше\s+|выбираю\s+)?"
+ORDINAL = re.compile(r"^(?:(?:нет|да)\s+)?(?:(?:лучше|выбираю|давай|бер[её]м)\s+)?"
                      r"((?:перв|втор|четверт)(?:ый|ой|ая|ое|ую|ого)|"
-                     r"трет(?:ий|ья|ье|ью|ьего)|[1-4])(?:\s+(?:вариант\w*|пункт\w*))?$")
+                     r"трет(?:ий|ья|ье|ью|ьего)|последн(?:ий|яя|ее|юю|его)|[1-4])(?:\s+(?:вариант\w*|пункт\w*))?$")
 ALL_OPTIONS = re.compile(r"^(?:все(?:\s+(?:вместе|варианты))?|оба(?:\s+варианта)?|обе(?:\s+версии)?)$")
 REFERENCE = re.compile(r"^(?:как\s+(?:ты|вы|в|на|раньше|предложено)|этот вариант|тот вариант|так же|давай так)\b")
+DESCRIBED_CHOICE = re.compile(r"^(?:тот|та|то)(?:\s+вариант)?\s+(?:где|в котором|в которой)\s+(.+)$")
+REVISE_CHOICE = re.compile(r"^(?:нет\s+(?:лучше|давай)|(?:все\s+таки\s+)?лучше)\s+")
 NON_DECISION = re.compile(r"^(?:нет|да|ага|ок|понял\w*|не знаю|пока|может|возможно|наверное|"
                           r"думаю|предположим|приведи|объясни|подскажи|выбери|реши|как|зачем|почему)(?:\b|$)")
 PERSONAL_AUDIENCE = {"я", "себе", "для себя", "только я", "только для себя"}
@@ -385,20 +419,44 @@ def contextual_answer(text, question):
         token = match[1]
         if token.isdecimal() and not choices and words == token:
             return None, False
-        position = int(token) if token.isdecimal() else next(
-            i for i, stem in enumerate(("перв", "втор", "трет", "четверт"), 1) if token.startswith(stem))
-        return ([choices[position-1]] if position <= len(choices) else None), True
+        if token.startswith("последн"):
+            position = len(choices)
+        else:
+            position = int(token) if token.isdecimal() else next(
+                i for i, stem in enumerate(("перв", "втор", "трет", "четверт"), 1) if token.startswith(stem))
+        return ([choices[position-1]] if 1 <= position <= len(choices) else None), True
     if ALL_OPTIONS.fullmatch(words):
-        return (choices if len(choices) > 1 and question.get("allow_multiple") else None), True
+        matching_count = len(choices) == 2 if words.startswith(("оба", "обе")) else len(choices) > 1
+        return (choices if matching_count and question.get("allow_multiple") else None), True
+    if described := DESCRIBED_CHOICE.fullmatch(words):
+        terms = question_terms(described[1])
+        matches = [choice for choice in choices if terms and terms <= question_terms(choice)]
+        return (matches if len(matches) == 1 else None), True
     if REFERENCE.match(words):
         recommended = (question or {}).get("recommended")
         explicit_recommendation = re.fullmatch(r"как (?:ты|вы) (?:предложил\w*|рекомендовал\w*)", words)
-        if explicit_recommendation and recommended:
+        if explicit_recommendation and type(recommended) is int and 1 <= recommended <= len(choices):
             return [choices[recommended-1]], True
         return None, True
     if choices and any(words == normalized(choice) for choice in choices):
         return [next(choice for choice in choices if normalized(choice) == words)], True
     return None, False
+
+
+def previous_choice_for_revision(project, index, text):
+    if not REVISE_CHOICE.match(normalized(text)):
+        return None
+    last = next((msg for msg in reversed(project["messages"])
+                 if msg["stage"] == index and msg["role"] == "user"), None)
+    if not last or not (question := last.get("answer_question")) or not question.get("choices"):
+        return None
+    if project["steps"][index].get("proposal"):
+        return None
+    for decision in active_decisions(project):
+        if (decision["current"] and decision["stage"] == index and decision["destination"] == question["field"]
+                and any(source.get("selected") and source.get("turn") == last.get("turn") for source in decision["source"])):
+            return question
+    return None
 
 
 def direct_context_answer(text, field):
@@ -485,8 +543,9 @@ def _candidate(change, author, index, kind, current_question=None, selected=None
         clause = decision_clause(quote, author[source])
         if CONDITIONAL.search(clause):
             return None
-        value = ("Не нужна" if KNOWLEDGE_NEGATION.search(clause) else
-                 knowledge_decision(clause) or knowledge_decision(quote) or value)
+        if not selected:
+            value = ("Не нужна" if KNOWLEDGE_NEGATION.search(clause) else
+                     knowledge_decision(clause) or knowledge_decision(quote) or value)
         if value not in ("Нужна","Не нужна"):
             return None
     elif target == 1 and field == "functions":
@@ -507,7 +566,7 @@ def _candidate(change, author, index, kind, current_question=None, selected=None
         if field == "queries" and not selected:
             quoted_request = re.search(r'[«"]([^»"]+)[»"]', quote)
             value = quoted_request.group(1).strip() if quoted_request else wording(quote)
-        if field == "reasoning":
+        if field == "reasoning" and not selected:
             value = wording(quote)
         value = clean_decision(field, value)
         if not value:
@@ -730,13 +789,20 @@ def is_conversation_prompt(sentence, index, draft):
 def finish_discussion(project, index, plan, response):
     kind = plan["kind"]
     prospective = projected_draft(project,index) | plan["patches"].get(index,{})
+    raw_question = response.get("question")
     question = (question_for(project,index,prospective,response.get("question"),project["messages"],kind)
                 if not plan["proposal"] and not plan["teaching"]
                 and kind not in {"question","explain","example","hint","off_topic"} else None)
+    if response.get("offers_choices") and isinstance(raw_question, dict) and not plan["proposal"]:
+        candidate = question_for(project,index,prospective,
+                                 {**raw_question,"clarification":"Пользователь попросил сравнить варианты."},
+                                 project["messages"],"uncertain")
+        previous = plan["active_question"]
+        if candidate and candidate["choices"] and (not previous or previous["field"] == candidate["field"]):
+            question = candidate
     if not question and not plan["proposal"] and not plan["unresolved_reference"] and not plan["teaching"]:
         question = repair_passport_question(project,index,prospective,plan)
     reply = response.get("reply", "")
-    raw_question = response.get("question")
     if (index == 0 and not plan["teaching"] and isinstance(raw_question, dict)
             and unclear_participant_question(raw_question.get("prompt")) and artifact_participant(reply)):
         reply = ("Те, кто увидит готовую работу, могут отличаться от тех, кто будет работать с помощником. "
@@ -760,11 +826,12 @@ def finish_discussion(project, index, plan, response):
     elif plan["unresolved_reference"]:
         previous = plan["active_question"]
         if previous and previous.get("choices"):
-            reply = "Укажи название или номер одного из показанных вариантов либо опиши своё решение."
+            reply = ("Какие из показанных вариантов ты имеешь в виду? Можно назвать номер "
+                     "или коротко описать нужный подход.")
         elif previous:
             reply = f"Уточни, какой вариант ты имеешь в виду для решения «{previous['label']}»."
         else:
-            reply = "К какому решению относится твой выбор и какой вариант ты имеешь в виду?"
+            reply = "Какой именно подход ты хочешь выбрать? Напиши его своими словами."
     elif not reply and plan["patches"]:
         reply = "Сведения добавлены в карточку."
     elif not reply:

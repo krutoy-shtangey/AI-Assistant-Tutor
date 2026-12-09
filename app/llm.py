@@ -516,14 +516,31 @@ class RemoteModel:
             if index == 0:
                 task += (" " + PARTICIPANTS + "Если ученик просит помочь придумать ассистента, оттолкнись от его интересов "
                          "или повседневных задач и предложи несколько простых направлений на выбор.")
-            if options:
+            if options and not (question or {}).get("choices"):
                 task += (" Ученик пока не выбрал. Предложи два уместных варианта и объясни практическую разницу "
                          "и когда годится каждый. Используй текущий вопрос, последнюю обсуждаемую задачу "
                          "или next_decision_context, если они не дают направления. "
                          "Оставь выбор ученику и не повторяй вопрос без помощи.")
             task += " " + PERSONAL_TUTOR
-            return {"kind":"explain","reply":self.send(task,json.dumps(help_data,ensure_ascii=False)),
-                    "changes":[],"question":None}
+            structured = options and not (question or {}).get("choices")
+            if structured:
+                task += (" Верни JSON {reply,question}. Если предлагаешь сделать выбор сейчас, "
+                         "передай его в question с полями criterion, prompt, choices, allow_multiple и recommended. "
+                         "Выбери цель из open_decisions. choices — тексты вариантов в порядке показа, "
+                         "recommended — номер только при явной рекомендации. В reply объясни различия, "
+                         "не дублируя список и не предлагая другой выбор. Если выбора нет, question=null.")
+            elif question and question.get("choices"):
+                task += " Объясни уже показанные варианты по их номерам. Не меняй порядок и не добавляй новый список."
+            raw = self.send(task,json.dumps(help_data,ensure_ascii=False),structured=structured)
+            if structured:
+                try:
+                    result = json.loads(raw)
+                except ValueError:
+                    result = None
+                if isinstance(result, dict) and response_text(result.get("reply")):
+                    return {"kind":"explain","reply":result["reply"],"changes":[],"question":result.get("question"),
+                            "offers_choices":True}
+            return {"kind":"explain","reply":raw,"changes":[],"question":None}
         task = (
             "Ты только извлекаешь явно сообщённые решения, не отвечаешь и не задаёшь вопросы. "
             "Верни JSON {kind, decisions, changes}. kind описывает РЕПЛИКУ ПОЛЬЗОВАТЕЛЯ, не действие наставника: "

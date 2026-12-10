@@ -38,10 +38,33 @@ DIRECT_BRIEF = re.compile(
 )
 DIRECT_OUTPUT = re.compile(r"^(?:в ответ|на выходе)\s+(?:нуж(?:ен|на|но|ны)|ожида(?:ю|ется|ются))\s+", re.I)
 ROLE_OPENING = re.compile(r"^(?:ты\s+(?:—\s*)?|тебе\s+отводится\s+роль\s+).{3,180}$", re.I)
+INSTRUCTION_ROLE = re.compile(r"\b(?:помощник\w*|ассистент\w*|аналитик\w*|редактор\w*|консультант\w*|специалист\w*)\b", re.I)
+INSTRUCTION_DIRECTIVES = {
+    "exceptions": re.compile(r"^(?:если|когда|при нехватке)\b[^.!?]{4,}\b(?:попроси|спроси|уточни|сообщи|верни|откажи)\w*",re.I),
+    "limits": re.compile(r"^(?:(?:ничего|никогда)\s+)?не\s+\w+|^запрещ\w*",re.I),
+    "sources": re.compile(r"^(?:читай|используй|проверяй|бери|опирайся)\b[^.!?]{0,40}\b(?:только|источник\w*|документ\w*|материал\w*)\b",re.I),
+    "format": re.compile(r"^(?:дай|выдай|верни|оформляй|покажи|в ответе)\b",re.I),
+    "behavior": re.compile(r"^(?:найди|сравни|объясни|разбери|подбери|составь|проанализируй|выдели|сверь)\b",re.I),
+}
 STANDING_TASK = re.compile(r"^твоя\s+(?:основная\s+)?задача\s*(?:[:—–-]\s*)?(.+)", re.I)
+PREFERENCE_REASON = re.compile(
+    r"^(?:мне\s+(?:достаточно|подход\w*|удобн\w*|важн\w*|нуж\w*)|я\s+выбира\w*|"
+    r"так\s+(?:мне|я)\b)[^!?]{3,380}\b(?:чтобы|потому\s+что|так\s+как)\s+\S", re.I,
+)
+ASSISTANT_ROLE_REPLY = re.compile(
+    r"\b(?:ты\s+хочешь,?\s+чтобы\s+я\b|я\s+(?:приступлю\s+к\s+анализу|должен\s+буду|"
+    r"буду\s+(?:искать|анализировать|генерировать|подбирать))\b|"
+    r"пришли\s+мне\b[^.!?]{1,140}\bи\s+я\s+(?:начну|приступлю|смогу\s+выдать)\b)", re.I,
+)
 EMPTY_ACK = re.compile(
     r"^(?:сведения добавлены в карточку|ответ сохран[её]н|я понял замысел|ты хочешь,? чтобы|"
     r"вы хотите,? чтобы|заполните поле|опишите подробнее)\b", re.I,
+)
+COACHING_ACTION = re.compile(
+    r"(?:^|[.!?;]\s+|:\s+)(?:давай(?:те)?\s+|попробуй(?:те)?\s+)?"
+    r"(?:выбери\w*|сравни\w*|представь\w*|проверь\w*|возьми\w*|начни\w*|"
+    r"напиши\w*|приведи\w*|реши\w*|подумай\w*|укажи\w*|покажи\w*|"
+    r"уточни\w*|сформулируй\w*|попроси\w*|расскажи\w*|опиши\w*)(?:\b|$)", re.I,
 )
 
 
@@ -158,8 +181,9 @@ OTHER_USERS = re.compile(r"\b(?:друг(?:ие|их)\s+пользовател\w
 
 def personal_project(audience):
     return isinstance(audience, str) and not SHARED_USE.search(audience) and (
-        normalized(audience) in PERSONAL_AUDIENCE | {
+        normalized(audience).removeprefix("это ") in PERSONAL_AUDIENCE | {
             normalized(PERSONAL_USER), "автор проекта", "личное использование", "для личного использования",
+            "только для меня", "исключительно для меня",
         }
         or bool(PERSONAL_USE.search(audience))
     )
@@ -673,6 +697,19 @@ def literal_claims(text, index):
             yield {"stage":0, "field":"purpose", "source":"current", "quote":brief[0], "value":brief["brief"]}
         if task := instruction_task(text):
             yield {"stage":0, "field":"purpose", "source":"current", "quote":task, "value":task}
+        for clause in clauses(text):
+            if PREFERENCE_REASON.match(clause):
+                yield {"stage":0,"field":"reasoning","source":"current","quote":clause,"value":clause}
+    if index == 2:
+        parts = list(clauses(text))
+        if (len(parts) > 1 and ROLE_OPENING.fullmatch(parts[0]) and INSTRUCTION_ROLE.search(parts[0])
+                and "?" not in text):
+            yield {"stage":2,"field":"role","source":"current","quote":parts[0],"value":parts[0]}
+            for clause in parts[1:]:
+                for field, pattern in INSTRUCTION_DIRECTIVES.items():
+                    if pattern.match(clause):
+                        yield {"stage":2,"field":field,"source":"current","quote":clause,"value":clause}
+                        break
     if index <= 1:
         for requirement in EXPLICIT_REQUIREMENT.finditer(text):
             function, limit = requirement["function"], requirement["limit"]
@@ -871,6 +908,13 @@ def finish_discussion(project, index, plan, response):
     if not question and not plan["proposal"] and not plan["unresolved_reference"] and not plan["teaching"]:
         question = repair_passport_question(preview,index,prospective,plan)
     reply = response.get("reply", "")
+    if ASSISTANT_ROLE_REPLY.search(reply):
+        if "queries" in plan["patches"].get(0,{}):
+            reply = ("На этом примере можно проверить, хватает ли помощнику исходных материалов "
+                     "и понятно ли из запроса, какой ответ ты хочешь получить.")
+        elif index == 2:
+            reply = ("Постоянные правила действуют и в следующих разговорах. Проверь их на случае без материалов: "
+                     "инструкция должна подсказывать помощнику, как продолжить без догадок.")
     if (index == 0 and not plan["teaching"] and isinstance(raw_question, dict)
             and unclear_participant_question(raw_question.get("prompt")) and artifact_participant(reply)):
         reply = ("Те, кто увидит готовую работу, могут отличаться от тех, кто будет работать с помощником. "
@@ -933,13 +977,16 @@ def finish_discussion(project, index, plan, response):
         reply = ("Можно проверить этап." if not issues else discussion_guidance(preview,index,issues))
     if not any((question, plan["teaching"], instruction, plan["proposal"], plan["unresolved_reference"])) and issues:
         active = plan["active_question"] or {}
+        guidance = discussion_guidance(preview,index,issues)
         if ((local := displayed_discussion_question(preview,index)) and local.get("origin") == "local"
                 and active.get("field") != "inputs" and not any(
                     item.get("field") == "inputs" for item in preview["steps"][index].get("asked_decisions", [])
                 )):
             question = local
-            if reply == discussion_guidance(preview,index,issues):
+            if reply == guidance:
                 reply = "От способа получения материалов зависит, какие источники помощник сможет проверить."
+        elif plan["progress"] and guidance not in reply and not COACHING_ACTION.search(reply):
+            reply += " " + guidance
     if (plan["progress"] and not plan["proposal"] and not plan["teaching"] and not plan["decision_conflicts"]
             and not decision_gaps(project,index,prospective) and not formal(index,prospective,project)
             and "проверк" not in reply.casefold()):

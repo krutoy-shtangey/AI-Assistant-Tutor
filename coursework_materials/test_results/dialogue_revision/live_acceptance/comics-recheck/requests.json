@@ -1,0 +1,24 @@
+[
+  {
+    "test": "comics-recheck-1",
+    "estimated_input_tokens": 1601,
+    "limit": 650,
+    "status": "ok",
+    "reserve_rub": "2.2716",
+    "seconds": 7.472,
+    "phase": null,
+    "input_tokens": 1601,
+    "output_tokens": 292
+  },
+  {
+    "test": "comics-recheck-1",
+    "estimated_input_tokens": 1275,
+    "limit": 650,
+    "status": "ok",
+    "reserve_rub": "1.6620",
+    "seconds": 3.527,
+    "phase": null,
+    "input_tokens": 1275,
+    "output_tokens": 110
+  }
+]

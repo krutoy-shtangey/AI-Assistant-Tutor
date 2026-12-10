@@ -1,0 +1,35 @@
+[
+  {
+    "test": "comics-followthrough-1",
+    "estimated_input_tokens": 1135,
+    "limit": 650,
+    "status": "ok",
+    "reserve_rub": "1.4640",
+    "seconds": 2.764,
+    "phase": null,
+    "input_tokens": 1135,
+    "output_tokens": 85
+  },
+  {
+    "test": "comics-followthrough-3",
+    "estimated_input_tokens": 3470,
+    "limit": 900,
+    "status": "ok",
+    "reserve_rub": "4.6260",
+    "seconds": 10.368,
+    "phase": null,
+    "input_tokens": 3470,
+    "output_tokens": 385
+  },
+  {
+    "test": "comics-followthrough-3",
+    "estimated_input_tokens": 2327,
+    "limit": 900,
+    "status": "ok",
+    "reserve_rub": "2.9076",
+    "seconds": 3.041,
+    "phase": null,
+    "input_tokens": 2327,
+    "output_tokens": 96
+  }
+]

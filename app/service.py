@@ -37,7 +37,13 @@ def instruction(draft):
     return "\n\n".join(f"{label}\n{draft.get(key, '')}" for key, label in STAGES[2]["fields"] if draft.get(key))
 
 
-def opening_message(project):
+def opening_message(project, index=0):
+    if index:
+        draft = projected_draft(project,index)
+        issues = readiness_issues(project,index,draft)
+        text = (discussion_guidance(project,index,issues) if issues
+                else "Здесь уже можно использовать решения из предыдущих ответов. Посмотри, как они сочетаются, и проверь этап.")
+        return {"role":"tutor", "stage":index, "kind":"opening", "discussion_turn":True, "text":text}
     draft = projected_draft(project, 0) if project.get("discussion") else project["steps"][0]["draft"]
     idea = draft.get("purpose") or project.get("idea") or ""
     if idea and clean_decision("purpose", idea) and not meaningless(idea):
@@ -128,6 +134,10 @@ class Tutor:
         public = {key:value for key,value in project.items() if key not in {"operations", "_guide_retry"}}
         if project["level"] in LEVELS and not any(message["stage"] == 0 for message in project["messages"]):
             public["messages"] = [opening_message(project), *project["messages"]]
+        if project.get("discussion") and 0 < index < len(STAGES) and not any(
+            message["stage"] == index for message in project["messages"]
+        ):
+            public["messages"] = [*public["messages"], opening_message(project,index)]
         if project.get("discussion"):
             public["steps"] = [dict(step,draft=projected_draft(project,i)) for i,step in enumerate(project["steps"])]
             public["ready_for_review"] = False
@@ -211,6 +221,10 @@ class Tutor:
             self.save(project, op)
             if action == "review":
                 self.review(project, index)
+                following_stage = current(project)
+                if (project.get("discussion") and following_stage == index + 1 < len(STAGES)
+                        and not any(m["stage"] == following_stage for m in project["messages"])):
+                    project["messages"].append(opening_message(project,following_stage))
                 if project.get("adaptive") and not project.get("discussion") and isinstance(self.model, RemoteModel) and current(project) == index + 1 < len(STAGES):
                     following = project["steps"][index + 1]
                     if next_question(project, index + 1) is not None and not following.get("mentor_question"):
@@ -448,13 +462,22 @@ class Tutor:
             for change in changes:
                 if change.get("evidence"):
                     project["steps"][change["stage"]].setdefault("evidence", {})[change["field"]] = change["evidence"]
+            if project.get("discussion") and (next_stage := current(project)) < len(STAGES):
+                draft = projected_draft(project,next_stage)
+                issues = readiness_issues(project,next_stage,draft)
+                continuation = (discussion_guidance(project,next_stage,issues) if issues
+                                else "Теперь проверь, согласуются ли обновлённые решения с остальной работой.")
+                project["messages"].append({
+                    "role":"tutor", "stage":next_stage, "discussion_turn":True,
+                    "text":continuation, "at":now(),
+                })
             return
         self.save_draft(project, index, {**step["draft"], field: value}, manual_fields={field})
 
     def guide(self, project, index, payload, op, deliver, cancelled):
         messages = project["messages"]
-        if index == 0 and not any(message["stage"] == 0 for message in messages):
-            messages.append(opening_message(project))
+        if (index == 0 or project.get("discussion")) and not any(message["stage"] == index for message in messages):
+            messages.append(opening_message(project,index))
         question = (displayed_discussion_question(project,index) if project.get("discussion")
                     else next_question(project,index))
         displayed = question

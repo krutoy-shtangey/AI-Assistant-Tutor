@@ -1,0 +1,13 @@
+[
+  {
+    "test": "comics-requirements-1",
+    "estimated_input_tokens": 1096,
+    "limit": 650,
+    "status": "ok",
+    "reserve_rub": "1.3956",
+    "seconds": 1.572,
+    "phase": null,
+    "input_tokens": 1096,
+    "output_tokens": 67
+  }
+]

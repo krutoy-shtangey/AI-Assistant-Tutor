@@ -255,6 +255,7 @@ class DiscussionTests(unittest.TestCase):
                     self.assertEqual(proposal["changes"][0]["value"],offered["choices"][0])
                     self.call("confirm",stage=0,proposal=proposal["id"])
                     self.assertEqual(self.project["steps"][0]["draft"]["inputs"],offered["choices"][0])
+                    self.assertIn("удобно получить в ответ", self.project["messages"][-1]["text"])
                     self.assertEqual([d["status"] for d in self.project["decisions"] if d["destination"] == "inputs"],
                                      ["superseded","agreed"])
 
@@ -435,6 +436,59 @@ class DiscussionTests(unittest.TestCase):
         self.assertIn("постоянную инструкцию", reply)
         self.assertIn(f"Найди открытые материалы об одном конкретном случае и используй их, чтобы {task}", reply)
         self.assertIsNone(self.project["questions"][0])
+
+    def test_summary_without_a_next_step_gains_coaching_for_an_open_criterion(self):
+        self.turn("Создаю помощника для себя. Он сравнивает отчёты об экскурсиях.",
+                  changes=[change("purpose", "сравнивает отчёты об экскурсиях")])
+        self.turn("Первый вариант")
+        self.turn("Две темы и короткая справка к одной.", changes=[change("output","Две темы и короткая справка к одной")],
+                  reply="Так помощник выдаст две темы и короткую справку. Это ускорит подготовку.")
+        stage=self.project["steps"][0]["draft"]
+        reply=self.project["messages"][-1]["text"]
+        self.assertIn("Две темы",stage["output"])
+        self.assertFalse(stage["queries"])
+        self.assertIn("начни с одного набора материалов",reply)
+        self.assertFalse(self.project["ready_for_review"])
+
+    def test_extracts_a_rationale_next_to_an_example_and_keeps_the_mentor_role(self):
+        setup = "Это только для меня. Помощник нужен, чтобы сравнивать буклеты. Я пришлю PDF. Хочу короткую таблицу."
+        self.turn(setup,changes=[change("audience","Это только для меня"),change("purpose","сравнивать буклеты"),
+                                 change("inputs","PDF"),change("output","короткую таблицу")])
+        example = "Сравни две версии этого буклета"
+        rationale = "Мне удобна короткая таблица, чтобы быстро заметить расхождения"
+        self.turn(f"Например: «{example}». {rationale}.",changes=[change("queries",f"«{example}»")],
+                  reply="Ты хочешь, чтобы я сравнил буклеты. Пришли мне файлы и я приступлю к анализу.")
+        stage=self.project["steps"][0]["draft"]
+        self.assertEqual(stage["queries"],example)
+        self.assertEqual(stage["reasoning"],rationale + ".")
+        self.assertIn("На этом примере можно проверить",self.project["messages"][-1]["text"])
+        self.assertNotIn("пришли мне",self.project["messages"][-1]["text"].casefold())
+        self.assertTrue(self.project["ready_for_review"])
+
+    def test_instruction_remains_at_its_own_stage_when_model_tags_it_as_requirements(self):
+        stored = self.tutor.store.find(self.project["id"])
+        stored["steps"][0].update(status="accepted", draft={"audience":"Редакторы"})
+        stored["steps"][1]["status"] = "accepted"
+        self.tutor.store.update(stored)
+        self.project["revision"] = stored["revision"]
+        rule = ("Ты редактор каталога. Используй только документы из заявки. Сверь описания. "
+                "Покажи список расхождений. Не меняй файлы. Если заявки нет, попроси её. "
+                "Ограничение про заявки помогает проверить происхождение описаний.")
+        proposed = extraction("answer",[
+            change("limits","Не меняй файлы.",stage=1),
+            change("reasoning","Ограничение про заявки помогает проверить происхождение описаний.",stage=2),
+        ])
+        with patch.object(self.model,"send",side_effect=[
+            json.dumps(proposed),
+            json.dumps({"reply":"Ты хочешь, чтобы я проверил каталог. Я буду анализировать заявки.","question":None}),
+        ]):
+            self.call("guide",stage=2,message=rule)
+        draft=self.project["steps"][2]["draft"]
+        self.assertTrue(self.project["ready_for_review"])
+        self.assertEqual(draft["exceptions"].rstrip("."),"Если заявки нет, попроси её")
+        self.assertEqual(draft["limits"].rstrip("."),"Не меняй файлы")
+        self.assertIn("Постоянные правила", self.project["messages"][-1]["text"])
+        self.assertFalse(self.project["steps"][1].get("proposal"))
 
     def test_placeholder_is_not_a_decision_and_next_answer_can_fill_the_gap(self):
         self.turn("Хочу помощника по музейным памяткам.", changes=[

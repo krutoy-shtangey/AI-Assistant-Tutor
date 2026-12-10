@@ -1,0 +1,46 @@
+[
+  {
+    "test": "comics-1",
+    "estimated_input_tokens": 1803,
+    "limit": 900,
+    "status": "ok",
+    "reserve_rub": "2.3436",
+    "seconds": 3.406,
+    "phase": null,
+    "input_tokens": 1803,
+    "output_tokens": 150
+  },
+  {
+    "test": "comics-1",
+    "estimated_input_tokens": 1404,
+    "limit": 900,
+    "status": "ok",
+    "reserve_rub": "1.8156",
+    "seconds": 2.436,
+    "phase": null,
+    "input_tokens": 1404,
+    "output_tokens": 109
+  },
+  {
+    "test": "comics-3",
+    "estimated_input_tokens": 3063,
+    "limit": 650,
+    "status": "ok",
+    "reserve_rub": "3.8652",
+    "seconds": 6.329,
+    "phase": null,
+    "input_tokens": 3063,
+    "output_tokens": 158
+  },
+  {
+    "test": "comics-3",
+    "estimated_input_tokens": 2113,
+    "limit": 650,
+    "status": "ok",
+    "reserve_rub": "2.6172",
+    "seconds": 2.389,
+    "phase": null,
+    "input_tokens": 2113,
+    "output_tokens": 68
+  }
+]

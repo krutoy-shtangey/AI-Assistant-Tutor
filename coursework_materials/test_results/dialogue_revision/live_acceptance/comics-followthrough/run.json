@@ -1,0 +1,7 @@
+{
+  "scenario": "comics-followthrough",
+  "previous": "170.29377652",
+  "limit": "209.28177652",
+  "cap": "38.988",
+  "model": "yandexgpt/latest"
+}

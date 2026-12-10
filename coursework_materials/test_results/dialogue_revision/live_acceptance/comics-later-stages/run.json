@@ -1,0 +1,7 @@
+{
+  "scenario": "comics-later-stages",
+  "previous": "180.68697652",
+  "limit": "209.28177652",
+  "cap": "28.5948",
+  "model": "yandexgpt/latest"
+}

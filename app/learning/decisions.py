@@ -27,13 +27,21 @@ LEARNING_GOALS = (
 CLAUSES = re.compile(r"(?<=[.!?;])\s+|\n|,\s*(?=(?:сам\b|(?:он|она|ассистент|помощник)\s+(?:не|никогда)\b))", re.I)
 TENTATIVE = re.compile(r"^(?:я\s+)?(?:возможно|наверное|может быть|не знаю|не уверен\w*|предположим|если бы)\b", re.I)
 UNDECIDED = re.compile(r"^(?:например)\b", re.I)
-MISSING = re.compile(r"\b(?:нет\s+\w+|без\s+\w+|не\s+(?:хватает|указан\w*|назван\w*|предоставл\w*|извест\w*)|"
-                     r"нехватк\w*|недостат\w*|отсутств\w*|пропущен\w*)\b", re.I)
+MISSING = re.compile(
+    r"\b(?:нет\s+\w+|без\s+\w+|не\s+(?:хватает|указан\w*|назван\w*|предоставл\w*|"
+    r"извест\w*|прилож\w*|прикреп\w*|присла\w*|переда\w*)|"
+    r"забы\w*\s+(?:приложить|прикрепить|прислать|передать|указать)|"
+    r"нехватк\w*|недостат\w*|отсутств\w*|пропущен\w*)\b", re.I,
+)
 OFFTOPIC = re.compile(r"\b(?:вне\s+(?:темы|задачи|области)|не\s+по\s+тем[еы]|не\s+относится\s+к|"
                       r"(?:посторонн\w*|нерелевантн\w*|другие|чужие)\s+(?:вопрос\w*|запрос\w*|тем\w*))\b", re.I)
 REACTION = re.compile(r"\b(?:уточн\w*|спрос\w*|запрос\w*|запраш\w*|попрос\w*|сообщ\w*|отвеч\w*|ответ\w*|"
                       r"откаж\w*|отказ\w*|верн\w*|перенаправ\w*|останов\w*|прекрат\w*|покаж\w*|выда\w*)\b", re.I)
 CHECK = re.compile(r"\b(?:для проверки|при проверке|чтобы проверить|в тесте|проверю|проверяем|проверим)\b", re.I)
+TEST_WITH_OUTCOME = re.compile(
+    r"^(?:я\s+)?(?:бы\s+)?(?:проверил\w*|проверю|сверил\w*|сверю)"
+    r"\b[^:!?]{0,160}(?:\s*:\s*|,\s*(?:что|ли)\s+)[^!?]{8,}", re.I,
+)
 CONDITION = re.compile(r"\b(?:если|при|когда|без)\b", re.I)
 BOUNDARY = re.compile(r"\b(?:нельзя|запрещ\w*|не\s+\w+|никогда\s+\w+|только)\b", re.I)
 
@@ -47,6 +55,8 @@ def classify_rule(text):
     if "?" in text or UNDECIDED.match(text) or TENTATIVE.match(text):
         return ()
     missing, off_topic = MISSING.search(text), OFFTOPIC.search(text)
+    if TEST_WITH_OUTCOME.search(text):
+        return ("behavior_check",)
     if REACTION.search(text):
         if CHECK.search(text) and CONDITION.search(text):
             return (("behavior_check", "missing_information_policy")

@@ -1,0 +1,15 @@
+{
+  "added_rub": "1.3956",
+  "with_reserves": "180.68697652",
+  "requests": 1,
+  "tokenizer_calls": 1,
+  "limit": "215.71857652",
+  "preflight": [
+    {
+      "test": "comics-requirements-1",
+      "input_tokens": 1096,
+      "output_cap": 650,
+      "reserve_rub": "2.2488"
+    }
+  ]
+}

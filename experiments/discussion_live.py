@@ -34,6 +34,9 @@ def cumulative_yandex_cost():
     for journal in (OUT / "comprehensive").glob("*/requests.json"):
         previous = Decimal(read(journal.with_name("run.json"))["estimate_before_rub"])
         estimates.append(previous + sum((Decimal(row["reserve_rub"]) for row in read(journal)), Decimal(0)))
+    for journal in (OUT / "live_acceptance").glob("*/requests.json"):
+        previous = Decimal(read(journal.with_name("run.json"))["previous"])
+        estimates.append(previous + sum((Decimal(row["reserve_rub"]) for row in read(journal)), Decimal(0)))
     return max(estimates)
 
 

@@ -1,0 +1,33 @@
+{
+  "added_rub": "10.6416",
+  "with_reserves": "159.92337652",
+  "requests": 4,
+  "tokenizer_calls": 4,
+  "limit": "209.28177652",
+  "preflight": [
+    {
+      "test": "comics-1",
+      "input_tokens": 1803,
+      "output_cap": 900,
+      "reserve_rub": "3.3972"
+    },
+    {
+      "test": "comics-1",
+      "input_tokens": 1404,
+      "output_cap": 900,
+      "reserve_rub": "2.9184"
+    },
+    {
+      "test": "comics-3",
+      "input_tokens": 3063,
+      "output_cap": 650,
+      "reserve_rub": "4.6092"
+    },
+    {
+      "test": "comics-3",
+      "input_tokens": 2113,
+      "output_cap": 650,
+      "reserve_rub": "3.4692"
+    }
+  ]
+}

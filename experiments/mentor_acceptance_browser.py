@@ -140,6 +140,8 @@ def run_case(page, base, directory, case, model):
     }
     for stage, (text, extract, reply) in enumerate(project_turns(case)):
         if stage in stage_lessons:
+            expect(page.locator(".chat-log article.message")).to_have_count(1)
+            expect(page.locator(".chat-tail article.message")).to_have_count(0)
             question, explanation = stage_lessons[stage]
             old_draft = state()["steps"][stage]["draft"]
             after, _, shown = say(model.turn(question,reply=explanation))

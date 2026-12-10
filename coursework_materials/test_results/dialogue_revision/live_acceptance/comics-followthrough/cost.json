@@ -1,0 +1,27 @@
+{
+  "added_rub": "8.9976",
+  "with_reserves": "179.29137652",
+  "requests": 3,
+  "tokenizer_calls": 3,
+  "limit": "209.28177652",
+  "preflight": [
+    {
+      "test": "comics-followthrough-1",
+      "input_tokens": 1135,
+      "output_cap": 650,
+      "reserve_rub": "2.2956"
+    },
+    {
+      "test": "comics-followthrough-3",
+      "input_tokens": 3470,
+      "output_cap": 900,
+      "reserve_rub": "5.3976"
+    },
+    {
+      "test": "comics-followthrough-3",
+      "input_tokens": 2327,
+      "output_cap": 900,
+      "reserve_rub": "4.0260"
+    }
+  ]
+}

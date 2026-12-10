@@ -22,6 +22,15 @@ QUESTION_INTENTS = {
     "inputs": r"(?:что\s+.*(?:переда[её]т|отправля[её]т|пришл[её]т|получает на вход)|какие\s+.*(?:входные данные|передавать))",
     "output": r"(?:что\s+.*(?:получ\w+\s+в ответ|должно быть в ответе)|какой\s+.*(?:ожидаемый\s+результат|результат\s+(?:должен|вы ожидаете|нужно получить)))",
 }
+QUESTION_CONCEPTS = (
+    (r"\b(?:вне темы|не по теме|посторонн\w*\s+(?:вопрос|запрос)\w*)\b", {1:"offtopic",2:"exceptions",4:"cases"}),
+    (r"\b(?:если|когда|при)\b[^?]{0,80}\b(?:нет|не хватает|не указан\w*|не прилож\w*|недостат\w*|нехватк\w*)\b",
+     {1:"missing",2:"exceptions",3:"missing",4:"cases"}),
+    (r"\b(?:из каких источников|откуда\s+(?:он|помощник|ассистент)\s+(?:будет брать|возьмёт)|"
+     r"на каких источниках)\b", {2:"sources",3:"sources"}),
+    (r"\b(?:как часто|кто будет)\s+[^?]{0,35}\b(?:обновлять|проверять верси\w*)\b", {3:"update"}),
+    (r"\b(?:в каком формате|как будет выглядеть ответ)\b", {0:"output",1:"format",2:"format"}),
+)
 FIELD_PREFIX = re.compile(
     r"^(?:идея|цель|назначение|(?:типичный\s+)?запрос|аудитория|вход(?:ные данные)?|"
     r"результат|ожидаемый результат|выход|ограничения|функции|формат|обоснование)\s*[:—]\s*",
@@ -263,6 +272,13 @@ def readiness_issues(project, index, draft):
     return formal(index, draft, project) or unambiguous_content_issues(index, draft)
 
 
+def lesson_state(project, index):
+    draft = projected_draft(project,index)
+    issues = readiness_issues(project,index,draft)
+    gaps = list(dict.fromkeys([*unresolved_topics(project,index,draft), *(note["field"] for note in issues)]))
+    return draft, issues, gaps
+
+
 def add_choices(question, choices, allow_multiple=False, recommended=None):
     question.update(choices=choices, question_text=question["prompt"], allow_multiple=allow_multiple)
     question["prompt"] += "\n\n" + "\n".join(f"{i}. {item}" for i, item in enumerate(choices, 1))
@@ -293,12 +309,9 @@ def displayed_discussion_question(project, index):
     step = project["steps"][index]
     if step["status"] == "accepted" or step.get("proposal"):
         return None
-    draft = projected_draft(project,index)
-    personal = personal_project(projected_draft(project,0).get("audience"))
-    if (question := step.get("mentor_question")) and question.get("origin") != "local" and not (
-        (draft.get(question["field"]) and question["field"] not in decision_gaps(project,index,draft))
-        or unsuitable_question(question["prompt"],personal,index)
-    ):
+    draft, _, gaps = lesson_state(project,index)
+    question = step.get("mentor_question")
+    if question and question.get("origin") != "local" and question_matches_lesson(project,index,question,draft,gaps):
         return question
     last = next((msg for msg in reversed(project["messages"]) if msg["stage"] == index and msg["role"] == "tutor"), {})
     if last.get("discussion_turn") and not question:
@@ -308,6 +321,14 @@ def displayed_discussion_question(project, index):
             return question
         return input_choices(draft)
     return None
+
+
+def question_matches_lesson(project, index, question, draft, gaps):
+    field, prompt = question["field"], question["prompt"]
+    supported = field in gaps or (index == 1 and field in {"allowed","format","data"} and not draft.get(field))
+    personal = personal_project(projected_draft(project,0).get("audience"))
+    return (supported and question_subject(index,prompt) in (None,field)
+            and not unsuitable_question(prompt,personal,index))
 
 
 def discussion_guidance(project, index, issues):
@@ -320,16 +341,16 @@ def discussion_guidance(project, index, issues):
             "purpose": "Начни с задачи, которую ты хотел бы поручить помощнику. Можно описать черновую идею или попросить помочь с выбором.",
             "audience": "Представь, кто будет открывать чат и обращаться к помощнику. Это можешь быть ты или кто-то ещё.",
             "inputs": input_choices(scope)["prompt"],
-            "output": ("Представь, что ты уже обратился к помощнику. Что тебе было бы удобно получить в ответ, "
-                       "чтобы сразу использовать результат?"),
+            "output": ("Представь, что ты уже обратился к помощнику. Опиши результат, который тебе было бы удобно "
+                       "получить в ответ и использовать сразу."),
             "queries": ("Постоянные правила описывают работу помощника, а разовый запрос задаёт один случай. "
                         + (f"Для твоего результата «{scope['output'].rstrip('.')}» начни с одного набора материалов "
                            "или одной ситуации, на которой можно показать полезный ответ."
                            if scope.get("output") and len(scope["output"]) <= 120 else
                            "Начни с одной ситуации или одного материала, который ты реально передашь помощнику.")),
-            "reasoning": ("Что в выбранном варианте облегчает твою работу? Сравни его с ближайшей альтернативой, "
+            "reasoning": ("Объясни, что в выбранном варианте облегчает твою работу. Сравни его с ближайшей альтернативой, "
                           "например по времени, усилиям или возможности проверить результат." if personal else
-                          "Сравни выбранный результат с другим вариантом. Как он поможет человеку, который будет работать с помощником?"),
+                          "Сравни выбранный результат с другим вариантом. Объясни, чем он лучше подходит для человека, который будет работать с помощником."),
         }
         open_fields = {note["field"] for note in issues}
         for field in tips:
@@ -345,9 +366,31 @@ def discussion_guidance(project, index, issues):
     if index == 2:
         if fields == {"reasoning"}:
             return "Выбери одно правило и представь, что его убрали. Опиши, на каком запросе это стало бы заметно и какую ошибку правило предотвращает."
+        if fields <= {"sources","limits","exceptions","format","reasoning"}:
+            for field, tip in (
+                ("sources","Укажи в инструкции, какие материалы помощнику можно использовать. От этого зависит, сможет ли человек проверить ответ."),
+                ("limits","Возьми одно согласованное ограничение. Покажи, что помощник должен сделать вместо запрещённого действия."),
+                ("exceptions","Добавь правило для одного сбоя. Укажи, что помощник делает, прежде чем продолжить работу."),
+                ("format","Опиши, из каких частей состоит полезный ответ. Эти части можно потом проверить в тестовом запросе."),
+            ):
+                if field in fields:
+                    return tip
         return "Возьми согласованное требование и запиши его как постоянное правило. Для типичного сбоя удобно начать словами «Если данных не хватает, сделай…»."
     if index == 3:
+        if "strategy" not in fields:
+            for field, tip in (
+                ("sources","Уточни, какой материал подтверждает ответ и по чему можно узнать нужный источник."),
+                ("update","Опиши, как узнаешь, что материал устарел, и кто отвечает за его замену."),
+                ("tools","Реши, достаточно ли передавать сведения в запросе или помощнику нужен внешний доступ. Для доступа укажи, что он сможет получить."),
+                ("rules","Покажи, на какие сведения помощник может ссылаться, и как отличить их от догадок."),
+                ("missing","Опиши, что помощник скажет, если нужный источник недоступен. Например, он может сообщить об этом и попросить материал."),
+                ("reasoning","Объясни, почему выбранного способа получения сведений хватит для твоего проекта."),
+            ):
+                if field in fields:
+                    return tip
         return "Сравни материалы, которые человек пришлёт в запросе, и источники, которые нужно хранить отдельно. При внешнем источнике уточни, как проверить его версию и что делать без доступа."
+    if fields == {"reasoning"}:
+        return "Выбери один уже описанный тест и объясни, какую ошибку он обнаружит, даже если на обычных запросах помощник отвечает хорошо."
     return "Проверь, как один и тот же навык работает при обычном запросе, при нехватке материалов и за пределами темы. Для каждого случая назови видимый признак успеха."
 
 
@@ -355,10 +398,16 @@ def model_context(project, index, message, question, turn, intent):
     stage = project["steps"][index]
     audience = projected_draft(project, 0).get("audience")
     personal = personal_project(audience)
-    draft = projected_draft(project, index)
-    issues = readiness_issues(project, index, draft)
-    recent = [{"role": m["role"], "text": m["text"][:600]} for m in discussion_history(project)[-5:]
-              if m.get("turn") != turn and not m.get("error") and m.get("kind") != "opening"]
+    draft, issues, gaps = lesson_state(project,index)
+    recent = []
+    for msg in discussion_history(project)[-5:]:
+        if msg.get("turn") == turn or msg.get("error") or msg.get("kind") == "opening":
+            continue
+        text = msg["text"]
+        if msg["stage"] == 2 and msg["role"] == "user" and not msg.get("intent"):
+            text = next((part for part in clauses(text) if wants_explanation(part)), "")
+        if text:
+            recent.append({"role":msg["role"],"text":text[:600]})
     earlier_question = next((m["text"] for m in reversed(recent)
                              if m["role"] == "user" and wants_explanation(m["text"])), "")
     return {
@@ -382,13 +431,59 @@ def model_context(project, index, message, question, turn, intent):
         "recent_dialogue": recent,
         "decision_keys": {section:list(decision_fields(i)) for i, section in enumerate(DECISION_SECTIONS)},
         "learning_criteria": learning_criteria(),
-        "open_criteria": decision_gaps(project, index, draft),
+        "open_criteria": gaps,
         "open_decisions": [{"criterion":criterion_id(index, field), "topic":decision_fields(index).get(field, field)}
-                           for field in decision_gaps(project, index, draft)],
+                           for field in gaps],
         "decisions": [item for item in active_decisions(project)
                       if item["current"] or item["status"] in {"pending", "unclassified"}][-24:],
         "course_materials": for_stage(index, message, earlier_question)[:2] if intent or wants_explanation(message) else [],
     }
+
+
+def mentor_payload(context, operation):
+    """Keep authored evidence and project material in different wire fields."""
+    index = context["stage"]
+    keys = ("project","stage","level","active_question","assistant_user","personal_use","pending")
+    data = {key:context[key] for key in keys}
+    if operation != "extract":
+        data["pending"] = [item if item["stage"] != 2 else {"stage":2,"field":item["field"]}
+                           for item in context["pending"]]
+    for key in {
+        "extract":("learning_criteria","open_criteria"),
+        "teach":("goal","open_decisions","next_decision_context"),
+        "help":("goal","open_decisions","next_decision_context"),
+    }[operation]:
+        data[key] = context[key]
+    current = next((row for row in context["author"] if row["id"] == "current"), None)
+    history = [row for row in context["author"] if row["id"] != "current" and row["stage"] != 2]
+    if operation == "extract":
+        history = history[:1] + history[-5:] if len(history) > 6 else history
+        data["author"] = [dict(row,text=row["text"][:560]) for row in history]
+    elif operation == "help":
+        data["author"] = [dict(row,text=row["text"][:400]) for row in history[-3:]]
+    else:
+        data["author"] = []
+
+    if index == 2 and current and operation != "help":
+        data["project_material"] = {"id":"current","type":"assistant_instruction_draft"}
+        if operation == "extract":
+            data["project_material"]["text"] = current["text"]
+        elif wants_explanation(current["text"]):
+            data["learner_question"] = next((part for part in clauses(current["text"]) if wants_explanation(part)), "")
+    elif current and operation != "help":
+        data["author"].append(current)
+
+    card = []
+    for section in context["card"]:
+        values = section["values"]
+        if section["stage"] == 2:
+            if operation == "extract" and index == 2 and "project_material" in data and values:
+                data["project_material"]["previous_draft"] = values
+            section = dict(section, documented=list(values))
+            values = {}
+        card.append(dict(section,values=values))
+    data["card"] = card
+    return data
 
 
 def question_for(project, index, draft, raw, messages, kind):
@@ -403,7 +498,7 @@ def question_for(project, index, draft, raw, messages, kind):
     prompt = prompt.strip()
     if not 10 <= len(prompt) <= 300 or not prompt.endswith("?") or prompt.count("?") != 1:
         return None
-    described = next((key for key, pattern in QUESTION_INTENTS.items() if re.search(pattern, prompt.casefold())), field)
+    described = question_subject(index,prompt) or field
     if described != field:
         return None
     audience = (draft if index == 0 else projected_draft(project, 0)).get("audience")
@@ -452,6 +547,14 @@ def question_for(project, index, draft, raw, messages, kind):
         add_choices(question, [item.strip() for item in choices],
                     raw.get("allow_multiple") is True, raw.get("recommended"))
     return question
+
+
+def question_subject(index, text):
+    for pattern, targets in QUESTION_CONCEPTS:
+        if index in targets and re.search(pattern,text,re.I):
+            return targets[index]
+    return next((key for key, pattern in QUESTION_INTENTS.items()
+                 if key in decision_fields(index) and re.search(pattern,text,re.I)), None)
 
 
 QUESTION_FILLER = {"как", "какой", "какие", "что", "для", "кому", "кто", "каким", "этого", "должен",
@@ -882,18 +985,15 @@ def repair_passport_question(project, index, draft, plan):
 def is_conversation_prompt(sentence, index, draft):
     if "?" in re.sub(r'«[^»]+»|"[^"]+"', "", sentence):
         return True
-    if index != 0 or not re.search(r"\b(?:давай(?:те)?|уточни\w*|расскажи\w*|назови\w*|опиши\w*)\b",
-                                  sentence, re.I):
+    if not re.search(r"\b(?:давай(?:те)?|уточни\w*|расскажи\w*|назови\w*|опиши\w*)\b",sentence,re.I):
         return False
-    return any(draft.get(field) and re.search(pattern, sentence.casefold())
-               for field, pattern in QUESTION_INTENTS.items())
+    return bool(draft.get(question_subject(index,sentence)))
 
 
 def finish_discussion(project, index, plan, response):
     kind = plan["kind"]
     preview = prospective_project(project, plan)
-    prospective = projected_draft(preview,index)
-    issues = readiness_issues(preview,index,prospective)
+    prospective, issues, gaps = lesson_state(preview,index)
     raw_question = response.get("question")
     question = (question_for(preview,index,prospective,response.get("question"),project["messages"],kind)
                 if not plan["proposal"] and not plan["teaching"]
@@ -988,7 +1088,7 @@ def finish_discussion(project, index, plan, response):
         elif plan["progress"] and guidance not in reply and not COACHING_ACTION.search(reply):
             reply += " " + guidance
     if (plan["progress"] and not plan["proposal"] and not plan["teaching"] and not plan["decision_conflicts"]
-            and not decision_gaps(project,index,prospective) and not formal(index,prospective,project)
+            and not gaps and not issues
             and "проверк" not in reply.casefold()):
         reply += " Можно проверить этап."
     plan.update(next_question=question,contextual=question,reply=reply)

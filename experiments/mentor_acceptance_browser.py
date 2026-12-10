@@ -16,6 +16,7 @@ class OfflineMentor(RemoteModel):
         super().__init__("local-fixture", "https://example.test", "Локальный проверочный адаптер", 0, 1)
         self.records = {}
         self.asked = []
+        self.submission = None
 
     def open_completion(self, *args, **kwargs):
         raise AssertionError("This browser experiment cannot contact a model provider")
@@ -24,6 +25,10 @@ class OfflineMentor(RemoteModel):
         data = json.loads(user)
         if "request" in data:
             text = data["request"]
+        elif "project_material" in data:
+            if "text" in data["project_material"]:
+                self.submission = data["project_material"]["text"]
+            text = self.submission
         else:
             text = next(row["text"] for row in data["author"] if row["id"] == "current")
         self.asked.append(text)
@@ -42,7 +47,7 @@ class OfflineMentor(RemoteModel):
                              checked=["meaning","reasoning"],passed=["meaning","reasoning"],next_action="Продолжай.")
 
 
-def run_case(page, base, directory, case, model):
+def run_case(page, base, directory, case, model, checkpoints=False):
     from playwright.sync_api import expect
 
     pid = new_project(page, base, case.title)
@@ -142,6 +147,12 @@ def run_case(page, base, directory, case, model):
         if stage in stage_lessons:
             expect(page.locator(".chat-log article.message")).to_have_count(1)
             expect(page.locator(".chat-tail article.message")).to_have_count(0)
+            if checkpoints and stage >= 2:
+                snapshots = directory/"checkpoints"
+                snapshots.mkdir(exist_ok=True)
+                (snapshots/f"{case.slug}-{stage + 1}.json").write_text(json.dumps({
+                    "origin":"local_browser_fixture","stage":stage+1,"state":state(),
+                },ensure_ascii=False,indent=2),encoding="utf-8")
             question, explanation = stage_lessons[stage]
             old_draft = state()["steps"][stage]["draft"]
             after, _, shown = say(model.turn(question,reply=explanation))
@@ -206,6 +217,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out",type=Path,required=True)
     parser.add_argument("--case",choices=[case.slug for case in CASES])
+    parser.add_argument("--checkpoints",action="store_true",help="Save isolated starting states for stages 3–5.")
     args = parser.parse_args()
     args.out.mkdir(parents=True,exist_ok=True)
     outcomes = {}
@@ -218,7 +230,7 @@ def main():
                     continue
                 page = browser.new_page(accept_downloads=True,reduced_motion="reduce")
                 try:
-                    run_case(page,base,args.out,case,model)
+                    run_case(page,base,args.out,case,model,args.checkpoints)
                     outcomes[case.slug] = "passed"
                 except Exception as error:
                     outcomes[case.slug] = {"error":str(error),"url":page.url}

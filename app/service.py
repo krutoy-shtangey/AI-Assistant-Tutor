@@ -13,8 +13,8 @@ from app.learning.course import DIAGNOSTIC_QUESTIONS, DIAGNOSTIC_TASK, LEVELS, S
 from app.learning.dialogue import KINDS, SOURCES, WRITING_KINDS, clarification, learning_hint, meaningless, plan_turn, source_links
 from app.learning.discussion import (
     PERSONAL_USER, asks_for_options, contextual_answer, discussion_guidance, discussion_plan,
-    displayed_discussion_question, finish_discussion, personal_project, previous_choice_for_revision,
-    readiness_issues, recover_personal_audience, unsuitable_question, upgrade,
+    displayed_discussion_question, finish_discussion, lesson_state, personal_project, previous_choice_for_revision,
+    question_matches_lesson, readiness_issues, recover_personal_audience, unsuitable_question, upgrade,
 )
 from app.learning.guidance import HELP, fields, next_question
 from app.learning.knowledge import for_stage
@@ -142,8 +142,7 @@ class Tutor:
             public["steps"] = [dict(step,draft=projected_draft(project,i)) for i,step in enumerate(project["steps"])]
             public["ready_for_review"] = False
             if index < len(STAGES):
-                draft = public["steps"][index]["draft"]
-                issues = readiness_issues(project,index,draft)
+                draft, issues, _ = lesson_state(project,index)
                 review = project["steps"][index].get("review") or {}
                 needs_revision = (review.get("status") in {"insufficient", "revise"}
                                   and review.get("origin") != "model_error")
@@ -521,9 +520,10 @@ class Tutor:
                     question = previous
                 elif not question and not contextual_answer(text, None)[1] and not project["steps"][index].get("proposal"):
                     resume = project["steps"][index].get("resume_question")
-                    if (resume and not resume.get("choices") and not unsuitable_question(resume["prompt"], personal,index)
-                            and not projected_draft(project,index).get(resume["field"])):
-                        question = resume
+                    if resume and not resume.get("choices"):
+                        draft, _, gaps = lesson_state(project,index)
+                        if question_matches_lesson(project,index,resume,draft,gaps):
+                            question = resume
                 user.update(discussion=True, decision_evidence=False, answer_question=question)
             last_prompt = next((m for m in reversed(messages) if m["stage"] == index and m.get("question_field")), {})
             if question and (not project.get("discussion") or question == displayed) and (question["field"] != last_prompt.get("question_field") or

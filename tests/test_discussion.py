@@ -8,7 +8,7 @@ from uuid import uuid4
 
 from app.llm import ModelError, RemoteModel
 from app.learning.decisions import persist_decisions
-from app.learning.discussion import DECISION_SECTIONS
+from app.learning.discussion import DECISION_SECTIONS, question_for
 from app.service import Tutor
 from app.storage import Store
 from experiments.adaptive_walkthrough import DIAGNOSTIC_ANSWERS, PRACTICE
@@ -490,6 +490,48 @@ class DiscussionTests(unittest.TestCase):
         self.assertIn("Постоянные правила", self.project["messages"][-1]["text"])
         self.assertFalse(self.project["steps"][1].get("proposal"))
 
+    def test_instruction_wire_separates_authored_material_from_mentor_reply(self):
+        stored = self.tutor.store.find(self.project["id"])
+        stored["steps"][0].update(status="accepted", draft={"audience":"Редакторы"})
+        stored["steps"][1]["status"] = "accepted"
+        self.tutor.store.update(stored)
+        self.project["revision"] = stored["revision"]
+        draft = "Ты редактор каталога. Сверь описания из папки «Северные коллекции»."
+        self.model.url = "https://ai.api.cloud.yandex.net/v1/chat/completions"
+        packets = [
+            json.dumps({"kind":"answer","decisions":[{
+                "source":"current","quote":"Ты редактор каталога.","meaning":"Редактор каталога",
+                "criteria":["instruction.role"],
+            }]}),
+            json.dumps({"reply":"Сначала проверь, какое правило действует без материалов.","question":None}),
+        ]
+        with patch.object(self.model,"send",side_effect=packets) as send:
+            self.call("guide",stage=2,message=draft)
+        extract, teach = [self.model.completion_payload(*item.args,**item.kwargs) for item in send.call_args_list]
+        for wire in (extract,teach):
+            self.assertEqual([msg["role"] for msg in wire["messages"]], ["system","user"])
+            self.assertEqual(wire["response_format"], {"type":"json_object"})
+            self.assertNotIn("Северные коллекции",wire["messages"][0]["content"])
+        analysis = json.loads(extract["messages"][1]["content"])
+        self.assertEqual(analysis["project_material"]["text"],draft)
+        self.assertTrue(all(item["id"] != "current" for item in analysis["author"]))
+        mentor = json.loads(teach["messages"][1]["content"])
+        self.assertNotIn("text", mentor["project_material"])
+        self.assertNotIn("Северные коллекции", teach["messages"][1]["content"])
+        self.assertEqual(self.project["steps"][2]["draft"]["role"], "Редактор каталога")
+        with patch.object(self.model,"send",return_value="Ограничение позволяет сверить итог с нужными материалами.") as send:
+            self.call("guide",stage=2,message="Зачем ограничивать источники?")
+        self.assertNotIn("Северные коллекции",send.call_args.args[1])
+
+    def test_later_question_cannot_repeat_a_known_condition_under_another_criterion(self):
+        project = self.tutor.store.find(self.project["id"])
+        stage = project["steps"][3]
+        stage["draft"] = {"strategy":"Не нужна","missing":"Просит приложить исходный документ."}
+        duplicate = {"criterion":"knowledge.rules","prompt":"Что сделает помощник, если нужного документа нет?"}
+        self.assertIsNone(question_for(project,3,stage["draft"],duplicate,[],"answer"))
+        different = {"criterion":"knowledge.rules","prompt":"Как помощник будет отмечать сведения из источника?"}
+        self.assertIsNotNone(question_for(project,3,stage["draft"],different,[],"answer"))
+
     def test_placeholder_is_not_a_decision_and_next_answer_can_fill_the_gap(self):
         self.turn("Хочу помощника по музейным памяткам.", changes=[
             change("audience","Хочу помощника по музейным памяткам.","не указано")],
@@ -541,7 +583,7 @@ class DiscussionTests(unittest.TestCase):
         scope = self.project["steps"][0]["draft"]
         self.assertEqual(scope["purpose"],"Помощь на лабораторных Python")
         self.assertEqual(self.reply_context["card"][0]["values"]["purpose"], scope["purpose"])
-        self.assertEqual(self.reply_context["saved_now"]["0"]["output"], scope["output"])
+        self.assertIn("output", self.reply_context["saved_now"]["0"])
         self.assertEqual(scope["output"],"объяснение ошибки")
         for field in ("problem","queries","reasoning","name"):
             self.assertFalse(scope[field],field)

@@ -1,0 +1,13 @@
+✔ Markdown retains structure and escapes executable markup (1.903209ms)
+✔ SSE parses split frames including UTF-8 characters (37.838791ms)
+✔ scroll stops at the start of a long turn and respects manual reading (0.226375ms)
+✔ following resumes when a reader manually returns to the bottom (0.081625ms)
+✔ mentor questions have no duplicate text input or empty option row (3.408875ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 104.755792

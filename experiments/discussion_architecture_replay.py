@@ -72,7 +72,7 @@ class RecordedModel(RemoteModel):
 
 def stored_state(view):
     state = {key:deepcopy(value) for key,value in view.items()
-             if key not in {"current","completed","questions","ready_for_review"}}
+             if key not in {"current","completed","questions","ready_for_review","review_guidance"}}
     state["operations"] = []
     return state
 

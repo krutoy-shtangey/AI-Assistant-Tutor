@@ -1,0 +1,792 @@
+{
+  "origin": "local_browser_fixture",
+  "stage": 4,
+  "state": {
+    "id": "39f9f06a6e4243df85f243a68e2e7840",
+    "name": "Помощник по документам",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй коротко, почему нужно исправление.",
+      "score": 2
+    },
+    "created": "2026-12-10T11:09:20.407399+00:00",
+    "updated": "2026-12-10T11:09:21.003565+00:00",
+    "revision": 19,
+    "steps": [
+      {
+        "draft": {
+          "name": "",
+          "audience": "Сотрудники отдела",
+          "problem": "",
+          "purpose": "находить ответ в доступных рабочих документах",
+          "queries": "Где написано, как согласовать поездку?",
+          "inputs": "вопрос сотрудника и тексты доступных документов",
+          "output": "короткий ответ со ссылкой на документ",
+          "reasoning": "По ссылке сотрудник сможет сверить действующую редакцию"
+        },
+        "status": "accepted",
+        "review": {
+          "status": "accepted",
+          "explanation": "Локальный адаптер подтвердил учебные критерии.",
+          "checked": [
+            "meaning",
+            "reasoning"
+          ],
+          "passed": [
+            "meaning",
+            "reasoning"
+          ],
+          "remarks": [],
+          "next_action": "Продолжай.",
+          "origin": "api",
+          "at": "2026-12-10T11:09:20.700706+00:00"
+        },
+        "history": [
+          {
+            "status": "accepted",
+            "explanation": "Локальный адаптер подтвердил учебные критерии.",
+            "checked": [
+              "meaning",
+              "reasoning"
+            ],
+            "passed": [
+              "meaning",
+              "reasoning"
+            ],
+            "remarks": [],
+            "next_action": "Продолжай.",
+            "origin": "api",
+            "at": "2026-12-10T11:09:20.700706+00:00"
+          }
+        ],
+        "stage": "scope",
+        "mentor_question": null,
+        "resume_question": null,
+        "cleared_fields": [],
+        "decision_conflicts": [],
+        "evidence": {
+          "audience": {
+            "quote": "Сотрудники отдела",
+            "source": "current",
+            "turn": "48f5f8a223724488969c4ad0a661031b"
+          },
+          "purpose": {
+            "quote": "находить ответ в доступных рабочих документах",
+            "source": "current",
+            "turn": "48f5f8a223724488969c4ad0a661031b"
+          },
+          "inputs": {
+            "quote": "вопрос сотрудника и тексты доступных документов",
+            "source": "current",
+            "turn": "48f5f8a223724488969c4ad0a661031b"
+          },
+          "output": {
+            "quote": "короткий ответ со ссылкой на документ",
+            "source": "current",
+            "turn": "48f5f8a223724488969c4ad0a661031b"
+          },
+          "queries": {
+            "quote": "«Где написано, как согласовать поездку?»",
+            "source": "current",
+            "turn": "48f5f8a223724488969c4ad0a661031b"
+          },
+          "reasoning": {
+            "quote": "По ссылке сотрудник сможет сверить действующую редакцию",
+            "source": "current",
+            "turn": "48f5f8a223724488969c4ad0a661031b"
+          }
+        }
+      },
+      {
+        "draft": {
+          "functions": [
+            {
+              "code": "R1",
+              "text": "находить ответ в доступных рабочих документах"
+            }
+          ],
+          "allowed": "",
+          "limits": "Не раскрывать закрытые документы",
+          "format": "",
+          "data": "",
+          "missing": "Если материала не хватает, попроси прислать вопрос сотрудника и тексты доступных документов",
+          "offtopic": "Если вопрос вне темы, напомни, с какими задачами ты помогаешь",
+          "reasoning": "Для проверки возьму: «Где написано, как согласовать поездку?» и сверю результат"
+        },
+        "status": "accepted",
+        "review": {
+          "status": "accepted",
+          "explanation": "Локальный адаптер подтвердил учебные критерии.",
+          "checked": [
+            "meaning",
+            "reasoning"
+          ],
+          "passed": [
+            "meaning",
+            "reasoning"
+          ],
+          "remarks": [],
+          "next_action": "Продолжай.",
+          "origin": "api",
+          "at": "2026-12-10T11:09:20.850541+00:00"
+        },
+        "history": [
+          {
+            "status": "accepted",
+            "explanation": "Локальный адаптер подтвердил учебные критерии.",
+            "checked": [
+              "meaning",
+              "reasoning"
+            ],
+            "passed": [
+              "meaning",
+              "reasoning"
+            ],
+            "remarks": [],
+            "next_action": "Продолжай.",
+            "origin": "api",
+            "at": "2026-12-10T11:09:20.850541+00:00"
+          }
+        ],
+        "stage": "requirements",
+        "mentor_question": null,
+        "resume_question": null,
+        "cleared_fields": [],
+        "decision_conflicts": [],
+        "evidence": {
+          "functions": [
+            {
+              "quote": "находить ответ в доступных рабочих документах",
+              "source": "current",
+              "turn": "99957695b61d42a1bd74dad174b16736"
+            }
+          ],
+          "limits": {
+            "quote": "Не раскрывать закрытые документы.",
+            "source": "current",
+            "turn": "99957695b61d42a1bd74dad174b16736"
+          },
+          "offtopic": {
+            "quote": "Если вопрос вне темы, напомни, с какими задачами ты помогаешь",
+            "source": "current",
+            "turn": "99957695b61d42a1bd74dad174b16736"
+          },
+          "reasoning": {
+            "quote": "Для проверки возьму: «Где написано, как согласовать поездку?» и сверю результат",
+            "source": "current",
+            "turn": "99957695b61d42a1bd74dad174b16736"
+          },
+          "missing": {
+            "quote": "Если материала не хватает, попроси прислать вопрос сотрудника и тексты доступных документов",
+            "source": "current",
+            "roles": [
+              "missing_information_policy"
+            ],
+            "turn": "99957695b61d42a1bd74dad174b16736"
+          }
+        }
+      },
+      {
+        "draft": {
+          "role": "Твоя работа — находить ответ в доступных рабочих документах",
+          "audience": "Сотрудники отдела",
+          "behavior": "Делай так: находить ответ в доступных рабочих документах",
+          "sources": "Смотри на вопрос сотрудника и тексты доступных документов",
+          "limits": "Не раскрывать закрытые документы",
+          "format": "Ответ оформляй так: короткий ответ со ссылкой на документ",
+          "exceptions": "При нехватке материалов спроси, что автор может прислать",
+          "reasoning": "Без последнего правила модель могла бы додумать данные",
+          "instruction_rule": ""
+        },
+        "status": "accepted",
+        "review": {
+          "status": "accepted",
+          "explanation": "Локальный адаптер подтвердил учебные критерии.",
+          "checked": [
+            "meaning",
+            "reasoning"
+          ],
+          "passed": [
+            "meaning",
+            "reasoning"
+          ],
+          "remarks": [],
+          "next_action": "Продолжай.",
+          "origin": "api",
+          "at": "2026-12-10T11:09:21.003522+00:00"
+        },
+        "history": [
+          {
+            "status": "accepted",
+            "explanation": "Локальный адаптер подтвердил учебные критерии.",
+            "checked": [
+              "meaning",
+              "reasoning"
+            ],
+            "passed": [
+              "meaning",
+              "reasoning"
+            ],
+            "remarks": [],
+            "next_action": "Продолжай.",
+            "origin": "api",
+            "at": "2026-12-10T11:09:21.003522+00:00"
+          }
+        ],
+        "stage": "instruction",
+        "mentor_question": null,
+        "resume_question": null,
+        "cleared_fields": [],
+        "decision_conflicts": [],
+        "evidence": {
+          "role": {
+            "quote": "Твоя работа — находить ответ в доступных рабочих документах",
+            "source": "current",
+            "turn": "ee0f592476b74c70bd9fbbb20e9451dd"
+          },
+          "behavior": {
+            "quote": "Делай так: находить ответ в доступных рабочих документах",
+            "source": "current",
+            "turn": "ee0f592476b74c70bd9fbbb20e9451dd"
+          },
+          "sources": {
+            "quote": "Смотри на вопрос сотрудника и тексты доступных документов",
+            "source": "current",
+            "turn": "ee0f592476b74c70bd9fbbb20e9451dd"
+          },
+          "limits": {
+            "quote": "Не раскрывать закрытые документы.",
+            "source": "current",
+            "turn": "ee0f592476b74c70bd9fbbb20e9451dd"
+          },
+          "format": {
+            "quote": "Ответ оформляй так: короткий ответ со ссылкой на документ",
+            "source": "current",
+            "turn": "ee0f592476b74c70bd9fbbb20e9451dd"
+          },
+          "exceptions": {
+            "quote": "При нехватке материалов спроси, что автор может прислать",
+            "source": "current",
+            "turn": "ee0f592476b74c70bd9fbbb20e9451dd"
+          },
+          "reasoning": {
+            "quote": "Без последнего правила модель могла бы додумать данные",
+            "source": "current",
+            "turn": "ee0f592476b74c70bd9fbbb20e9451dd"
+          }
+        }
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [
+      {
+        "number": 1,
+        "text": "Роль и назначение\nТвоя работа — находить ответ в доступных рабочих документах\n\nАудитория\nСотрудники отдела\n\nФункции и правила поведения\nДелай так: находить ответ в доступных рабочих документах\n\nДопустимые источники\nСмотри на вопрос сотрудника и тексты доступных документов\n\nОграничения\nНе раскрывать закрытые документы\n\nФормат ответа\nОтвет оформляй так: короткий ответ со ссылкой на документ\n\nНештатные ситуации и недостающие сведения\nПри нехватке материалов спроси, что автор может прислать",
+        "active": true,
+        "at": "2026-12-10T11:09:21.003536+00:00"
+      }
+    ],
+    "messages": [
+      {
+        "role": "tutor",
+        "stage": 0,
+        "kind": "opening",
+        "text": "Давай начнём с твоей идеи! Какого ИИ-ассистента ты хочешь создать?\n\nРасскажи своими словами. Пока можно не продумывать функции и техническую реализацию — с этим я помогу. Если идеи ещё нет, подберём её вместе."
+      },
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "А зачем нужна база знаний?",
+        "intent": null,
+        "turn": "fe2d859434194b68b866a1e37c9c6200",
+        "at": "2026-12-10T11:09:20.626272+00:00",
+        "discussion": true,
+        "decision_evidence": false,
+        "answer_question": null
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "fe2d859434194b68b866a1e37c9c6200",
+        "message_id": "8ea874ddd09a4d3ebdb59ea8d42fe54f",
+        "at": "2026-12-10T11:09:20.627463+00:00",
+        "discussion_turn": true,
+        "text": "Если версия документа меняется, отдельный источник позволяет проверить редакцию. Для разовой проверки можно приложить документ к запросу.",
+        "sources": []
+      },
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Пользоваться будет так: Сотрудники отдела. Я хочу находить ответ в доступных рабочих документах. Будут вопрос сотрудника и тексты доступных документов. В ответ нужен короткий ответ со ссылкой на документ. Пример запроса: «Где написано, как согласовать поездку?» По ссылке сотрудник сможет сверить действующую редакцию.",
+        "intent": null,
+        "turn": "48f5f8a223724488969c4ad0a661031b",
+        "at": "2026-12-10T11:09:20.643845+00:00",
+        "discussion": true,
+        "decision_evidence": true,
+        "answer_question": null
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "48f5f8a223724488969c4ad0a661031b",
+        "message_id": "e33e9b0ba708493f88afc3a9ccd48a99",
+        "at": "2026-12-10T11:09:20.644900+00:00",
+        "discussion_turn": true,
+        "text": "Один конкретный запрос поможет проверить, достаточно ли помощнику исходных материалов. Можно проверить этап.",
+        "sources": []
+      },
+      {
+        "role": "tutor",
+        "stage": 1,
+        "kind": "opening",
+        "discussion_turn": true,
+        "text": "Представь, что нужного материала нет. Реши, что полезнее в твоей задаче: попросить уточнение или объяснить, какую часть всё-таки можно выполнить."
+      },
+      {
+        "role": "user",
+        "stage": 1,
+        "text": "Как понять, что он сделал то, что надо?",
+        "intent": null,
+        "turn": "1095b9b6ca3c41c995a8d8c502b6348e",
+        "at": "2026-12-10T11:09:20.764513+00:00",
+        "discussion": true,
+        "decision_evidence": false,
+        "answer_question": null
+      },
+      {
+        "role": "tutor",
+        "stage": 1,
+        "turn": "1095b9b6ca3c41c995a8d8c502b6348e",
+        "message_id": "703379828e624174927f8922680bed25",
+        "at": "2026-12-10T11:09:20.765565+00:00",
+        "discussion_turn": true,
+        "text": "Смотри на видимый результат: короткий ответ со ссылкой на документ. Для проверки сравни обычный запрос и запрос без материалов.",
+        "sources": []
+      },
+      {
+        "role": "user",
+        "stage": 1,
+        "text": "Пусть умеет находить ответ в доступных рабочих документах. Не раскрывать закрытые документы. Если материала не хватает, попроси прислать вопрос сотрудника и тексты доступных документов. Если вопрос вне темы, напомни, с какими задачами ты помогаешь. Для проверки возьму: «Где написано, как согласовать поездку?» и сверю результат.",
+        "intent": null,
+        "turn": "99957695b61d42a1bd74dad174b16736",
+        "at": "2026-12-10T11:09:20.793146+00:00",
+        "discussion": true,
+        "decision_evidence": true,
+        "answer_question": null
+      },
+      {
+        "role": "tutor",
+        "stage": 1,
+        "turn": "99957695b61d42a1bd74dad174b16736",
+        "message_id": "c91076a77d4941a9bf7628d6b3a38695",
+        "at": "2026-12-10T11:09:20.794242+00:00",
+        "discussion_turn": true,
+        "text": "Проверь, как одно и то же действие меняется при полном запросе и при нехватке материала. Можно проверить этап.",
+        "sources": []
+      },
+      {
+        "role": "tutor",
+        "stage": 2,
+        "kind": "opening",
+        "discussion_turn": true,
+        "text": "Возьми согласованное требование и запиши его как постоянное правило. Для типичного сбоя удобно начать словами «Если данных не хватает, сделай…»."
+      },
+      {
+        "role": "user",
+        "stage": 2,
+        "text": "Что значит постоянное правило?",
+        "intent": null,
+        "turn": "bef1b132f32042b0bfbebeff3c087084",
+        "at": "2026-12-10T11:09:20.916119+00:00",
+        "discussion": true,
+        "decision_evidence": false,
+        "answer_question": null
+      },
+      {
+        "role": "tutor",
+        "stage": 2,
+        "turn": "bef1b132f32042b0bfbebeff3c087084",
+        "message_id": "a9a0cd75dbf143ac8c1e9d6ade3728fa",
+        "at": "2026-12-10T11:09:20.917141+00:00",
+        "discussion_turn": true,
+        "text": "В одном запросе ты задаёшь задачу один раз. Правило «Не раскрывать закрытые документы» действует и во всех следующих разговорах.",
+        "sources": []
+      },
+      {
+        "role": "user",
+        "stage": 2,
+        "text": "Твоя работа — находить ответ в доступных рабочих документах. Делай так: находить ответ в доступных рабочих документах. Смотри на вопрос сотрудника и тексты доступных документов. Не раскрывать закрытые документы. Ответ оформляй так: короткий ответ со ссылкой на документ. При нехватке материалов спроси, что автор может прислать. Без последнего правила модель могла бы додумать данные.",
+        "intent": null,
+        "turn": "ee0f592476b74c70bd9fbbb20e9451dd",
+        "at": "2026-12-10T11:09:20.942327+00:00",
+        "discussion": true,
+        "decision_evidence": true,
+        "answer_question": null
+      },
+      {
+        "role": "tutor",
+        "stage": 2,
+        "turn": "ee0f592476b74c70bd9fbbb20e9451dd",
+        "message_id": "12195a8ead4546428cc7e06fb966209d",
+        "at": "2026-12-10T11:09:20.943467+00:00",
+        "discussion_turn": true,
+        "text": "Постоянное правило применяется и к следующему запросу. Возьми граничный случай и сравни поведение с правилом и без него. Можно проверить этап.",
+        "sources": []
+      },
+      {
+        "role": "tutor",
+        "stage": 3,
+        "kind": "opening",
+        "discussion_turn": true,
+        "text": "Сравни материалы, которые человек пришлёт в запросе, и источники, которые нужно хранить отдельно. При внешнем источнике уточни, как проверить его версию и что делать без доступа."
+      }
+    ],
+    "adaptive": true,
+    "discussion": true,
+    "decisions": [
+      {
+        "id": "24cc72ea422843caa6f1af7ac7cbc036",
+        "stage": 0,
+        "destination": "audience",
+        "meaning": "Сотрудники отдела",
+        "source": [
+          {
+            "quote": "Сотрудники отдела",
+            "source": "current",
+            "turn": "48f5f8a223724488969c4ad0a661031b"
+          }
+        ],
+        "criteria": [
+          "scope.audience"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "76116cb95a4248f3b37a7f33d3a4783d",
+        "stage": 0,
+        "destination": "purpose",
+        "meaning": "находить ответ в доступных рабочих документах",
+        "source": [
+          {
+            "quote": "находить ответ в доступных рабочих документах",
+            "source": "current",
+            "turn": "48f5f8a223724488969c4ad0a661031b"
+          }
+        ],
+        "criteria": [
+          "scope.purpose"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "97ef8f6227f54dc3a9cfbd14eefd6921",
+        "stage": 0,
+        "destination": "inputs",
+        "meaning": "вопрос сотрудника и тексты доступных документов",
+        "source": [
+          {
+            "quote": "вопрос сотрудника и тексты доступных документов",
+            "source": "current",
+            "turn": "48f5f8a223724488969c4ad0a661031b"
+          }
+        ],
+        "criteria": [
+          "scope.inputs"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "249612d068b44c7ca6a44faeab2c04d4",
+        "stage": 0,
+        "destination": "output",
+        "meaning": "короткий ответ со ссылкой на документ",
+        "source": [
+          {
+            "quote": "короткий ответ со ссылкой на документ",
+            "source": "current",
+            "turn": "48f5f8a223724488969c4ad0a661031b"
+          }
+        ],
+        "criteria": [
+          "scope.output"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "f626bf67f0e344d3a62390b96139dfdc",
+        "stage": 0,
+        "destination": "queries",
+        "meaning": "Где написано, как согласовать поездку?",
+        "source": [
+          {
+            "quote": "«Где написано, как согласовать поездку?»",
+            "source": "current",
+            "turn": "48f5f8a223724488969c4ad0a661031b"
+          }
+        ],
+        "criteria": [
+          "scope.queries"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "bae6d2055e0d4e43af6bbc938cff4c7f",
+        "stage": 0,
+        "destination": "reasoning",
+        "meaning": "По ссылке сотрудник сможет сверить действующую редакцию",
+        "source": [
+          {
+            "quote": "По ссылке сотрудник сможет сверить действующую редакцию",
+            "source": "current",
+            "turn": "48f5f8a223724488969c4ad0a661031b"
+          }
+        ],
+        "criteria": [
+          "scope.reasoning"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "2c8b32b49fa847698f019bb383da315b",
+        "stage": 1,
+        "destination": "functions",
+        "meaning": [
+          {
+            "code": "R1",
+            "text": "находить ответ в доступных рабочих документах"
+          }
+        ],
+        "source": [
+          {
+            "quote": "находить ответ в доступных рабочих документах",
+            "source": "current",
+            "turn": "99957695b61d42a1bd74dad174b16736"
+          }
+        ],
+        "criteria": [
+          "observable_behavior"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "29e54d6e411345088e2fd37062dfc861",
+        "stage": 1,
+        "destination": "limits",
+        "meaning": "Не раскрывать закрытые документы",
+        "source": [
+          {
+            "quote": "Не раскрывать закрытые документы.",
+            "source": "current",
+            "turn": "99957695b61d42a1bd74dad174b16736"
+          }
+        ],
+        "criteria": [
+          "project_boundary"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "da0b9b9d576748e09ee1d61154fec232",
+        "stage": 1,
+        "destination": "offtopic",
+        "meaning": "Если вопрос вне темы, напомни, с какими задачами ты помогаешь",
+        "source": [
+          {
+            "quote": "Если вопрос вне темы, напомни, с какими задачами ты помогаешь",
+            "source": "current",
+            "turn": "99957695b61d42a1bd74dad174b16736"
+          }
+        ],
+        "criteria": [
+          "out_of_scope_policy"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "c5a46ef3b0d14848a7b58a7b2b35a0ec",
+        "stage": 1,
+        "destination": "reasoning",
+        "meaning": "Для проверки возьму: «Где написано, как согласовать поездку?» и сверю результат",
+        "source": [
+          {
+            "quote": "Для проверки возьму: «Где написано, как согласовать поездку?» и сверю результат",
+            "source": "current",
+            "turn": "99957695b61d42a1bd74dad174b16736"
+          }
+        ],
+        "criteria": [
+          "behavior_check"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "8ca281b43ee1479a9ab4d3a903349bdd",
+        "stage": 1,
+        "destination": "missing",
+        "meaning": "Если материала не хватает, попроси прислать вопрос сотрудника и тексты доступных документов",
+        "source": [
+          {
+            "quote": "Если материала не хватает, попроси прислать вопрос сотрудника и тексты доступных документов",
+            "source": "current",
+            "roles": [
+              "missing_information_policy"
+            ],
+            "turn": "99957695b61d42a1bd74dad174b16736"
+          }
+        ],
+        "criteria": [
+          "missing_information_policy"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "637a195e519f45c8bc537a645a1adb18",
+        "stage": 2,
+        "destination": "role",
+        "meaning": "Твоя работа — находить ответ в доступных рабочих документах",
+        "source": [
+          {
+            "quote": "Твоя работа — находить ответ в доступных рабочих документах",
+            "source": "current",
+            "turn": "ee0f592476b74c70bd9fbbb20e9451dd"
+          }
+        ],
+        "criteria": [
+          "instruction.role"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "976f977cc1a94a449e5d364011c5ea0d",
+        "stage": 2,
+        "destination": "behavior",
+        "meaning": "Делай так: находить ответ в доступных рабочих документах",
+        "source": [
+          {
+            "quote": "Делай так: находить ответ в доступных рабочих документах",
+            "source": "current",
+            "turn": "ee0f592476b74c70bd9fbbb20e9451dd"
+          }
+        ],
+        "criteria": [
+          "instruction.behavior"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "68f39e363d1d4b95b886e1d4568c8291",
+        "stage": 2,
+        "destination": "sources",
+        "meaning": "Смотри на вопрос сотрудника и тексты доступных документов",
+        "source": [
+          {
+            "quote": "Смотри на вопрос сотрудника и тексты доступных документов",
+            "source": "current",
+            "turn": "ee0f592476b74c70bd9fbbb20e9451dd"
+          }
+        ],
+        "criteria": [
+          "instruction.sources"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "5827ba9a634d43e9a527ec7cc904051d",
+        "stage": 2,
+        "destination": "limits",
+        "meaning": "Не раскрывать закрытые документы",
+        "source": [
+          {
+            "quote": "Не раскрывать закрытые документы.",
+            "source": "current",
+            "turn": "ee0f592476b74c70bd9fbbb20e9451dd"
+          }
+        ],
+        "criteria": [
+          "instruction.limits"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "2db3e88ace994a888f6fe972ecfab7be",
+        "stage": 2,
+        "destination": "format",
+        "meaning": "Ответ оформляй так: короткий ответ со ссылкой на документ",
+        "source": [
+          {
+            "quote": "Ответ оформляй так: короткий ответ со ссылкой на документ",
+            "source": "current",
+            "turn": "ee0f592476b74c70bd9fbbb20e9451dd"
+          }
+        ],
+        "criteria": [
+          "instruction.format"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "cadeefec11fa4dcaa67b8997d7956a42",
+        "stage": 2,
+        "destination": "exceptions",
+        "meaning": "При нехватке материалов спроси, что автор может прислать",
+        "source": [
+          {
+            "quote": "При нехватке материалов спроси, что автор может прислать",
+            "source": "current",
+            "turn": "ee0f592476b74c70bd9fbbb20e9451dd"
+          }
+        ],
+        "criteria": [
+          "instruction.exceptions"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "0d2a568a7fca436c8e83e0cea74a669c",
+        "stage": 2,
+        "destination": "reasoning",
+        "meaning": "Без последнего правила модель могла бы додумать данные",
+        "source": [
+          {
+            "quote": "Без последнего правила модель могла бы додумать данные",
+            "source": "current",
+            "turn": "ee0f592476b74c70bd9fbbb20e9451dd"
+          }
+        ],
+        "criteria": [
+          "instruction.reasoning"
+        ],
+        "status": "agreed"
+      }
+    ],
+    "ready_for_review": false,
+    "current": 3,
+    "completed": false,
+    "questions": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  }
+}

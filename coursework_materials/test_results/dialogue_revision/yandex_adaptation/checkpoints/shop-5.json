@@ -1,0 +1,1019 @@
+{
+  "origin": "local_browser_fixture",
+  "stage": 5,
+  "state": {
+    "id": "5f61502e22a34ef99eb1667c258bae52",
+    "name": "Помощник покупателям",
+    "idea": "",
+    "level": "Базовый",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Примерно понимаю"
+      },
+      "practice": "Исправляй мои ошибки и объясняй коротко, почему нужно исправление.",
+      "score": 2
+    },
+    "created": "2026-12-10T11:09:18.931656+00:00",
+    "updated": "2026-12-10T11:09:19.822303+00:00",
+    "revision": 27,
+    "steps": [
+      {
+        "draft": {
+          "name": "",
+          "audience": "Покупатели магазина",
+          "problem": "",
+          "purpose": "подбирать товары по актуальному каталогу",
+          "queries": "А что есть из непромокаемых рюкзаков?",
+          "inputs": "запрос покупателя и свежий каталог",
+          "output": "не больше трёх подходящих товаров",
+          "reasoning": "Три позиции можно быстро сравнить, даже с телефона"
+        },
+        "status": "accepted",
+        "review": {
+          "status": "accepted",
+          "explanation": "Локальный адаптер подтвердил учебные критерии.",
+          "checked": [
+            "meaning",
+            "reasoning"
+          ],
+          "passed": [
+            "meaning",
+            "reasoning"
+          ],
+          "remarks": [],
+          "next_action": "Продолжай.",
+          "origin": "api",
+          "at": "2026-12-10T11:09:19.288832+00:00"
+        },
+        "history": [
+          {
+            "status": "accepted",
+            "explanation": "Локальный адаптер подтвердил учебные критерии.",
+            "checked": [
+              "meaning",
+              "reasoning"
+            ],
+            "passed": [
+              "meaning",
+              "reasoning"
+            ],
+            "remarks": [],
+            "next_action": "Продолжай.",
+            "origin": "api",
+            "at": "2026-12-10T11:09:19.288832+00:00"
+          }
+        ],
+        "stage": "scope",
+        "cleared_fields": [],
+        "decision_conflicts": [],
+        "evidence": {
+          "audience": {
+            "quote": "покупателям",
+            "source": "current",
+            "turn": "3cb72e9ad24446128779ca9356234392"
+          },
+          "purpose": {
+            "quote": "подбирать товары по актуальному каталогу",
+            "source": "current",
+            "turn": "f8f0246a421c46ca97f3c5b23ae64ff8"
+          },
+          "inputs": {
+            "quote": "запрос покупателя и свежий каталог",
+            "source": "current",
+            "turn": "f8f0246a421c46ca97f3c5b23ae64ff8"
+          },
+          "output": {
+            "quote": "В ответ нужен не больше трёх подходящих товаров.",
+            "source": "current",
+            "turn": "f8f0246a421c46ca97f3c5b23ae64ff8"
+          },
+          "queries": {
+            "quote": "«А что есть из непромокаемых рюкзаков?»",
+            "source": "current",
+            "turn": "f8f0246a421c46ca97f3c5b23ae64ff8"
+          },
+          "reasoning": {
+            "quote": "Три позиции можно быстро сравнить, даже с телефона",
+            "source": "current",
+            "turn": "f8f0246a421c46ca97f3c5b23ae64ff8"
+          }
+        },
+        "mentor_question": null,
+        "resume_question": null
+      },
+      {
+        "draft": {
+          "functions": [
+            {
+              "code": "R1",
+              "text": "подбирать товары по актуальному каталогу"
+            }
+          ],
+          "allowed": "",
+          "limits": "Не придумывать цены",
+          "format": "",
+          "data": "",
+          "missing": "Если материала не хватает, попроси прислать запрос покупателя и свежий каталог",
+          "offtopic": "Если вопрос вне темы, напомни, с какими задачами ты помогаешь",
+          "reasoning": "Для проверки возьму: «А что есть из непромокаемых рюкзаков?» и сверю результат"
+        },
+        "status": "accepted",
+        "review": {
+          "status": "accepted",
+          "explanation": "Локальный адаптер подтвердил учебные критерии.",
+          "checked": [
+            "meaning",
+            "reasoning"
+          ],
+          "passed": [
+            "meaning",
+            "reasoning"
+          ],
+          "remarks": [],
+          "next_action": "Продолжай.",
+          "origin": "api",
+          "at": "2026-12-10T11:09:19.474746+00:00"
+        },
+        "history": [
+          {
+            "status": "accepted",
+            "explanation": "Локальный адаптер подтвердил учебные критерии.",
+            "checked": [
+              "meaning",
+              "reasoning"
+            ],
+            "passed": [
+              "meaning",
+              "reasoning"
+            ],
+            "remarks": [],
+            "next_action": "Продолжай.",
+            "origin": "api",
+            "at": "2026-12-10T11:09:19.474746+00:00"
+          }
+        ],
+        "stage": "requirements",
+        "mentor_question": null,
+        "resume_question": null,
+        "cleared_fields": [],
+        "decision_conflicts": [],
+        "evidence": {
+          "functions": [
+            {
+              "quote": "подбирать товары по актуальному каталогу",
+              "source": "current",
+              "turn": "1507d2ab35514a24a6e763669dfdb8b8"
+            }
+          ],
+          "limits": {
+            "quote": "Не придумывать цены.",
+            "source": "current",
+            "turn": "1507d2ab35514a24a6e763669dfdb8b8"
+          },
+          "offtopic": {
+            "quote": "Если вопрос вне темы, напомни, с какими задачами ты помогаешь",
+            "source": "current",
+            "turn": "1507d2ab35514a24a6e763669dfdb8b8"
+          },
+          "reasoning": {
+            "quote": "Для проверки возьму: «А что есть из непромокаемых рюкзаков?» и сверю результат",
+            "source": "current",
+            "turn": "1507d2ab35514a24a6e763669dfdb8b8"
+          },
+          "missing": {
+            "quote": "Если материала не хватает, попроси прислать запрос покупателя и свежий каталог",
+            "source": "current",
+            "roles": [
+              "missing_information_policy"
+            ],
+            "turn": "1507d2ab35514a24a6e763669dfdb8b8"
+          }
+        }
+      },
+      {
+        "draft": {
+          "role": "Твоя работа — подбирать товары по актуальному каталогу",
+          "audience": "Покупатели магазина",
+          "behavior": "Делай так: подбирать товары по актуальному каталогу",
+          "sources": "Смотри на запрос покупателя и свежий каталог",
+          "limits": "Не придумывать цены",
+          "format": "Ответ оформляй так: не больше трёх подходящих товаров",
+          "exceptions": "При нехватке материалов спроси, что автор может прислать",
+          "reasoning": "Без последнего правила модель могла бы додумать данные",
+          "instruction_rule": ""
+        },
+        "status": "accepted",
+        "review": {
+          "status": "accepted",
+          "explanation": "Локальный адаптер подтвердил учебные критерии.",
+          "checked": [
+            "meaning",
+            "reasoning"
+          ],
+          "passed": [
+            "meaning",
+            "reasoning"
+          ],
+          "remarks": [],
+          "next_action": "Продолжай.",
+          "origin": "api",
+          "at": "2026-12-10T11:09:19.673484+00:00"
+        },
+        "history": [
+          {
+            "status": "accepted",
+            "explanation": "Локальный адаптер подтвердил учебные критерии.",
+            "checked": [
+              "meaning",
+              "reasoning"
+            ],
+            "passed": [
+              "meaning",
+              "reasoning"
+            ],
+            "remarks": [],
+            "next_action": "Продолжай.",
+            "origin": "api",
+            "at": "2026-12-10T11:09:19.673484+00:00"
+          }
+        ],
+        "stage": "instruction",
+        "mentor_question": null,
+        "resume_question": null,
+        "cleared_fields": [],
+        "decision_conflicts": [],
+        "evidence": {
+          "role": {
+            "quote": "Твоя работа — подбирать товары по актуальному каталогу",
+            "source": "current",
+            "turn": "6b25513a8e144abcb37cd58c7d2ded34"
+          },
+          "behavior": {
+            "quote": "Делай так: подбирать товары по актуальному каталогу",
+            "source": "current",
+            "turn": "6b25513a8e144abcb37cd58c7d2ded34"
+          },
+          "sources": {
+            "quote": "Смотри на запрос покупателя и свежий каталог",
+            "source": "current",
+            "turn": "6b25513a8e144abcb37cd58c7d2ded34"
+          },
+          "limits": {
+            "quote": "Не придумывать цены.",
+            "source": "current",
+            "turn": "6b25513a8e144abcb37cd58c7d2ded34"
+          },
+          "format": {
+            "quote": "Ответ оформляй так: не больше трёх подходящих товаров.",
+            "source": "current",
+            "turn": "6b25513a8e144abcb37cd58c7d2ded34"
+          },
+          "exceptions": {
+            "quote": "При нехватке материалов спроси, что автор может прислать",
+            "source": "current",
+            "turn": "6b25513a8e144abcb37cd58c7d2ded34"
+          },
+          "reasoning": {
+            "quote": "Без последнего правила модель могла бы додумать данные",
+            "source": "current",
+            "turn": "6b25513a8e144abcb37cd58c7d2ded34"
+          }
+        }
+      },
+      {
+        "draft": {
+          "strategy": "Не нужна",
+          "sources": "Используй только запрос покупателя и свежий каталог",
+          "update": "",
+          "rules": "Отмечай сведения из запроса отдельно от предположений",
+          "missing": "Если нужных материалов нет, попроси дослать их",
+          "tools": "Внешних действий пока не подключаю",
+          "reasoning": "Материалы можно обновлять прямо в запросе, так не нужна отдельная копия"
+        },
+        "status": "accepted",
+        "review": {
+          "status": "accepted",
+          "explanation": "Локальный адаптер подтвердил учебные критерии.",
+          "checked": [
+            "meaning",
+            "reasoning"
+          ],
+          "passed": [
+            "meaning",
+            "reasoning"
+          ],
+          "remarks": [],
+          "next_action": "Продолжай.",
+          "origin": "api",
+          "at": "2026-12-10T11:09:19.822281+00:00"
+        },
+        "history": [
+          {
+            "status": "accepted",
+            "explanation": "Локальный адаптер подтвердил учебные критерии.",
+            "checked": [
+              "meaning",
+              "reasoning"
+            ],
+            "passed": [
+              "meaning",
+              "reasoning"
+            ],
+            "remarks": [],
+            "next_action": "Продолжай.",
+            "origin": "api",
+            "at": "2026-12-10T11:09:19.822281+00:00"
+          }
+        ],
+        "stage": "knowledge",
+        "mentor_question": null,
+        "resume_question": null,
+        "cleared_fields": [],
+        "decision_conflicts": [],
+        "evidence": {
+          "strategy": {
+            "quote": "Отдельная база не нужна",
+            "source": "current",
+            "turn": "94cb855b6f3b412caecb42682bb89790"
+          },
+          "sources": {
+            "quote": "Используй только запрос покупателя и свежий каталог.",
+            "source": "current",
+            "turn": "94cb855b6f3b412caecb42682bb89790"
+          },
+          "rules": {
+            "quote": "Отмечай сведения из запроса отдельно от предположений",
+            "source": "current",
+            "turn": "94cb855b6f3b412caecb42682bb89790"
+          },
+          "missing": {
+            "quote": "Если нужных материалов нет, попроси дослать их",
+            "source": "current",
+            "turn": "94cb855b6f3b412caecb42682bb89790"
+          },
+          "tools": {
+            "quote": "Внешних действий пока не подключаю.",
+            "source": "current",
+            "turn": "94cb855b6f3b412caecb42682bb89790"
+          },
+          "reasoning": {
+            "quote": "Материалы можно обновлять прямо в запросе, так не нужна отдельная копия",
+            "source": "current",
+            "turn": "94cb855b6f3b412caecb42682bb89790"
+          }
+        }
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [
+      {
+        "number": 1,
+        "text": "Роль и назначение\nТвоя работа — подбирать товары по актуальному каталогу\n\nАудитория\nПокупатели магазина\n\nФункции и правила поведения\nДелай так: подбирать товары по актуальному каталогу\n\nДопустимые источники\nСмотри на запрос покупателя и свежий каталог\n\nОграничения\nНе придумывать цены\n\nФормат ответа\nОтвет оформляй так: не больше трёх подходящих товаров\n\nНештатные ситуации и недостающие сведения\nПри нехватке материалов спроси, что автор может прислать",
+        "active": true,
+        "at": "2026-12-10T11:09:19.673495+00:00"
+      }
+    ],
+    "messages": [
+      {
+        "role": "tutor",
+        "stage": 0,
+        "kind": "opening",
+        "text": "Давай начнём с твоей идеи! Какого ИИ-ассистента ты хочешь создать?\n\nРасскажи своими словами. Пока можно не продумывать функции и техническую реализацию — с этим я помогу. Если идеи ещё нет, подберём её вместе."
+      },
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Хочу помощника покупателям. Каталог часто меняется.",
+        "intent": null,
+        "turn": "3cb72e9ad24446128779ca9356234392",
+        "at": "2026-12-10T11:09:19.150501+00:00",
+        "discussion": true,
+        "decision_evidence": true,
+        "answer_question": null
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "3cb72e9ad24446128779ca9356234392",
+        "message_id": "3c1d740103b4433c922872b928631a9c",
+        "at": "2026-12-10T11:09:19.205749+00:00",
+        "discussion_turn": true,
+        "text": "Возьми реальный запрос покупателя и сверь его с каталогом.",
+        "sources": []
+      },
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Пользоваться будет так: Покупатели магазина. Я хочу подбирать товары по актуальному каталогу. Будут запрос покупателя и свежий каталог. В ответ нужен не больше трёх подходящих товаров. Пример запроса: «А что есть из непромокаемых рюкзаков?» Три позиции можно быстро сравнить, даже с телефона.",
+        "intent": null,
+        "turn": "f8f0246a421c46ca97f3c5b23ae64ff8",
+        "at": "2026-12-10T11:09:19.244086+00:00",
+        "discussion": true,
+        "decision_evidence": true,
+        "answer_question": null
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "f8f0246a421c46ca97f3c5b23ae64ff8",
+        "message_id": "7e4fd145a07242ca8150e4feb925ddf9",
+        "at": "2026-12-10T11:09:19.245020+00:00",
+        "discussion_turn": true,
+        "text": "Один конкретный запрос поможет проверить, достаточно ли помощнику исходных материалов. Можно проверить этап.",
+        "sources": []
+      },
+      {
+        "role": "tutor",
+        "stage": 1,
+        "kind": "opening",
+        "discussion_turn": true,
+        "text": "Представь, что нужного материала нет. Реши, что полезнее в твоей задаче: попросить уточнение или объяснить, какую часть всё-таки можно выполнить."
+      },
+      {
+        "role": "user",
+        "stage": 1,
+        "text": "Как понять, что он сделал то, что надо?",
+        "intent": null,
+        "turn": "3fd8b383d7c34843b2f6ff61190685e2",
+        "at": "2026-12-10T11:09:19.350401+00:00",
+        "discussion": true,
+        "decision_evidence": false,
+        "answer_question": null
+      },
+      {
+        "role": "tutor",
+        "stage": 1,
+        "turn": "3fd8b383d7c34843b2f6ff61190685e2",
+        "message_id": "461aaafae4a14d94a37e80b61d4b6f0f",
+        "at": "2026-12-10T11:09:19.352916+00:00",
+        "discussion_turn": true,
+        "text": "Смотри на видимый результат: не больше трёх подходящих товаров. Для проверки сравни обычный запрос и запрос без материалов.",
+        "sources": []
+      },
+      {
+        "role": "user",
+        "stage": 1,
+        "text": "Пусть умеет подбирать товары по актуальному каталогу. Не придумывать цены. Если материала не хватает, попроси прислать запрос покупателя и свежий каталог. Если вопрос вне темы, напомни, с какими задачами ты помогаешь. Для проверки возьму: «А что есть из непромокаемых рюкзаков?» и сверю результат.",
+        "intent": null,
+        "turn": "1507d2ab35514a24a6e763669dfdb8b8",
+        "at": "2026-12-10T11:09:19.396893+00:00",
+        "discussion": true,
+        "decision_evidence": true,
+        "answer_question": null
+      },
+      {
+        "role": "tutor",
+        "stage": 1,
+        "turn": "1507d2ab35514a24a6e763669dfdb8b8",
+        "message_id": "5322bfb71c344baea4d4e11ef16e3c93",
+        "at": "2026-12-10T11:09:19.398896+00:00",
+        "discussion_turn": true,
+        "text": "Проверь, как одно и то же действие меняется при полном запросе и при нехватке материала. Можно проверить этап.",
+        "sources": []
+      },
+      {
+        "role": "tutor",
+        "stage": 2,
+        "kind": "opening",
+        "discussion_turn": true,
+        "text": "Возьми согласованное требование и запиши его как постоянное правило. Для типичного сбоя удобно начать словами «Если данных не хватает, сделай…»."
+      },
+      {
+        "role": "user",
+        "stage": 2,
+        "text": "Что значит постоянное правило?",
+        "intent": null,
+        "turn": "f1b8f3d3b3754e278440fecaa00ca838",
+        "at": "2026-12-10T11:09:19.561144+00:00",
+        "discussion": true,
+        "decision_evidence": false,
+        "answer_question": null
+      },
+      {
+        "role": "tutor",
+        "stage": 2,
+        "turn": "f1b8f3d3b3754e278440fecaa00ca838",
+        "message_id": "74ab2e89c92e4e54a4786758ff7bd2f5",
+        "at": "2026-12-10T11:09:19.564231+00:00",
+        "discussion_turn": true,
+        "text": "В одном запросе ты задаёшь задачу один раз. Правило «Не придумывать цены» действует и во всех следующих разговорах.",
+        "sources": []
+      },
+      {
+        "role": "user",
+        "stage": 2,
+        "text": "Твоя работа — подбирать товары по актуальному каталогу. Делай так: подбирать товары по актуальному каталогу. Смотри на запрос покупателя и свежий каталог. Не придумывать цены. Ответ оформляй так: не больше трёх подходящих товаров. При нехватке материалов спроси, что автор может прислать. Без последнего правила модель могла бы додумать данные.",
+        "intent": null,
+        "turn": "6b25513a8e144abcb37cd58c7d2ded34",
+        "at": "2026-12-10T11:09:19.618171+00:00",
+        "discussion": true,
+        "decision_evidence": true,
+        "answer_question": null
+      },
+      {
+        "role": "tutor",
+        "stage": 2,
+        "turn": "6b25513a8e144abcb37cd58c7d2ded34",
+        "message_id": "f57bcb43b728451193609828d321b929",
+        "at": "2026-12-10T11:09:19.619672+00:00",
+        "discussion_turn": true,
+        "text": "Постоянное правило применяется и к следующему запросу. Возьми граничный случай и сравни поведение с правилом и без него. Можно проверить этап.",
+        "sources": []
+      },
+      {
+        "role": "tutor",
+        "stage": 3,
+        "kind": "opening",
+        "discussion_turn": true,
+        "text": "Сравни материалы, которые человек пришлёт в запросе, и источники, которые нужно хранить отдельно. При внешнем источнике уточни, как проверить его версию и что делать без доступа."
+      },
+      {
+        "role": "user",
+        "stage": 3,
+        "text": "Подскажи, как проверить источник.",
+        "intent": null,
+        "turn": "4e0eb23ac7c14951905cf0803af3bae9",
+        "at": "2026-12-10T11:09:19.738940+00:00",
+        "discussion": true,
+        "decision_evidence": false,
+        "answer_question": null
+      },
+      {
+        "role": "tutor",
+        "stage": 3,
+        "turn": "4e0eb23ac7c14951905cf0803af3bae9",
+        "message_id": "6028c96f1d3a499a9e038638a4ccb4c9",
+        "at": "2026-12-10T11:09:19.740109+00:00",
+        "discussion_turn": true,
+        "text": "Для твоего проекта полезно проверить, откуда взялись запрос покупателя и свежий каталог, когда они обновились и кто имеет доступ.",
+        "sources": []
+      },
+      {
+        "role": "user",
+        "stage": 3,
+        "text": "Отдельная база не нужна. Используй только запрос покупателя и свежий каталог. Отмечай сведения из запроса отдельно от предположений. Если нужных материалов нет, попроси дослать их. Внешних действий пока не подключаю. Материалы можно обновлять прямо в запросе, так не нужна отдельная копия.",
+        "intent": null,
+        "turn": "94cb855b6f3b412caecb42682bb89790",
+        "at": "2026-12-10T11:09:19.765240+00:00",
+        "discussion": true,
+        "decision_evidence": true,
+        "answer_question": null
+      },
+      {
+        "role": "tutor",
+        "stage": 3,
+        "turn": "94cb855b6f3b412caecb42682bb89790",
+        "message_id": "c4a5aa29ca184acd913d2c62729d138e",
+        "at": "2026-12-10T11:09:19.767065+00:00",
+        "discussion_turn": true,
+        "text": "В этой схеме можно отдельно проверить, есть ли нужный источник и доступен ли он до подготовки ответа. Можно проверить этап.",
+        "sources": []
+      },
+      {
+        "role": "tutor",
+        "stage": 4,
+        "kind": "opening",
+        "discussion_turn": true,
+        "text": "Проверь, как один и тот же навык работает при обычном запросе, при нехватке материалов и за пределами темы. Для каждого случая назови видимый признак успеха."
+      }
+    ],
+    "adaptive": true,
+    "discussion": true,
+    "decisions": [
+      {
+        "id": "c4ddca0a19604ae681e314db01f1496f",
+        "stage": 0,
+        "destination": "audience",
+        "meaning": "Покупатели магазина",
+        "source": [
+          {
+            "quote": "покупателям",
+            "source": "current",
+            "turn": "3cb72e9ad24446128779ca9356234392"
+          }
+        ],
+        "criteria": [
+          "scope.audience"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "bdf3509e73514a02a00d8a6d5ecd06e0",
+        "stage": 0,
+        "destination": "purpose",
+        "meaning": "подбирать товары по актуальному каталогу",
+        "source": [
+          {
+            "quote": "подбирать товары по актуальному каталогу",
+            "source": "current",
+            "turn": "f8f0246a421c46ca97f3c5b23ae64ff8"
+          }
+        ],
+        "criteria": [
+          "scope.purpose"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "59f69d87559a4a81aa3baf58d968a78e",
+        "stage": 0,
+        "destination": "inputs",
+        "meaning": "запрос покупателя и свежий каталог",
+        "source": [
+          {
+            "quote": "запрос покупателя и свежий каталог",
+            "source": "current",
+            "turn": "f8f0246a421c46ca97f3c5b23ae64ff8"
+          }
+        ],
+        "criteria": [
+          "scope.inputs"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "0ed58eafe6d346f88874031ed8ff6c50",
+        "stage": 0,
+        "destination": "output",
+        "meaning": "не больше трёх подходящих товаров",
+        "source": [
+          {
+            "quote": "В ответ нужен не больше трёх подходящих товаров.",
+            "source": "current",
+            "turn": "f8f0246a421c46ca97f3c5b23ae64ff8"
+          }
+        ],
+        "criteria": [
+          "scope.output"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "15340d5b3e5448009f7af94185ac79ee",
+        "stage": 0,
+        "destination": "queries",
+        "meaning": "А что есть из непромокаемых рюкзаков?",
+        "source": [
+          {
+            "quote": "«А что есть из непромокаемых рюкзаков?»",
+            "source": "current",
+            "turn": "f8f0246a421c46ca97f3c5b23ae64ff8"
+          }
+        ],
+        "criteria": [
+          "scope.queries"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "6e607435555149b3b63d65fe9507c661",
+        "stage": 0,
+        "destination": "reasoning",
+        "meaning": "Три позиции можно быстро сравнить, даже с телефона",
+        "source": [
+          {
+            "quote": "Три позиции можно быстро сравнить, даже с телефона",
+            "source": "current",
+            "turn": "f8f0246a421c46ca97f3c5b23ae64ff8"
+          }
+        ],
+        "criteria": [
+          "scope.reasoning"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "f77472c72a5a43d99f0ca5bf4da9d8db",
+        "stage": 1,
+        "destination": "functions",
+        "meaning": [
+          {
+            "code": "R1",
+            "text": "подбирать товары по актуальному каталогу"
+          }
+        ],
+        "source": [
+          {
+            "quote": "подбирать товары по актуальному каталогу",
+            "source": "current",
+            "turn": "1507d2ab35514a24a6e763669dfdb8b8"
+          }
+        ],
+        "criteria": [
+          "observable_behavior"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "16329aaac90a45d691ffc05f44ec4a06",
+        "stage": 1,
+        "destination": "limits",
+        "meaning": "Не придумывать цены",
+        "source": [
+          {
+            "quote": "Не придумывать цены.",
+            "source": "current",
+            "turn": "1507d2ab35514a24a6e763669dfdb8b8"
+          }
+        ],
+        "criteria": [
+          "project_boundary"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "593f1f7f72174b5bb4ef4fecee213170",
+        "stage": 1,
+        "destination": "offtopic",
+        "meaning": "Если вопрос вне темы, напомни, с какими задачами ты помогаешь",
+        "source": [
+          {
+            "quote": "Если вопрос вне темы, напомни, с какими задачами ты помогаешь",
+            "source": "current",
+            "turn": "1507d2ab35514a24a6e763669dfdb8b8"
+          }
+        ],
+        "criteria": [
+          "out_of_scope_policy"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "babbd8328e07414eb238d9095a976f8c",
+        "stage": 1,
+        "destination": "reasoning",
+        "meaning": "Для проверки возьму: «А что есть из непромокаемых рюкзаков?» и сверю результат",
+        "source": [
+          {
+            "quote": "Для проверки возьму: «А что есть из непромокаемых рюкзаков?» и сверю результат",
+            "source": "current",
+            "turn": "1507d2ab35514a24a6e763669dfdb8b8"
+          }
+        ],
+        "criteria": [
+          "behavior_check"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "ff5498aeb2804692acf7362535ee81b6",
+        "stage": 1,
+        "destination": "missing",
+        "meaning": "Если материала не хватает, попроси прислать запрос покупателя и свежий каталог",
+        "source": [
+          {
+            "quote": "Если материала не хватает, попроси прислать запрос покупателя и свежий каталог",
+            "source": "current",
+            "roles": [
+              "missing_information_policy"
+            ],
+            "turn": "1507d2ab35514a24a6e763669dfdb8b8"
+          }
+        ],
+        "criteria": [
+          "missing_information_policy"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "604acee261a04a1fae364a93cdc89e03",
+        "stage": 2,
+        "destination": "role",
+        "meaning": "Твоя работа — подбирать товары по актуальному каталогу",
+        "source": [
+          {
+            "quote": "Твоя работа — подбирать товары по актуальному каталогу",
+            "source": "current",
+            "turn": "6b25513a8e144abcb37cd58c7d2ded34"
+          }
+        ],
+        "criteria": [
+          "instruction.role"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "7a682782e915427db20be6ffabb907cd",
+        "stage": 2,
+        "destination": "behavior",
+        "meaning": "Делай так: подбирать товары по актуальному каталогу",
+        "source": [
+          {
+            "quote": "Делай так: подбирать товары по актуальному каталогу",
+            "source": "current",
+            "turn": "6b25513a8e144abcb37cd58c7d2ded34"
+          }
+        ],
+        "criteria": [
+          "instruction.behavior"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "3d68d68e7a704b06a07156a5ea49c1bd",
+        "stage": 2,
+        "destination": "sources",
+        "meaning": "Смотри на запрос покупателя и свежий каталог",
+        "source": [
+          {
+            "quote": "Смотри на запрос покупателя и свежий каталог",
+            "source": "current",
+            "turn": "6b25513a8e144abcb37cd58c7d2ded34"
+          }
+        ],
+        "criteria": [
+          "instruction.sources"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "ed58c20675c04bbe88b2884800cde148",
+        "stage": 2,
+        "destination": "limits",
+        "meaning": "Не придумывать цены",
+        "source": [
+          {
+            "quote": "Не придумывать цены.",
+            "source": "current",
+            "turn": "6b25513a8e144abcb37cd58c7d2ded34"
+          }
+        ],
+        "criteria": [
+          "instruction.limits"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "d9c5f79d069d4ee698d09f97416426d9",
+        "stage": 2,
+        "destination": "format",
+        "meaning": "Ответ оформляй так: не больше трёх подходящих товаров",
+        "source": [
+          {
+            "quote": "Ответ оформляй так: не больше трёх подходящих товаров.",
+            "source": "current",
+            "turn": "6b25513a8e144abcb37cd58c7d2ded34"
+          }
+        ],
+        "criteria": [
+          "instruction.format"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "e56066e5e4fc41cabaef23c5ac00fb18",
+        "stage": 2,
+        "destination": "exceptions",
+        "meaning": "При нехватке материалов спроси, что автор может прислать",
+        "source": [
+          {
+            "quote": "При нехватке материалов спроси, что автор может прислать",
+            "source": "current",
+            "turn": "6b25513a8e144abcb37cd58c7d2ded34"
+          }
+        ],
+        "criteria": [
+          "instruction.exceptions"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "d0dd9e8810114d49aea2ee458d626c2c",
+        "stage": 2,
+        "destination": "reasoning",
+        "meaning": "Без последнего правила модель могла бы додумать данные",
+        "source": [
+          {
+            "quote": "Без последнего правила модель могла бы додумать данные",
+            "source": "current",
+            "turn": "6b25513a8e144abcb37cd58c7d2ded34"
+          }
+        ],
+        "criteria": [
+          "instruction.reasoning"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "fd43312e595f46ff85d0d4c1909fee07",
+        "stage": 3,
+        "destination": "strategy",
+        "meaning": "Не нужна",
+        "source": [
+          {
+            "quote": "Отдельная база не нужна",
+            "source": "current",
+            "turn": "94cb855b6f3b412caecb42682bb89790"
+          }
+        ],
+        "criteria": [
+          "knowledge.strategy"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "5c8322490bbf4466ac24f986e007f3df",
+        "stage": 3,
+        "destination": "sources",
+        "meaning": "Используй только запрос покупателя и свежий каталог",
+        "source": [
+          {
+            "quote": "Используй только запрос покупателя и свежий каталог.",
+            "source": "current",
+            "turn": "94cb855b6f3b412caecb42682bb89790"
+          }
+        ],
+        "criteria": [
+          "knowledge.sources"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "b97ce1950f48472681d0fbc0f7a9fc9d",
+        "stage": 3,
+        "destination": "rules",
+        "meaning": "Отмечай сведения из запроса отдельно от предположений",
+        "source": [
+          {
+            "quote": "Отмечай сведения из запроса отдельно от предположений",
+            "source": "current",
+            "turn": "94cb855b6f3b412caecb42682bb89790"
+          }
+        ],
+        "criteria": [
+          "knowledge.rules"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "accfa954ac85498bb93b081eb2c258e3",
+        "stage": 3,
+        "destination": "missing",
+        "meaning": "Если нужных материалов нет, попроси дослать их",
+        "source": [
+          {
+            "quote": "Если нужных материалов нет, попроси дослать их",
+            "source": "current",
+            "turn": "94cb855b6f3b412caecb42682bb89790"
+          }
+        ],
+        "criteria": [
+          "knowledge.missing"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "884870b308384c06871875ff1ff5484d",
+        "stage": 3,
+        "destination": "tools",
+        "meaning": "Внешних действий пока не подключаю",
+        "source": [
+          {
+            "quote": "Внешних действий пока не подключаю.",
+            "source": "current",
+            "turn": "94cb855b6f3b412caecb42682bb89790"
+          }
+        ],
+        "criteria": [
+          "knowledge.tools"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "f3d135ad7a5e46a1ac7c915c86412e85",
+        "stage": 3,
+        "destination": "reasoning",
+        "meaning": "Материалы можно обновлять прямо в запросе, так не нужна отдельная копия",
+        "source": [
+          {
+            "quote": "Материалы можно обновлять прямо в запросе, так не нужна отдельная копия",
+            "source": "current",
+            "turn": "94cb855b6f3b412caecb42682bb89790"
+          }
+        ],
+        "criteria": [
+          "knowledge.reasoning"
+        ],
+        "status": "agreed"
+      }
+    ],
+    "ready_for_review": false,
+    "current": 4,
+    "completed": false,
+    "questions": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  }
+}

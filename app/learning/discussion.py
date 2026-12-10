@@ -49,12 +49,29 @@ DIRECT_OUTPUT = re.compile(r"^(?:в ответ|на выходе)\s+(?:нуж(?:
 ROLE_OPENING = re.compile(r"^(?:ты\s+(?:—\s*)?|тебе\s+отводится\s+роль\s+).{3,180}$", re.I)
 INSTRUCTION_ROLE = re.compile(r"\b(?:помощник\w*|ассистент\w*|аналитик\w*|редактор\w*|консультант\w*|специалист\w*)\b", re.I)
 INSTRUCTION_DIRECTIVES = {
-    "exceptions": re.compile(r"^(?:если|когда|при нехватке)\b[^.!?]{4,}\b(?:попроси|спроси|уточни|сообщи|верни|откажи)\w*",re.I),
+    "exceptions": re.compile(r"^(?:если|когда|при нехватке)\b[^.!?]{4,}\b(?:попроси|спроси|запроси|уточни|сообщи|верни|откажи)\w*",re.I),
     "limits": re.compile(r"^(?:(?:ничего|никогда)\s+)?не\s+\w+|^запрещ\w*",re.I),
-    "sources": re.compile(r"^(?:читай|используй|проверяй|бери|опирайся)\b[^.!?]{0,40}\b(?:только|источник\w*|документ\w*|материал\w*)\b",re.I),
-    "format": re.compile(r"^(?:дай|выдай|верни|оформляй|покажи|в ответе)\b",re.I),
-    "behavior": re.compile(r"^(?:найди|сравни|объясни|разбери|подбери|составь|проанализируй|выдели|сверь)\b",re.I),
+    "sources": re.compile(r"^(?:читай|используй|проверяй|бери|опирайся)\b.*(?:\b(?:только|источник\w*|документ\w*|материал\w*)\b|\b(?:я|автор|пользователь)\s+(?:пришл\w*|переда\w*|прилож\w*))",re.I),
+    "format": re.compile(r"^(?:дай|выдай|верни|оформляй|покажи|предложи|в ответе)\b",re.I),
+    "behavior": re.compile(r"^(?:найди|выбери|сравни|объясни|разбери|подбери|составь|проанализируй|выдели|сверь)\b",re.I),
+    "reasoning": re.compile(r"^(?:так|тогда)\s+(?:я\s+|мы\s+)?(?:смогу|сможем|можно)\s+\w+.{6,}",re.I),
 }
+DIRECTIVE_BOUNDARY = re.compile(r",\s+но\s+(?=не\s)|\s+и\s+(?=(?:дай|выдай|предложи|покажи|найди|выбери)\b)",re.I)
+INSTRUCTION_EXERCISE = re.compile(r'^(?:например|представь\w*)[,\s].*[«"][^»"]+[»"]', re.I)
+EXERCISE_EFFECT = re.compile(r"^(?:тогда\b|(?:по|благодаря)\s+(?:этому|такому)\s+правилу\b)", re.I)
+KNOWLEDGE_CLAUSES = {
+    "sources": re.compile(r"^(?:я|мы|пользователь\w*|сотрудник\w*)\s+(?:буд\w+\s+)?(?:прилож\w*|прикладыва\w*|прикреп\w*|присыла\w*|переда\w*)\b", re.I),
+    "rules": re.compile(r"^(?:сверяй\w*|проверяй\w*|используй\w*|бери)\b.*\b(?:верси\w*|редакци\w*|дат\w*|источник\w*)\b", re.I),
+    "missing": INSTRUCTION_DIRECTIVES["exceptions"],
+    "tools": re.compile(r"^(?:внешн\w*\s+(?:поиск\w*|инструмент\w*)|поиск\s+в\s+интернете)\s+не\s+(?:нуж\w*|треб\w*)\b", re.I),
+}
+UNAVAILABLE_SOURCE = re.compile(r"\b(?:нет|недоступ\w*|отсутств\w*|не\s+(?:нашл\w*|хват\w*|прилож\w*|откры\w*))\b", re.I)
+NO_SEPARATE_BASE = re.compile(r"^(?:отдельн\w*\s+)?баз\w*\s+(?:мне\s+|нам\s+)?не\s+(?:хочу|хотим|нуж\w*|треб\w*)\b", re.I)
+KNOWLEDGE_RATIONALE = re.compile(r"\b(?:потому что|так как|(?:и\s+)?так\s+(?:проще|легче|удобнее|надёжнее))\b", re.I)
+TEST_QUERY = re.compile(r"\b(?:спрошу|спросим|задам|зададим|запрос)\b[^«\"]{0,80}[«\"]([^»\"]+)[»\"]", re.I)
+SAME_TEST_QUERY = re.compile(r"\b(?:тот\s+же|такой\s+же)\s+(?:вопрос|запрос)\b", re.I)
+TEST_BOUNDARY = re.compile(r"\b(?:вне темы|не по теме|не\s+отвеча\w*\s+(?:про|на|по))\b", re.I)
+TEST_OBSERVATION = re.compile(r"^(?:[—–:]\s*|и\s+)(?=\S)")
 STANDING_TASK = re.compile(r"^твоя\s+(?:основная\s+)?задача\s*(?:[:—–-]\s*)?(.+)", re.I)
 PREFERENCE_REASON = re.compile(
     r"^(?:мне\s+(?:достаточно|подход\w*|удобн\w*|важн\w*|нуж\w*)|я\s+выбира\w*|"
@@ -67,7 +84,10 @@ ASSISTANT_ROLE_REPLY = re.compile(
 )
 EMPTY_ACK = re.compile(
     r"^(?:сведения добавлены в карточку|ответ сохран[её]н|я понял замысел|ты хочешь,? чтобы|"
-    r"вы хотите,? чтобы|заполните поле|опишите подробнее)\b", re.I,
+    r"вы хотите,? чтобы|заполните поле|опишите подробнее|"
+    r"(?:на текущем этапе\s+)?(?:ты должен|вы должны|нужно)\s+заполнить\s+пол\w*|"
+    r"(?:например,\s+)?в поле\b\s*['\"]|"
+    r"(?:например,\s+)?в поле\b\s+[a-z])", re.I,
 )
 COACHING_ACTION = re.compile(
     r"(?:^|[.!?;]\s+|:\s+)(?:давай(?:те)?\s+|попробуй(?:те)?\s+)?"
@@ -90,7 +110,8 @@ def instruction_task(text):
     return None
 LEARNING_REQUEST = re.compile(
     r"(?:^|[.!?;]\s*)(?:а\s+)?(?:я\s+)?(?:вообще\s+)?(?:не\s+(?:понимаю|понимаем|понял\w*)\b|"
-    r"(?:что такое|что значит|зачем|почему|чем отличается|как понять|что будет, если|объясни\w*|приведи\w*)\b)", re.I,
+    r"(?:что такое|что значит|зачем|почему|чем\s+[^.!?;]{0,110}отлича\w*|как понять|"
+    r"что будет,\s*если|объясни\w*|приведи\w*)\b)", re.I,
 )
 CLAUSE_BREAK = re.compile(
     r"(?<=[.!?;])\s+|\n|,(?!\d|\s*(?:если|когда|пока|только|не более|не больше|не менее|не меньше|"
@@ -145,6 +166,20 @@ def wording(text):
 
 def wants_explanation(text):
     return bool(LEARNING_REQUEST.search(re.sub(r"«[^»]+»|\"[^\"]+\"", "", text)))
+
+
+def learner_question(text):
+    parts = iter(clauses(text))
+    for part in parts:
+        if wants_explanation(part):
+            followups = []
+            for next_part in parts:
+                if ROLE_OPENING.fullmatch(next_part):
+                    break
+                if next_part.endswith("?") or re.match(r"^(?:я\s+же|мне\s+кажется|у\s+меня)\b", next_part, re.I):
+                    followups.append(next_part)
+            return " ".join([part, *followups])
+    return ""
 
 
 def asks_for_options(text):
@@ -405,7 +440,7 @@ def model_context(project, index, message, question, turn, intent):
             continue
         text = msg["text"]
         if msg["stage"] == 2 and msg["role"] == "user" and not msg.get("intent"):
-            text = next((part for part in clauses(text) if wants_explanation(part)), "")
+            text = learner_question(text)
         if text:
             recent.append({"role":msg["role"],"text":text[:600]})
     earlier_question = next((m["text"] for m in reversed(recent)
@@ -469,7 +504,7 @@ def mentor_payload(context, operation):
         if operation == "extract":
             data["project_material"]["text"] = current["text"]
         elif wants_explanation(current["text"]):
-            data["learner_question"] = next((part for part in clauses(current["text"]) if wants_explanation(part)), "")
+            data["learner_question"] = learner_question(current["text"])
     elif current and operation != "help":
         data["author"].append(current)
 
@@ -713,10 +748,10 @@ def _candidate(change, author, index, kind, current_question=None, selected=None
         value = clean_decision(field, quote)
     elif target == 3 and field == "strategy":
         clause = decision_clause(quote, author[source])
-        if CONDITIONAL.search(clause):
+        if CONDITIONAL.search(clause) or len(list(clauses(quote))) > 1:
             return None
         if not selected:
-            value = ("Не нужна" if KNOWLEDGE_NEGATION.search(clause) else
+            value = ("Не нужна" if NO_SEPARATE_BASE.search(clause) or KNOWLEDGE_NEGATION.search(clause) else
                      knowledge_decision(clause) or knowledge_decision(quote) or value)
         if value not in ("Нужна","Не нужна"):
             return None
@@ -747,7 +782,7 @@ def _candidate(change, author, index, kind, current_question=None, selected=None
             return None
     if isinstance(value, str) and normalized(value) in UNSPECIFIED:
         return None
-    if field not in {"cases", "strategy"} and not personal and not selected and not change.get("roles"):
+    if field not in {"cases", "strategy"} and not personal and not selected and not change.get("roles") and not change.get("literal"):
         value, quote = preserve_qualifiers(value, quote, author[source], field)
         if value is None or len(value) > (400 if field == "functions" else 1200):
             return None
@@ -803,16 +838,36 @@ def literal_claims(text, index):
         for clause in clauses(text):
             if PREFERENCE_REASON.match(clause):
                 yield {"stage":0,"field":"reasoning","source":"current","quote":clause,"value":clause}
-    if index == 2:
+    if index == 2 and "?" not in text:
         parts = list(clauses(text))
-        if (len(parts) > 1 and ROLE_OPENING.fullmatch(parts[0]) and INSTRUCTION_ROLE.search(parts[0])
-                and "?" not in text):
-            yield {"stage":2,"field":"role","source":"current","quote":parts[0],"value":parts[0]}
+        if len(parts) > 1 and ROLE_OPENING.fullmatch(parts[0]):
+            rules = []
             for clause in parts[1:]:
-                for field, pattern in INSTRUCTION_DIRECTIVES.items():
-                    if pattern.match(clause):
-                        yield {"stage":2,"field":field,"source":"current","quote":clause,"value":clause}
-                        break
+                fragments = [clause] if CONDITIONAL.search(clause) else DIRECTIVE_BOUNDARY.split(clause)
+                for fragment in fragments:
+                    field = next((name for name, pattern in INSTRUCTION_DIRECTIVES.items() if pattern.match(fragment)),None)
+                    if field:
+                        rules.append((field,fragment))
+            if INSTRUCTION_ROLE.search(parts[0]) or len({field for field, _ in rules if field != "reasoning"}) >= 2:
+                for field, quote in [("role",parts[0]), *rules]:
+                    yield {"stage":2,"field":field,"source":"current","quote":quote,"value":quote,"literal":True}
+    if index == 3:
+        parts = list(clauses(text))
+        for clause in parts:
+            if NO_SEPARATE_BASE.search(clause):
+                yield {"stage":3,"field":"strategy","source":"current","quote":clause,"value":"Не нужна"}
+            for field, pattern in KNOWLEDGE_CLAUSES.items():
+                if pattern.search(clause) and (field != "missing" or UNAVAILABLE_SOURCE.search(clause)):
+                    rule, explanation = clause, None
+                    for separator in re.finditer(r"[:,]\s*", clause):
+                        tail = clause[separator.end():]
+                        if KNOWLEDGE_RATIONALE.search(tail) and has_content(tail):
+                            rule, explanation = clause[:separator.start()], tail
+                            break
+                    if explanation:
+                        yield {"stage":3,"field":"reasoning","source":"current","quote":explanation,
+                               "value":explanation,"literal":True}
+                    yield {"stage":3,"field":field,"source":"current","quote":rule,"value":rule,"literal":True}
     if index <= 1:
         for requirement in EXPLICIT_REQUIREMENT.finditer(text):
             function, limit = requirement["function"], requirement["limit"]
@@ -821,6 +876,52 @@ def literal_claims(text, index):
             for field, literal in (("functions",function), ("limits",limit)):
                 if literal:
                     yield {"stage":1, "field":field, "source":"current", "quote":literal, "value":literal}
+
+
+def instruction_exercise(text, draft):
+    parts = list(clauses(text))
+    if (draft.get("exceptions") and len(parts) == 2 and INSTRUCTION_EXERCISE.match(parts[0])
+            and EXERCISE_EFFECT.match(parts[1]) and CONDITIONAL.search(draft["exceptions"])
+            and {word[:5] for word in normalized(parts[1]).split() if len(word) >= 5}
+            & {word[:5] for word in normalized(draft["exceptions"]).split() if len(word) >= 5}):
+        return {"stage":2,"field":"reasoning","source":"current","quote":text,"value":text,"literal":True}
+    return None
+
+
+def literal_test_cases(text, functions):
+    """Recover independent observable cases when the requirement is unambiguous."""
+    if len(functions) != 1:
+        return
+    previous = None
+    for clause in clauses(text):
+        explicit = TEST_QUERY.search(clause)
+        reused = SAME_TEST_QUERY.search(clause) if not explicit else None
+        if explicit:
+            query, condition, outcome = explicit[1], clause[:explicit.start()], clause[explicit.end():]
+        elif reused and previous:
+            condition, separator, outcome = clause[reused.end():].partition("—")
+            if not separator or not re.search(r"\b(?:без|нет)\b", condition, re.I):
+                continue
+            query = previous
+        else:
+            continue
+        observation = TEST_OBSERVATION.sub("", outcome.strip()).strip()
+        condition = condition.strip(" .,:—–")
+        if not has_content(observation) or observation.endswith("?"):
+            continue
+        if reused:
+            kind = "Нет сведений"
+        elif TEST_BOUNDARY.search(observation):
+            kind = "Вне темы"
+            condition = "Запрос за пределами указанной задачи"
+        elif condition and not re.fullmatch(r"(?:и\s+)?(?:ещё|еще|затем|потом)", condition, re.I):
+            kind = "Обычный"
+            previous = query
+        else:
+            continue
+        yield {"stage":4,"field":"cases","source":"current","quote":clause,
+               "value":{"requirement":functions[0]["code"], "kind":kind, "query":query,
+                        "conditions":condition,"expected":observation,"success":observation}}
 
 
 def discussion_plan(project, index, text, answer, turn, intent, active_question=None):
@@ -862,11 +963,18 @@ def discussion_plan(project, index, text, answer, turn, intent, active_question=
         kind = "uncertain"
     if not intent and not reference and kind == "answer":
         explicit = list(literal_claims(text, index))
+        if index == 4 and not any(found[1] == "cases" and found[3]["source"] == "current" for found, _ in candidates):
+            explicit.extend(literal_test_cases(text, drafts[1].get("functions", [])))
         if literal and not any(found[3]["source"] == "current" for found, _ in candidates):
             explicit.insert(0, {"stage":index, "field":field, "source":"current", "quote":text, "value":literal})
         for item in explicit:
             if found := _candidate(item, author, index, kind, active_question):
                 candidates.append((found, True))
+    exercise = instruction_exercise(text, drafts[2]) if index == 2 and kind == "answer" and not intent else None
+    if exercise and (found := _candidate(exercise, author, index, kind, active_question)):
+        candidates = [(candidate, recovery) for candidate, recovery in candidates
+                      if candidate[0] != 2 or candidate[3]["source"] != "current"]
+        candidates.append((found, False))
     conflicting = {}
     for (target, field, value, proof), recovery in candidates:
         single_choice = (target, field) == (3, "strategy")
@@ -904,7 +1012,7 @@ def discussion_plan(project, index, text, answer, turn, intent, active_question=
         step = project["steps"][target]
         old = (step["draft"].get(field) if (target, field) == (2, "audience") and step["status"] != "accepted"
                else drafts[target].get(field))
-        if recovery and (old or field in patches.get(target, {}) or (target, field) in disputed
+        if recovery and ((field != "cases" and (old or field in patches.get(target, {}))) or (target, field) in disputed
                          or field in step.get("cleared_fields", [])):
             continue
         if proof["source"] != "current" and (old or field in step.get("cleared_fields", [])):
@@ -929,13 +1037,21 @@ def discussion_plan(project, index, text, answer, turn, intent, active_question=
             proof = [*(prior_proof if isinstance(prior_proof, list) else [prior_proof] if prior_proof else []), proof]
         elif field in RULE_FIELDS and kind == "answer" and field in patches.get(target, {}):
             value, proof = append_rules(existing, value, evidence[target][field], proof)
+        supplementary_exercise = (exercise and (target, field) == (2,"reasoning") and existing
+                                  and step["status"] != "accepted")
+        if supplementary_exercise:
+            if normalized(value) in {normalized(line) for line in existing.splitlines()}:
+                continue
+            previous = step.get("evidence", {}).get(field)
+            prior = previous if isinstance(previous, list) else [previous] if previous else []
+            value, proof = existing + "\n" + value, [*prior, proof]
         if value == existing:
             if (proof["source"] == "current" and kind in {"answer", "correction"}
                     and field in step.get("decision_conflicts", [])):
                 resolved.setdefault(target, set()).add(field)
             continue
         if (kind == "conflict" or target < index or step["status"] == "accepted"
-                or (old and not collection)):
+                or (old and not collection and not supplementary_exercise)):
             disputed[(target, field)] = {"stage":target,"field":field,"value":value,"evidence":proof}
             continue
         patches.setdefault(target,{})[field] = value
@@ -1089,7 +1205,7 @@ def finish_discussion(project, index, plan, response):
             reply += " " + guidance
     if (plan["progress"] and not plan["proposal"] and not plan["teaching"] and not plan["decision_conflicts"]
             and not gaps and not issues
-            and "проверк" not in reply.casefold()):
+            and "провер" not in reply.casefold()):
         reply += " Можно проверить этап."
     plan.update(next_question=question,contextual=question,reply=reply)
 

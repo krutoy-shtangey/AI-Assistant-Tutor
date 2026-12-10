@@ -1,0 +1,101 @@
+[
+  {
+    "test": "stage-3-2",
+    "estimated_input_tokens": 1554,
+    "limit": 650,
+    "status": "ok",
+    "reserve_rub": "2.4240",
+    "seconds": 10.252,
+    "phase": null,
+    "input_tokens": 1554,
+    "output_tokens": 466
+  },
+  {
+    "test": "stage-3-2",
+    "estimated_input_tokens": 728,
+    "limit": 650,
+    "status": "ok",
+    "reserve_rub": "1.0860",
+    "seconds": 3.706,
+    "phase": null,
+    "input_tokens": 728,
+    "output_tokens": 177
+  },
+  {
+    "test": "stage-3-3",
+    "estimated_input_tokens": 652,
+    "limit": 650,
+    "status": "ok",
+    "reserve_rub": "0.9396",
+    "seconds": 3.278,
+    "phase": null,
+    "input_tokens": 652,
+    "output_tokens": 131
+  },
+  {
+    "test": "stage-4-5",
+    "estimated_input_tokens": 1309,
+    "limit": 650,
+    "status": "ok",
+    "reserve_rub": "1.7088",
+    "seconds": 2.295,
+    "phase": null,
+    "input_tokens": 1309,
+    "output_tokens": 115
+  },
+  {
+    "test": "stage-4-6",
+    "estimated_input_tokens": 735,
+    "limit": 650,
+    "status": "ok",
+    "reserve_rub": "1.0128",
+    "seconds": 2.988,
+    "phase": null,
+    "input_tokens": 735,
+    "output_tokens": 109
+  },
+  {
+    "test": "stage-5-8",
+    "estimated_input_tokens": 1572,
+    "limit": 900,
+    "status": "ok",
+    "reserve_rub": "2.0664",
+    "seconds": 4.118,
+    "phase": null,
+    "input_tokens": 1572,
+    "output_tokens": 150
+  },
+  {
+    "test": "stage-5-9",
+    "estimated_input_tokens": 1987,
+    "limit": 900,
+    "status": "ok",
+    "reserve_rub": "2.6904",
+    "seconds": 5.747,
+    "phase": null,
+    "input_tokens": 1987,
+    "output_tokens": 255
+  },
+  {
+    "test": "stage-5-9",
+    "estimated_input_tokens": 1120,
+    "limit": 900,
+    "status": "ok",
+    "reserve_rub": "1.4136",
+    "seconds": 1.532,
+    "phase": null,
+    "input_tokens": 1120,
+    "output_tokens": 58
+  },
+  {
+    "test": "stage-5-10",
+    "estimated_input_tokens": 929,
+    "limit": 900,
+    "status": "ok",
+    "reserve_rub": "1.3068",
+    "seconds": 3.302,
+    "phase": null,
+    "input_tokens": 929,
+    "output_tokens": 160
+  }
+]

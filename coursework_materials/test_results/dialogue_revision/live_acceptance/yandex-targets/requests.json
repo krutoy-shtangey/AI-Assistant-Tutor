@@ -1,0 +1,24 @@
+[
+  {
+    "test": "stage-3-2",
+    "estimated_input_tokens": 1437,
+    "limit": 900,
+    "status": "ok",
+    "reserve_rub": "2.1516",
+    "seconds": 9.719,
+    "phase": null,
+    "input_tokens": 1437,
+    "output_tokens": 356
+  },
+  {
+    "test": "stage-3-2",
+    "estimated_input_tokens": 782,
+    "limit": 900,
+    "status": "ok",
+    "reserve_rub": "1.0632",
+    "seconds": 3.407,
+    "phase": null,
+    "input_tokens": 782,
+    "output_tokens": 104
+  }
+]

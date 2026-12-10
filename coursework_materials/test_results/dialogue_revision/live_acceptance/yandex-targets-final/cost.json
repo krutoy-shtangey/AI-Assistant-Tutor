@@ -1,0 +1,33 @@
+{
+  "added_rub": "4.7436",
+  "with_reserves": "233.08497652",
+  "requests": 4,
+  "tokenizer_calls": 4,
+  "limit": "235.81377652",
+  "preflight": [
+    {
+      "test": "stage-3-2",
+      "input_tokens": 1010,
+      "output_cap": 650,
+      "reserve_rub": "2.1456"
+    },
+    {
+      "test": "stage-3-3",
+      "input_tokens": 683,
+      "output_cap": 650,
+      "reserve_rub": "1.7532"
+    },
+    {
+      "test": "stage-4-5",
+      "input_tokens": 789,
+      "output_cap": 650,
+      "reserve_rub": "1.8804"
+    },
+    {
+      "test": "stage-5-7",
+      "input_tokens": 977,
+      "output_cap": 900,
+      "reserve_rub": "2.4060"
+    }
+  ]
+}

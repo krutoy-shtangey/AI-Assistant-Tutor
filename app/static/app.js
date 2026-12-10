@@ -198,6 +198,11 @@ function loadingStatus() {
 function revisionButton(index, key, label = "Изменить") {
   return button(label, "edit-field", "text", `data-index="${index}" data-field="${esc(key)}"${busy()}`);
 }
+function separateReviewGuidance(index) {
+  const guidance = state.project.review_guidance;
+  const last = state.project.messages.findLast(item => item.stage === index && item.role === "tutor");
+  return guidance && !last?.discussion_turn && last?.text !== guidance ? guidance : "";
+}
 function reportBlock(step) {
   const result = step.review;
   if (!result) return "";
@@ -219,8 +224,7 @@ function reportBlock(step) {
   }
   const failed = result.origin === "model_error";
   if (state.project.discussion && result.origin === "formal") {
-    const lastMentor = state.project.messages.findLast(item => item.stage === index && item.role === "tutor");
-    if (state.project.questions?.[index] || (!lastMentor?.discussion_turn && state.project.review_guidance)) return "";
+    if (state.project.questions?.[index] || separateReviewGuidance(index)) return "";
     return assistantMessage(result.next_action);
   }
   const fields = stageFields(index);
@@ -260,12 +264,11 @@ function guidanceBlock(step) {
     ${button("Посмотреть черновик", "open-drawer", "text")}</div></section>`;
   if (state.project.discussion) {
     const last = state.project.messages.findLast(item => item.stage === index && item.question_field);
-    const lastMentor = state.project.messages.findLast(item => item.stage === index && item.role === "tutor");
     const prompt = question && (last?.question_field !== question.field || last?.prompt !== question.prompt)
       ? assistantMessage(question.prompt) : "";
     if (state.project.ready_for_review && index === state.project.current) return ready;
-    return prompt || (!lastMentor?.discussion_turn && !question && index === state.project.current && state.project.review_guidance
-      ? assistantMessage(state.project.review_guidance) : "");
+    const guidance = !question && index === state.project.current ? separateReviewGuidance(index) : "";
+    return prompt || (guidance ? assistantMessage(guidance) : "");
   }
   if (!question) {
     return ready;

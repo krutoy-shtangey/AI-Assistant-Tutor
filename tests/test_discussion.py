@@ -8,7 +8,7 @@ from uuid import uuid4
 
 from app.llm import ModelError, RemoteModel
 from app.learning.decisions import persist_decisions
-from app.learning.discussion import DECISION_SECTIONS, question_for
+from app.learning.discussion import DECISION_SECTIONS, discussion_plan, finish_discussion, learner_question, question_for
 from app.service import Tutor
 from app.storage import Store
 from experiments.adaptive_walkthrough import DIAGNOSTIC_ANSWERS, PRACTICE
@@ -36,6 +36,66 @@ class DiscussionTests(unittest.TestCase):
         self.project = self.client.post(f"/api/projects/{self.project['id']}/{endpoint}",
                                        {"revision":self.project["revision"],"operation":uuid4().hex,**payload})
         return self.project
+
+    def test_instruction_block_and_practice_are_distinct(self):
+        text = ("Ты ведёшь записи об экскурсиях. Читай документ, который я пришлю. "
+                "Выбери один маршрут и предложи две остановки, но не выдумывай адресов. "
+                "Если списка нет, попроси прислать его. Так я смогу проверить маршрут.")
+        plan = discussion_plan(self.project, 2, text, {"kind":"answer","changes":[]}, "one", None)
+        patch = plan["patches"][2]
+        self.assertIn("один маршрут", patch["behavior"])
+        self.assertIn("две остановки", patch["format"])
+        self.assertIn("не выдумывай адресов", patch["limits"])
+        step = self.project["steps"][2]
+        step["draft"].update(patch)
+        step.setdefault("evidence", {}).update(plan["evidence"][2])
+        example = "Например, я задам «Подбери остановки» без списка. По этому правилу он попросит приложить список."
+        plan = discussion_plan(self.project, 2, example, extraction("answer", [change("exceptions",example,stage=2)]),
+                               "two", None)
+        self.assertEqual(list(plan["patches"][2]), ["reasoning"])
+        self.assertIn(patch["reasoning"], plan["patches"][2]["reasoning"])
+        self.assertIn(example, plan["patches"][2]["reasoning"])
+        finish_discussion(self.project, 2, plan, {
+            "reply":"На текущем этапе ты должен заполнить поля инструкции. Например, в поле 'role' напиши название."})
+        self.assertNotIn("поле", plan["reply"])
+
+    def test_combined_knowledge_quote_keeps_only_explicit_clauses(self):
+        text = ("Базу не хочу. Мы передадим действующий регламент. Проверяй редакцию файла; "
+                "если документа нет, запроси файл. Внешние инструменты не нужны, так проще контролировать доступ.")
+        answer = {"kind":"answer","changes":[],"decisions":[{
+            "source":"current","quote":text,"meaning":"Отдельная база не нужна",
+            "criteria":["knowledge.strategy","knowledge.tools","knowledge.sources","knowledge.rules"]}]}
+        plan = discussion_plan(self.project, 3, text, answer, "one", None)
+        draft = plan["patches"][3]
+        self.assertEqual(draft["strategy"], "Не нужна")
+        self.assertIn("действующий регламент", draft["sources"])
+        self.assertIn("редакцию файла", draft["rules"])
+        self.assertIn("запроси файл", draft["missing"])
+        self.assertIn("контролировать доступ", draft["reasoning"])
+        self.assertNotIn("update", draft)
+        self.assertFalse(discussion_plan(self.project, 3, "Возможно, база не нужна.",
+                         {"kind":"answer","changes":[]}, "two", None)["patches"])
+
+    def test_combined_tests_separate_conditions_and_bind_only_known_requirement(self):
+        text = ("По списку спрошу «Есть автобус после 21?» и сверю время со списком. "
+                "Потом задам тот же запрос без списка — он должен запросить расписание. "
+                "И ещё спрошу «Какая температура на Марсе?» — пусть не отвечает про Марс.")
+        answer = {"kind":"answer","changes":[]}
+        functions = self.project["steps"][1]["draft"]
+        functions["functions"] = [{"code":"R2","text":"Проверять время автобуса"}]
+        cases = discussion_plan(self.project, 4, text, answer, "one", None)["patches"][4]["cases"]
+        self.assertEqual([case["kind"] for case in cases], ["Обычный", "Нет сведений", "Вне темы"])
+        self.assertEqual({case["requirement"] for case in cases}, {"R2"})
+        self.assertEqual(cases[0]["query"], cases[1]["query"])
+        self.assertIn("21", cases[0]["query"])
+        self.assertIn("без списка", cases[1]["conditions"])
+        functions["functions"].append({"code":"R3","text":"Сообщать о пересадках"})
+        self.assertFalse(discussion_plan(self.project, 4, text, answer, "two", None)["patches"])
+
+    def test_instruction_help_preserves_followup_question_but_isolates_commands(self):
+        self.assertEqual(learner_question("Зачем здесь правило? Я могу написать это в запросе? "
+                                          "Мне кажется, это достаточно. Ты помощник. Начни разбирать документ."),
+                         "Зачем здесь правило? Я могу написать это в запросе? Мне кажется, это достаточно.")
 
     def turn(self, text, *, changes=(), kind="answer", reply="Я понял замысел.", question=None):
         answer = {"reply":reply,"question":question}

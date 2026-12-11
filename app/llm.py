@@ -21,7 +21,7 @@ from app.learning.discussion import (
 from app.learning.guidance import fields
 from app.learning.knowledge import for_stage
 from app.learning.review import (RUBRICS, open_criteria, reusable_findings, review_fingerprint, review_material,
-                                 uncovered_output_cap)
+                                 uncovered_instruction_boundary, uncovered_output_cap, uncovered_prohibited_action)
 from app.validation import issue, review_result
 
 PERSONAL_TUTOR = (
@@ -37,7 +37,9 @@ LATER_STAGE_TEACHING = {
         "Для обсуждаемого проекта сравни нужные варианты по тому, кто передаёт свежую версию и где возможен сбой. "
         "Не обещай доступ и не делай базу обязательной."),
     4: ("Покажи разницу между обычным запросом, нехваткой исходных данных и выходом за границы задачи. "
-        "Для успеха назови наблюдаемый результат в ответе, сверенный с конкретным требованием проекта."),
+        "Для успеха назови наблюдаемый результат в ответе, сверенный с конкретным требованием проекта. "
+        "Составление проверочных запросов не означает, что будущий ассистент уже создан или тесты выполнены. "
+        "Если ученик только планирует проверку, описывай ожидаемое поведение условно."),
 }
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -441,7 +443,12 @@ class RemoteModel:
     def review_with_evidence(self, project, index):
         evidence, related = review_material(project, index)
         findings = reusable_findings(project, index, evidence, related)
-        if index == 4 and (gap := uncovered_output_cap(evidence, related)):
+        gap = None
+        if index == 2:
+            gap = uncovered_instruction_boundary(evidence, related)
+        elif index == 4:
+            gap = uncovered_output_cap(evidence, related) or uncovered_prohibited_action(evidence, related)
+        if gap:
             findings[gap["id"]] = gap
         pending = [key for key in RUBRICS[index] if key not in findings]
         if pending:
@@ -596,7 +603,8 @@ class RemoteModel:
     def discuss(self, project, index, message, question, turn, intent):
         data = model_context(project, index, message, question, turn, intent)
         parts = list(clauses(message))
-        clear_question = (parts and wants_explanation(parts[0]) and all(part.endswith("?") for part in parts)
+        clear_question = (parts and wants_explanation(parts[0]) and message.endswith("?")
+                          and all(part.endswith("?") or wants_explanation(part) for part in parts)
                           and ((question or {}).get("field") not in {"queries", "cases"}
                                or re.search(r"\b(?:провер\w*|тест\w*|этап\w*|ассистент\w*)\b", parts[0], re.I)))
         clear_help = re.match(r"^(?:а\s+)?(?:можешь\s+|пожалуйста\s+)?(?:приведи|приведите|покажи|объясни|подскажи)\b[^.!;\n]*[.!?]?$",

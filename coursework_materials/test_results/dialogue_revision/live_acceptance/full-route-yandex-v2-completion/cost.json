@@ -1,0 +1,99 @@
+{
+  "added_rub": "28.1220",
+  "with_reserves": "286.94457652",
+  "limit": "316.40857652",
+  "requests": 15,
+  "tokenizer_calls": 15,
+  "preflight": [
+    {
+      "test": "stage-2-turn-01",
+      "input_tokens": 1433,
+      "output_cap": 650,
+      "reserve_rub": "2.6532"
+    },
+    {
+      "test": "stage-2-turn-01",
+      "input_tokens": 785,
+      "output_cap": 650,
+      "reserve_rub": "1.8756"
+    },
+    {
+      "test": "stage-2-turn-02",
+      "input_tokens": 1442,
+      "output_cap": 650,
+      "reserve_rub": "2.6640"
+    },
+    {
+      "test": "stage-3-turn-04",
+      "input_tokens": 1662,
+      "output_cap": 650,
+      "reserve_rub": "2.9280"
+    },
+    {
+      "test": "stage-3-turn-04",
+      "input_tokens": 911,
+      "output_cap": 650,
+      "reserve_rub": "2.0268"
+    },
+    {
+      "test": "stage-3-turn-05",
+      "input_tokens": 1306,
+      "output_cap": 650,
+      "reserve_rub": "2.5008"
+    },
+    {
+      "test": "stage-3-turn-06",
+      "input_tokens": 1844,
+      "output_cap": 650,
+      "reserve_rub": "3.1464"
+    },
+    {
+      "test": "stage-3-turn-06",
+      "input_tokens": 877,
+      "output_cap": 650,
+      "reserve_rub": "1.9860"
+    },
+    {
+      "test": "stage-3-turn-07",
+      "input_tokens": 1917,
+      "output_cap": 650,
+      "reserve_rub": "3.2340"
+    },
+    {
+      "test": "stage-4-turn-09",
+      "input_tokens": 1464,
+      "output_cap": 650,
+      "reserve_rub": "2.6904"
+    },
+    {
+      "test": "stage-4-turn-11",
+      "input_tokens": 1754,
+      "output_cap": 650,
+      "reserve_rub": "3.0384"
+    },
+    {
+      "test": "stage-4-turn-11",
+      "input_tokens": 974,
+      "output_cap": 650,
+      "reserve_rub": "2.1024"
+    },
+    {
+      "test": "stage-4-turn-12",
+      "input_tokens": 1775,
+      "output_cap": 650,
+      "reserve_rub": "3.0636"
+    },
+    {
+      "test": "stage-5-turn-15",
+      "input_tokens": 1882,
+      "output_cap": 900,
+      "reserve_rub": "3.4920"
+    },
+    {
+      "test": "stage-5-turn-15",
+      "input_tokens": 942,
+      "output_cap": 900,
+      "reserve_rub": "2.3640"
+    }
+  ]
+}

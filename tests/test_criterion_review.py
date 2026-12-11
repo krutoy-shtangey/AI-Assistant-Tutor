@@ -7,7 +7,7 @@ import unittest
 from unittest.mock import patch
 
 from app.learning.decisions import persist_decisions
-from app.learning.review import review_material, uncovered_output_cap
+from app.learning.review import review_material, uncovered_output_cap, uncovered_prohibited_action
 from app.llm import InvalidModelResponse, RemoteModel, validate_findings
 from app.service import Tutor
 from app.storage import Store
@@ -20,6 +20,12 @@ CHECKPOINTS = ('stage-3-03-turn.json', 'stage-4-05-turn.json', 'stage-5-07-turn.
 
 def checkpoint(index):
     return stored_state(json.loads((HISTORY / 'yandex-targets-final' / CHECKPOINTS[index-2]).read_text())["before"])
+
+
+def include_boundary(project):
+    step = project["steps"][2]
+    step["draft"]["exceptions"] += " Если вопрос вне темы, напомни, с какими задачами помогаешь."
+    persist_decisions(project,2,{"exceptions":step["draft"]["exceptions"]},{})
 
 
 def met(key, *evidence):
@@ -40,13 +46,14 @@ class CriterionReviewTests(unittest.TestCase):
 
     def test_instruction_carries_exact_dialogue_and_accepts_practical_justification(self):
         project = checkpoint(2)
+        include_boundary(project)
         with patch.object(self.model, "discussion_json", return_value={"findings":[
             met("meaning", "behavior", "exceptions", "limits"), met("reasoning", "reasoning")
         ]}) as call:
             self.tutor.review(project, 2)
         wire = call.call_args.args[1]
         self.assertIn("забуду приложить выпуск", wire["evidence"]["reasoning"]["citations"][-1]["quote"])
-        self.assertIn("сравнением поведения", wire["criteria"]["reasoning"]["sufficient"]["application"])
+        self.assertIn("сравнения поведения", wire["criteria"]["reasoning"]["sufficient"]["application"])
         self.assertEqual(project["steps"][2]["status"], "accepted")
         self.assertEqual(len(project["versions"]), 1)
 
@@ -57,6 +64,7 @@ class CriterionReviewTests(unittest.TestCase):
         ):
             with self.subTest(rationale=rationale):
                 project = checkpoint(2)
+                include_boundary(project)
                 step = project["steps"][2]
                 step["draft"]["reasoning"] = rationale
                 persist_decisions(project,2,{"reasoning":rationale},{"reasoning":{"quote":rationale,"source":"editor"}})
@@ -81,6 +89,24 @@ class CriterionReviewTests(unittest.TestCase):
         ]}):
             self.tutor.review(project, 2)
         self.assertEqual(project["steps"][2]["review"]["origin"], "model_error")
+
+    def test_instruction_does_not_pass_when_one_of_the_agreed_policies_is_absent(self):
+        project = checkpoint(2)
+        with patch.object(self.model,"discussion_json",return_value={"findings":[met("reasoning","reasoning")]}) as call:
+            self.tutor.review(project,2)
+        self.assertEqual(list(call.call_args.args[1]["criteria"]),["reasoning"])
+        self.assertEqual(project["steps"][2]["review"]["passed"],["reasoning"])
+        self.assertIn("запросов вне задачи",project["steps"][2]["review"]["remarks"][0]["message"])
+
+    def test_test_set_checks_explicit_external_actions_without_forcing_conditional_policy(self):
+        evidence = {"case1":{"field":"cases","decision":{"query":"Найди письмо", "expected":"Показывает первое совпадение"}}}
+        related = {"requirements.limits":{"decision":"Не отправляй письма."}}
+        self.assertIn("отправка",uncovered_prohibited_action(evidence,related)["why"])
+        related["requirements.limits"]["decision"] = "Не отправляй письма без проверки адреса."
+        self.assertIsNone(uncovered_prohibited_action(evidence,related))
+        related["requirements.limits"]["decision"] = "Не отправляй письма."
+        evidence["case1"]["decision"]["query"] = "Разошли письмо всем"
+        self.assertIsNone(uncovered_prohibited_action(evidence,related))
 
     def test_fixing_justification_rechecks_only_affected_criterion(self):
         project = checkpoint(3)

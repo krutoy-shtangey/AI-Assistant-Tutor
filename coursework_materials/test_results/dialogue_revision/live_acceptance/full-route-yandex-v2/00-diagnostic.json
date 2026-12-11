@@ -1,0 +1,76 @@
+{
+  "id": "49047d3f652d4b98ba8956d6e223398e",
+  "name": "Необычные комиксы — идеи для моего канала",
+  "idea": "",
+  "level": "Начальный",
+  "diagnostic": {
+    "answers": {
+      "usage": "Иногда",
+      "created": "Нет",
+      "rules": "Нет"
+    },
+    "practice": "Не знаю",
+    "score": 0
+  },
+  "created": "2026-12-11T12:39:20.492799+00:00",
+  "updated": "2026-12-11T12:39:20.662439+00:00",
+  "revision": 1,
+  "steps": [
+    {
+      "draft": {},
+      "status": "new",
+      "review": null,
+      "history": [],
+      "stage": "scope"
+    },
+    {
+      "draft": {},
+      "status": "new",
+      "review": null,
+      "history": [],
+      "stage": "requirements"
+    },
+    {
+      "draft": {},
+      "status": "new",
+      "review": null,
+      "history": [],
+      "stage": "instruction"
+    },
+    {
+      "draft": {},
+      "status": "new",
+      "review": null,
+      "history": [],
+      "stage": "knowledge"
+    },
+    {
+      "draft": {},
+      "status": "new",
+      "review": null,
+      "history": [],
+      "stage": "tests"
+    }
+  ],
+  "versions": [],
+  "messages": [
+    {
+      "role": "tutor",
+      "stage": 0,
+      "kind": "opening",
+      "text": "Давай начнём с твоей идеи! Какого ИИ-ассистента ты хочешь создать?\n\nРасскажи своими словами. Пока можно не продумывать функции и техническую реализацию — с этим я помогу. Если идеи ещё нет, подберём её вместе."
+    }
+  ],
+  "adaptive": true,
+  "discussion": true,
+  "ready_for_review": false,
+  "current": 0,
+  "completed": false,
+  "questions": [
+    null,
+    null,
+    null,
+    null,
+    null
+  ]
+}

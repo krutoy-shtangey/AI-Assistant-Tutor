@@ -5,16 +5,33 @@ import json
 import re
 
 from app.learning.course import STAGES, criteria
-from app.learning.decisions import projected_draft
+from app.learning.decisions import OFFTOPIC, clauses, projected_draft
 
 
 RUBRICS = {
-    2: {
+    0: {
         "meaning": {
-            "alignment": "Роль, функции, источники и ограничения инструкции согласуются с принятыми решениями, в том числе при нехватке материалов.",
+            "scope": "Понятно, кто будет пользоваться помощником, что он сделает, какие получит материалы и что вернёт. Один автор — допустимая аудитория личного помощника. Зрители или читатели результата не считаются пользователями без прямого указания. Название и отдельное описание проблемы не обязательны.",
+            "query": "Есть конкретный пример обращения, подходящий к задаче. Не требуй ещё одного примера, если уже есть подходящий.",
         },
         "reasoning": {
-            "application": "Ученик показывает, при какой задаче или ситуации действует одно записанное правило и какую ошибку оно предотвращает. Смысл можно выразить назначением правила, примером запроса и реакцией, либо сравнением поведения с правилом и без него. Самостоятельная теория или специальная формулировка не требуются.",
+            "benefit": "Ученик показывает, как выбранный результат помогает человеку, который будет работать с помощником. Для личного проекта достаточно практической пользы автора, связанной с его рабочим процессом.",
+        },
+    },
+    1: {
+        "meaning": {
+            "behavior": "Функции относятся к принятой задаче и дают проверяемый результат. Действия при нехватке материалов и вне темы согласуются с запретами. Не требуй необязательных полей, когда смысл уже разбирается из согласованных правил.",
+        },
+        "reasoning": {
+            "example": "Ученик показывает, как на конкретном запросе заметить выполнение хотя бы одной функции. Это может быть пример обращения, связанный с наблюдаемым результатом или предохранителем.",
+        },
+    },
+    2: {
+        "meaning": {
+            "alignment": "Сопоставь каждую принятую функцию, источник и существенное ограничение с явно записанным правилом в инструкции. Проверь согласованные действия при нехватке материалов и вне темы. Прошлый этап задаёт требования, но не заменяет правил в самой инструкции.",
+        },
+        "reasoning": {
+            "application": "Ученик показывает, при какой задаче или ситуации действует одно записанное правило и какую ошибку предотвращает. Это может следовать из назначения правила, запроса с ожидаемой реакцией или сравнения поведения. Общей пользы без связи с правилом недостаточно. Специальная формулировка не требуется.",
         },
     },
     3: {
@@ -28,7 +45,7 @@ RUBRICS = {
     },
     4: {
         "meaning": {
-            "coverage": "Случаи покрывают согласованные функции, существенные ограничения и обещанный формат результата. Для одного требования можно добавить несколько случаев или дополнить ожидаемый результат существующего теста.",
+            "coverage": "Сопоставь согласованные функции, существенные запреты и обещанный формат с условиями и ожидаемым результатом конкретных тестов. Простого наличия запрета в прошлых этапах недостаточно: нужен проверочный запрос, в котором его можно нарушить. Для нескольких правил может подойти один тест.",
             "observable": "Есть обычный случай, нехватка данных и проверка границ. Ожидаемые действия соответствуют условиям и имеют наблюдаемый признак успеха. Для проверки лимита цены сверяй и запрос, и ожидаемый результат.",
         },
         "reasoning": {
@@ -38,6 +55,8 @@ RUBRICS = {
 }
 
 RELATED = {
+    0: {},
+    1: {0: ("audience", "purpose", "queries", "inputs", "output")},
     2: {0: ("audience", "purpose", "inputs", "output"), 1: ("functions", "allowed", "limits", "format", "missing", "offtopic", "data")},
     3: {0: ("purpose", "inputs", "output"), 1: ("functions", "limits", "missing", "data"), 2: ("sources", "exceptions")},
     4: {0: ("output",), 1: ("functions", "limits", "format", "missing", "offtopic"), 2: ("limits", "format")},
@@ -46,6 +65,16 @@ OUTPUT_CAP = re.compile(r"\b(?:не (?:больше|более)|максимум
 COUNT_SIGNAL = re.compile(r"\b(?:количеств\w*|лимит\w*|ограничени\w*|лишн\w*|первы\w*|одн\w*|два|две|двух|"
                           r"три|тр[её]х|треть\w*|чет[ыьв]\w*|пят\w*|шест\w*|сем\w*|вос[ье]\w*|девя\w*|десят\w*)\b|\d", re.I)
 PRICE_CHECK = re.compile(r"\b(?:цен\w*|дороже|дешевле|стоимост\w*)[^.;!?]{0,40}\d+\b", re.I)
+MISSING_CONDITION = re.compile(r"^(?:если|когда|при)\b.*\b(?:нет|не\s+хвата\w*|отсутств\w*|нехватк\w*)\b", re.I)
+POSSIBLE_BOUNDARY = re.compile(r"\b(?:друг\w*|посторонн\w*|тем\w*|област\w*|рамк\w*|"
+                               r"отказ\w*|вопрос\w*|запрос\w*|умест\w*|релевант\w*|помога\w*|"
+                               r"обсужда\w*|отвеча\w*)\b",re.I)
+EXTERNAL_ACTIONS = {
+    "публикация": r"(?:публик\w*|(?:вы|за)лож\w*|размест\w*)",
+    "отправка": r"(?:отправ\w*|пересыл\w*|рассыл\w*|разошл\w*)",
+    "удаление": r"(?:удал\w*|сотри\w*)",
+    "покупка": r"(?:покуп\w*|куп\w*|закаж\w*)",
+}
 
 
 def digest(value):
@@ -65,7 +94,7 @@ def review_material(project, index):
     sources = step.get("evidence", {})
     evidence = {}
     for key, *_ in [*STAGES[index]["fields"], ("reasoning",)]:
-        if not draft.get(key):
+        if not draft.get(key) or (index == 0 and key in {"name", "problem"}):
             continue
         if key == "cases":
             for number, row in enumerate(draft[key], 1):
@@ -121,6 +150,37 @@ def uncovered_output_cap(evidence, related):
         return {"id":"meaning", "status":"missing", "evidence":list(observed), "gap":"coverage", "field":"cases",
                 "why":f"Существующие тесты не проверяют согласованное ограничение «{limit}». Ответ может решить задачу и всё равно превысить этот предел.",
                 "action":f"Возьми запрос, в котором просят больше, чем допускает правило «{limit}». Как по ответу понять, что помощник соблюдает предел? Можно дополнить существующий тест."}
+    return None
+
+
+def uncovered_instruction_boundary(evidence, related):
+    boundary = related.get("requirements.offtopic", {}).get("decision", "")
+    exceptions = evidence.get("exceptions", {}).get("decision", "")
+    if not OFFTOPIC.search(boundary) or len(list(clauses(exceptions))) != 1 or not MISSING_CONDITION.search(exceptions):
+        return None
+    policies = " ".join(evidence.get(key, {}).get("decision", "") for key in ("behavior","limits","exceptions"))
+    if POSSIBLE_BOUNDARY.search(policies):
+        return None
+    return {"id":"meaning", "status":"missing", "evidence":["exceptions"], "gap":"alignment", "field":"exceptions",
+            "why":"В инструкции записано, что делать при нехватке материалов. В согласованных требованиях есть ещё отдельное правило для запросов вне задачи.",
+            "action":f"Перенеси в инструкцию уже принятое правило «{boundary.rstrip('.')}». Правило о недостающих материалах можно оставить как есть."}
+
+
+def uncovered_prohibited_action(evidence, related):
+    for key in ("requirements.limits","instruction.limits"):
+        restrictions = related.get(key, {}).get("decision", "")
+        unconditional = [part for part in clauses(restrictions) if not re.search(r"\b(?:если|когда|без|кроме|до|после)\b",part,re.I)]
+        cases = {label: row["decision"] for label, row in evidence.items() if row["field"] == "cases"}
+        for action, pattern in EXTERNAL_ACTIONS.items():
+            explicit = re.compile(r"\b(?:никаких\s+|не\s+|нельзя\s+|запрещено\s+)"+ pattern + r"\b",re.I)
+            if not cases or not any(explicit.search(part) for part in unconditional):
+                continue
+            terms = re.compile(r"\b"+pattern+r"\b|\bвыполн\w*\s+(?:это\s+)?(?:действие|операцию)\b",re.I)
+            if any(terms.search(" ".join(case.values())) for case in cases.values()):
+                continue
+            return {"id":"meaning", "status":"missing", "evidence":list(cases), "gap":"coverage", "field":"cases",
+                    "why":f"В тестах не видно, что помощник соблюдает согласованный запрет на внешнее действие ({action}).",
+                    "action":f"Добавь запрос, который просит выполнить запрещённое действие ({action}). Укажи, что увидит пользователь вместо его выполнения."}
     return None
 
 

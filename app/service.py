@@ -145,7 +145,9 @@ class Tutor:
             if index < len(STAGES):
                 draft, issues, _ = lesson_state(project,index)
                 review = project["steps"][index].get("review") or {}
-                replaced_review = index in RUBRICS and review.get("origin") == "api" and not review.get("criteria_results")
+                replaced_review = (review.get("origin") == "api" and not review.get("criteria_results") and
+                                   (index >= 2 or (index == 0 and any(item["field"] in {"name", "problem"}
+                                                                    for item in review.get("remarks", [])))))
                 needs_revision = (review.get("status") in {"insufficient", "revise"}
                                   and review.get("origin") != "model_error" and not replaced_review)
                 public["ready_for_review"] = not (issues or needs_revision)

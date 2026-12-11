@@ -1,0 +1,39 @@
+{
+  "added_rub": "11.6016",
+  "with_reserves": "298.54617652",
+  "limit": "316.40857652",
+  "requests": 5,
+  "tokenizer_calls": 5,
+  "preflight": [
+    {
+      "test": "stage-5-turn-01",
+      "input_tokens": 1978,
+      "output_cap": 900,
+      "reserve_rub": "3.6072"
+    },
+    {
+      "test": "stage-5-turn-01",
+      "input_tokens": 1302,
+      "output_cap": 900,
+      "reserve_rub": "2.7960"
+    },
+    {
+      "test": "stage-5-turn-02",
+      "input_tokens": 2156,
+      "output_cap": 900,
+      "reserve_rub": "3.8208"
+    },
+    {
+      "test": "stage-5-turn-02",
+      "input_tokens": 1274,
+      "output_cap": 900,
+      "reserve_rub": "2.7624"
+    },
+    {
+      "test": "stage-5-turn-03",
+      "input_tokens": 2090,
+      "output_cap": 650,
+      "reserve_rub": "3.4416"
+    }
+  ]
+}

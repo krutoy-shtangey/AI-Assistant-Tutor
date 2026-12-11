@@ -1,0 +1,28 @@
+{
+  "previous": "286.94457652",
+  "limit": "316.40857652",
+  "model": "yandexgpt/latest",
+  "resume": true,
+  "app_sha256": {
+    "app/service.py": "ca994efac149129f3f0625ead9d1c87aa0c9e4c818c984ca675d49f82a2ecdaf",
+    "app/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "app/llm.py": "3e5bd51d4e14a1b5df4de2594128ff7ac4b41d35a546eb117d13f62eb811ac77",
+    "app/storage.py": "f4e78c791e20ca81cb002165403db8ef40d634bf904a7316f5d7a51c4d2ba456",
+    "app/main.py": "4fc43a272eb5c9db56505bc3768c3eb33ec6a1a4c78678b7851937078cb02c40",
+    "app/validation.py": "8ac0c83ace2bf8c8d4fea11dc996a2866196940ac3255186fe9686df4e456234",
+    "app/learning/course.py": "1001b91ae07aaf015c51ad6367749b3cb9e68816fc2dfc6952dc250eb267cff6",
+    "app/learning/diagnostics.py": "9fd1f255e45fe61cdd37ca0753c1dace45db0758fd374e606129a4fc72262400",
+    "app/learning/decisions.py": "449af5859a2ec76505413ff62cfd2c9f5576c6e25fa1647268028896aa356f41",
+    "app/learning/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "app/learning/review.py": "2b65907da34693b2471409f29bba6e6bb91ef44ba2999c0e82c4ab85b26740f6",
+    "app/learning/adaptive.py": "55d9c30cf643dc475d71e3766541178dd47744d422e5112d650497d02cc2a26c",
+    "app/learning/dialogue.py": "35ca808738eda8558e592aba63faca2a9de6d685bc4d392e902071aed7e3946f",
+    "app/learning/discussion.py": "d60aa81ba88eb2ef5a87a3dd496e12a9c9f3efaa8ec1b69ce88950c44c93adfd",
+    "app/learning/guidance.py": "2696bd5867565122e456134dde59b6331f4fdfa177b01ca8e07edbff83da3ad3",
+    "app/learning/knowledge.py": "587f215a37c37579fc21794782bb75ac3e1713592512b73255a38f399f90fea1",
+    "app/static/conversation.js": "eacdebffeecaa6d10fe89eccf8b240ac99fb27034c29edb7b7de6980bbde22b2",
+    "app/static/index.html": "9b56e33036ff9b09580c1bf9400dd44ab679c95e0907fefd21b9dcb13ae86583",
+    "app/static/style.css": "9481a270d0d7450e840ec388c0c8e0c52500e02abe3a8f6fbc7ec492709f2648",
+    "app/static/app.js": "ac36234cc98d12f4f5dcb108571b97c6c0e5f039ef5054a5fdd1debeea0701fd"
+  }
+}

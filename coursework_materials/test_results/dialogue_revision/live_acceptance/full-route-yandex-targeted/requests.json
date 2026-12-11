@@ -1,0 +1,24 @@
+[
+  {
+    "test": "criterion-review-stage-3",
+    "estimated_input_tokens": 1942,
+    "limit": 630,
+    "status": "ok",
+    "reserve_rub": "2.5488",
+    "seconds": 5.154,
+    "phase": null,
+    "input_tokens": 1942,
+    "output_tokens": 182
+  },
+  {
+    "test": "criterion-review-stage-5",
+    "estimated_input_tokens": 2109,
+    "limit": 630,
+    "status": "ok",
+    "reserve_rub": "2.7096",
+    "seconds": 3.11,
+    "phase": null,
+    "input_tokens": 2109,
+    "output_tokens": 149
+  }
+]

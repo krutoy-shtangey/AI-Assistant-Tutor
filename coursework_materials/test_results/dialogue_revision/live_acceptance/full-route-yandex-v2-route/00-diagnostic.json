@@ -1,0 +1,263 @@
+{
+  "id": "49047d3f652d4b98ba8956d6e223398e",
+  "name": "Необычные комиксы — идеи для моего канала",
+  "idea": "",
+  "level": "Начальный",
+  "diagnostic": {
+    "answers": {
+      "usage": "Иногда",
+      "created": "Нет",
+      "rules": "Нет"
+    },
+    "practice": "Не знаю",
+    "score": 0
+  },
+  "created": "2026-12-11T12:39:20.492799+00:00",
+  "updated": "2026-12-11T12:40:23.232681+00:00",
+  "revision": 6,
+  "steps": [
+    {
+      "draft": {
+        "name": "",
+        "audience": "Автор проекта (для личного использования)",
+        "problem": "",
+        "purpose": "выбирал бы необычный сюжет, разбирал, что раньше заходило",
+        "queries": "",
+        "inputs": "выпуски и таблицу просмотров моих старых роликов",
+        "output": "короткий сценарий.",
+        "reasoning": "Так меньше времени уйдёт на выбор сюжета и будет видно, на чём основана идея."
+      },
+      "status": "draft",
+      "review": null,
+      "history": [],
+      "stage": "scope",
+      "cleared_fields": [],
+      "evidence": {
+        "audience": {
+          "quote": "Пользоваться буду я.",
+          "source": "current",
+          "turn": "51e0ab341e7b44a2aea436e20afa5236"
+        },
+        "inputs": {
+          "quote": "выпуски и таблицу просмотров моих старых роликов",
+          "source": "current",
+          "turn": "51e0ab341e7b44a2aea436e20afa5236"
+        },
+        "output": {
+          "quote": "короткий сценарий.",
+          "source": "current",
+          "turn": "51e0ab341e7b44a2aea436e20afa5236"
+        },
+        "purpose": {
+          "quote": "выбирал бы необычный сюжет, разбирал, что раньше заходило,",
+          "source": "current",
+          "turn": "51e0ab341e7b44a2aea436e20afa5236"
+        },
+        "reasoning": {
+          "quote": "Так меньше времени уйдёт на выбор сюжета и будет видно, на чём основана идея.",
+          "source": "current",
+          "turn": "51e0ab341e7b44a2aea436e20afa5236"
+        }
+      },
+      "decision_conflicts": [],
+      "mentor_question": null,
+      "resume_question": null
+    },
+    {
+      "draft": {},
+      "status": "new",
+      "review": null,
+      "history": [],
+      "stage": "requirements"
+    },
+    {
+      "draft": {},
+      "status": "new",
+      "review": null,
+      "history": [],
+      "stage": "instruction"
+    },
+    {
+      "draft": {},
+      "status": "new",
+      "review": null,
+      "history": [],
+      "stage": "knowledge"
+    },
+    {
+      "draft": {},
+      "status": "new",
+      "review": null,
+      "history": [],
+      "stage": "tests"
+    }
+  ],
+  "versions": [],
+  "messages": [
+    {
+      "role": "tutor",
+      "stage": 0,
+      "kind": "opening",
+      "text": "Давай начнём с твоей идеи! Какого ИИ-ассистента ты хочешь создать?\n\nРасскажи своими словами. Пока можно не продумывать функции и техническую реализацию — с этим я помогу. Если идеи ещё нет, подберём её вместе."
+    },
+    {
+      "role": "user",
+      "stage": 0,
+      "text": "Хочу помощника для своего канала о комиксах. Пользоваться буду я. Я бы ему кидал выпуски и таблицу просмотров моих старых роликов, а он выбирал бы необычный сюжет, разбирал, что раньше заходило, и предлагал короткий сценарий. Так меньше времени уйдёт на выбор сюжета и будет видно, на чём основана идея.",
+      "intent": null,
+      "turn": "51e0ab341e7b44a2aea436e20afa5236",
+      "at": "2026-12-11T12:39:26.260301+00:00",
+      "discussion": true,
+      "decision_evidence": true,
+      "answer_question": null
+    },
+    {
+      "role": "tutor",
+      "stage": 0,
+      "turn": "51e0ab341e7b44a2aea436e20afa5236",
+      "message_id": "96b8f0c441484103b00fa5d36e76d58b",
+      "at": "2026-12-11T12:39:26.266135+00:00",
+      "discussion_turn": true,
+      "text": "Сравни предлагаемую правку с текущим решением в карточке. Подтверди её, если хочешь применить.",
+      "sources": []
+    },
+    {
+      "role": "user",
+      "stage": 0,
+      "text": "Обычно я бы спросил: «Вот выпуск и просмотры прошлых роликов. Какой неожиданный поворот тут стоит взять для следующего ролика?»",
+      "intent": null,
+      "turn": "9df778e9c54c4b36880ee5efa594dc03",
+      "at": "2026-12-11T12:40:16.092251+00:00",
+      "discussion": true,
+      "decision_evidence": true,
+      "answer_question": null
+    },
+    {
+      "role": "tutor",
+      "stage": 0,
+      "turn": "9df778e9c54c4b36880ee5efa594dc03",
+      "message_id": "25a7b6b7c34349cd9ca22ac01a9dd59c",
+      "at": "2026-12-11T12:40:16.095287+00:00",
+      "discussion_turn": true,
+      "text": "На основе предоставленных данных ассистент будет анализировать прошлые выпуски и просмотры роликов, чтобы предложить необычный сюжет для следующего выпуска. Это поможет сэкономить время на выбор идеи и обеспечит её обоснованность. Например, если в одном из роликов был неожиданный поворот, который получил высокие просмотры, ассистент может предложить развить эту идею дальше или использовать подобный поворот в новом сюжете.",
+      "sources": []
+    }
+  ],
+  "adaptive": true,
+  "discussion": true,
+  "decisions": [
+    {
+      "id": "b7de6de19a7042299a22cfff1550b2b2",
+      "stage": 0,
+      "destination": "audience",
+      "meaning": "Автор проекта (для личного использования)",
+      "source": [
+        {
+          "quote": "Пользоваться буду я.",
+          "source": "current",
+          "turn": "51e0ab341e7b44a2aea436e20afa5236"
+        }
+      ],
+      "criteria": [
+        "scope.audience"
+      ],
+      "status": "agreed"
+    },
+    {
+      "id": "ab4b9ca024d94b3098bbc05b3066366c",
+      "stage": 0,
+      "destination": "inputs",
+      "meaning": "выпуски и таблицу просмотров моих старых роликов",
+      "source": [
+        {
+          "quote": "выпуски и таблицу просмотров моих старых роликов",
+          "source": "current",
+          "turn": "51e0ab341e7b44a2aea436e20afa5236"
+        }
+      ],
+      "criteria": [
+        "scope.inputs"
+      ],
+      "status": "agreed"
+    },
+    {
+      "id": "b7d2fdab68d8454f8567c8fdc5189ff9",
+      "stage": 0,
+      "destination": "output",
+      "meaning": "короткий сценарий.",
+      "source": [
+        {
+          "quote": "короткий сценарий.",
+          "source": "current",
+          "turn": "51e0ab341e7b44a2aea436e20afa5236"
+        }
+      ],
+      "criteria": [
+        "scope.output"
+      ],
+      "status": "agreed"
+    },
+    {
+      "id": "9382e0b71cc041c8bfd9324cebbf1442",
+      "stage": 0,
+      "destination": "purpose",
+      "meaning": "выбирал бы необычный сюжет, разбирал, что раньше заходило",
+      "source": [
+        {
+          "quote": "выбирал бы необычный сюжет, разбирал, что раньше заходило,",
+          "source": "current",
+          "turn": "51e0ab341e7b44a2aea436e20afa5236"
+        }
+      ],
+      "criteria": [
+        "scope.purpose"
+      ],
+      "status": "agreed"
+    },
+    {
+      "id": "ef349e9696e8410e8ee1f2bfda099fc7",
+      "stage": 0,
+      "destination": "reasoning",
+      "meaning": "Так меньше времени уйдёт на выбор сюжета и будет видно, на чём основана идея.",
+      "source": [
+        {
+          "quote": "Так меньше времени уйдёт на выбор сюжета и будет видно, на чём основана идея.",
+          "source": "current",
+          "turn": "51e0ab341e7b44a2aea436e20afa5236"
+        }
+      ],
+      "criteria": [
+        "scope.reasoning"
+      ],
+      "status": "agreed"
+    },
+    {
+      "id": "17bf280ef7344bfb9415e3427e87c117",
+      "stage": 0,
+      "destination": "audience",
+      "meaning": "Создание помощника для канала о комиксах",
+      "source": [
+        {
+          "quote": "Хочу помощника для своего канала о комиксах",
+          "source": "current",
+          "turn": "51e0ab341e7b44a2aea436e20afa5236"
+        }
+      ],
+      "criteria": [
+        "scope.audience"
+      ],
+      "status": "dismissed"
+    }
+  ],
+  "ready_for_review": false,
+  "review_guidance": "Постоянные правила описывают работу помощника, а разовый запрос задаёт один случай. Для твоего результата «короткий сценарий» начни с одного набора материалов или одной ситуации, на которой можно показать полезный ответ.",
+  "current": 0,
+  "completed": false,
+  "questions": [
+    null,
+    null,
+    null,
+    null,
+    null
+  ]
+}

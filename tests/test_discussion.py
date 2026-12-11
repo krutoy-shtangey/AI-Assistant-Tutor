@@ -37,6 +37,63 @@ class DiscussionTests(unittest.TestCase):
                                        {"revision":self.project["revision"],"operation":uuid4().hex,**payload})
         return self.project
 
+    def test_grouped_workflow_keeps_people_inputs_task_result_and_reason_distinct(self):
+        introduction = "Делаю помощника для кружка. Пользоваться буду я."
+        workflow = "Я бы ему присылал фото и список работ, а он выбирал бы удачные кадры и предлагал короткую подпись."
+        reason = "Так меньше времени уйдёт на подготовку афиши."
+        message = " ".join((introduction,workflow,reason))
+        decisions = [
+            {"source":"current","quote":"Делаю помощника для кружка", "meaning":"Создание помощника для кружка", "criteria":["scope.audience"]},
+            {"source":"current","quote":workflow,"meaning":"Помощник анализирует фото и предлагает подпись", "criteria":["scope.inputs","scope.output"]},
+            {"source":"current","quote":reason,"meaning":"Экономия времени на подготовку афиши", "criteria":["scope.purpose"]},
+        ]
+        plan = discussion_plan(self.project,0,message,{"kind":"answer","changes":[],"decisions":decisions},"turn",None)
+        data = plan["patches"][0]
+        self.assertIn("личного использования",data["audience"])
+        self.assertEqual(data["inputs"],"фото и список работ")
+        self.assertEqual(data["purpose"],"выбирал бы удачные кадры")
+        self.assertIn("короткую подпись",data["output"])
+        self.assertEqual(data["reasoning"],reason)
+        self.assertIsNone(plan["proposal"])
+
+    def test_explicit_trial_request_is_saved_even_when_extractor_omits_it(self):
+        query = "Вот фото. Что можно подготовить к афише?"
+        message = f"Обычно я бы спросил: «{query}»"
+        self.turn(message, reply="Пример относится к подготовке афиши.")
+        self.assertEqual(self.project["steps"][0]["draft"]["queries"], query)
+        self.assertEqual(self.project["steps"][0]["evidence"]["queries"]["quote"], query)
+
+    def test_instruction_block_preserves_rules_when_refining_earlier_prefill(self):
+        self.project["steps"][2]["draft"]["behavior"] = "Проверить цену"
+        text = ("Ты помощник закупщика. Найди товар. Сравни цены. Если прайса нет, попроси файл. "
+                "Если запрос не по теме, скажи, с чем помогаешь.")
+        plan = discussion_plan(self.project,2,text,{"kind":"answer","changes":[]},"turn",None)
+        changes = {item["field"]:item for item in plan["proposal"]["changes"]}
+        self.assertIn("Найди товар", changes["behavior"]["value"])
+        self.assertIn("Сравни цены", changes["behavior"]["value"])
+        self.assertIn("попроси файл", plan["patches"][2]["exceptions"])
+        self.assertIn("скажи, с чем помогаешь", plan["patches"][2]["exceptions"])
+
+    def test_knowledge_source_details_can_refine_an_option_selected_in_dialogue(self):
+        step = self.project["steps"][3]
+        step["draft"]["sources"] = "Приложить документ самостоятельно"
+        step["evidence"] = {"sources":{"quote":"Первый вариант", "source":"current", "turn":"old",
+                                       "selected":["Приложить документ самостоятельно"]}}
+        text = "Я буду прикладывать свежий реестр партнёров."
+        plan = discussion_plan(self.project,3,text,{"kind":"answer","changes":[]},"turn",None)
+        self.assertIsNone(plan["proposal"])
+        self.assertEqual(plan["patches"][3]["sources"], "Приложить документ самостоятельно\n" + text)
+
+    def test_planned_test_is_not_reported_as_already_executed(self):
+        text = "Спросил бы про границы. Потом спрошу про прогноз погоды."
+        self.project["messages"].append({"role":"user","stage":4,"text":text,"turn":"turn"})
+        plan = discussion_plan(self.project,4,text,{"kind":"answer","changes":[]},"turn",None)
+        finish_discussion(self.project,4,plan,{"reply":"Ты правильно запрограммировал помощника. "
+                          "Ассистент корректно ответил. Этот тест полезен для проверки границ."})
+        self.assertIn("Этот тест полезен", plan["reply"])
+        self.assertNotIn("запрограммировал", plan["reply"])
+        self.assertNotIn("корректно ответил", plan["reply"])
+
     def test_instruction_block_and_practice_are_distinct(self):
         text = ("Ты ведёшь записи об экскурсиях. Читай документ, который я пришлю. "
                 "Выбери один маршрут и предложи две остановки, но не выдумывай адресов. "
@@ -89,7 +146,7 @@ class DiscussionTests(unittest.TestCase):
         self.assertEqual(cases[0]["query"], cases[1]["query"])
         self.assertIn("21", cases[0]["query"])
         self.assertIn("без списка", cases[1]["conditions"])
-        functions["functions"].append({"code":"R3","text":"Сообщать о пересадках"})
+        functions["functions"].append({"code":"R3","text":"Проверять время автобуса на пересадке"})
         self.assertFalse(discussion_plan(self.project, 4, text, answer, "two", None)["patches"])
 
     def test_instruction_help_preserves_followup_question_but_isolates_commands(self):

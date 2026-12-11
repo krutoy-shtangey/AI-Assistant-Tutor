@@ -227,6 +227,14 @@ function reportBlock(step) {
     if (state.project.questions?.[index] || separateReviewGuidance(index)) return "";
     return assistantMessage(result.next_action);
   }
+  if (state.project.discussion && result.criteria_results?.length) {
+    const remaining = result.criteria_results.filter(item => item.status !== "met");
+    return `<section class="feedback prompt warn">
+      <h2 class="result-title">Что осталось доработать</h2>
+      <p>${esc(result.explanation)}</p>
+      ${remaining.map(item => `<p>${esc(item.why)}</p><p>${esc(item.action)}</p>`).join("")}
+    </section>`;
+  }
   const fields = stageFields(index);
   return `<section class="feedback prompt ${failed ? "failed" : "warn"}">
     <h2 class="result-title">${failed ? "Проверка недоступна" : "Нужно уточнить ответы"}</h2>

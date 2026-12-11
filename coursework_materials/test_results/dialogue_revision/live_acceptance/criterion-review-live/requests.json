@@ -1,0 +1,57 @@
+[
+  {
+    "test": "criterion-review-stage-3",
+    "estimated_input_tokens": 1747,
+    "limit": 630,
+    "status": "ok",
+    "reserve_rub": "2.2824",
+    "seconds": 4.401,
+    "phase": null,
+    "input_tokens": 1747,
+    "output_tokens": 155
+  },
+  {
+    "test": "criterion-review-stage-3",
+    "estimated_input_tokens": 1747,
+    "limit": 630,
+    "status": "ok",
+    "reserve_rub": "2.2524",
+    "seconds": 3.188,
+    "phase": null,
+    "input_tokens": 1747,
+    "output_tokens": 130
+  },
+  {
+    "test": "criterion-review-stage-4",
+    "estimated_input_tokens": 1614,
+    "limit": 630,
+    "status": "ok",
+    "reserve_rub": "2.1036",
+    "seconds": 4.1,
+    "phase": null,
+    "input_tokens": 1614,
+    "output_tokens": 139
+  },
+  {
+    "test": "criterion-review-stage-4",
+    "estimated_input_tokens": 1614,
+    "limit": 630,
+    "status": "ok",
+    "reserve_rub": "2.1132",
+    "seconds": 3.83,
+    "phase": null,
+    "input_tokens": 1614,
+    "output_tokens": 147
+  },
+  {
+    "test": "criterion-review-stage-5",
+    "estimated_input_tokens": 1752,
+    "limit": 630,
+    "status": "ok",
+    "reserve_rub": "2.2896",
+    "seconds": 5.676,
+    "phase": null,
+    "input_tokens": 1752,
+    "output_tokens": 156
+  }
+]

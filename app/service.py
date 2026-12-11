@@ -18,6 +18,7 @@ from app.learning.discussion import (
 )
 from app.learning.guidance import HELP, fields, next_question
 from app.learning.knowledge import for_stage
+from app.learning.review import RUBRICS, review_affected
 from app.llm import RemoteModel, InvalidModelResponse, ModelError, StreamUnsupported, guarded_message, response_text, validate_review
 from app.validation import formal, review_result, text_field, unambiguous_content_issues
 
@@ -144,8 +145,9 @@ class Tutor:
             if index < len(STAGES):
                 draft, issues, _ = lesson_state(project,index)
                 review = project["steps"][index].get("review") or {}
+                replaced_review = index in RUBRICS and review.get("origin") == "api" and not review.get("criteria_results")
                 needs_revision = (review.get("status") in {"insufficient", "revise"}
-                                  and review.get("origin") != "model_error")
+                                  and review.get("origin") != "model_error" and not replaced_review)
                 public["ready_for_review"] = not (issues or needs_revision)
                 last = next((msg for msg in reversed(project["messages"])
                              if msg["stage"] == index and msg["role"] == "user"), None)
@@ -345,7 +347,8 @@ class Tutor:
         revises_decision = (not project.get("discussion") or step["status"] == "accepted"
                             or any(step["draft"].get(key) for key in changed))
         status = "stale" if project.get("discussion") and step["status"] == "stale" else "draft"
-        step.update(draft=draft, status=status, review=None)
+        review = step.get("review") if project.get("discussion") and not review_affected(step,index,changed) else None
+        step.update(draft=draft, status=status, review=review)
         dismiss_proposal(project,step)
         for later in project["steps"][index + 1:]:
             dismiss_proposal(project,later)
@@ -389,7 +392,8 @@ class Tutor:
             try:
                 review_project = dict(project, steps=list(project["steps"]))
                 review_project["steps"][index] = dict(step,draft=draft)
-                result = validate_review(self.model.review(review_project, index), index)
+                result = validate_review(self.model.review(review_project, index), index,
+                                         include_findings=project.get("discussion") and index in RUBRICS)
             except ModelError as error:
                 result = review_result("insufficient", str(error), next_action="Попробуйте проверить снова.")
                 origin = "model_error"

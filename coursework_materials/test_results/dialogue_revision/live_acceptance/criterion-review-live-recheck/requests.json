@@ -1,0 +1,13 @@
+[
+  {
+    "test": "criterion-review-stage-3",
+    "estimated_input_tokens": 1747,
+    "limit": 630,
+    "status": "ok",
+    "reserve_rub": "2.2824",
+    "seconds": 3.362,
+    "phase": null,
+    "input_tokens": 1747,
+    "output_tokens": 155
+  }
+]

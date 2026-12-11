@@ -11,6 +11,7 @@ from app.learning.decisions import (
 from app.learning.course import STAGES, TEST_KINDS, criteria
 from app.learning.guidance import fields
 from app.learning.knowledge import for_stage
+from app.learning.review import review_affected, revision_feedback
 from app.validation import formal, has_content, unambiguous_content_issues
 
 CHANGE_KINDS = {"answer", "correction", "conflict"}
@@ -445,6 +446,7 @@ def model_context(project, index, message, question, turn, intent):
             recent.append({"role":msg["role"],"text":text[:600]})
     earlier_question = next((m["text"] for m in reversed(recent)
                              if m["role"] == "user" and wants_explanation(m["text"])), "")
+    feedback = revision_feedback(stage)
     return {
         "project": project["name"], "stage": index, "level": project["level"],
         "message": message if intent else None,
@@ -453,6 +455,7 @@ def model_context(project, index, message, question, turn, intent):
         "assistant_user": audience or None,
         "personal_use": personal,
         "next_decision_context": discussion_guidance(project,index,issues) if not question and issues and draft else None,
+        "revision_feedback": [{key:f[key] for key in ("id", "field", "why", "action")} for f in feedback],
         "card": [{"stage": i, "status": step["status"],
                   "values": {} if step["status"] == "stale" else {k:v for k,v in projected_draft(project,i).items() if v}}
                  for i, step in enumerate(project["steps"])],
@@ -489,6 +492,8 @@ def mentor_payload(context, operation):
         "help":("goal","open_decisions","next_decision_context"),
     }[operation]:
         data[key] = context[key]
+    if context["revision_feedback"]:
+        data["revision_feedback"] = context["revision_feedback"]
     current = next((row for row in context["author"] if row["id"] == "current"), None)
     history = [row for row in context["author"] if row["id"] != "current" and row["stage"] != 2]
     if operation == "extract":
@@ -1072,6 +1077,8 @@ def prospective_project(project, plan):
     for index, step in enumerate(project["steps"]):
         patch = plan["patches"].get(index, {})
         step = dict(step,draft=step["draft"] | patch)
+        if patch and review_affected(step,index,patch.keys()):
+            step["review"] = None
         step["decision_conflicts"] = sorted(
             (set(step.get("decision_conflicts", [])) - patch.keys()
              - set(plan["resolved_conflicts"].get(index, ()))) | set(plan["decision_conflicts"].get(index, ()))
@@ -1204,6 +1211,7 @@ def finish_discussion(project, index, plan, response):
         elif plan["progress"] and guidance not in reply and not COACHING_ACTION.search(reply):
             reply += " " + guidance
     if (plan["progress"] and not plan["proposal"] and not plan["teaching"] and not plan["decision_conflicts"]
+            and not revision_feedback(preview["steps"][index])
             and not gaps and not issues
             and "провер" not in reply.casefold()):
         reply += " Можно проверить этап."

@@ -1,0 +1,20 @@
+[
+  {
+    "stage": 3,
+    "estimated_input_tokens": 1747,
+    "cap": 630,
+    "reserve_rub": "3.0060"
+  },
+  {
+    "stage": 4,
+    "estimated_input_tokens": 1614,
+    "cap": 630,
+    "reserve_rub": "2.8464"
+  },
+  {
+    "stage": 5,
+    "estimated_input_tokens": 1752,
+    "cap": 630,
+    "reserve_rub": "3.0120"
+  }
+]

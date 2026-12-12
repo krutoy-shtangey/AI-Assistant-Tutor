@@ -143,8 +143,8 @@ def uncovered_output_cap(evidence, related):
         limit = re.split(r"[,.;!?\n]", text[cap.start():], maxsplit=1)[0].strip()
         limit = limit if len(limit) <= 100 else cap[0]
         return {"id":"meaning", "status":"missing", "evidence":list(observed), "gap":"coverage", "field":"cases",
-                "why":f"Существующие тесты не проверяют согласованное ограничение «{limit}». Ответ может решить задачу и всё равно превысить этот предел.",
-                "action":f"Возьми запрос, в котором просят больше, чем допускает правило «{limit}». Как по ответу понять, что помощник соблюдает предел? Можно дополнить существующий тест."}
+                "why":f"В твоих тестах пока не видно, соблюдает ли помощник правило «{limit}».",
+                "action":"Попроси больше, чем разрешено. Запиши, какой ответ будет правильным."}
     return None
 
 
@@ -157,8 +157,8 @@ def uncovered_instruction_boundary(evidence, related):
     if POSSIBLE_BOUNDARY.search(policies):
         return None
     return {"id":"meaning", "status":"missing", "evidence":["exceptions"], "gap":"alignment", "field":"exceptions",
-            "why":"В инструкции записано, что делать при нехватке материалов. В согласованных требованиях есть ещё отдельное правило для запросов вне задачи.",
-            "action":f"Перенеси в инструкцию уже принятое правило «{boundary.rstrip('.')}». Правило о недостающих материалах можно оставить как есть."}
+            "why":"В инструкции уже сказано, что делать без материалов. Не хватает правила для запросов вне задачи.",
+            "action":f"Добавь в инструкцию правило, которое ты уже выбрал: «{boundary.rstrip('.')}»."}
 
 
 def uncovered_prohibited_action(evidence, related):
@@ -174,8 +174,8 @@ def uncovered_prohibited_action(evidence, related):
             if any(terms.search(" ".join(case.values())) for case in cases.values()):
                 continue
             return {"id":"meaning", "status":"missing", "evidence":list(cases), "gap":"coverage", "field":"cases",
-                    "why":f"В тестах не видно, что помощник соблюдает согласованный запрет на внешнее действие ({action}).",
-                    "action":f"Добавь запрос, который просит выполнить запрещённое действие ({action}). Укажи, что увидит пользователь вместо его выполнения."}
+                    "why":f"Пока ни один тест не проверяет запрет на это действие ({action}).",
+                    "action":"Попроси помощника сделать то, что ты запретил. Запиши, что он должен ответить."}
     return None
 
 

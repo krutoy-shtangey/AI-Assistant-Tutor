@@ -537,7 +537,7 @@ class DiscussionTests(unittest.TestCase):
         with patch.object(self.model, "send", side_effect=[json.dumps(result), ModelError("Временный сбой")]):
             self.call("guide", stage=0, message="Ассистент для студентов.")
         self.assertEqual(self.project["steps"][0]["draft"]["audience"], "студентов")
-        self.assertIn("задачи", self.project["messages"][-1]["text"])
+        self.assertIn("задачу", self.project["messages"][-1]["text"])
 
     def test_instruction_in_place_of_query_gets_an_example_without_inventing_a_decision(self):
         self.turn("Создаю помощника для себя. Он сравнивает отчёты об экскурсиях.",
@@ -565,7 +565,7 @@ class DiscussionTests(unittest.TestCase):
         reply=self.project["messages"][-1]["text"]
         self.assertIn("Две темы",stage["output"])
         self.assertFalse(stage["queries"])
-        self.assertIn("начни с одного набора материалов",reply)
+        self.assertIn("Что ты напишешь помощнику",reply)
         self.assertFalse(self.project["ready_for_review"])
 
     def test_extracts_a_rationale_next_to_an_example_and_keeps_the_mentor_role(self):

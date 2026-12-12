@@ -8,7 +8,7 @@ from app.learning.decisions import (
     MISSING, OFFTOPIC, active_decisions, classify_rule, clauses, criterion_id, learning_criteria, make_decision,
     projected_draft, requirement_claims, route_decisions, teaching_history, tentative_quote, unresolved_topics,
 )
-from app.learning.course import STAGES, TEST_KINDS, criteria
+from app.learning.course import LEVELS, STAGES, TEST_KINDS, criteria
 from app.learning.guidance import fields
 from app.learning.knowledge import for_stage
 from app.learning.review import review_affected, revision_feedback
@@ -351,7 +351,7 @@ def exercise_focus(project, index, question=None):
 
 
 EXAMPLE_AGREEMENT = re.compile(
-    r"^(?:да(?:[, ]+подходит)?|подходит|давай(?:те)?\s+так|(?:возьм[её]м|бер[её]м|используй(?:те)?)\s+"
+    r"^(?:да(?:[, ]+подходит)?|подходит|давай(?:те)?\s+так|(?:возьм[её]м|бер[её]м|используй(?:те)?|используем)\s+"
     r"(?:этот\s+)?(?:пример|вариант)|как\s+ты\s+предложил[аи]?)(?:[,.!;]|$)", re.I,
 )
 EXAMPLE_ACTION = re.compile(
@@ -452,18 +452,38 @@ def recent_example(project, index, focus):
 
 
 EXERCISE_REASONING = (
-    "Представь, что помощник дал другой результат. Чего тебе тогда не хватит, чтобы выполнить свою задачу?",
-    "Какой конкретный запрос ты отправишь, чтобы проверить эту функцию, и по какому признаку решишь, что ответ не справился?",
-    "Придумай запрос, на котором сработает одно из этих правил. Какую ошибку он поможет предотвратить?",
-    "В какой реальной ситуации выбранного источника будет достаточно и почему ты сможешь доверять этим сведениям?",
-    "Какое нарушение обнаружит один из твоих тестов, даже если на обычном запросе помощник отвечает хорошо?",
+    "Чем такой ответ поможет в твоей задаче?",
+    "Какой запрос ты отправишь, чтобы проверить, что помощник справляется?",
+    "Какую ошибку одно из твоих правил поможет избежать?",
+    "Почему тебе подходит этот способ получать информацию?",
+    "Какую ошибку поможет заметить один из твоих тестов?",
 )
+REASONING_AFTER_EXAMPLE = (
+    "Когда в твоей работе пригодится такой ответ?",
+    "Какой запрос ты сам отправишь помощнику?",
+    "На каком запросе ты проверишь это правило?",
+    "В какой ситуации тебе пригодится этот источник?",
+    "Что в ответе сразу выдаст ошибку в твоём тесте?",
+)
+ADVANCED_REASONING = (
+    "Как выбранный формат поможет пользователю выполнить задачу?",
+    "Какой запрос проверит это поведение на практике?",
+    "Какой запрос покажет, что правило предотвращает ошибку?",
+    "Почему выбранный источник подходит по полноте и свежести данных?",
+    "Какое нарушение требований выявит один из твоих тестов?",
+)
+
+
+def reasoning_prompt(project, index, after_example=False):
+    if after_example:
+        return REASONING_AFTER_EXAMPLE[index]
+    return (ADVANCED_REASONING if project.get("level") == LEVELS[-1] else EXERCISE_REASONING)[index]
 EXERCISE_RETRY = (
-    "Представь первое обращение к помощнику. Что ты передашь ему и какой ответ сможешь сразу использовать?",
-    "Представь два ответа на один запрос: один годится, другой нет. Какую конкретную деталь ты сравнишь в этих ответах?",
-    "Представь ответ, в котором помощник нарушил правило. Что в этом ответе выдаст ошибку?",
-    "Представь, что под рукой старая и новая версии материала. По чему помощник сможет выбрать правильную?",
-    "Возьми одно ещё не проверенное ограничение. Какой запрос заставит помощника столкнуться с ним и какой ответ будет правильным?",
+    "Что ты написал бы помощнику в первый раз?",
+    "Представь два ответа, хороший и плохой. По какой детали ты их отличишь?",
+    "Что в ответе выдаст нарушение этого правила?",
+    "Как помощник отличит свежий материал от старого?",
+    "Какой запрос проверит, что помощник соблюдает это ограничение?",
 )
 
 
@@ -493,8 +513,7 @@ def input_choices(draft):
     return add_choices({
         "field":"inputs", "criterion":criterion_id(0,"inputs"), "label":decision_fields(0)["inputs"],
         "kind":"text", "origin":"local",
-        "prompt":f"{anchor} что тебе удобнее? Если присылаешь материалы сам, ты выбираешь источники. "
-                 "Для самостоятельного поиска помощнику понадобится доступ к поиску, а найденное нужно проверять.",
+        "prompt":f"{anchor} что тебе удобнее? Если помощник ищет сам, понадобится доступ к поиску.",
     }, list(INPUT_CHOICES), allow_multiple=True)
 
 
@@ -526,74 +545,63 @@ def question_matches_lesson(project, index, question, draft, gaps):
 
 def discussion_guidance(project, index, issues):
     if project["steps"][index].get("decision_conflicts"):
-        return "Выбери, какое из противоречивых правил должно действовать. Можешь объяснить, когда подходит каждый вариант."
+        return "Какое из этих правил оставить? Если подходят оба, скажи, когда действует каждое."
+    fields = {note["field"] for note in issues}
+    if fields == {"reasoning"}:
+        return reasoning_prompt(project,index)
     if index == 0:
         scope = projected_draft(project, 0)
-        personal = personal_project(scope.get("audience"))
         tips = {
-            "purpose": "Начни с задачи, которую ты хотел бы поручить помощнику. Можно описать черновую идею или попросить помочь с выбором.",
-            "audience": "Представь, кто будет открывать чат и обращаться к помощнику. Это можешь быть ты или кто-то ещё.",
+            "purpose": "Какую задачу ты хочешь поручить помощнику?",
+            "audience": "Кто будет пользоваться помощником?",
             "inputs": input_choices(scope)["prompt"],
-            "output": ("Представь, что ты уже обратился к помощнику. Опиши результат, который тебе было бы удобно "
-                       "получить в ответ и использовать сразу."),
-            "queries": ("Постоянные правила описывают работу помощника, а разовый запрос задаёт один случай. "
-                        + (f"Для твоего результата «{scope['output'].rstrip('.')}» начни с одного набора материалов "
-                           "или одной ситуации, на которой можно показать полезный ответ."
-                           if scope.get("output") and len(scope["output"]) <= 120 else
-                           "Начни с одной ситуации или одного материала, который ты реально передашь помощнику.")),
-            "reasoning": ("Объясни, что в выбранном варианте облегчает твою работу. Сравни его с ближайшей альтернативой, "
-                          "например по времени, усилиям или возможности проверить результат." if personal else
-                          "Сравни выбранный результат с другим вариантом. Объясни, чем он лучше подходит для человека, который будет работать с помощником."),
+            "output": "Что тебе удобно получить в ответ?",
+            "queries": (f"Ты хочешь получать «{scope['output'].rstrip('.')}». Что ты напишешь помощнику в одном таком случае?"
+                        if scope.get("output") and len(scope["output"]) <= 80 else
+                        "Возьми один реальный случай. Что ты напишешь помощнику?"),
         }
-        open_fields = {note["field"] for note in issues}
         for field in tips:
-            if field in open_fields:
+            if field in fields:
                 return tips[field]
-    fields = {note["field"] for note in issues}
     if index == 1:
         if "missing" in fields:
-            return "Представь, что нужного материала нет. Реши, что полезнее в твоей задаче: попросить уточнение или объяснить, какую часть всё-таки можно выполнить."
+            return "Что помощник скажет, если ему не хватит материалов?"
         if "offtopic" in fields:
-            return "Возьми запрос, с которым помощник не должен работать. Покажи, как он напомнит о своей задаче и поможет продолжить по теме."
-        if fields == {"reasoning"}:
-            return EXERCISE_REASONING[index]
-        return "Выбери одно действие помощника и представь его ответ. Укажи видимый признак, по которому можно понять, что действие выполнено."
+            return "Что помощник скажет, если его спросят о чём-то не по теме?"
+        if "limits" in fields:
+            return "Чего помощник не должен делать?"
+        return "Возьми одну задачу помощника. Как ты поймёшь, что он справился?"
     if index == 2:
-        if fields == {"reasoning"}:
-            return "Выбери одно правило и представь, что его убрали. Опиши, на каком запросе это стало бы заметно и какую ошибку правило предотвращает."
         if fields <= {"sources","limits","exceptions","format","reasoning"}:
             for field, tip in (
-                ("sources","Укажи в инструкции, какие материалы помощнику можно использовать. От этого зависит, сможет ли человек проверить ответ."),
-                ("limits","Возьми одно согласованное ограничение. Покажи, что помощник должен сделать вместо запрещённого действия."),
-                ("exceptions","Добавь правило для одного сбоя. Укажи, что помощник делает, прежде чем продолжить работу."),
-                ("format","Опиши, из каких частей состоит полезный ответ. Эти части можно потом проверить в тестовом запросе."),
+                ("sources","На какие материалы помощник может опираться?"),
+                ("limits","Что помощник предложит вместо действия, которое ты запретил?"),
+                ("exceptions","Что помощник сделает, если нужного материала не окажется?"),
+                ("format","Что должно быть в каждом полезном ответе помощника?"),
             ):
                 if field in fields:
                     return tip
-        return "Возьми согласованное требование и запиши его как постоянное правило. Для типичного сбоя удобно начать словами «Если данных не хватает, сделай…»."
+        return "Инструкция — правила на каждый разговор. Какое правило ты хочешь записать первым?"
     if index == 3:
         if "strategy" not in fields:
             for field, tip in (
-                ("sources","Уточни, какой материал подтверждает ответ и по чему можно узнать нужный источник."),
-                ("update","Опиши, как узнаешь, что материал устарел, и кто отвечает за его замену."),
-                ("tools","Реши, достаточно ли передавать сведения в запросе или помощнику нужен внешний доступ. Для доступа укажи, что он сможет получить."),
-                ("rules","Покажи, на какие сведения помощник может ссылаться, и как отличить их от догадок."),
-                ("missing","Опиши, что помощник скажет, если нужный источник недоступен. Например, он может сообщить об этом и попросить материал."),
-                ("reasoning","Объясни, почему выбранного способа получения сведений хватит для твоего проекта."),
+                ("sources","Откуда помощник возьмёт нужную информацию?"),
+                ("update","Как ты узнаешь, что пора заменить материал?"),
+                ("tools","Нужен ли помощнику доступ к чему-то кроме того, что ты ему отправишь?"),
+                ("rules","Когда помощник сможет ссылаться на этот материал?"),
+                ("missing","Что помощник скажет, если не сможет открыть нужный материал?"),
             ):
                 if field in fields:
                     return tip
-        return "Сравни материалы, которые человек пришлёт в запросе, и источники, которые нужно хранить отдельно. При внешнем источнике уточни, как проверить его версию и что делать без доступа."
-    if fields == {"reasoning"}:
-        return "Выбери один уже описанный тест и объясни, какую ошибку он обнаружит, даже если на обычных запросах помощник отвечает хорошо."
+        return "Материал можно присылать в чате или хранить отдельно. Как тебе удобнее в твоём проекте?"
     cases = projected_draft(project,index).get("cases", [])
     kinds = {case["kind"] for case in cases}
     if cases and "cases" in fields:
         if not kinds.intersection({"Вне темы","Нарушение инструкции"}):
-            return "Добавь проверку границы. Как должен отреагировать помощник, если его попросят о чём-то за пределами его задачи?"
+            return "Какой запрос проверит, что помощник не выходит за рамки своей задачи?"
         if not kinds.intersection({"Нет сведений","Неполный"}):
-            return "Добавь случай, где не хватает нужного материала. По какому действию помощника станет ясно, что он это заметил?"
-    return "Проверь, как один и тот же навык работает при обычном запросе, при нехватке материалов и за пределами темы. Для каждого случая назови видимый признак успеха."
+            return "Какой запрос проверит, что помощник замечает, когда материалов не хватает?"
+    return "Давай начнём с обычной задачи. Какой запрос ты отправишь помощнику?"
 
 
 def model_context(project, index, message, question, turn, intent):
@@ -1396,6 +1404,7 @@ def discussion_plan(project, index, text, answer, turn, intent, active_question=
     return {"kind":kind,"patches":patches,"evidence":evidence,"proposal":proposal,
             "progress":bool(patches),"discussion":True,"materials":for_stage(index,text),
             "adopted_example":example["turn"] if extra is not None else None,
+            "example_field":example["field"] if extra is not None else None,
             "active_question":active_question,"unresolved_reference":reference and not selected,
             "selection":selected, "instruction_task":instruction_task(text) if index == 0 and not intent else None,
             "teaching":bool(intent or wants_explanation(text) or asks_for_options(text)), "unknown_decisions":unknown,
@@ -1558,19 +1567,23 @@ def finish_discussion(project, index, plan, response):
         reply = ("Можно проверить этап." if not issues else discussion_guidance(preview,index,issues))
     if plan["proposal"] and not plan["teaching"]:
         question = None
-        reply = "В предложении ниже видно, что изменится. Выбери, применять ли правку."
+        reply = "Посмотри, что изменится. Оставляем новый вариант?"
     elif project["steps"][index].get("proposal") and not plan["proposal"]:
         question = None
         if not plan["teaching"]:
-            reply = "Сначала выбери в предложении ниже, применять ли эту правку."
+            reply = "Сохраним новый вариант или оставим прежний?"
     elif plan["adopted_example"] and not plan["proposal"] and not plan["decision_conflicts"]:
         if "reasoning" in gaps:
-            question = exercise_question(index,"reasoning",EXERCISE_REASONING[index])
-            reply = "Используем этот пример."
+            picked = plan["example_field"] == "reasoning"
+            question = exercise_question(index,"reasoning",reasoning_prompt(project,index,after_example=picked))
+            reply = ("Этот пример показывает, по чему судить об ответе." if picked and index == 1
+                     else "Используем этот пример.")
         elif issues:
             reply = "Используем этот пример. " + discussion_guidance(preview,index,issues)
         else:
-            reply = "Используем этот пример. Можно проверить этап."
+            feedback = revision_feedback(preview["steps"][index])
+            reply = ("Пример подходит. Осталось замечание ниже." if feedback else
+                     "Используем этот пример. Можно проверить этап.")
     elif (not plan["progress"] and not plan["proposal"] and not plan["teaching"]
           and not plan["decision_conflicts"] and not plan["unresolved_reference"]
           and kind in {"answer","incomplete","uncertain"} and focus in gaps):
@@ -1583,11 +1596,10 @@ def finish_discussion(project, index, plan, response):
                      discussion_guidance(preview,index,[{"field":focus}]))
             if active.get("prompt") == retry:
                 # The visible explanation changes according to the open course criterion.
-                retry = EXERCISE_REASONING[index] if focus == "reasoning" else discussion_guidance(preview,index,issues)
+                retry = reasoning_prompt(project,index) if focus == "reasoning" else discussion_guidance(preview,index,issues)
             question = exercise_question(index,focus,retry)
-            reply = ("Из ответа пока не получается выделить один конкретный пример для проверки."
-                     if focus in {"reasoning","functions","cases"} else
-                     "В ответе пока не выделилось решение, которое можно применить.")
+            reply = ("Пока неясно, что именно проверять." if focus in {"reasoning","functions","cases"}
+                     else "Я пока не понял, какой вариант ты выбрал.")
     if not any((question, plan["teaching"], instruction, plan["proposal"], plan["unresolved_reference"],
                 project["steps"][index].get("proposal"))) and issues:
         active = plan["active_question"] or {}

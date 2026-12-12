@@ -14,7 +14,7 @@ from app.learning.dialogue import KINDS, SOURCES, WRITING_KINDS, clarification, 
 from app.learning.discussion import (
     PERSONAL_USER, asks_for_options, contextual_answer, discussion_guidance, discussion_plan,
     displayed_discussion_question, example_match, exercise_focus, exercise_question, finish_discussion, lesson_state, personal_project,
-    previous_choice_for_revision, question_matches_lesson, readiness_issues, recent_example, recover_personal_audience,
+    previous_choice_for_revision, question_matches_lesson, readiness_issues, reasoning_prompt, recent_example, recover_personal_audience,
     unsuitable_question, upgrade,
 )
 from app.learning.guidance import HELP, fields, next_question
@@ -132,7 +132,24 @@ class Tutor:
                 project.setdefault("trace_version",self.model.trace_version)
             self.restore_personal_audience(project)
             self.reopen_incomplete(project)
+            self.restore_example_question(project)
         return project
+
+    def restore_example_question(self, project):
+        index = current(project)
+        if index == len(STAGES) or len(project["messages"]) < 2:
+            return
+        user, reply = project["messages"][-2:]
+        if (user["role"] != "user" or reply["role"] != "tutor" or user["stage"] != index or reply["stage"] != index
+                or not user.get("adopted_example") or reply.get("prompt") or reply.get("error")
+                or user.get("turn") != reply.get("turn")):
+            return
+        held = displayed_discussion_question(project,index)
+        if not held or held.get("origin") != "exercise" or held["field"] != "reasoning":
+            return
+        question = exercise_question(index,"reasoning",reasoning_prompt(project,index,after_example=True))
+        project["steps"][index].update(mentor_question=question,resume_question=question)
+        reply.update(prompt=question["prompt"],question_field=question["field"],question=question)
 
     def reopen_incomplete(self, project):
         if gap := completion_gap(project):
@@ -760,7 +777,9 @@ class Tutor:
                         else:
                             append(self.model.dialogue_reply(project, index, text, question, plan))
             silent_progress = self.model.mode == "demo" and plan and plan["progress"]
-            if not cancelled() and not silent_progress and not "".join(chunks).strip():
+            question_only = (plan and plan.get("discussion") and plan["next_question"]
+                             and (plan["next_question"] != question or plan.get("adopted_example")))
+            if not cancelled() and not silent_progress and not question_only and not "".join(chunks).strip():
                 raise InvalidModelResponse("Модель не вернула текст ответа. Попробуй ещё раз.")
         except ModelError as error:
             if not cancelled():
@@ -796,9 +815,9 @@ class Tutor:
                         | set(plan["decision_conflicts"].get(target, ())))
                 for target, proof in plan["evidence"].items():
                     project["steps"][target].setdefault("evidence", {}).update(proof)
-                keep_choice = (question if question and question.get("choices") and
-                               (plan["teaching"] or plan["unresolved_reference"]) else None)
-                step["mentor_question"] = following or keep_choice
+                keep_context = (question if question and (question.get("choices") or question.get("origin") == "exercise")
+                                and (plan["teaching"] or plan["unresolved_reference"]) else None)
+                step["mentor_question"] = following or keep_context
                 step["resume_question"] = following or (
                     question if question and not step["draft"].get(question["field"]) else None
                 )
@@ -806,7 +825,9 @@ class Tutor:
                     step["asked_decisions"] = (step.get("asked_decisions", []) + [following])[-24:]
             if plan["contextual"]:
                 project["steps"][index]["mentor_question"] = following
-            if (plan["progress"] or plan["contextual"]) and following and following != question:
+            if following and (plan["progress"] or plan["contextual"]) and (
+                following != question or plan.get("adopted_example")
+            ):
                 entry.update(prompt=following["prompt"], question_field=following["field"])
                 if project.get("discussion"):
                     entry["question"] = following

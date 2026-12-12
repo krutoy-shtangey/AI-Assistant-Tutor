@@ -8,8 +8,12 @@ from unittest.mock import patch
 from uuid import uuid4
 
 from app.learning.decisions import criterion_id, projected_draft
-from app.learning.discussion import discussion_plan, example_match, example_material, exercise_question, reply_with_active_question
-from app.llm import RemoteModel
+from app.learning.course import LEVELS
+from app.learning.discussion import (
+    discussion_guidance, discussion_plan, example_match, example_material, exercise_question,
+    reasoning_prompt, reply_with_active_question,
+)
+from app.llm import RemoteModel, mentor_language
 from app.service import Tutor
 from app.storage import Store
 from tests.http_client import Client
@@ -155,3 +159,45 @@ class ExerciseDialogueTests(unittest.TestCase):
         plan = discussion_plan(project,1,text,answer,"answer",None,example=example)
         self.assertEqual(plan["patches"],{})
         self.assertEqual(plan["adopted_example"],"example")
+
+    def test_adopting_an_example_republishes_an_identical_active_question(self):
+        project = self.start(1)
+        stored = self.store.find(project["id"])
+        stored["steps"][1]["draft"]["functions"] = [{"code":"R1","text":"Сверить акт с описью"}]
+        question = exercise_question(1,"reasoning",reasoning_prompt(stored,1,after_example=True))
+        stored["steps"][1]["mentor_question"] = question
+        quote = "Совпадение номера на акте и номера в описи показывает, что запись найдена."
+        sample = {"criterion":"behavior_check","quote":quote}
+        self.store.update(stored)
+        project = self.client.get(f"/api/projects/{project['id']}")
+        with patch.object(self.model,"send",return_value=json.dumps({"reply":quote,"example":sample},ensure_ascii=False)):
+            project = self.send(project,1,intent="example")
+        self.assertEqual(project["questions"][1],question)
+        with patch.object(self.model,"send",side_effect=AssertionError("Approval should be local")):
+            result = self.send(project,1,message="Используем этот вариант")
+        self.assertEqual(result["messages"][-1]["question"],question)
+        self.assertNotIn(question["prompt"],result["messages"][-1]["text"])
+        self.assertFalse(result["ready_for_review"])
+        self.assertFalse(result["steps"][1]["draft"].get("reasoning"))
+
+        # A project saved by the previous version held the active question only in the step.
+        stored = self.store.find(result["id"])
+        for key in ("question","question_field","prompt"):
+            stored["messages"][-1].pop(key)
+        self.store.update(stored)
+        reopened = Client(Tutor(Store(self.store.path),self.model)).get(f"/api/projects/{result['id']}")
+        self.assertEqual(reopened["messages"][-1]["question"],question)
+        self.assertEqual(reopened["questions"][1],question)
+        self.assertNotIn("prompt",self.store.find(result["id"])["messages"][-1])
+
+    def test_local_reasoning_and_remote_style_depend_on_diagnostic_level(self):
+        base = self.start(0)
+        for index in range(5):
+            with self.subTest(stage=index+1):
+                basic = discussion_guidance(dict(base,level=LEVELS[0]),index,[{"field":"reasoning"}])
+                experienced = discussion_guidance(dict(base,level=LEVELS[-1]),index,[{"field":"reasoning"}])
+                self.assertEqual(basic.count("?"),1)
+                self.assertNotEqual(basic,experienced)
+        self.assertIn("Новый термин сразу объясни",mentor_language(LEVELS[0]))
+        self.assertIn("Не повторяй знакомые основы",mentor_language(LEVELS[-1]))
+        self.assertIn("объясни почему и как",mentor_language(LEVELS[0],detail=True))

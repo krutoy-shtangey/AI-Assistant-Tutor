@@ -51,6 +51,20 @@ PROMPT = (ROOT / "prompts/tutor.txt").read_text(encoding="utf-8")
 PROMPT_VERSION = "1.7"
 MAX_RESPONSE = 512_000
 
+
+def mentor_language(level, *, detail=False):
+    guidance = ("Говори на «ты» простым разговорным русским языком. Дай один следующий шаг. "
+                "Если нужен вопрос, задай один короткий. Используй конкретный пример из проекта. "
+                "Не повторяй слова ученика и сохраняй его числа, условия и ограничения.")
+    if level == LEVELS[-1]:
+        guidance += " Уместны привычные технические термины. Не повторяй знакомые основы."
+    else:
+        guidance += " Используй обычные слова. Новый термин сразу объясни на примере из проекта."
+    if detail:
+        return guidance + " Если ученик просит объяснить, объясни почему и как, при необходимости в нескольких коротких абзацах."
+    return guidance + " Обычно достаточно нескольких коротких предложений."
+
+
 class ModelError(Exception):
     """Ошибка поставщика, безопасная для показа пользователю."""
 
@@ -480,7 +494,7 @@ class RemoteModel:
                 findings.pop("meaning",None)
         pending = [key for key in RUBRICS[index] if key not in findings]
         if pending:
-            data = {"stage":STAGES[index]["id"], "criteria":open_criteria(index,pending,evidence),
+            data = {"stage":STAGES[index]["id"], "level":project.get("level"), "criteria":open_criteria(index,pending,evidence),
                     "evidence":evidence, "earlier_project_decisions":related}
             if project.get("trace_version") and index in {0,1} and "meaning" in pending:
                 required_fields = {0:("audience","purpose","queries","inputs","output"),
@@ -496,7 +510,9 @@ class RemoteModel:
                     "При met укажи опоры, включая required_evidence, если оно задано, и заполни why; gap, field, action оставь пустыми строками. "
                     "Статусы missing и incorrect — для отсутствующего и ошибочного соответственно. Для них gap — ключ "
                     "условия из sufficient, field — ключ поля из evidence.*.field, why — конкретный пробел и чем мешает, "
-                    "action — один выполнимый шаг или вопрос с примером из проекта, без повторного сбора решений.")
+                    "action — один выполнимый шаг или вопрос с примером из проекта, без повторного сбора решений. "
+                    "В why объясни причину, а в action дай следующий шаг. Не повторяй одно в другом. "
+                    + mentor_language(project.get("level")))
             if traced and "meaning" in pending:
                 exact = {link["id"] for link in links}
                 data["required_links"] = [{"id":identity,"text":item["text"]} for identity,item in required.items()
@@ -675,6 +691,7 @@ class RemoteModel:
                          "или next_decision_context, если они не дают направления. "
                          "Оставь выбор ученику и не повторяй вопрос без помощи.")
             task += " " + PERSONAL_TUTOR
+            task += " " + mentor_language(project.get("level"), detail=intent in {"simple","example"} or clear_question)
             task += " " + LATER_STAGE_TEACHING.get(index, "")
             if help_data.get("revision_feedback"):
                 task += " Объясни замечание из revision_feedback и помоги на примере; уже принятые части не пересматривай."
@@ -801,6 +818,7 @@ class RemoteModel:
             "Если ученик назвал решения, но они отсутствуют в card и saved_now, не выдавай их за согласованные. "
             "Не упоминай технические поля и не проси заполнять их."
         )
+        task += " " + mentor_language(project.get("level"), detail=plan["teaching"])
         task += " " + LATER_STAGE_TEACHING.get(index, "")
         if data.get("revision_feedback"):
             task += (" Если замечание revision_feedback ещё открыто, объясни зачем его исправлять и приведи пример. "

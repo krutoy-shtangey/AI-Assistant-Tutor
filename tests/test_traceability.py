@@ -14,6 +14,7 @@ from app.service import Tutor
 from app.storage import Store
 from experiments.discussion_architecture_replay import stored_state
 from tests.test_criterion_review import HISTORY, met
+from tests.http_client import Client
 
 
 def recorded(segment, turn):
@@ -29,9 +30,16 @@ class TraceabilityTests(unittest.TestCase):
 
     def test_previously_completed_inconsistent_project_exports_as_draft(self):
         project = stored_state(recorded("final","03")["after"])
-        result = json.loads(self.tutor.export(project,"json"))
+        self.assertEqual(json.loads(self.tutor.export(project,"json"))["sections"][2]["status"],"insufficient")
+        self.tutor.store.insert(project)
+        client = Client(self.tutor)
+        path = f"/api/projects/{project['id']}"
+        self.assertEqual(client.get("/api/projects")[0]["current"], 2)
+        self.assertEqual(client.get(path)["current"], 2)
+        self.assertEqual(self.tutor.store.find(project["id"])["steps"][2]["status"], "accepted")
+        result = client.get(path + "/export/json")
         self.assertEqual(result["status"],"Черновик")
-        self.assertEqual(result["sections"][2]["status"],"insufficient")
+        self.assertEqual(result["sections"][2]["status"],"draft")
         self.assertIn("инструкции",result["completion_note"])
 
     def test_omitted_rule_remains_a_gap_despite_models_positive_assessment(self):

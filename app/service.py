@@ -115,6 +115,17 @@ class Tutor:
         project = self.store.find(project_id)
         if project is None:
             raise Problem(404, "Проект не найден.")
+        return self.prepare_project(project)
+
+    def catalog(self):
+        projects = []
+        for stored in self.store.all():
+            project = self.prepare_project(stored)
+            entry = {key: project[key] for key in ("id", "name", "level", "updated")}
+            projects.append({**entry, "current": current(project)})
+        return self.redact(projects)
+
+    def prepare_project(self, project):
         if project.get("discussion"):
             if getattr(self.model,"trace_version",0):
                 project.setdefault("trace_version",self.model.trace_version)

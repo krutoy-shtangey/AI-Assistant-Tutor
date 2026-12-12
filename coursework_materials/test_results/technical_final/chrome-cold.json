@@ -1,0 +1,15 @@
+{
+  "chrome": "158.0.8127.108",
+  "python": "3.14.7",
+  "two_cli_starts": true,
+  "mode": "api · yandexgpt/latest",
+  "create": 2,
+  "delete_cancel": true,
+  "delete_confirm": true,
+  "sqlite_restored": true,
+  "catalog_and_draft_export": true,
+  "markdown_and_json": true,
+  "page_errors": 0,
+  "http_failures": 0,
+  "provider_transactions": 0
+}

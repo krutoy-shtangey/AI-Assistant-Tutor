@@ -3,6 +3,7 @@
 import argparse
 from contextlib import contextmanager
 from html import escape
+import json
 from pathlib import Path
 import subprocess
 import sys
@@ -85,7 +86,6 @@ class StreamingFixture(RemoteModel):
         return DemoModel().analyze(project, index, message, question, intent)
 
     def stream(self, system, user, cancelled):
-        import json
         message = json.loads(user)["message"]
         yield "## Пример для проекта\n\n"
         if message == "Сбой во время ответа" and not self.interrupted_once:
@@ -99,11 +99,24 @@ class StreamingFixture(RemoteModel):
         yield "\n```text\nНомер заказа\n```\n"
 
 def verify_stream(page, expect):
+    def select_streaming_route(route):
+        if route.request.method != "POST":
+            route.continue_()
+            return
+        data = route.request.post_data_json
+        route.continue_(post_data=json.dumps({**data, "discussion": False}))
+
+    # This fixture tests incremental SSE in the legacy adaptive route.
+    # The current discussion route generates its structured reply before sending it.
+    page.route("**/api/projects", select_streaming_route)
+    page.route("**/api/projects/*/adapt", select_streaming_route)
     create = page.get_by_role("button", name="Создать ассистента", exact=True)
     create.click()
     page.locator('#modal input[name="name"]').fill("Проверка длинного ответа")
     page.get_by_role("button", name="Создать проект").click()
     complete_diagnostic(page)
+    page.unroute("**/api/projects", select_streaming_route)
+    page.unroute("**/api/projects/*/adapt", select_streaming_route)
     area = page.locator(".chat-scroll")
     box = page.get_by_role("textbox", name="Ваш ответ или вопрос")
     send = page.get_by_role("button", name="Отправить", exact=True)

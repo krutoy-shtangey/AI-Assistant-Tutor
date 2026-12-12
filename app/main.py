@@ -12,7 +12,7 @@ from app.learning.diagnostics import STEPS as DIAGNOSTIC_STEPS
 from app.learning.course import DIAGNOSTIC_QUESTIONS, DIAGNOSTIC_TASK, STAGES, TEST_KINDS
 from app.learning.knowledge import MATERIALS
 from app.llm import load_model
-from app.service import Problem, Tutor, current, json_dump
+from app.service import Problem, Tutor, json_dump
 from app.storage import Conflict, Store
 
 STATIC = Path(__file__).resolve().parent / "static"
@@ -134,8 +134,7 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/api/knowledge":
                 return self.reply(MATERIALS)
             if path == "/api/projects":
-                return self.reply(self.tutor.redact([{**{k: p[k] for k in ("id", "name", "level", "updated")},
-                                                      "current": current(p)} for p in self.tutor.store.all()]))
+                return self.reply(self.tutor.catalog())
             match = re.fullmatch(r"/api/projects/([a-f0-9]{32})(?:/export/(json|md))?", path)
             if match:
                 project = self.tutor.get(match[1])

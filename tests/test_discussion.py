@@ -56,6 +56,26 @@ class DiscussionTests(unittest.TestCase):
         self.assertEqual(data["reasoning"],reason)
         self.assertIsNone(plan["proposal"])
 
+    def test_scope_keeps_literal_workflow_when_the_model_returns_labels_instead_of_answers(self):
+        context = "Хочу помощника для своей теплицы"
+        workflow = "Я бы писал, какая рассада взошла, а он давал бы до двух действий на сегодня."
+        sample = "«У рассады поникли листья. Что проверить?»"
+        text = f"{context}. {workflow} Например: {sample}"
+        decisions = [
+            {"source":"current","quote":context,"meaning":"Определение целевой аудитории и назначения помощника",
+             "criteria":["scope.audience","scope.purpose"]},
+            {"source":"current","quote":workflow,"meaning":"Формат взаимодействия и ожидаемый результат",
+             "criteria":["scope.inputs","scope.output"]},
+            {"source":"current","quote":sample,"meaning":"Пример запроса и ответа","criteria":["scope.queries"]},
+        ]
+        result = discussion_plan(self.project,0,text,{"kind":"answer","changes":[],"decisions":decisions},"turn",None)
+        draft = result["patches"][0]
+        self.assertNotIn("purpose",draft)
+        self.assertNotIn("audience",draft)
+        self.assertEqual(draft["inputs"],"какая рассада взошла")
+        self.assertIn("до двух действий",draft["output"])
+        self.assertEqual(draft["queries"],sample.strip("«»"))
+
     def test_explicit_trial_request_is_saved_even_when_extractor_omits_it(self):
         query = "Вот фото. Что можно подготовить к афише?"
         message = f"Обычно я бы спросил: «{query}»"
@@ -73,6 +93,25 @@ class DiscussionTests(unittest.TestCase):
         self.assertIn("Сравни цены", changes["behavior"]["value"])
         self.assertIn("попроси файл", plan["patches"][2]["exceptions"])
         self.assertIn("скажи, с чем помогаешь", plan["patches"][2]["exceptions"])
+
+    def test_instruction_recovers_explicit_rules_after_a_conversational_preface(self):
+        text = ("Тогда я напишу так. Ты помощник архивиста. Составляй выписку из описи. "
+                "Опирайся на номер фонда из моего сообщения. Пиши максимум два пункта. "
+                "Если не хватает номера, спроси его. Если вопрос вне темы, скажи, с чем помогаешь.")
+        plan = discussion_plan(self.project,2,text,{"kind":"answer","changes":[]},"turn",None)
+        draft = plan["patches"][2]
+        self.assertIn("помощник архивиста",draft["role"])
+        self.assertIn("номер фонда",draft["sources"])
+        self.assertIn("максимум два",draft["format"])
+        self.assertIn("спроси его",draft["exceptions"])
+        self.assertIn("вопрос вне темы",draft["exceptions"])
+
+    def test_instruction_reasoning_joins_a_quoted_question_and_the_following_outcome(self):
+        project = self.project
+        project["steps"][2]["draft"]["exceptions"] = "Если нет номера фонда, спроси номер."
+        text = "Например, «Где этот акт?» Тогда помощник спросит номер фонда и ничего не выдумает."
+        plan = discussion_plan(project,2,text,{"kind":"answer","changes":[]},"turn",None)
+        self.assertEqual(plan["patches"][2]["reasoning"],text)
 
     def test_knowledge_source_details_can_refine_an_option_selected_in_dialogue(self):
         step = self.project["steps"][3]

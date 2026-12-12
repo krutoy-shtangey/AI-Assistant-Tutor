@@ -4,6 +4,9 @@ import re
 from uuid import uuid4
 
 from app.learning.adaptive import clean_decision, knowledge_decision
+from app.learning.behavior_check import (
+    CRITERION as BEHAVIOR_CHECK, classified_parts, exercise as behavior_exercise, parts as behavior_parts,
+)
 from app.learning.decisions import (
     MISSING, OFFTOPIC, active_decisions, classify_rule, clauses, criterion_id, learning_criteria, make_decision,
     projected_draft, requirement_claims, route_decisions, teaching_history, tentative_quote, unresolved_topics,
@@ -46,35 +49,45 @@ DIRECT_BRIEF = re.compile(
     r"(?:делаю|создаю|разрабатываю)\s+)(?P<brief>(?:ассистент|помощник|бот)а?\s+"
     r"(?:для\s+[^,:;.!?\n]+?\s+)?(?:по|чтобы|который|на)\s+[^,:;.!?\n]+)", re.I,
 )
+DECLARED_DUTY = re.compile(
+    r"^(?:хочу|нужен|нужна|делаю|создаю)\b[^.!?;]{0,80}\b(?:помощник|ассистент|бот)\w*"
+    r"\s*,?\s*(?:который|чтобы он)\s+(?P<duty>[^.!?;]{8,})",re.I,
+)
 DIRECT_OUTPUT = re.compile(r"^(?:в ответ|на выходе)\s+(?:нуж(?:ен|на|но|ны)|ожида(?:ю|ется|ются))\s+", re.I)
 WORKFLOW = re.compile(
     r"^(?:я|мы)\s+(?:бы\s+)?(?:(?:ему|ей|им)\s+)?(?:буд\w+\s+)?"
-    r"(?:кида\w*|присла\w*|присыл\w*|отправ\w*|переда\w*|прикладыва\w*|загружа\w*)\s+"
+    r"(?:кида\w*|присла\w*|присыл\w*|отправ\w*|переда\w*|прикладыва\w*|загружа\w*|"
+    r"писа\w*|пиш\w*|напиш\w*|сообщ\w*|описа\w*|описыва\w*|назов\w*),?\s+"
     r"(?:ему\s+|ей\s+)?(?P<input>.+?),\s*а\s+(?:он|она|помощник|ассистент)\s+(?P<work>.+)$", re.I,
 )
 WORKFLOW_RESULT = re.compile(r"\s+(?:и|а\s+потом)\s+(?:предлаг\w*|предлож\w*|выда\w*|дава\w*|даст|присыла\w*)\s+(?:бы\s+)?(?P<output>.+)$", re.I)
+ONLY_RESULT = re.compile(r"^(?:бы\s+)?(?:выда\w*|дава\w*|даст|присыла\w*)\s+(?:бы\s+)?(?P<output>.+)$",re.I)
+SCOPE_META = re.compile(r"^(?:определение|описание|уточнение|выбор|формулировка|формат|пример)\s+"
+                        r"(?:целевой|аудитори\w*|назначени\w*|взаимодействи\w*|ожидаем\w*|запрос\w*)\b",re.I)
 TRADEOFF_REASON = re.compile(r"^так\s+(?:меньше|больше|быстрее|проще|легче|удобнее|надёжнее)\b", re.I)
 TYPICAL_QUERY = re.compile(r'^(?:пример\s+запроса|типичн\w*\s+запрос|'
                            r'(?:обычно\s+)?я\s+(?:бы\s+)?(?:спрос\w*|напиш\w*))[^«"]{0,55}'
                            r'[«"](?P<query>[^»"]+)[»"]',re.I)
 ROLE_OPENING = re.compile(r"^(?:ты\s+(?:—\s*)?|тебе\s+отводится\s+роль\s+).{3,180}$", re.I)
 INSTRUCTION_ROLE = re.compile(r"\b(?:помощник\w*|ассистент\w*|аналитик\w*|редактор\w*|консультант\w*|специалист\w*)\b", re.I)
+INSTRUCTION_PREFACE = re.compile(r"^(?:(?:тогда|теперь)\s+)?(?:я\s+)?"
+                                 r"(?:напишу|запишу|сформулирую|попробую|вот)\b[^?]{0,80}$",re.I)
 INSTRUCTION_DIRECTIVES = {
     "exceptions": re.compile(r"^(?:если|когда|при нехватке)\b[^.!?]{4,}\b(?:попроси|спроси|запроси|уточни|сообщи|верни|откажи|скажи|объясни)\w*",re.I),
     "limits": re.compile(r"^(?:(?:ничего|никогда)\s+)?не\s+\w+|^запрещ\w*",re.I),
-    "sources": re.compile(r"^(?:читай|используй|проверяй|бери|опирайся)\b.*(?:\b(?:только|источник\w*|документ\w*|материал\w*)\b|\b(?:я|автор|пользователь)\s+(?:пришл\w*|переда\w*|прилож\w*))",re.I),
-    "format": re.compile(r"^(?:дай|выдай|верни|оформляй|покажи|предложи|в ответе)\b",re.I),
-    "behavior": re.compile(r"^(?:найди|выбери|сравни|объясни|разбери|подбери|составь|проанализируй|выдели|сверь)\b",re.I),
+    "sources": re.compile(r"^(?:читай|используй|проверяй|бери|опирайся)\b.*(?:\b(?:только|источник\w*|документ\w*|материал\w*|сообщени\w*)\b|\b(?:я|автор|пользователь)\s+(?:пришл\w*|переда\w*|прилож\w*))",re.I),
+    "format": re.compile(r"^(?:дай|выдай|верни|оформляй|покажи|предложи|в ответе|пиши (?:не больше|не более|максимум))\b",re.I),
+    "behavior": re.compile(r"^(?:найди|выбери|сравни|объясни|разбери|подбери|составь|составляй|проанализируй|выдели|сверь)\b",re.I),
     "reasoning": re.compile(r"^(?:так|тогда)\s+(?:я\s+|мы\s+)?(?:смогу|сможем|можно)\s+\w+.{6,}",re.I),
 }
 DIRECTIVE_BOUNDARY = re.compile(r",\s+но\s+(?=не\s)|\s+и\s+(?=(?:дай|выдай|предложи|покажи|найди|выбери)\b)",re.I)
 INSTRUCTION_EXERCISE = re.compile(r'^(?:например|представь\w*)[,\s].*[«"][^»"]+[»"]', re.I)
 EXERCISE_EFFECT = re.compile(r"^(?:тогда\b|(?:по|благодаря)\s+(?:этому|такому)\s+правилу\b)", re.I)
 KNOWLEDGE_CLAUSES = {
-    "sources": re.compile(r"^(?:я|мы|пользователь\w*|сотрудник\w*)\s+(?:буд\w+\s+)?(?:прилож\w*|прикладыва\w*|прикреп\w*|присыла\w*|переда\w*)\b", re.I),
-    "rules": re.compile(r"^(?:сверяй\w*|проверяй\w*|используй\w*|бери)\b.*\b(?:верси\w*|редакци\w*|дат\w*|источник\w*)\b", re.I),
+    "sources": re.compile(r"^(?:я|мы|пользователь\w*|сотрудник\w*)\s+(?:(?:сам[аи]?|буд\w+)\s+)*(?:прилож\w*|прикладыва\w*|прикреп\w*|присыла\w*|пришл\w*|переда\w*)\b", re.I),
+    "rules": re.compile(r"^(?:сверяй\w*|проверяй\w*|используй\w*|бери)\b.*\b(?:только|верси\w*|редакци\w*|дат\w*|источник\w*)\b", re.I),
     "missing": INSTRUCTION_DIRECTIVES["exceptions"],
-    "tools": re.compile(r"^(?:внешн\w*\s+(?:поиск\w*|инструмент\w*)|поиск\s+в\s+интернете)\s+не\s+(?:нуж\w*|треб\w*)\b", re.I),
+    "tools": re.compile(r"\b(?:внешн\w*\s+(?:поиск\w*|инструмент\w*)|поиск\s+в\s+интернете)\s+не\s+(?:нуж\w*|треб\w*)\b", re.I),
 }
 UNAVAILABLE_SOURCE = re.compile(r"\b(?:нет|недоступ\w*|отсутств\w*|не\s+(?:нашл\w*|хват\w*|прилож\w*|откры\w*))\b", re.I)
 NO_SEPARATE_BASE = re.compile(r"^(?:отдельн\w*\s+)?баз\w*\s+(?:мне\s+|нам\s+)?не\s+(?:хочу|хотим|нуж\w*|треб\w*)\b", re.I)
@@ -82,7 +95,8 @@ KNOWLEDGE_RATIONALE = re.compile(r"\b(?:потому что|так как|(?:и\
 TEST_QUERY = re.compile(r"\b(?:спрошу|спросим|задам|зададим|запрос)\b[^«\"]{0,80}[«\"]([^»\"]+)[»\"]", re.I)
 SAME_TEST_QUERY = re.compile(r"\b(?:тот\s+же|такой\s+же)\s+(?:вопрос|запрос)\b", re.I)
 TEST_BOUNDARY = re.compile(r"\b(?:вне темы|не по теме|не\s+отвеча\w*\s+(?:про|на|по))\b", re.I)
-TEST_RATIONALE = re.compile(r"^(?:самая\s+важная\s+проверка|(?:этот\s+)?(?:тест|проверка)\b.{2,90})"
+TEST_RATIONALE = re.compile(r"^(?:самая\s+важная\s+проверка|отдельно\s+провер\w+|"
+                            r"(?:(?:этот|первый|второй|третий|последний)\s+)?(?:тест|проверка)\b.{2,90})"
                             r"[^!?]{0,90}(?:потому что|иначе|так как|можно\s+заметить)",re.I)
 PLANNED_TEST = re.compile(r"\b(?:спрошу|задам|проверю|попробую|сверю)\b",re.I)
 CLAIMED_EXECUTION = re.compile(r"\b(?:запрограммировал\w*|(?:ассистент|помощник)\s+"
@@ -93,6 +107,7 @@ PREFERENCE_REASON = re.compile(
     r"^(?:мне\s+(?:достаточно|подход\w*|удобн\w*|важн\w*|нуж\w*)|я\s+выбира\w*|"
     r"так\s+(?:мне|я)\b)[^!?]{3,380}\b(?:чтобы|потому\s+что|так\s+как)\s+\S", re.I,
 )
+PERSONAL_BENEFIT = re.compile(r"^так\s+(?:я|мы)\s+(?:успе\w+|смог\w+|смож\w+)\b[^!?]{8,}",re.I)
 ASSISTANT_ROLE_REPLY = re.compile(
     r"\b(?:ты\s+хочешь,?\s+чтобы\s+я\b|я\s+(?:приступлю\s+к\s+анализу|должен\s+буду|"
     r"буду\s+(?:искать|анализировать|генерировать|подбирать))\b|"
@@ -226,6 +241,8 @@ PERSONAL_USE = re.compile(
     r"\bя\s+(?:буду|сам\s+буду|сама\s+буду)\s+(?:им\s+)?(?:пользоваться|использовать)\b|"
     r"\b(?:созда\w*|дела\w*|хочу|нужен|нужна)\b[^.!?;]{0,80}\b(?:ассистент\w*|помощник\w*|бот\w*)"
     r"\s+(?:(?:исключительно|только)\s+)?для\s+себя\b|"
+    r"\b(?:созда\w*|дела\w*|хочу|нужен|нужна)\s+(?:только\s+)?для\s+себя\s+"
+    r"(?:ассистент\w*|помощник\w*|бот\w*)\b|"
     r"\b(?:ассистент\w*|помощник\w*|бот\w*)\s+(?:будет\s+)?(?:только|исключительно)\s+для\s+меня\b", re.I,
 )
 AUTHOR_HELP = re.compile(
@@ -909,12 +926,14 @@ def _candidate(change, author, index, kind, current_question=None, selected=None
         return None
     value = change.get("value")
     if target == 0 and not selected:
+        if field != "queries" and isinstance(value,str) and SCOPE_META.match(value) and normalized(value) not in normalized(quote):
+            return None
         if field == "audience" and not SHARED_USE.search(author[source]):
             personal = next((part for part in clauses(author[source]) if PERSONAL_USE.search(part)
                              and not re.search(r'[?«»"“”]|\b(?:если|может быть|возможно|не собираюсь|не буду|не я)\b', part,re.I)),None)
             if personal:
                 return target, field, PERSONAL_USER, {"quote":personal,"source":source}
-        if field == "purpose" and (PREFERENCE_REASON.match(quote) or TRADEOFF_REASON.match(quote)):
+        if field == "purpose" and (PREFERENCE_REASON.match(quote) or TRADEOFF_REASON.match(quote) or PERSONAL_BENEFIT.match(quote)):
             return None
     if (target, field) == (0, "queries") and not selected and instruction_task(author[source]):
         if not re.search(r'[«"]([^»"]+)[»"]', quote):
@@ -1026,11 +1045,14 @@ def append_rules(previous, value, prior_proof, proof):
 def literal_claims(text, index):
     if index == 0:
         brief = DIRECT_BRIEF.match(text)
-        if brief and (brief.end() == len(text) or text[brief.end()] in ".!:;\n"):
+        if brief and (brief.end() == len(text) or text[brief.end()] in ".!,:;\n"):
             yield {"stage":0, "field":"purpose", "source":"current", "quote":brief[0], "value":brief["brief"]}
         if task := instruction_task(text):
             yield {"stage":0, "field":"purpose", "source":"current", "quote":task, "value":task}
         for clause in clauses(text):
+            if duty := DECLARED_DUTY.match(clause):
+                literal = duty["duty"].rstrip(".!")
+                yield {"stage":0,"field":"purpose","source":"current","quote":literal,"value":literal,"literal":True}
             if request := TYPICAL_QUERY.match(clause):
                 yield {"stage":0,"field":"queries","source":"current","quote":request["query"],"value":request["query"]}
             if workflow := WORKFLOW.fullmatch(clause):
@@ -1041,13 +1063,19 @@ def literal_claims(text, index):
                     yield {"stage":0,"field":"output","source":"current","quote":result["output"],
                            "value":result["output"],"literal":True}
                     work = work[:result.start()]
+                elif result := ONLY_RESULT.match(work):
+                    yield {"stage":0,"field":"output","source":"current","quote":result["output"],
+                           "value":result["output"],"literal":True}
+                    work = ""
                 if has_content(work):
                     yield {"stage":0,"field":"purpose","source":"current","quote":work,
                            "value":work.rstrip(",;.!"),"literal":True}
-            if PREFERENCE_REASON.match(clause) or TRADEOFF_REASON.match(clause):
+            if PREFERENCE_REASON.match(clause) or TRADEOFF_REASON.match(clause) or PERSONAL_BENEFIT.match(clause):
                 yield {"stage":0,"field":"reasoning","source":"current","quote":clause,"value":clause}
     if index == 2 and "?" not in text:
         parts = list(clauses(text))
+        if len(parts) > 2 and INSTRUCTION_PREFACE.fullmatch(parts[0]) and INSTRUCTION_ROLE.search(parts[1]):
+            parts = parts[1:]
         if len(parts) > 1 and ROLE_OPENING.fullmatch(parts[0]):
             rules = []
             for clause in parts[1:]:
@@ -1062,6 +1090,8 @@ def literal_claims(text, index):
     if index == 3:
         parts = list(clauses(text))
         for clause in parts:
+            if re.match(r"^так\s+(?:проще|легче|удобнее|надёжнее)(?:\s*[:,—]|\s+потому)",clause,re.I):
+                yield {"stage":3,"field":"reasoning","source":"current","quote":clause,"value":clause,"literal":True}
             if NO_SEPARATE_BASE.search(clause):
                 yield {"stage":3,"field":"strategy","source":"current","quote":clause,"value":"Не нужна"}
             for field, pattern in KNOWLEDGE_CLAUSES.items():
@@ -1099,7 +1129,8 @@ def literal_claims(text, index):
 
 
 def instruction_exercise(text, draft):
-    parts = list(clauses(text))
+    # A question ending inside a quotation may be followed directly by its outcome.
+    parts = list(clauses(re.sub(r'([!?][»"])[ \t]+(?=[А-ЯЁA-Z])',r"\1\n",text)))
     if (draft.get("exceptions") and len(parts) == 2 and INSTRUCTION_EXERCISE.match(parts[0])
             and EXERCISE_EFFECT.match(parts[1]) and CONDITIONAL.search(draft["exceptions"])
             and {word[:5] for word in normalized(parts[1]).split() if len(word) >= 5}
@@ -1164,7 +1195,7 @@ def discussion_plan(project, index, text, answer, turn, intent, active_question=
     patches, evidence, disputed = {}, {}, {}
     drafts = [projected_draft(project, stage) for stage in range(len(STAGES))]
     passport = drafts[0]
-    scope = {k:normalized(passport.get(k,"")) for k in ("purpose","inputs","output","queries")}
+    scope = {k:normalized(passport.get(k,"")) for k in ("audience","purpose","inputs","output","queries")}
     selected, reference = contextual_answer(text, active_question) if not intent else (None, False)
     field = (active_question or {}).get("field")
     extra = example_match(text,example)
@@ -1278,6 +1309,17 @@ def discussion_plan(project, index, text, answer, turn, intent, active_question=
                         if prior and row["role"] == "tutor" and row.get("turn") == prior),None)
         if EXAMPLE_AGREEMENT.fullmatch(text.strip()) or example_match(text,offered) == "":
             candidates = [(found,fallback) for found,fallback in candidates if found[:2] != (index,"reasoning")]
+    fragments = []
+    if index == 1 and not intent and (active_question or {}).get("criterion") == BEHAVIOR_CHECK:
+        fragments = classified_parts(answer.get("exercise_parts"),text)
+        examples = [quote.casefold() for _,quote,_ in behavior_parts({"text":text,"answer_question":active_question})]
+        examples += [fragment["quote"].casefold() for fragment in fragments]
+        candidates = [
+            (found, fallback) for found, fallback in candidates
+            if found[3]["source"] != "current" or found[:2] == (index,"reasoning")
+            or not any(found[3]["quote"].casefold() in quote or quote in found[3]["quote"].casefold()
+                       for quote in examples)
+        ]
     conflicting = {}
     for (target, field, value, proof), recovery in candidates:
         single_choice = (target, field) == (3, "strategy")
@@ -1401,7 +1443,17 @@ def discussion_plan(project, index, text, answer, turn, intent, active_question=
         patches.setdefault(target,{})[field] = value
         evidence.setdefault(target,{})[field] = proof
     proposal = {"id":uuid4().hex,"kind":kind,"changes":list(disputed.values())} if disputed else None
+    behavior = None
+    if (index == 1 and not (intent or proposal or conflicts or extra is not None)
+            and (active_question or {}).get("criterion") == BEHAVIOR_CHECK and kind in {"answer","incomplete","uncertain"}):
+        if behavior := behavior_exercise(project,classified=fragments,turn=turn):
+            if behavior["patch"]:
+                patches.setdefault(index,{}).update(behavior["patch"])
+                evidence.setdefault(index,{}).update(behavior["evidence"])
+            elif "reasoning" in patches.get(index,{}):
+                behavior = None
     return {"kind":kind,"patches":patches,"evidence":evidence,"proposal":proposal,
+            "behavior_exercise":behavior,"exercise_parts":fragments,
             "progress":bool(patches),"discussion":True,"materials":for_stage(index,text),
             "adopted_example":example["turn"] if extra is not None else None,
             "example_field":example["field"] if extra is not None else None,
@@ -1584,6 +1636,26 @@ def finish_discussion(project, index, plan, response):
             feedback = revision_feedback(preview["steps"][index])
             reply = ("Пример подходит. Осталось замечание ниже." if feedback else
                      "Используем этот пример. Можно проверить этап.")
+    elif plan["behavior_exercise"]:
+        behavior = plan["behavior_exercise"]
+        missing = behavior["missing"]
+        question = None
+        if not missing:
+            reply = ("Запрос и признаки хорошего ответа теперь связаны. " +
+                     (discussion_guidance(preview,index,issues) if issues else "Можно проверить этап."))
+        else:
+            replies = {
+                "expected": ("Запрос уже есть.", "Что ты хочешь получить в ответ на этот запрос?"),
+                "query": ("Теперь ясно, чего ждать от ответа.", "Что ты напишешь помощнику, чтобы получить такой ответ?"),
+                "both": ("Для проверки нужны просьба и то, что ты ждёшь в ответ. Начнём с одной обычной задачи.",
+                         "Что ты попросишь помощника сделать первым?"),
+                "alignment": ("Запрос и результат пока о разных вещах.", "Что из этого результата должно быть в ответе именно на твой запрос?"),
+                "function": ("Запрос и результат понятны. Пока неясно, какую задачу помощника они проверяют.",
+                             "Эту задачу нужно добавить к тому, что помощник уже умеет?"),
+            }
+            reply, prompt = replies[missing]
+            question = exercise_question(index,"reasoning",prompt)
+            question["part"] = missing
     elif (not plan["progress"] and not plan["proposal"] and not plan["teaching"]
           and not plan["decision_conflicts"] and not plan["unresolved_reference"]
           and kind in {"answer","incomplete","uncertain"} and focus in gaps):
@@ -1611,7 +1683,7 @@ def finish_discussion(project, index, plan, response):
             question = local
             if reply == guidance:
                 reply = "От способа получения материалов зависит, какие источники помощник сможет проверить."
-        elif plan["progress"] and guidance not in reply and not COACHING_ACTION.search(reply):
+        elif kind in {"answer","incomplete","uncertain"} and guidance not in reply and not COACHING_ACTION.search(reply):
             reply += " " + guidance
     if (plan["progress"] and not plan["proposal"] and not plan["teaching"] and not plan["decision_conflicts"]
             and not revision_feedback(preview["steps"][index])

@@ -1,0 +1,46 @@
+[
+  {
+    "test": "stage-3-turn-01",
+    "estimated_input_tokens": 1796,
+    "limit": 650,
+    "status": "ok",
+    "reserve_rub": "2.4864",
+    "seconds": 5.969,
+    "phase": null,
+    "input_tokens": 1796,
+    "output_tokens": 276
+  },
+  {
+    "test": "stage-3-turn-01",
+    "estimated_input_tokens": 852,
+    "limit": 650,
+    "status": "ok",
+    "reserve_rub": "1.1352",
+    "seconds": 2.461,
+    "phase": null,
+    "input_tokens": 852,
+    "output_tokens": 94
+  },
+  {
+    "test": "stage-3-turn-02",
+    "estimated_input_tokens": 1852,
+    "limit": 650,
+    "status": "ok",
+    "reserve_rub": "2.6076",
+    "seconds": 6.626,
+    "phase": null,
+    "input_tokens": 1852,
+    "output_tokens": 321
+  },
+  {
+    "test": "stage-3-turn-02",
+    "estimated_input_tokens": 893,
+    "limit": 650,
+    "status": "ok",
+    "reserve_rub": "1.1892",
+    "seconds": 2.386,
+    "phase": null,
+    "input_tokens": 893,
+    "output_tokens": 98
+  }
+]

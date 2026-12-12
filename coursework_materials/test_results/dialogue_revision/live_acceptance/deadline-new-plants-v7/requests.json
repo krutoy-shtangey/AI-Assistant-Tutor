@@ -1,0 +1,35 @@
+[
+  {
+    "test": "stage-3-turn-01",
+    "estimated_input_tokens": 2267,
+    "limit": 650,
+    "status": "ok",
+    "reserve_rub": "3.0576",
+    "seconds": 4.157,
+    "phase": null,
+    "input_tokens": 2267,
+    "output_tokens": 281
+  },
+  {
+    "test": "stage-4-turn-03",
+    "estimated_input_tokens": 1705,
+    "limit": 650,
+    "status": "ok",
+    "reserve_rub": "2.2764",
+    "seconds": 3.495,
+    "phase": null,
+    "input_tokens": 1705,
+    "output_tokens": 192
+  },
+  {
+    "test": "stage-4-turn-03",
+    "estimated_input_tokens": 1011,
+    "limit": 650,
+    "status": "ok",
+    "reserve_rub": "1.3428",
+    "seconds": 1.834,
+    "phase": null,
+    "input_tokens": 1011,
+    "output_tokens": 108
+  }
+]

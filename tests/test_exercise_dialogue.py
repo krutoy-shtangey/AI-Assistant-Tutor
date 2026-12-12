@@ -190,6 +190,31 @@ class ExerciseDialogueTests(unittest.TestCase):
         self.assertEqual(reopened["questions"][1],question)
         self.assertNotIn("prompt",self.store.find(result["id"])["messages"][-1])
 
+    def test_requirements_exercise_combines_turns_and_separates_two_functions(self):
+        project = self.start(1)
+        stored = self.store.find(project["id"])
+        stored["steps"][0]["draft"].update(
+            purpose="Сверять музейные акты и готовить опись сканов", queries="Составь опись сканов",
+        )
+        stored["steps"][1]["draft"]["functions"] = [{"code":"R1","text":"Сверять музейные акты по номеру"}]
+        stored["steps"][1]["mentor_question"] = exercise_question(1,"reasoning","Что ты напишешь помощнику?")
+        self.store.update(stored)
+        project = self.client.get(f"/api/projects/{project['id']}")
+        with patch.object(self.model,"send",side_effect=AssertionError("Locally grounded turns")):
+            project = self.send(project,1,message="Составь опись сканов")
+            self.assertFalse(project["ready_for_review"])
+            self.assertEqual(project["questions"][1]["part"],"expected")
+            project = self.send(project,1,message="Хороший ответ — опись сканов с тремя номерами.")
+            self.assertTrue(project["ready_for_review"])
+            project = self.send(project,1,message="Плохой ответ — список без номеров.")
+        stage = project["steps"][1]
+        self.assertTrue(project["ready_for_review"])
+        self.assertEqual(project["current"],1)
+        self.assertEqual([row["code"] for row in stage["draft"]["functions"]],["R1","R2"])
+        self.assertIn("с тремя номерами",stage["draft"]["reasoning"])
+        self.assertIn("без номеров",stage["draft"]["reasoning"])
+        self.assertEqual(len({entry["turn"] for entry in stage["evidence"]["reasoning"]}),3)
+
     def test_local_reasoning_and_remote_style_depend_on_diagnostic_level(self):
         base = self.start(0)
         for index in range(5):

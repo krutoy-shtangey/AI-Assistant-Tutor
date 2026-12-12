@@ -7,13 +7,17 @@ import re
 from uuid import uuid4
 
 from app.learning.adaptive import EXTRA_FIELDS, clean_decision, contextual_question, draft_suggestions
+from app.learning.behavior_check import (
+    CRITERION as BEHAVIOR_CHECK, exercise as behavior_exercise, is_supplement as behavior_supplement, parts as behavior_parts,
+)
 from app.learning.diagnostics import assess
-from app.learning.decisions import dismiss_proposal, persist_decisions, projected_draft, recover_requirements, remember_unclassified
+from app.learning.decisions import clauses, dismiss_proposal, persist_decisions, projected_draft, recover_requirements, remember_unclassified
 from app.learning.course import DIAGNOSTIC_QUESTIONS, DIAGNOSTIC_TASK, LEVELS, STAGES
 from app.learning.dialogue import KINDS, SOURCES, WRITING_KINDS, clarification, learning_hint, meaningless, plan_turn, source_links
 from app.learning.discussion import (
-    PERSONAL_USER, asks_for_options, contextual_answer, discussion_guidance, discussion_plan,
-    displayed_discussion_question, example_match, exercise_focus, exercise_question, finish_discussion, lesson_state, personal_project,
+    PERSONAL_USER, TEST_RATIONALE, asks_for_options, contextual_answer, discussion_guidance, discussion_plan,
+    displayed_discussion_question, example_match, exercise_focus, exercise_question, finish_discussion, instruction_exercise, lesson_state,
+    literal_claims, personal_project,
     previous_choice_for_revision, question_matches_lesson, readiness_issues, reasoning_prompt, recent_example, recover_personal_audience,
     unsuitable_question, upgrade,
 )
@@ -22,7 +26,7 @@ from app.learning.knowledge import for_stage
 from app.learning.review import RUBRICS, review_affected, review_material, uncovered_instruction_boundary
 from app.learning.traceability import TARGETS as TRACE_TARGETS, certificate, completion_gap, first_gap, obligations
 from app.llm import RemoteModel, InvalidModelResponse, ModelError, StreamUnsupported, guarded_message, response_text, validate_review
-from app.validation import formal, review_result, text_field, unambiguous_content_issues
+from app.validation import formal, incomplete_requirement, review_result, text_field, unambiguous_content_issues
 
 STATUS_TEXT = {"accepted": "Принято", "revise": "Требует доработки", "insufficient": "Недостаточно данных"}
 
@@ -133,7 +137,111 @@ class Tutor:
             self.restore_personal_audience(project)
             self.reopen_incomplete(project)
             self.restore_example_question(project)
+            if current(project) == 1:
+                stage = project["steps"][1]
+                recovered, recovered_evidence = recover_requirements(project)
+                patch = {field:value for field,value in recovered.items() if incomplete_requirement(field,stage["draft"])}
+                evidence = {field:recovered_evidence[field] for field in patch}
+                if (behavior := behavior_exercise(project)) and behavior["patch"]:
+                    patch.update(behavior["patch"])
+                    evidence.update(behavior["evidence"])
+                if patch:
+                    self.save_draft(project,1,{**stage["draft"], **patch})
+                    stage.setdefault("evidence",{}).update(evidence)
+                    persist_decisions(project,1,patch,evidence)
+            if current(project) == 2:
+                self.restore_instruction_parts(project)
+            if current(project) == 3:
+                self.restore_knowledge_parts(project)
+            if current(project) == 4:
+                self.restore_test_reasoning(project)
         return project
+
+    def restore_test_reasoning(self, project):
+        stage = project["steps"][4]
+        draft = projected_draft(project,4)
+        if (not draft.get("cases") or draft.get("reasoning") or stage.get("proposal")
+                or "reasoning" in (*stage.get("cleared_fields",[]),*stage.get("decision_conflicts",[]))):
+            return
+        recent = next((message for message in reversed(project["messages"])
+                       if message["stage"] == 4 and message["role"] == "user" and not message.get("intent")),{})
+        if not recent.get("decision_evidence") or not recent.get("turn") or recent.get("adopted_example"):
+            return
+        reasoning = next((part for part in clauses(recent["text"]) if TEST_RATIONALE.match(part)),None)
+        if reasoning:
+            proof = {"quote":reasoning,"source":"history","turn":recent["turn"]}
+            self.save_draft(project,4,{**stage["draft"],"reasoning":reasoning})
+            stage.setdefault("evidence",{})["reasoning"] = proof
+            persist_decisions(project,4,{"reasoning":reasoning},{"reasoning":proof})
+
+    def restore_knowledge_parts(self, project):
+        stage = project["steps"][3]
+        if stage.get("proposal") or stage.get("decision_conflicts"):
+            return
+        draft = projected_draft(project,3)
+        if not draft.get("strategy"):
+            return
+        recent = next((message for message in reversed(project["messages"])
+                       if message["stage"] == 3 and message["role"] == "user" and not message.get("intent")),{})
+        if not recent.get("decision_evidence") or not recent.get("turn") or recent.get("adopted_example"):
+            return
+        patch, evidence = {}, {}
+        for claim in literal_claims(recent["text"],3):
+            field, value = claim["field"], claim["value"]
+            if field == "strategy" or draft.get(field) or field in stage.get("cleared_fields", []):
+                continue
+            if claim["quote"] in patch.get(field,"").splitlines():
+                continue
+            patch[field] = "\n".join(filter(None,(patch.get(field),value)))
+            evidence.setdefault(field,[]).append({"quote":claim["quote"],"source":"history","turn":recent["turn"]})
+        if patch:
+            self.save_draft(project,3,{**stage["draft"], **patch})
+            stage.setdefault("evidence",{}).update(evidence)
+            persist_decisions(project,3,patch,evidence)
+
+    def restore_instruction_parts(self, project):
+        stage = project["steps"][2]
+        if stage.get("proposal") or stage.get("decision_conflicts"):
+            return
+        draft = projected_draft(project,2)
+        earlier_turns = {message.get("turn") for message in project["messages"]
+                         if message["stage"] < 2 and message.get("turn")}
+        patch, proof = {}, {}
+        for message in reversed(project["messages"]):
+            if (message["stage"] != 2 or message["role"] != "user" or not message.get("decision_evidence")
+                    or not message.get("turn")):
+                continue
+            claims = list(literal_claims(message["text"],2))
+            if not any(claim["field"] == "role" for claim in claims):
+                continue
+            for claim in claims:
+                field, quote = claim["field"], claim["quote"]
+                old_evidence = stage.get("evidence",{}).get(field)
+                citations = old_evidence if isinstance(old_evidence,list) else [old_evidence] if old_evidence else []
+                from_earlier_stage = (field in {"limits","format"} and citations
+                                      and all(item.get("turn") in earlier_turns for item in citations))
+                if (draft.get(field) and not from_earlier_stage) or field in stage.get("cleared_fields", []):
+                    continue
+                if draft.get(field) == quote and field not in patch:
+                    continue
+                if quote in patch.get(field,"").splitlines():
+                    continue
+                patch[field] = "\n".join(filter(None,(patch.get(field),quote)))
+                proof.setdefault(field,[]).append({"quote":quote,"source":"history","turn":message["turn"]})
+            break
+        if not (draft.get("reasoning") or patch.get("reasoning") or "reasoning" in stage.get("cleared_fields", [])):
+            for message in reversed(project["messages"]):
+                if (message["stage"] != 2 or message["role"] != "user" or not message.get("decision_evidence")
+                        or not message.get("turn") or message.get("adopted_example")):
+                    continue
+                if example := instruction_exercise(message["text"],draft | patch):
+                    patch["reasoning"] = example["value"]
+                    proof["reasoning"] = {"quote":example["quote"],"source":"history","turn":message["turn"]}
+                    break
+        if patch:
+            self.save_draft(project,2,{**stage["draft"], **patch})
+            stage.setdefault("evidence",{}).update(proof)
+            persist_decisions(project,2,patch,proof)
 
     def restore_example_question(self, project):
         index = current(project)
@@ -617,6 +725,9 @@ class Tutor:
                         _, issues, _ = lesson_state(project,index)
                         if issues:
                             question = exercise_question(index,focus,discussion_guidance(project,index,issues))
+                    if not question and index == 1 and not intent and behavior_supplement(project,text):
+                        question = exercise_question(index,"reasoning","Что будет плохим ответом на этот запрос?")
+                        question["part"] = "bad"
                 user.update(discussion=True, decision_evidence=False, answer_question=question)
             last_prompt = next((m for m in reversed(messages) if m["stage"] == index and m.get("question_field")), {})
             if question and (not project.get("discussion") or question == displayed) and (question["field"] != last_prompt.get("question_field") or
@@ -666,7 +777,9 @@ class Tutor:
                                and not project["steps"][index].get("proposal") else None)
                     extra = example_match(text,example)
                     selected, reference = contextual_answer(text,question) if not intent and extra is None else (None,False)
-                    if extra == "":
+                    local_exercise = (not intent and (question or {}).get("criterion") == BEHAVIOR_CHECK
+                                      and set(clauses(text)) == {quote for _,quote,_ in behavior_parts(user)})
+                    if extra == "" or local_exercise:
                         analysis = {"kind":"answer","changes":[]}
                     elif reference:
                         analysis = {"kind":"answer" if selected else "uncertain","changes":[]}
@@ -675,7 +788,7 @@ class Tutor:
                     plan = discussion_plan(project, index, text, self.redact(analysis), turn, intent, question, example)
                     response = analysis
                     waiting = (plan["proposal"] or project["steps"][index].get("proposal")) and not plan["teaching"]
-                    if (not waiting and not reference and not plan["unresolved_reference"]
+                    if (not waiting and not reference and not plan["unresolved_reference"] and not plan["behavior_exercise"]
                             and plan["kind"] not in {"off_topic", "explain"} and not plan["adopted_example"]
                             and not cancelled()):
                         try:
@@ -803,6 +916,8 @@ class Tutor:
                     entry["exercise_example"] = plan["exercise_example"]
                 if plan.get("adopted_example"):
                     user["adopted_example"] = plan["adopted_example"]
+                if plan.get("exercise_parts"):
+                    user["exercise_parts"] = plan["exercise_parts"]
                 step = project["steps"][index]
                 remember_unclassified(project,plan["unknown_decisions"])
                 for target, patch in plan["patches"].items():

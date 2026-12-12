@@ -1,0 +1,13 @@
+[
+  {
+    "test": "stage-3-turn-01",
+    "estimated_input_tokens": 2383,
+    "limit": 650,
+    "status": "ok",
+    "reserve_rub": "3.1824",
+    "seconds": 4.756,
+    "phase": null,
+    "input_tokens": 2383,
+    "output_tokens": 269
+  }
+]

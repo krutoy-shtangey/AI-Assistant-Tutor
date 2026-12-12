@@ -1,0 +1,89 @@
+{
+  "model": "yandexgpt/latest",
+  "stages": [
+    {
+      "stage": 1,
+      "status": "draft"
+    },
+    {
+      "stage": 2,
+      "status": "new"
+    },
+    {
+      "stage": 3,
+      "status": "new"
+    },
+    {
+      "stage": 4,
+      "status": "new"
+    },
+    {
+      "stage": 5,
+      "status": "new"
+    }
+  ],
+  "export": "Черновик",
+  "app_sha256": {
+    "app/service.py": "258f9f8c47e7c0078481eff7063aece8274f66a397f23c178a3c3434705e786b",
+    "app/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "app/llm.py": "e9900a72e6447378ef95162f406e0cb03c6ab5ce290819744699b630cfc3e135",
+    "app/storage.py": "f4e78c791e20ca81cb002165403db8ef40d634bf904a7316f5d7a51c4d2ba456",
+    "app/main.py": "a8e51399aeac8a9127b801dfc932e4cabd030959408ab6c369c53d5876f1f4ab",
+    "app/validation.py": "94c5c6f20213bcf99fecd44d8009c4af5edec5678392d0a67638d7e939a2fb59",
+    "app/learning/course.py": "1001b91ae07aaf015c51ad6367749b3cb9e68816fc2dfc6952dc250eb267cff6",
+    "app/learning/diagnostics.py": "9fd1f255e45fe61cdd37ca0753c1dace45db0758fd374e606129a4fc72262400",
+    "app/learning/behavior_check.py": "58d614a87896dff882f721e5e1dfea712858e0dd66dbeb44f9a8087e84059671",
+    "app/learning/decisions.py": "4c260b713bed7469bd8677cd48db4139f04e8c30b151c853928dbd57d7438397",
+    "app/learning/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "app/learning/review.py": "316684536dbfbc6875c66a3d40f3e0490d2d086451549ec3ede0b15d9521b72c",
+    "app/learning/adaptive.py": "55d9c30cf643dc475d71e3766541178dd47744d422e5112d650497d02cc2a26c",
+    "app/learning/dialogue.py": "35ca808738eda8558e592aba63faca2a9de6d685bc4d392e902071aed7e3946f",
+    "app/learning/discussion.py": "a9e7957a0034baef81957049416d5e4f23d3469672f6eac62a4705b0cf410c1b",
+    "app/learning/traceability.py": "05d644af4c1a3a0a28cf8335df1057d67a065f159dd1b0cfb7d3af5d78398881",
+    "app/learning/guidance.py": "2696bd5867565122e456134dde59b6331f4fdfa177b01ca8e07edbff83da3ad3",
+    "app/learning/knowledge.py": "b499a93cd5ec188476b4bcef8f00e7da402e57724de6b7dd40e3e798e52e0d95",
+    "app/static/conversation.js": "eacdebffeecaa6d10fe89eccf8b240ac99fb27034c29edb7b7de6980bbde22b2",
+    "app/static/index.html": "9b56e33036ff9b09580c1bf9400dd44ab679c95e0907fefd21b9dcb13ae86583",
+    "app/static/style.css": "9481a270d0d7450e840ec388c0c8e0c52500e02abe3a8f6fbc7ec492709f2648",
+    "app/static/app.js": "d738cdc428dfbb4a00ebc85fe23a3ab8d3ea2db84907effa8adbccddba69fc29"
+  },
+  "events": [
+    {
+      "action": "say Хочу помощника для своих домашних растений, пользоваться буду только я. Я бы писал, что за растение и как оно выглядит, а он давал бы до трёх действий, что проверить сегодня. Вот что я бы спросил: «У спатифиллума желтеют нижние листья. Что мне проверить сегодня?» Так я успею пройти весь список вечером.",
+      "stage": 1,
+      "after": 0,
+      "mentor_screen": [
+        "✦\nНаставник\n\nЭто хорошая идея для личного помощника, который будет помогать отслеживать здоровье растений и предотвращать проблемы. Например, ты описываешь симптомы, а ассистент предлагает проверить полив, освещение или удобрения."
+      ],
+      "next_action_screen": [
+        ""
+      ],
+      "review": null,
+      "requests": 2,
+      "model_responses": [
+        {
+          "structured": true,
+          "text": "{\"kind\": \"answer\", \"decisions\": [{\"source\": \"current\", \"quote\": \"Хочу помощника для своих домашних растений, пользоваться буду только я.\", \"meaning\": \"Помощник предназначен для личного использования автором проекта.\", \"criteria\": [\"scope.audience\"]}, {\"source\": \"current\", \"quote\": \"Я бы писал, что за растение и как оно выглядит, а он давал бы до трёх действий, что проверить сегодня.\", \"meaning\": \"Пользователь описывает растение и его состояние, ассистент предлагает до трёх действий для проверки.\", \"criteria\": [\"scope.queries\", \"scope.inputs\", \"scope.output\"]}, {\"source\": \"current\", \"quote\": \"«У спатифиллума желтеют нижние листья. Что мне проверить сегодня?»\", \"meaning\": \"Пример запроса: определение состояния спатифиллума и предложение действий для проверки.\", \"criteria\": [\"scope.queries\"]}]}"
+        },
+        {
+          "structured": true,
+          "text": "{\"reply\": \"Ты хочешь, чтобы ассистент анализировал состояние растений и давал конкретные рекомендации по уходу. Это хорошая идея для личного помощника, который будет помогать отслеживать здоровье растений и предотвращать проблемы. Например, ты описываешь симптомы, а ассистент предлагает проверить полив, освещение или удобрения.\", \"question\": {\"criterion\": \"scope.queries\", \"prompt\": \"Какие ещё проблемы с домашними растениями ты часто встречаешь и хочешь решать с помощью ассистента?\", \"choices\": null, \"allow_multiple\": false, \"recommended\": true}}"
+        }
+      ]
+    },
+    {
+      "action": "export",
+      "stage": 1,
+      "after": 0,
+      "mentor_screen": [
+        "✦\nНаставник\n\nЭто хорошая идея для личного помощника, который будет помогать отслеживать здоровье растений и предотвращать проблемы. Например, ты описываешь симптомы, а ассистент предлагает проверить полив, освещение или удобрения."
+      ],
+      "next_action_screen": [
+        ""
+      ],
+      "review": null,
+      "requests": 0,
+      "model_responses": []
+    }
+  ]
+}

@@ -1,0 +1,405 @@
+[
+  {
+    "directory": "deadline-existing",
+    "steps": [
+      {
+        "stage": 1,
+        "status": "accepted"
+      },
+      {
+        "stage": 2,
+        "status": "accepted"
+      },
+      {
+        "stage": 3,
+        "status": "stale"
+      },
+      {
+        "stage": 4,
+        "status": "new"
+      },
+      {
+        "stage": 5,
+        "status": "new"
+      }
+    ],
+    "requests": 1,
+    "measured": "2.6352",
+    "reserved": "0",
+    "export": null,
+    "limit": "347.10",
+    "before": "317.10"
+  },
+  {
+    "directory": "deadline-existing-v2",
+    "steps": [
+      {
+        "stage": 1,
+        "status": "accepted"
+      },
+      {
+        "stage": 2,
+        "status": "draft"
+      },
+      {
+        "stage": 3,
+        "status": "stale"
+      },
+      {
+        "stage": 4,
+        "status": "new"
+      },
+      {
+        "stage": 5,
+        "status": "new"
+      }
+    ],
+    "requests": 1,
+    "measured": "0",
+    "reserved": "2.9628",
+    "export": null,
+    "limit": "347.10",
+    "before": "319.7352"
+  },
+  {
+    "directory": "deadline-existing-v3",
+    "steps": [
+      {
+        "stage": 1,
+        "status": "accepted"
+      },
+      {
+        "stage": 2,
+        "status": "draft"
+      },
+      {
+        "stage": 3,
+        "status": "stale"
+      },
+      {
+        "stage": 4,
+        "status": "new"
+      },
+      {
+        "stage": 5,
+        "status": "new"
+      }
+    ],
+    "requests": 2,
+    "measured": "3.6780",
+    "reserved": "0",
+    "export": null,
+    "limit": "347.10",
+    "before": "322.6980"
+  },
+  {
+    "directory": "deadline-existing-v4",
+    "steps": [
+      {
+        "stage": 1,
+        "status": "accepted"
+      },
+      {
+        "stage": 2,
+        "status": "accepted"
+      },
+      {
+        "stage": 3,
+        "status": "stale"
+      },
+      {
+        "stage": 4,
+        "status": "new"
+      },
+      {
+        "stage": 5,
+        "status": "new"
+      }
+    ],
+    "requests": 1,
+    "measured": "2.6628",
+    "reserved": "0",
+    "export": null,
+    "limit": "347.10",
+    "before": "326.3760"
+  },
+  {
+    "directory": "deadline-new-plants",
+    "steps": [
+      {
+        "stage": 1,
+        "status": "draft"
+      },
+      {
+        "stage": 2,
+        "status": "new"
+      },
+      {
+        "stage": 3,
+        "status": "new"
+      },
+      {
+        "stage": 4,
+        "status": "new"
+      },
+      {
+        "stage": 5,
+        "status": "new"
+      }
+    ],
+    "requests": 2,
+    "measured": "2.3208",
+    "reserved": "0",
+    "export": "Черновик",
+    "limit": "389.0388",
+    "before": "329.0388"
+  },
+  {
+    "directory": "deadline-new-plants-v2",
+    "steps": [
+      {
+        "stage": 1,
+        "status": "draft"
+      },
+      {
+        "stage": 2,
+        "status": "new"
+      },
+      {
+        "stage": 3,
+        "status": "new"
+      },
+      {
+        "stage": 4,
+        "status": "new"
+      },
+      {
+        "stage": 5,
+        "status": "new"
+      }
+    ],
+    "requests": 2,
+    "measured": "2.3268",
+    "reserved": "0",
+    "export": "Черновик",
+    "limit": "389.0388",
+    "before": "331.3596"
+  },
+  {
+    "directory": "deadline-new-plants-v3",
+    "steps": [
+      {
+        "stage": 1,
+        "status": "draft"
+      },
+      {
+        "stage": 2,
+        "status": "new"
+      },
+      {
+        "stage": 3,
+        "status": "new"
+      },
+      {
+        "stage": 4,
+        "status": "new"
+      },
+      {
+        "stage": 5,
+        "status": "new"
+      }
+    ],
+    "requests": 2,
+    "measured": "2.3496",
+    "reserved": "0",
+    "export": "Черновик",
+    "limit": "389.0388",
+    "before": "333.6864"
+  },
+  {
+    "directory": "deadline-new-plants-v4",
+    "steps": [
+      {
+        "stage": 1,
+        "status": "accepted"
+      },
+      {
+        "stage": 2,
+        "status": "accepted"
+      },
+      {
+        "stage": 3,
+        "status": "draft"
+      },
+      {
+        "stage": 4,
+        "status": "new"
+      },
+      {
+        "stage": 5,
+        "status": "new"
+      }
+    ],
+    "requests": 13,
+    "measured": "21.0936",
+    "reserved": "0",
+    "export": "Черновик",
+    "limit": "389.0388",
+    "before": "336.0360"
+  },
+  {
+    "directory": "deadline-new-plants-v5",
+    "steps": [
+      {
+        "stage": 1,
+        "status": "accepted"
+      },
+      {
+        "stage": 2,
+        "status": "accepted"
+      },
+      {
+        "stage": 3,
+        "status": "draft"
+      },
+      {
+        "stage": 4,
+        "status": "new"
+      },
+      {
+        "stage": 5,
+        "status": "new"
+      }
+    ],
+    "requests": 4,
+    "measured": "7.4184",
+    "reserved": "0",
+    "export": "Черновик",
+    "limit": "389.0388",
+    "before": "357.1296"
+  },
+  {
+    "directory": "deadline-new-plants-v6",
+    "steps": [
+      {
+        "stage": 1,
+        "status": "accepted"
+      },
+      {
+        "stage": 2,
+        "status": "accepted"
+      },
+      {
+        "stage": 3,
+        "status": "insufficient"
+      },
+      {
+        "stage": 4,
+        "status": "new"
+      },
+      {
+        "stage": 5,
+        "status": "new"
+      }
+    ],
+    "requests": 1,
+    "measured": "3.1824",
+    "reserved": "0",
+    "export": "Черновик",
+    "limit": "389.0388",
+    "before": "364.5480"
+  },
+  {
+    "directory": "deadline-new-plants-v7",
+    "steps": [
+      {
+        "stage": 1,
+        "status": "accepted"
+      },
+      {
+        "stage": 2,
+        "status": "accepted"
+      },
+      {
+        "stage": 3,
+        "status": "accepted"
+      },
+      {
+        "stage": 4,
+        "status": "draft"
+      },
+      {
+        "stage": 5,
+        "status": "new"
+      }
+    ],
+    "requests": 3,
+    "measured": "6.6768",
+    "reserved": "0",
+    "export": "Черновик",
+    "limit": "389.0388",
+    "before": "367.7304"
+  },
+  {
+    "directory": "deadline-new-plants-v8",
+    "steps": [
+      {
+        "stage": 1,
+        "status": "accepted"
+      },
+      {
+        "stage": 2,
+        "status": "accepted"
+      },
+      {
+        "stage": 3,
+        "status": "accepted"
+      },
+      {
+        "stage": 4,
+        "status": "accepted"
+      },
+      {
+        "stage": 5,
+        "status": "draft"
+      }
+    ],
+    "requests": 2,
+    "measured": "5.1660",
+    "reserved": "0",
+    "export": "Черновик",
+    "limit": "389.0388",
+    "before": "374.4072"
+  },
+  {
+    "directory": "deadline-new-plants-v9",
+    "steps": [
+      {
+        "stage": 1,
+        "status": "accepted"
+      },
+      {
+        "stage": 2,
+        "status": "accepted"
+      },
+      {
+        "stage": 3,
+        "status": "accepted"
+      },
+      {
+        "stage": 4,
+        "status": "accepted"
+      },
+      {
+        "stage": 5,
+        "status": "insufficient"
+      }
+    ],
+    "requests": 1,
+    "measured": "3.1020",
+    "reserved": "0",
+    "export": "Черновик",
+    "limit": "389.0388",
+    "before": "379.5732"
+  }
+]

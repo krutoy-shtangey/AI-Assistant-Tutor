@@ -1,0 +1,349 @@
+{
+  "input": "export",
+  "before": {
+    "id": "07a8a2c3b1c441f79e160e4936b1a5b5",
+    "name": "Личный помощник по домашним растениям",
+    "idea": "",
+    "level": "Начальный",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Нет"
+      },
+      "practice": "Не знаю",
+      "score": 0
+    },
+    "created": "2026-12-12T16:36:39.484468+00:00",
+    "updated": "2026-12-12T16:36:57.952949+00:00",
+    "revision": 3,
+    "steps": [
+      {
+        "draft": {
+          "name": "",
+          "audience": "Автор проекта (для личного использования)",
+          "problem": "",
+          "purpose": "",
+          "queries": "",
+          "inputs": "",
+          "output": "",
+          "reasoning": ""
+        },
+        "status": "draft",
+        "review": null,
+        "history": [],
+        "stage": "scope",
+        "cleared_fields": [],
+        "evidence": {
+          "audience": {
+            "quote": "Хочу помощника для своих домашних растений, пользоваться буду только я.",
+            "source": "current",
+            "turn": "44a71d2e7d754c308001e0b6c8553be9"
+          }
+        },
+        "decision_conflicts": [],
+        "mentor_question": null,
+        "resume_question": null
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [
+      {
+        "role": "tutor",
+        "stage": 0,
+        "kind": "opening",
+        "text": "Давай начнём с твоей идеи! Какого ИИ-ассистента ты хочешь создать?\n\nРасскажи своими словами. Пока можно не продумывать функции и техническую реализацию — с этим я помогу. Если идеи ещё нет, подберём её вместе."
+      },
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Хочу помощника для своих домашних растений, пользоваться буду только я. Я бы писал, что за растение и как оно выглядит, а он давал бы до трёх действий, что проверить сегодня. Вот что я бы спросил: «У спатифиллума желтеют нижние листья. Что мне проверить сегодня?» Так я успею пройти весь список вечером.",
+        "intent": null,
+        "turn": "44a71d2e7d754c308001e0b6c8553be9",
+        "at": "2026-12-12T16:36:49.675025+00:00",
+        "discussion": true,
+        "decision_evidence": true,
+        "answer_question": null
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "44a71d2e7d754c308001e0b6c8553be9",
+        "message_id": "29cee200f3c74800b068c3cb4ddecb15",
+        "at": "2026-12-12T16:36:49.677165+00:00",
+        "discussion_turn": true,
+        "text": "Это хорошая идея для личного помощника, который будет помогать отслеживать здоровье растений и предотвращать проблемы. Например, ты описываешь симптомы, а ассистент предлагает проверить полив, освещение или удобрения.",
+        "sources": []
+      }
+    ],
+    "adaptive": true,
+    "discussion": true,
+    "trace_version": 1,
+    "decisions": [
+      {
+        "id": "5f843f52a8c341c7b151c247e417923f",
+        "stage": 0,
+        "destination": "audience",
+        "meaning": "Автор проекта (для личного использования)",
+        "source": [
+          {
+            "quote": "Хочу помощника для своих домашних растений, пользоваться буду только я.",
+            "source": "current",
+            "turn": "44a71d2e7d754c308001e0b6c8553be9"
+          }
+        ],
+        "criteria": [
+          "scope.audience"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "d40ed0a111e843c093fd4d0c917773fc",
+        "stage": 0,
+        "destination": "unclassified",
+        "meaning": "Я бы писал, что за растение и как оно выглядит, а он давал бы до трёх действий, что проверить сегодня.",
+        "source": [
+          {
+            "quote": "Я бы писал, что за растение и как оно выглядит, а он давал бы до трёх действий, что проверить сегодня.",
+            "source": "current",
+            "turn": "44a71d2e7d754c308001e0b6c8553be9"
+          }
+        ],
+        "criteria": [],
+        "status": "unclassified"
+      },
+      {
+        "id": "5885e4d721354b90b9c300a7f8ae90c9",
+        "stage": 0,
+        "destination": "unclassified",
+        "meaning": "«У спатифиллума желтеют нижние листья. Что мне проверить сегодня?»",
+        "source": [
+          {
+            "quote": "«У спатифиллума желтеют нижние листья. Что мне проверить сегодня?»",
+            "source": "current",
+            "turn": "44a71d2e7d754c308001e0b6c8553be9"
+          }
+        ],
+        "criteria": [],
+        "status": "unclassified"
+      }
+    ],
+    "ready_for_review": false,
+    "review_guidance": "Какую задачу ты хочешь поручить помощнику?",
+    "current": 0,
+    "completed": false,
+    "questions": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "after": {
+    "id": "07a8a2c3b1c441f79e160e4936b1a5b5",
+    "name": "Личный помощник по домашним растениям",
+    "idea": "",
+    "level": "Начальный",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Нет"
+      },
+      "practice": "Не знаю",
+      "score": 0
+    },
+    "created": "2026-12-12T16:36:39.484468+00:00",
+    "updated": "2026-12-12T16:36:57.952949+00:00",
+    "revision": 3,
+    "steps": [
+      {
+        "draft": {
+          "name": "",
+          "audience": "Автор проекта (для личного использования)",
+          "problem": "",
+          "purpose": "",
+          "queries": "",
+          "inputs": "",
+          "output": "",
+          "reasoning": ""
+        },
+        "status": "draft",
+        "review": null,
+        "history": [],
+        "stage": "scope",
+        "cleared_fields": [],
+        "evidence": {
+          "audience": {
+            "quote": "Хочу помощника для своих домашних растений, пользоваться буду только я.",
+            "source": "current",
+            "turn": "44a71d2e7d754c308001e0b6c8553be9"
+          }
+        },
+        "decision_conflicts": [],
+        "mentor_question": null,
+        "resume_question": null
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [
+      {
+        "role": "tutor",
+        "stage": 0,
+        "kind": "opening",
+        "text": "Давай начнём с твоей идеи! Какого ИИ-ассистента ты хочешь создать?\n\nРасскажи своими словами. Пока можно не продумывать функции и техническую реализацию — с этим я помогу. Если идеи ещё нет, подберём её вместе."
+      },
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Хочу помощника для своих домашних растений, пользоваться буду только я. Я бы писал, что за растение и как оно выглядит, а он давал бы до трёх действий, что проверить сегодня. Вот что я бы спросил: «У спатифиллума желтеют нижние листья. Что мне проверить сегодня?» Так я успею пройти весь список вечером.",
+        "intent": null,
+        "turn": "44a71d2e7d754c308001e0b6c8553be9",
+        "at": "2026-12-12T16:36:49.675025+00:00",
+        "discussion": true,
+        "decision_evidence": true,
+        "answer_question": null
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "44a71d2e7d754c308001e0b6c8553be9",
+        "message_id": "29cee200f3c74800b068c3cb4ddecb15",
+        "at": "2026-12-12T16:36:49.677165+00:00",
+        "discussion_turn": true,
+        "text": "Это хорошая идея для личного помощника, который будет помогать отслеживать здоровье растений и предотвращать проблемы. Например, ты описываешь симптомы, а ассистент предлагает проверить полив, освещение или удобрения.",
+        "sources": []
+      }
+    ],
+    "adaptive": true,
+    "discussion": true,
+    "trace_version": 1,
+    "decisions": [
+      {
+        "id": "5f843f52a8c341c7b151c247e417923f",
+        "stage": 0,
+        "destination": "audience",
+        "meaning": "Автор проекта (для личного использования)",
+        "source": [
+          {
+            "quote": "Хочу помощника для своих домашних растений, пользоваться буду только я.",
+            "source": "current",
+            "turn": "44a71d2e7d754c308001e0b6c8553be9"
+          }
+        ],
+        "criteria": [
+          "scope.audience"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "d40ed0a111e843c093fd4d0c917773fc",
+        "stage": 0,
+        "destination": "unclassified",
+        "meaning": "Я бы писал, что за растение и как оно выглядит, а он давал бы до трёх действий, что проверить сегодня.",
+        "source": [
+          {
+            "quote": "Я бы писал, что за растение и как оно выглядит, а он давал бы до трёх действий, что проверить сегодня.",
+            "source": "current",
+            "turn": "44a71d2e7d754c308001e0b6c8553be9"
+          }
+        ],
+        "criteria": [],
+        "status": "unclassified"
+      },
+      {
+        "id": "5885e4d721354b90b9c300a7f8ae90c9",
+        "stage": 0,
+        "destination": "unclassified",
+        "meaning": "«У спатифиллума желтеют нижние листья. Что мне проверить сегодня?»",
+        "source": [
+          {
+            "quote": "«У спатифиллума желтеют нижние листья. Что мне проверить сегодня?»",
+            "source": "current",
+            "turn": "44a71d2e7d754c308001e0b6c8553be9"
+          }
+        ],
+        "criteria": [],
+        "status": "unclassified"
+      }
+    ],
+    "ready_for_review": false,
+    "review_guidance": "Какую задачу ты хочешь поручить помощнику?",
+    "current": 0,
+    "completed": false,
+    "questions": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "visible_last": [
+    "✦\nНаставник\n\nЭто хорошая идея для личного помощника, который будет помогать отслеживать здоровье растений и предотвращать проблемы. Например, ты описываешь симптомы, а ассистент предлагает проверить полив, освещение или удобрения."
+  ],
+  "tail": [
+    ""
+  ],
+  "model_responses": [],
+  "model_packets": [],
+  "seconds": 0.247,
+  "generation_requests": 0
+}

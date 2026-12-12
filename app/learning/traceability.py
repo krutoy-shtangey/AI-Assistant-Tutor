@@ -149,11 +149,13 @@ def validated_links(stage, required, targets, proposals, source_modes=()):
 def exact_links(stage, required, targets):
     if stage == 4:
         return []
-    return validated_links(stage, required, targets, [
-        {"id":identity,"target":target,"quote":item["text"]}
-        for identity,item in required.items() for target,value in targets.items()
-        if item["text"].casefold() in value.casefold()
-    ])
+    links = []
+    for identity,item in required.items():
+        quote = re.sub(r"^и\s+(?=не\b)", "", item["text"], flags=re.I) if item["field"] == "limits" else item["text"]
+        for target,value in targets.items():
+            if quote.casefold() in value.casefold():
+                links.append({"id":identity,"target":target,"quote":quote})
+    return validated_links(stage, required, targets, links)
 
 
 def certificate(project, stage, links):

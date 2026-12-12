@@ -3,7 +3,7 @@ import re
 from uuid import uuid4
 
 from app.learning.course import STAGES
-from app.validation import has_content
+from app.validation import has_content, incomplete_requirement
 
 
 # The identifier describes what the learner decided. Section and field are
@@ -28,7 +28,7 @@ CLAUSES = re.compile(r"(?<=[.!?;])\s+|\n|,\s*(?=(?:сам\b|(?:он|она|ас�
 TENTATIVE = re.compile(r"^(?:я\s+)?(?:возможно|наверное|может быть|не знаю|не уверен\w*|предположим|если бы)\b", re.I)
 UNDECIDED = re.compile(r"^(?:например)\b", re.I)
 MISSING = re.compile(
-    r"\b(?:нет\s+\w+|без\s+\w+|не\s+(?:хватает|указан\w*|назван\w*|предоставл\w*|"
+    r"\b(?:нет\s+\w+|(?:названи\w*|данных|материал\w*)\s+нет\b|без\s+\w+|не\s+(?:хватает|указан\w*|назва[лн]\w*|предоставл\w*|"
     r"извест\w*|прилож\w*|прикреп\w*|присла\w*|переда\w*)|"
     r"забы\w*\s+(?:приложить|прикрепить|прислать|передать|указать)|"
     r"нехватк\w*|недостат\w*|отсутств\w*|пропущен\w*)\b", re.I,
@@ -36,7 +36,7 @@ MISSING = re.compile(
 OFFTOPIC = re.compile(r"\b(?:вне\s+(?:темы|задачи|области)|не\s+по\s+тем[еы]|не\s+относится\s+к|"
                       r"(?:вопрос\w*|запрос\w*)\s+не\s+(?:про|об?|по)\s+\w+|"
                       r"(?:посторонн\w*|нерелевантн\w*|другие|чужие)\s+(?:вопрос\w*|запрос\w*|тем\w*))\b", re.I)
-REACTION = re.compile(r"\b(?:уточн\w*|спрос\w*|запрос\w*|запраш\w*|попрос\w*|сообщ\w*|отвеч\w*|ответ\w*|"
+REACTION = re.compile(r"\b(?:уточн\w*|спрос\w*|запрос\w*|запраш\w*|попрос\w*|сообщ\w*|ска(?:жи|жет|зать)|отвеч\w*|ответ\w*|"
                       r"откаж\w*|отказ\w*|верн\w*|перенаправ\w*|останов\w*|прекрат\w*|покаж\w*|выда\w*|объясн\w*)\b", re.I)
 CHECK = re.compile(r"\b(?:для проверки|при проверке|чтобы проверить|в тесте|проверю|проверяем|проверим)\b", re.I)
 TEST_WITH_OUTCOME = re.compile(
@@ -289,10 +289,19 @@ def recover_requirements(project):
     candidates = {}
     for message in teaching_history(project):
         origin = message.get("turn")
-        if (message.get("role") != "user" or not message.get("decision_evidence")
-                or origin not in cited_turns):
+        if message.get("role") != "user" or not message.get("decision_evidence") or not origin:
             continue
         parts = [(part, classify_rule(part)) for part in clauses(message["text"])]
+        if message["stage"] == 1 and (message.get("answer_question") or {}).get("criterion") != "behavior_check":
+            for part, roles in parts:
+                field = "offtopic" if "out_of_scope_policy" in roles else (
+                    "limits" if re.match(r"^(?:нельзя|запрещено|никогда не)\s+\w+",part,re.I) else None)
+                if (field and field not in cleared and incomplete_requirement(field,draft)
+                        and not incomplete_requirement(field,{**draft,field:part})):
+                    proof = {"quote":part,"source":"history","turn":origin}
+                    candidates.setdefault(field,{})[key(part)] = (part.rstrip(".!"),proof)
+        if origin not in cited_turns:
+            continue
         for part, roles in parts:
             for role in roles:
                 field = REQUIREMENT_FIELDS[role]

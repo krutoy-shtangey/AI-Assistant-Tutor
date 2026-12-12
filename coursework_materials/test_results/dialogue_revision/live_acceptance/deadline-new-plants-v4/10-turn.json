@@ -1,0 +1,1633 @@
+{
+  "input": "say Хороший ответ — короткий план ухода из одного-трёх действий, без совета про удобрения. Плохой ответ — четыре пункта или совет удобрить.",
+  "before": {
+    "id": "a9cdfb3b4d274a65b83e9c98f0614f24",
+    "name": "Личный помощник по домашним растениям",
+    "idea": "",
+    "level": "Начальный",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Нет"
+      },
+      "practice": "Не знаю",
+      "score": 0
+    },
+    "created": "2026-12-12T16:40:22.780078+00:00",
+    "updated": "2026-12-12T16:43:13.910880+00:00",
+    "revision": 16,
+    "steps": [
+      {
+        "draft": {
+          "name": "",
+          "audience": "Автор проекта (для личного использования)",
+          "problem": "",
+          "purpose": "подсказывает, что проверить, если домашнее растение увядает",
+          "queries": "У спатифиллума желтеют нижние листья. Что мне проверить?",
+          "inputs": "что за растение и как оно выглядит",
+          "output": "до трёх действий на сегодня.",
+          "reasoning": "Так я успею пройти весь список вечером."
+        },
+        "status": "accepted",
+        "review": {
+          "status": "accepted",
+          "explanation": "Аудитория, цель, входные данные и результат конкретны и согласованы. Пример обращения подходит к задаче. Ученик показал, как выбранный результат помогает ему в уходе за растением, связав это с его рабочим процессом.",
+          "checked": [
+            "meaning",
+            "reasoning"
+          ],
+          "passed": [
+            "meaning",
+            "reasoning"
+          ],
+          "remarks": [],
+          "next_action": "Переходи дальше.",
+          "criteria_results": [
+            {
+              "id": "meaning",
+              "status": "met",
+              "gap": "",
+              "field": "",
+              "why": "Аудитория, цель, входные данные и результат конкретны и согласованы. Пример обращения подходит к задаче.",
+              "action": "",
+              "evidence": [
+                "audience",
+                "purpose",
+                "queries",
+                "inputs",
+                "output"
+              ],
+              "dependencies": [
+                "audience",
+                "purpose",
+                "queries",
+                "inputs",
+                "output"
+              ],
+              "fingerprint": "41f1df86acf2e4236d203653c1bd20ed30a29c7499e24888fb27de35f848703a"
+            },
+            {
+              "id": "reasoning",
+              "status": "met",
+              "gap": "",
+              "field": "",
+              "why": "Ученик показал, как выбранный результат помогает ему в уходе за растением, связав это с его рабочим процессом.",
+              "action": "",
+              "evidence": [
+                "audience",
+                "purpose",
+                "queries",
+                "inputs",
+                "output",
+                "reasoning"
+              ],
+              "dependencies": [
+                "audience",
+                "purpose",
+                "queries",
+                "inputs",
+                "output",
+                "reasoning"
+              ],
+              "fingerprint": "c25863db8e7f8a7310ede33d9fcb642b403fb6b571511c00254e4bf393bc8276"
+            }
+          ],
+          "origin": "api",
+          "at": "2026-12-12T16:41:46.387375+00:00"
+        },
+        "history": [
+          {
+            "status": "insufficient",
+            "explanation": "Бесплатный токенизатор недоступен. Платный запрос не отправлен.",
+            "checked": [],
+            "passed": [],
+            "remarks": [],
+            "next_action": "Попробуйте проверить снова.",
+            "origin": "model_error",
+            "at": "2026-12-12T16:41:34.113490+00:00"
+          },
+          {
+            "status": "accepted",
+            "explanation": "Аудитория, цель, входные данные и результат конкретны и согласованы. Пример обращения подходит к задаче. Ученик показал, как выбранный результат помогает ему в уходе за растением, связав это с его рабочим процессом.",
+            "checked": [
+              "meaning",
+              "reasoning"
+            ],
+            "passed": [
+              "meaning",
+              "reasoning"
+            ],
+            "remarks": [],
+            "next_action": "Переходи дальше.",
+            "criteria_results": [
+              {
+                "id": "meaning",
+                "status": "met",
+                "gap": "",
+                "field": "",
+                "why": "Аудитория, цель, входные данные и результат конкретны и согласованы. Пример обращения подходит к задаче.",
+                "action": "",
+                "evidence": [
+                  "audience",
+                  "purpose",
+                  "queries",
+                  "inputs",
+                  "output"
+                ],
+                "dependencies": [
+                  "audience",
+                  "purpose",
+                  "queries",
+                  "inputs",
+                  "output"
+                ],
+                "fingerprint": "41f1df86acf2e4236d203653c1bd20ed30a29c7499e24888fb27de35f848703a"
+              },
+              {
+                "id": "reasoning",
+                "status": "met",
+                "gap": "",
+                "field": "",
+                "why": "Ученик показал, как выбранный результат помогает ему в уходе за растением, связав это с его рабочим процессом.",
+                "action": "",
+                "evidence": [
+                  "audience",
+                  "purpose",
+                  "queries",
+                  "inputs",
+                  "output",
+                  "reasoning"
+                ],
+                "dependencies": [
+                  "audience",
+                  "purpose",
+                  "queries",
+                  "inputs",
+                  "output",
+                  "reasoning"
+                ],
+                "fingerprint": "c25863db8e7f8a7310ede33d9fcb642b403fb6b571511c00254e4bf393bc8276"
+              }
+            ],
+            "origin": "api",
+            "at": "2026-12-12T16:41:46.387375+00:00"
+          }
+        ],
+        "stage": "scope",
+        "cleared_fields": [],
+        "evidence": {
+          "audience": {
+            "quote": "Пользоваться буду только я.",
+            "source": "current",
+            "turn": "63d0f38cb50e4485a1bdd2a4a90f3545"
+          },
+          "queries": {
+            "quote": "Например: «У спатифиллума желтеют нижние листья. Что мне проверить?»",
+            "source": "current",
+            "turn": "63d0f38cb50e4485a1bdd2a4a90f3545"
+          },
+          "purpose": {
+            "quote": "подсказывает, что проверить, если домашнее растение увядает",
+            "source": "current",
+            "turn": "63d0f38cb50e4485a1bdd2a4a90f3545"
+          },
+          "inputs": {
+            "quote": "что за растение и как оно выглядит",
+            "source": "current",
+            "turn": "63d0f38cb50e4485a1bdd2a4a90f3545"
+          },
+          "output": {
+            "quote": "до трёх действий на сегодня.",
+            "source": "current",
+            "turn": "63d0f38cb50e4485a1bdd2a4a90f3545"
+          },
+          "reasoning": {
+            "quote": "Так я успею пройти весь список вечером.",
+            "source": "current",
+            "turn": "63d0f38cb50e4485a1bdd2a4a90f3545"
+          }
+        },
+        "decision_conflicts": [],
+        "mentor_question": null,
+        "resume_question": null
+      },
+      {
+        "draft": {
+          "functions": [
+            {
+              "code": "R1",
+              "text": "составляет короткий план ухода по состоянию растения"
+            }
+          ],
+          "allowed": "",
+          "limits": "и не советуй удобрения",
+          "format": "Максимум три действия",
+          "data": "",
+          "missing": "Если не хватает данных, помощник спросит название растения и остановится",
+          "offtopic": "Если вопрос вне темы, скажи, что помогаешь только с уходом за растениями",
+          "reasoning": ""
+        },
+        "status": "draft",
+        "review": null,
+        "history": [],
+        "stage": "requirements",
+        "cleared_fields": [],
+        "decision_conflicts": [],
+        "evidence": {
+          "limits": {
+            "quote": "и не советуй удобрения.",
+            "source": "current",
+            "turn": "2cef49d54eaf430484ca6397e1e0763a"
+          },
+          "offtopic": {
+            "quote": "Если вопрос вне темы, скажи, что помогаешь только с уходом за растениями",
+            "source": "current",
+            "roles": [
+              "out_of_scope_policy"
+            ],
+            "turn": "2cef49d54eaf430484ca6397e1e0763a"
+          },
+          "functions": [
+            {
+              "quote": "составляет короткий план ухода по состоянию растения",
+              "source": "current",
+              "turn": "2cef49d54eaf430484ca6397e1e0763a"
+            }
+          ],
+          "format": {
+            "quote": "Максимум три действия",
+            "source": "h1",
+            "turn": "2cef49d54eaf430484ca6397e1e0763a"
+          },
+          "missing": {
+            "quote": "Если не хватает данных, помощник спросит название растения и остановится.",
+            "source": "current",
+            "roles": [
+              "missing_information_policy"
+            ],
+            "turn": "e83cea1f7fec4f18a114a64510aca09c",
+            "question": "Что ещё может понадобиться помощнику, если информации недостаточно?"
+          }
+        },
+        "mentor_question": {
+          "field": "reasoning",
+          "criterion": "behavior_check",
+          "label": "Обоснование решения",
+          "prompt": "Что ты хочешь получить в ответ на этот запрос?",
+          "kind": "text",
+          "choices": [],
+          "origin": "exercise",
+          "part": "expected"
+        },
+        "asked_decisions": [
+          {
+            "field": "missing",
+            "criterion": "missing_information_policy",
+            "label": "Если информации недостаточно",
+            "prompt": "Что ещё может понадобиться помощнику, если информации недостаточно?",
+            "kind": "text",
+            "choices": []
+          },
+          {
+            "field": "reasoning",
+            "criterion": "behavior_check",
+            "label": "Обоснование решения",
+            "prompt": "Что ты хочешь получить в ответ на этот запрос?",
+            "kind": "text",
+            "choices": [],
+            "origin": "exercise",
+            "part": "expected"
+          }
+        ],
+        "resume_question": {
+          "field": "reasoning",
+          "criterion": "behavior_check",
+          "label": "Обоснование решения",
+          "prompt": "Что ты хочешь получить в ответ на этот запрос?",
+          "kind": "text",
+          "choices": [],
+          "origin": "exercise",
+          "part": "expected"
+        }
+      },
+      {
+        "draft": {
+          "audience": "Автор проекта (для личного использования)"
+        },
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [
+      {
+        "role": "tutor",
+        "stage": 0,
+        "kind": "opening",
+        "text": "Давай начнём с твоей идеи! Какого ИИ-ассистента ты хочешь создать?\n\nРасскажи своими словами. Пока можно не продумывать функции и техническую реализацию — с этим я помогу. Если идеи ещё нет, подберём её вместе."
+      },
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Пользоваться буду только я. Хочу помощника, который подсказывает, что проверить, если домашнее растение увядает. Я бы писал, что за растение и как оно выглядит, а он давал бы до трёх действий на сегодня. Так я успею пройти весь список вечером. Например: «У спатифиллума желтеют нижние листья. Что мне проверить?»",
+        "intent": null,
+        "turn": "63d0f38cb50e4485a1bdd2a4a90f3545",
+        "at": "2026-12-12T16:40:53.193613+00:00",
+        "discussion": true,
+        "decision_evidence": true,
+        "answer_question": null
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "63d0f38cb50e4485a1bdd2a4a90f3545",
+        "message_id": "fff4d89d50784ff3b2efe7e841826205",
+        "at": "2026-12-12T16:40:53.200860+00:00",
+        "discussion_turn": true,
+        "text": "Ты уже хорошо описал, как будет работать твой помощник. Теперь подумай, какие данные ему понадобятся, чтобы давать точные советы. Например, важно знать не только название растения, но и условия его содержания — освещение, полив, температуру. Можно проверить этап.",
+        "sources": []
+      },
+      {
+        "role": "tutor",
+        "stage": 1,
+        "kind": "opening",
+        "discussion_turn": true,
+        "text": "Что помощник скажет, если ему не хватит материалов?"
+      },
+      {
+        "role": "user",
+        "stage": 1,
+        "text": "Пусть составляет короткий план ухода по состоянию растения. Максимум три действия, и не советуй удобрения. Если я не назвал растение, попроси название. Если вопрос вне темы, скажи, что помогаешь только с уходом за растениями.",
+        "intent": null,
+        "turn": "2cef49d54eaf430484ca6397e1e0763a",
+        "at": "2026-12-12T16:42:02.381503+00:00",
+        "discussion": true,
+        "decision_evidence": true,
+        "answer_question": null
+      },
+      {
+        "role": "tutor",
+        "stage": 1,
+        "turn": "2cef49d54eaf430484ca6397e1e0763a",
+        "message_id": "16b86fe3de334afc85a7dae6c5c4f209",
+        "at": "2026-12-12T16:42:02.387459+00:00",
+        "discussion_turn": true,
+        "prompt": "Что ещё может понадобиться помощнику, если информации недостаточно?",
+        "question_field": "missing",
+        "question": {
+          "field": "missing",
+          "criterion": "missing_information_policy",
+          "label": "Если информации недостаточно",
+          "prompt": "Что ещё может понадобиться помощнику, если информации недостаточно?",
+          "kind": "text",
+          "choices": []
+        },
+        "text": "Ты решил, что если не будет названия растения, то помощник спросит его. Это хорошая идея, потому что разные растения требуют разного ухода. Например, если ты скажешь, что у растения желтеют листья, но не назовёшь само растение, то помощник попросит уточнить его название, чтобы дать более точный совет.",
+        "sources": []
+      },
+      {
+        "role": "user",
+        "stage": 1,
+        "text": "Других вопросов не надо. Если названия нет, пусть спросит, как называется растение.",
+        "intent": null,
+        "turn": "7858d11b47a44a4797939fc89b65eccf",
+        "at": "2026-12-12T16:42:38.285398+00:00",
+        "discussion": true,
+        "decision_evidence": true,
+        "answer_question": {
+          "field": "missing",
+          "criterion": "missing_information_policy",
+          "label": "Если информации недостаточно",
+          "prompt": "Что ещё может понадобиться помощнику, если информации недостаточно?",
+          "kind": "text",
+          "choices": []
+        }
+      },
+      {
+        "role": "tutor",
+        "stage": 1,
+        "turn": "7858d11b47a44a4797939fc89b65eccf",
+        "message_id": "4874145878314f8d8171af2df58f822e",
+        "at": "2026-12-12T16:42:38.287373+00:00",
+        "discussion_turn": true,
+        "text": "Посмотри, что изменится. Оставляем новый вариант?",
+        "sources": []
+      },
+      {
+        "role": "user",
+        "stage": 1,
+        "text": "Если не хватает данных, помощник спросит название растения и остановится.",
+        "intent": null,
+        "turn": "e83cea1f7fec4f18a114a64510aca09c",
+        "at": "2026-12-12T16:42:55.517689+00:00",
+        "discussion": true,
+        "decision_evidence": true,
+        "answer_question": {
+          "field": "missing",
+          "criterion": "missing_information_policy",
+          "label": "Если информации недостаточно",
+          "prompt": "Что ещё может понадобиться помощнику, если информации недостаточно?",
+          "kind": "text",
+          "choices": []
+        }
+      },
+      {
+        "role": "tutor",
+        "stage": 1,
+        "turn": "e83cea1f7fec4f18a114a64510aca09c",
+        "message_id": "d8946d89fc14444191059ee6a04e53a0",
+        "at": "2026-12-12T16:42:55.518843+00:00",
+        "discussion_turn": true,
+        "text": "Хорошо, ты решил, что если данных недостаточно, помощник спросит название растения и остановится. Это значит, что в случае запроса про спатифиллум, но без описания состояния листьев, ассистент попросит уточнить название растения и не будет давать советов без полной информации. Какой запрос ты отправишь, чтобы проверить, что помощник справляется?",
+        "sources": []
+      },
+      {
+        "role": "user",
+        "stage": 1,
+        "text": "Составь короткий план ухода за увядшим фикусом.",
+        "intent": null,
+        "turn": "c0aee4c7978842f48338dea8759836b8",
+        "at": "2026-12-12T16:43:13.906180+00:00",
+        "discussion": true,
+        "decision_evidence": true,
+        "answer_question": {
+          "field": "reasoning",
+          "criterion": "behavior_check",
+          "label": "Обоснование решения",
+          "prompt": "Какой запрос ты отправишь, чтобы проверить, что помощник справляется?",
+          "kind": "text",
+          "choices": [],
+          "origin": "exercise"
+        }
+      },
+      {
+        "role": "tutor",
+        "stage": 1,
+        "turn": "c0aee4c7978842f48338dea8759836b8",
+        "message_id": "7661f060df794e5aac678c9194b07fe1",
+        "at": "2026-12-12T16:43:13.908797+00:00",
+        "discussion_turn": true,
+        "prompt": "Что ты хочешь получить в ответ на этот запрос?",
+        "question_field": "reasoning",
+        "question": {
+          "field": "reasoning",
+          "criterion": "behavior_check",
+          "label": "Обоснование решения",
+          "prompt": "Что ты хочешь получить в ответ на этот запрос?",
+          "kind": "text",
+          "choices": [],
+          "origin": "exercise",
+          "part": "expected"
+        },
+        "text": "Запрос уже есть.",
+        "sources": []
+      }
+    ],
+    "adaptive": true,
+    "discussion": true,
+    "trace_version": 1,
+    "decisions": [
+      {
+        "id": "d7e81816d1bb49a4950ea7898d0d0150",
+        "stage": 0,
+        "destination": "audience",
+        "meaning": "Автор проекта (для личного использования)",
+        "source": [
+          {
+            "quote": "Пользоваться буду только я.",
+            "source": "current",
+            "turn": "63d0f38cb50e4485a1bdd2a4a90f3545"
+          }
+        ],
+        "criteria": [
+          "scope.audience"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "bf5f0694ffe141a18e18d093e125ddce",
+        "stage": 0,
+        "destination": "queries",
+        "meaning": "У спатифиллума желтеют нижние листья. Что мне проверить?",
+        "source": [
+          {
+            "quote": "Например: «У спатифиллума желтеют нижние листья. Что мне проверить?»",
+            "source": "current",
+            "turn": "63d0f38cb50e4485a1bdd2a4a90f3545"
+          }
+        ],
+        "criteria": [
+          "scope.queries"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "4aa6aec1ce2d428d9041cbccfe834429",
+        "stage": 0,
+        "destination": "purpose",
+        "meaning": "подсказывает, что проверить, если домашнее растение увядает",
+        "source": [
+          {
+            "quote": "подсказывает, что проверить, если домашнее растение увядает",
+            "source": "current",
+            "turn": "63d0f38cb50e4485a1bdd2a4a90f3545"
+          }
+        ],
+        "criteria": [
+          "scope.purpose"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "614421306cd34568a6f510fb8dbf48c3",
+        "stage": 0,
+        "destination": "inputs",
+        "meaning": "что за растение и как оно выглядит",
+        "source": [
+          {
+            "quote": "что за растение и как оно выглядит",
+            "source": "current",
+            "turn": "63d0f38cb50e4485a1bdd2a4a90f3545"
+          }
+        ],
+        "criteria": [
+          "scope.inputs"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "8e5ea88c02a24aeca94f8ea4109adff0",
+        "stage": 0,
+        "destination": "output",
+        "meaning": "до трёх действий на сегодня.",
+        "source": [
+          {
+            "quote": "до трёх действий на сегодня.",
+            "source": "current",
+            "turn": "63d0f38cb50e4485a1bdd2a4a90f3545"
+          }
+        ],
+        "criteria": [
+          "scope.output"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "9d6f500a303f41d2afff8e0fe50499a9",
+        "stage": 0,
+        "destination": "reasoning",
+        "meaning": "Так я успею пройти весь список вечером.",
+        "source": [
+          {
+            "quote": "Так я успею пройти весь список вечером.",
+            "source": "current",
+            "turn": "63d0f38cb50e4485a1bdd2a4a90f3545"
+          }
+        ],
+        "criteria": [
+          "scope.reasoning"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "9ab19d32218e42f3b919facf9b9f3dbc",
+        "stage": 1,
+        "destination": "unclassified",
+        "meaning": "Если я не назвал растение, попроси название",
+        "source": [
+          {
+            "quote": "Если я не назвал растение, попроси название",
+            "source": "current",
+            "turn": "2cef49d54eaf430484ca6397e1e0763a"
+          }
+        ],
+        "criteria": [],
+        "status": "unclassified"
+      },
+      {
+        "id": "19d6a47416194271a76d719c7cc86cd4",
+        "stage": 1,
+        "destination": "limits",
+        "meaning": "и не советуй удобрения",
+        "source": [
+          {
+            "quote": "и не советуй удобрения.",
+            "source": "current",
+            "turn": "2cef49d54eaf430484ca6397e1e0763a"
+          }
+        ],
+        "criteria": [
+          "project_boundary"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "d148b8d9a9fd416d8a991c416a7470f0",
+        "stage": 1,
+        "destination": "offtopic",
+        "meaning": "Если вопрос вне темы, скажи, что помогаешь только с уходом за растениями",
+        "source": [
+          {
+            "quote": "Если вопрос вне темы, скажи, что помогаешь только с уходом за растениями",
+            "source": "current",
+            "roles": [
+              "out_of_scope_policy"
+            ],
+            "turn": "2cef49d54eaf430484ca6397e1e0763a"
+          }
+        ],
+        "criteria": [
+          "out_of_scope_policy"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "5d207d102cad473da665b1246408cb32",
+        "stage": 1,
+        "destination": "functions",
+        "meaning": [
+          {
+            "code": "R1",
+            "text": "составляет короткий план ухода по состоянию растения"
+          }
+        ],
+        "source": [
+          {
+            "quote": "составляет короткий план ухода по состоянию растения",
+            "source": "current",
+            "turn": "2cef49d54eaf430484ca6397e1e0763a"
+          }
+        ],
+        "criteria": [
+          "observable_behavior"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "5db757b742a34573b759ae1b8da06720",
+        "stage": 1,
+        "destination": "unclassified",
+        "meaning": "Если названия нет, пусть спросит, как называется растение",
+        "source": [
+          {
+            "quote": "Если названия нет, пусть спросит, как называется растение",
+            "source": "current",
+            "turn": "7858d11b47a44a4797939fc89b65eccf"
+          }
+        ],
+        "criteria": [],
+        "status": "unclassified"
+      },
+      {
+        "id": "9b70a026dcd9425fa30996246620978b",
+        "stage": 1,
+        "destination": "format",
+        "meaning": "Максимум три действия",
+        "source": [
+          {
+            "quote": "Максимум три действия",
+            "source": "h1",
+            "turn": "2cef49d54eaf430484ca6397e1e0763a"
+          }
+        ],
+        "criteria": [
+          "requirements.format"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "7034cec381d84c44b1fdbb5481856790",
+        "stage": 1,
+        "destination": "limits",
+        "meaning": "Других вопросов не надо",
+        "source": [
+          {
+            "quote": "Других вопросов не надо.",
+            "source": "current",
+            "turn": "7858d11b47a44a4797939fc89b65eccf"
+          }
+        ],
+        "criteria": [
+          "project_boundary"
+        ],
+        "status": "dismissed"
+      },
+      {
+        "id": "dd5748d3217c4190a4290481b842bd49",
+        "stage": 1,
+        "destination": "unclassified",
+        "meaning": "Пусть составляет короткий план ухода по состоянию растения. Максимум три действия, и не советуй удобрения.",
+        "source": [
+          {
+            "quote": "Пусть составляет короткий план ухода по состоянию растения. Максимум три действия, и не советуй удобрения.",
+            "source": "h1",
+            "turn": "2cef49d54eaf430484ca6397e1e0763a"
+          }
+        ],
+        "criteria": [],
+        "status": "unclassified"
+      },
+      {
+        "id": "19e70d5b042a41ceaf9459854e163a0f",
+        "stage": 1,
+        "destination": "missing",
+        "meaning": "Если не хватает данных, помощник спросит название растения и остановится",
+        "source": [
+          {
+            "quote": "Если не хватает данных, помощник спросит название растения и остановится.",
+            "source": "current",
+            "roles": [
+              "missing_information_policy"
+            ],
+            "turn": "e83cea1f7fec4f18a114a64510aca09c",
+            "question": "Что ещё может понадобиться помощнику, если информации недостаточно?"
+          }
+        ],
+        "criteria": [
+          "missing_information_policy"
+        ],
+        "status": "agreed"
+      }
+    ],
+    "ready_for_review": false,
+    "review_guidance": "Какой запрос ты отправишь, чтобы проверить, что помощник справляется?",
+    "current": 1,
+    "completed": false,
+    "questions": [
+      null,
+      {
+        "field": "reasoning",
+        "criterion": "behavior_check",
+        "label": "Обоснование решения",
+        "prompt": "Что ты хочешь получить в ответ на этот запрос?",
+        "kind": "text",
+        "choices": [],
+        "origin": "exercise",
+        "part": "expected"
+      },
+      null,
+      null,
+      null
+    ]
+  },
+  "after": {
+    "id": "a9cdfb3b4d274a65b83e9c98f0614f24",
+    "name": "Личный помощник по домашним растениям",
+    "idea": "",
+    "level": "Начальный",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Нет"
+      },
+      "practice": "Не знаю",
+      "score": 0
+    },
+    "created": "2026-12-12T16:40:22.780078+00:00",
+    "updated": "2026-12-12T16:43:13.957831+00:00",
+    "revision": 18,
+    "steps": [
+      {
+        "draft": {
+          "name": "",
+          "audience": "Автор проекта (для личного использования)",
+          "problem": "",
+          "purpose": "подсказывает, что проверить, если домашнее растение увядает",
+          "queries": "У спатифиллума желтеют нижние листья. Что мне проверить?",
+          "inputs": "что за растение и как оно выглядит",
+          "output": "до трёх действий на сегодня.",
+          "reasoning": "Так я успею пройти весь список вечером."
+        },
+        "status": "accepted",
+        "review": {
+          "status": "accepted",
+          "explanation": "Аудитория, цель, входные данные и результат конкретны и согласованы. Пример обращения подходит к задаче. Ученик показал, как выбранный результат помогает ему в уходе за растением, связав это с его рабочим процессом.",
+          "checked": [
+            "meaning",
+            "reasoning"
+          ],
+          "passed": [
+            "meaning",
+            "reasoning"
+          ],
+          "remarks": [],
+          "next_action": "Переходи дальше.",
+          "criteria_results": [
+            {
+              "id": "meaning",
+              "status": "met",
+              "gap": "",
+              "field": "",
+              "why": "Аудитория, цель, входные данные и результат конкретны и согласованы. Пример обращения подходит к задаче.",
+              "action": "",
+              "evidence": [
+                "audience",
+                "purpose",
+                "queries",
+                "inputs",
+                "output"
+              ],
+              "dependencies": [
+                "audience",
+                "purpose",
+                "queries",
+                "inputs",
+                "output"
+              ],
+              "fingerprint": "41f1df86acf2e4236d203653c1bd20ed30a29c7499e24888fb27de35f848703a"
+            },
+            {
+              "id": "reasoning",
+              "status": "met",
+              "gap": "",
+              "field": "",
+              "why": "Ученик показал, как выбранный результат помогает ему в уходе за растением, связав это с его рабочим процессом.",
+              "action": "",
+              "evidence": [
+                "audience",
+                "purpose",
+                "queries",
+                "inputs",
+                "output",
+                "reasoning"
+              ],
+              "dependencies": [
+                "audience",
+                "purpose",
+                "queries",
+                "inputs",
+                "output",
+                "reasoning"
+              ],
+              "fingerprint": "c25863db8e7f8a7310ede33d9fcb642b403fb6b571511c00254e4bf393bc8276"
+            }
+          ],
+          "origin": "api",
+          "at": "2026-12-12T16:41:46.387375+00:00"
+        },
+        "history": [
+          {
+            "status": "insufficient",
+            "explanation": "Бесплатный токенизатор недоступен. Платный запрос не отправлен.",
+            "checked": [],
+            "passed": [],
+            "remarks": [],
+            "next_action": "Попробуйте проверить снова.",
+            "origin": "model_error",
+            "at": "2026-12-12T16:41:34.113490+00:00"
+          },
+          {
+            "status": "accepted",
+            "explanation": "Аудитория, цель, входные данные и результат конкретны и согласованы. Пример обращения подходит к задаче. Ученик показал, как выбранный результат помогает ему в уходе за растением, связав это с его рабочим процессом.",
+            "checked": [
+              "meaning",
+              "reasoning"
+            ],
+            "passed": [
+              "meaning",
+              "reasoning"
+            ],
+            "remarks": [],
+            "next_action": "Переходи дальше.",
+            "criteria_results": [
+              {
+                "id": "meaning",
+                "status": "met",
+                "gap": "",
+                "field": "",
+                "why": "Аудитория, цель, входные данные и результат конкретны и согласованы. Пример обращения подходит к задаче.",
+                "action": "",
+                "evidence": [
+                  "audience",
+                  "purpose",
+                  "queries",
+                  "inputs",
+                  "output"
+                ],
+                "dependencies": [
+                  "audience",
+                  "purpose",
+                  "queries",
+                  "inputs",
+                  "output"
+                ],
+                "fingerprint": "41f1df86acf2e4236d203653c1bd20ed30a29c7499e24888fb27de35f848703a"
+              },
+              {
+                "id": "reasoning",
+                "status": "met",
+                "gap": "",
+                "field": "",
+                "why": "Ученик показал, как выбранный результат помогает ему в уходе за растением, связав это с его рабочим процессом.",
+                "action": "",
+                "evidence": [
+                  "audience",
+                  "purpose",
+                  "queries",
+                  "inputs",
+                  "output",
+                  "reasoning"
+                ],
+                "dependencies": [
+                  "audience",
+                  "purpose",
+                  "queries",
+                  "inputs",
+                  "output",
+                  "reasoning"
+                ],
+                "fingerprint": "c25863db8e7f8a7310ede33d9fcb642b403fb6b571511c00254e4bf393bc8276"
+              }
+            ],
+            "origin": "api",
+            "at": "2026-12-12T16:41:46.387375+00:00"
+          }
+        ],
+        "stage": "scope",
+        "cleared_fields": [],
+        "evidence": {
+          "audience": {
+            "quote": "Пользоваться буду только я.",
+            "source": "current",
+            "turn": "63d0f38cb50e4485a1bdd2a4a90f3545"
+          },
+          "queries": {
+            "quote": "Например: «У спатифиллума желтеют нижние листья. Что мне проверить?»",
+            "source": "current",
+            "turn": "63d0f38cb50e4485a1bdd2a4a90f3545"
+          },
+          "purpose": {
+            "quote": "подсказывает, что проверить, если домашнее растение увядает",
+            "source": "current",
+            "turn": "63d0f38cb50e4485a1bdd2a4a90f3545"
+          },
+          "inputs": {
+            "quote": "что за растение и как оно выглядит",
+            "source": "current",
+            "turn": "63d0f38cb50e4485a1bdd2a4a90f3545"
+          },
+          "output": {
+            "quote": "до трёх действий на сегодня.",
+            "source": "current",
+            "turn": "63d0f38cb50e4485a1bdd2a4a90f3545"
+          },
+          "reasoning": {
+            "quote": "Так я успею пройти весь список вечером.",
+            "source": "current",
+            "turn": "63d0f38cb50e4485a1bdd2a4a90f3545"
+          }
+        },
+        "decision_conflicts": [],
+        "mentor_question": null,
+        "resume_question": null
+      },
+      {
+        "draft": {
+          "functions": [
+            {
+              "code": "R1",
+              "text": "составляет короткий план ухода по состоянию растения"
+            }
+          ],
+          "allowed": "",
+          "limits": "и не советуй удобрения",
+          "format": "Максимум три действия",
+          "data": "",
+          "missing": "Если не хватает данных, помощник спросит название растения и остановится",
+          "offtopic": "Если вопрос вне темы, скажи, что помогаешь только с уходом за растениями",
+          "reasoning": "R1. Запрос: «Составь короткий план ухода за увядшим фикусом». Хороший ответ: короткий план ухода из одного-трёх действий, без совета про удобрения. Плохой ответ: четыре пункта или совет удобрить."
+        },
+        "status": "draft",
+        "review": null,
+        "history": [],
+        "stage": "requirements",
+        "cleared_fields": [],
+        "decision_conflicts": [],
+        "evidence": {
+          "limits": {
+            "quote": "и не советуй удобрения.",
+            "source": "current",
+            "turn": "2cef49d54eaf430484ca6397e1e0763a"
+          },
+          "offtopic": {
+            "quote": "Если вопрос вне темы, скажи, что помогаешь только с уходом за растениями",
+            "source": "current",
+            "roles": [
+              "out_of_scope_policy"
+            ],
+            "turn": "2cef49d54eaf430484ca6397e1e0763a"
+          },
+          "functions": [
+            {
+              "quote": "составляет короткий план ухода по состоянию растения",
+              "source": "current",
+              "turn": "2cef49d54eaf430484ca6397e1e0763a"
+            }
+          ],
+          "format": {
+            "quote": "Максимум три действия",
+            "source": "h1",
+            "turn": "2cef49d54eaf430484ca6397e1e0763a"
+          },
+          "missing": {
+            "quote": "Если не хватает данных, помощник спросит название растения и остановится.",
+            "source": "current",
+            "roles": [
+              "missing_information_policy"
+            ],
+            "turn": "e83cea1f7fec4f18a114a64510aca09c",
+            "question": "Что ещё может понадобиться помощнику, если информации недостаточно?"
+          },
+          "reasoning": [
+            {
+              "turn": "c0aee4c7978842f48338dea8759836b8",
+              "source": "history",
+              "quote": "Составь короткий план ухода за увядшим фикусом."
+            },
+            {
+              "turn": "81f7badceff94be2bf63ac6c9988e350",
+              "source": "history",
+              "quote": "Хороший ответ — короткий план ухода из одного-трёх действий, без совета про удобрения."
+            },
+            {
+              "turn": "81f7badceff94be2bf63ac6c9988e350",
+              "source": "history",
+              "quote": "Плохой ответ — четыре пункта или совет удобрить."
+            }
+          ]
+        },
+        "asked_decisions": [
+          {
+            "field": "missing",
+            "criterion": "missing_information_policy",
+            "label": "Если информации недостаточно",
+            "prompt": "Что ещё может понадобиться помощнику, если информации недостаточно?",
+            "kind": "text",
+            "choices": []
+          },
+          {
+            "field": "reasoning",
+            "criterion": "behavior_check",
+            "label": "Обоснование решения",
+            "prompt": "Что ты хочешь получить в ответ на этот запрос?",
+            "kind": "text",
+            "choices": [],
+            "origin": "exercise",
+            "part": "expected"
+          }
+        ],
+        "mentor_question": null,
+        "resume_question": null
+      },
+      {
+        "draft": {
+          "audience": "Автор проекта (для личного использования)"
+        },
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [
+      {
+        "role": "tutor",
+        "stage": 0,
+        "kind": "opening",
+        "text": "Давай начнём с твоей идеи! Какого ИИ-ассистента ты хочешь создать?\n\nРасскажи своими словами. Пока можно не продумывать функции и техническую реализацию — с этим я помогу. Если идеи ещё нет, подберём её вместе."
+      },
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Пользоваться буду только я. Хочу помощника, который подсказывает, что проверить, если домашнее растение увядает. Я бы писал, что за растение и как оно выглядит, а он давал бы до трёх действий на сегодня. Так я успею пройти весь список вечером. Например: «У спатифиллума желтеют нижние листья. Что мне проверить?»",
+        "intent": null,
+        "turn": "63d0f38cb50e4485a1bdd2a4a90f3545",
+        "at": "2026-12-12T16:40:53.193613+00:00",
+        "discussion": true,
+        "decision_evidence": true,
+        "answer_question": null
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "63d0f38cb50e4485a1bdd2a4a90f3545",
+        "message_id": "fff4d89d50784ff3b2efe7e841826205",
+        "at": "2026-12-12T16:40:53.200860+00:00",
+        "discussion_turn": true,
+        "text": "Ты уже хорошо описал, как будет работать твой помощник. Теперь подумай, какие данные ему понадобятся, чтобы давать точные советы. Например, важно знать не только название растения, но и условия его содержания — освещение, полив, температуру. Можно проверить этап.",
+        "sources": []
+      },
+      {
+        "role": "tutor",
+        "stage": 1,
+        "kind": "opening",
+        "discussion_turn": true,
+        "text": "Что помощник скажет, если ему не хватит материалов?"
+      },
+      {
+        "role": "user",
+        "stage": 1,
+        "text": "Пусть составляет короткий план ухода по состоянию растения. Максимум три действия, и не советуй удобрения. Если я не назвал растение, попроси название. Если вопрос вне темы, скажи, что помогаешь только с уходом за растениями.",
+        "intent": null,
+        "turn": "2cef49d54eaf430484ca6397e1e0763a",
+        "at": "2026-12-12T16:42:02.381503+00:00",
+        "discussion": true,
+        "decision_evidence": true,
+        "answer_question": null
+      },
+      {
+        "role": "tutor",
+        "stage": 1,
+        "turn": "2cef49d54eaf430484ca6397e1e0763a",
+        "message_id": "16b86fe3de334afc85a7dae6c5c4f209",
+        "at": "2026-12-12T16:42:02.387459+00:00",
+        "discussion_turn": true,
+        "prompt": "Что ещё может понадобиться помощнику, если информации недостаточно?",
+        "question_field": "missing",
+        "question": {
+          "field": "missing",
+          "criterion": "missing_information_policy",
+          "label": "Если информации недостаточно",
+          "prompt": "Что ещё может понадобиться помощнику, если информации недостаточно?",
+          "kind": "text",
+          "choices": []
+        },
+        "text": "Ты решил, что если не будет названия растения, то помощник спросит его. Это хорошая идея, потому что разные растения требуют разного ухода. Например, если ты скажешь, что у растения желтеют листья, но не назовёшь само растение, то помощник попросит уточнить его название, чтобы дать более точный совет.",
+        "sources": []
+      },
+      {
+        "role": "user",
+        "stage": 1,
+        "text": "Других вопросов не надо. Если названия нет, пусть спросит, как называется растение.",
+        "intent": null,
+        "turn": "7858d11b47a44a4797939fc89b65eccf",
+        "at": "2026-12-12T16:42:38.285398+00:00",
+        "discussion": true,
+        "decision_evidence": true,
+        "answer_question": {
+          "field": "missing",
+          "criterion": "missing_information_policy",
+          "label": "Если информации недостаточно",
+          "prompt": "Что ещё может понадобиться помощнику, если информации недостаточно?",
+          "kind": "text",
+          "choices": []
+        }
+      },
+      {
+        "role": "tutor",
+        "stage": 1,
+        "turn": "7858d11b47a44a4797939fc89b65eccf",
+        "message_id": "4874145878314f8d8171af2df58f822e",
+        "at": "2026-12-12T16:42:38.287373+00:00",
+        "discussion_turn": true,
+        "text": "Посмотри, что изменится. Оставляем новый вариант?",
+        "sources": []
+      },
+      {
+        "role": "user",
+        "stage": 1,
+        "text": "Если не хватает данных, помощник спросит название растения и остановится.",
+        "intent": null,
+        "turn": "e83cea1f7fec4f18a114a64510aca09c",
+        "at": "2026-12-12T16:42:55.517689+00:00",
+        "discussion": true,
+        "decision_evidence": true,
+        "answer_question": {
+          "field": "missing",
+          "criterion": "missing_information_policy",
+          "label": "Если информации недостаточно",
+          "prompt": "Что ещё может понадобиться помощнику, если информации недостаточно?",
+          "kind": "text",
+          "choices": []
+        }
+      },
+      {
+        "role": "tutor",
+        "stage": 1,
+        "turn": "e83cea1f7fec4f18a114a64510aca09c",
+        "message_id": "d8946d89fc14444191059ee6a04e53a0",
+        "at": "2026-12-12T16:42:55.518843+00:00",
+        "discussion_turn": true,
+        "text": "Хорошо, ты решил, что если данных недостаточно, помощник спросит название растения и остановится. Это значит, что в случае запроса про спатифиллум, но без описания состояния листьев, ассистент попросит уточнить название растения и не будет давать советов без полной информации. Какой запрос ты отправишь, чтобы проверить, что помощник справляется?",
+        "sources": []
+      },
+      {
+        "role": "user",
+        "stage": 1,
+        "text": "Составь короткий план ухода за увядшим фикусом.",
+        "intent": null,
+        "turn": "c0aee4c7978842f48338dea8759836b8",
+        "at": "2026-12-12T16:43:13.906180+00:00",
+        "discussion": true,
+        "decision_evidence": true,
+        "answer_question": {
+          "field": "reasoning",
+          "criterion": "behavior_check",
+          "label": "Обоснование решения",
+          "prompt": "Какой запрос ты отправишь, чтобы проверить, что помощник справляется?",
+          "kind": "text",
+          "choices": [],
+          "origin": "exercise"
+        }
+      },
+      {
+        "role": "tutor",
+        "stage": 1,
+        "turn": "c0aee4c7978842f48338dea8759836b8",
+        "message_id": "7661f060df794e5aac678c9194b07fe1",
+        "at": "2026-12-12T16:43:13.908797+00:00",
+        "discussion_turn": true,
+        "prompt": "Что ты хочешь получить в ответ на этот запрос?",
+        "question_field": "reasoning",
+        "question": {
+          "field": "reasoning",
+          "criterion": "behavior_check",
+          "label": "Обоснование решения",
+          "prompt": "Что ты хочешь получить в ответ на этот запрос?",
+          "kind": "text",
+          "choices": [],
+          "origin": "exercise",
+          "part": "expected"
+        },
+        "text": "Запрос уже есть.",
+        "sources": []
+      },
+      {
+        "role": "user",
+        "stage": 1,
+        "text": "Хороший ответ — короткий план ухода из одного-трёх действий, без совета про удобрения. Плохой ответ — четыре пункта или совет удобрить.",
+        "intent": null,
+        "turn": "81f7badceff94be2bf63ac6c9988e350",
+        "at": "2026-12-12T16:43:13.950268+00:00",
+        "discussion": true,
+        "decision_evidence": true,
+        "answer_question": {
+          "field": "reasoning",
+          "criterion": "behavior_check",
+          "label": "Обоснование решения",
+          "prompt": "Что ты хочешь получить в ответ на этот запрос?",
+          "kind": "text",
+          "choices": [],
+          "origin": "exercise",
+          "part": "expected"
+        }
+      },
+      {
+        "role": "tutor",
+        "stage": 1,
+        "turn": "81f7badceff94be2bf63ac6c9988e350",
+        "message_id": "a18b676d38154bc88804b0c467b09d90",
+        "at": "2026-12-12T16:43:13.953355+00:00",
+        "discussion_turn": true,
+        "text": "Запрос и признаки хорошего ответа теперь связаны. Можно проверить этап.",
+        "sources": []
+      }
+    ],
+    "adaptive": true,
+    "discussion": true,
+    "trace_version": 1,
+    "decisions": [
+      {
+        "id": "d7e81816d1bb49a4950ea7898d0d0150",
+        "stage": 0,
+        "destination": "audience",
+        "meaning": "Автор проекта (для личного использования)",
+        "source": [
+          {
+            "quote": "Пользоваться буду только я.",
+            "source": "current",
+            "turn": "63d0f38cb50e4485a1bdd2a4a90f3545"
+          }
+        ],
+        "criteria": [
+          "scope.audience"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "bf5f0694ffe141a18e18d093e125ddce",
+        "stage": 0,
+        "destination": "queries",
+        "meaning": "У спатифиллума желтеют нижние листья. Что мне проверить?",
+        "source": [
+          {
+            "quote": "Например: «У спатифиллума желтеют нижние листья. Что мне проверить?»",
+            "source": "current",
+            "turn": "63d0f38cb50e4485a1bdd2a4a90f3545"
+          }
+        ],
+        "criteria": [
+          "scope.queries"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "4aa6aec1ce2d428d9041cbccfe834429",
+        "stage": 0,
+        "destination": "purpose",
+        "meaning": "подсказывает, что проверить, если домашнее растение увядает",
+        "source": [
+          {
+            "quote": "подсказывает, что проверить, если домашнее растение увядает",
+            "source": "current",
+            "turn": "63d0f38cb50e4485a1bdd2a4a90f3545"
+          }
+        ],
+        "criteria": [
+          "scope.purpose"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "614421306cd34568a6f510fb8dbf48c3",
+        "stage": 0,
+        "destination": "inputs",
+        "meaning": "что за растение и как оно выглядит",
+        "source": [
+          {
+            "quote": "что за растение и как оно выглядит",
+            "source": "current",
+            "turn": "63d0f38cb50e4485a1bdd2a4a90f3545"
+          }
+        ],
+        "criteria": [
+          "scope.inputs"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "8e5ea88c02a24aeca94f8ea4109adff0",
+        "stage": 0,
+        "destination": "output",
+        "meaning": "до трёх действий на сегодня.",
+        "source": [
+          {
+            "quote": "до трёх действий на сегодня.",
+            "source": "current",
+            "turn": "63d0f38cb50e4485a1bdd2a4a90f3545"
+          }
+        ],
+        "criteria": [
+          "scope.output"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "9d6f500a303f41d2afff8e0fe50499a9",
+        "stage": 0,
+        "destination": "reasoning",
+        "meaning": "Так я успею пройти весь список вечером.",
+        "source": [
+          {
+            "quote": "Так я успею пройти весь список вечером.",
+            "source": "current",
+            "turn": "63d0f38cb50e4485a1bdd2a4a90f3545"
+          }
+        ],
+        "criteria": [
+          "scope.reasoning"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "9ab19d32218e42f3b919facf9b9f3dbc",
+        "stage": 1,
+        "destination": "unclassified",
+        "meaning": "Если я не назвал растение, попроси название",
+        "source": [
+          {
+            "quote": "Если я не назвал растение, попроси название",
+            "source": "current",
+            "turn": "2cef49d54eaf430484ca6397e1e0763a"
+          }
+        ],
+        "criteria": [],
+        "status": "unclassified"
+      },
+      {
+        "id": "19d6a47416194271a76d719c7cc86cd4",
+        "stage": 1,
+        "destination": "limits",
+        "meaning": "и не советуй удобрения",
+        "source": [
+          {
+            "quote": "и не советуй удобрения.",
+            "source": "current",
+            "turn": "2cef49d54eaf430484ca6397e1e0763a"
+          }
+        ],
+        "criteria": [
+          "project_boundary"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "d148b8d9a9fd416d8a991c416a7470f0",
+        "stage": 1,
+        "destination": "offtopic",
+        "meaning": "Если вопрос вне темы, скажи, что помогаешь только с уходом за растениями",
+        "source": [
+          {
+            "quote": "Если вопрос вне темы, скажи, что помогаешь только с уходом за растениями",
+            "source": "current",
+            "roles": [
+              "out_of_scope_policy"
+            ],
+            "turn": "2cef49d54eaf430484ca6397e1e0763a"
+          }
+        ],
+        "criteria": [
+          "out_of_scope_policy"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "5d207d102cad473da665b1246408cb32",
+        "stage": 1,
+        "destination": "functions",
+        "meaning": [
+          {
+            "code": "R1",
+            "text": "составляет короткий план ухода по состоянию растения"
+          }
+        ],
+        "source": [
+          {
+            "quote": "составляет короткий план ухода по состоянию растения",
+            "source": "current",
+            "turn": "2cef49d54eaf430484ca6397e1e0763a"
+          }
+        ],
+        "criteria": [
+          "observable_behavior"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "5db757b742a34573b759ae1b8da06720",
+        "stage": 1,
+        "destination": "unclassified",
+        "meaning": "Если названия нет, пусть спросит, как называется растение",
+        "source": [
+          {
+            "quote": "Если названия нет, пусть спросит, как называется растение",
+            "source": "current",
+            "turn": "7858d11b47a44a4797939fc89b65eccf"
+          }
+        ],
+        "criteria": [],
+        "status": "unclassified"
+      },
+      {
+        "id": "9b70a026dcd9425fa30996246620978b",
+        "stage": 1,
+        "destination": "format",
+        "meaning": "Максимум три действия",
+        "source": [
+          {
+            "quote": "Максимум три действия",
+            "source": "h1",
+            "turn": "2cef49d54eaf430484ca6397e1e0763a"
+          }
+        ],
+        "criteria": [
+          "requirements.format"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "7034cec381d84c44b1fdbb5481856790",
+        "stage": 1,
+        "destination": "limits",
+        "meaning": "Других вопросов не надо",
+        "source": [
+          {
+            "quote": "Других вопросов не надо.",
+            "source": "current",
+            "turn": "7858d11b47a44a4797939fc89b65eccf"
+          }
+        ],
+        "criteria": [
+          "project_boundary"
+        ],
+        "status": "dismissed"
+      },
+      {
+        "id": "dd5748d3217c4190a4290481b842bd49",
+        "stage": 1,
+        "destination": "unclassified",
+        "meaning": "Пусть составляет короткий план ухода по состоянию растения. Максимум три действия, и не советуй удобрения.",
+        "source": [
+          {
+            "quote": "Пусть составляет короткий план ухода по состоянию растения. Максимум три действия, и не советуй удобрения.",
+            "source": "h1",
+            "turn": "2cef49d54eaf430484ca6397e1e0763a"
+          }
+        ],
+        "criteria": [],
+        "status": "unclassified"
+      },
+      {
+        "id": "19e70d5b042a41ceaf9459854e163a0f",
+        "stage": 1,
+        "destination": "missing",
+        "meaning": "Если не хватает данных, помощник спросит название растения и остановится",
+        "source": [
+          {
+            "quote": "Если не хватает данных, помощник спросит название растения и остановится.",
+            "source": "current",
+            "roles": [
+              "missing_information_policy"
+            ],
+            "turn": "e83cea1f7fec4f18a114a64510aca09c",
+            "question": "Что ещё может понадобиться помощнику, если информации недостаточно?"
+          }
+        ],
+        "criteria": [
+          "missing_information_policy"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "afb9f79a5c16431b8631287b26c4a20c",
+        "stage": 1,
+        "destination": "reasoning",
+        "meaning": "R1. Запрос: «Составь короткий план ухода за увядшим фикусом». Хороший ответ: короткий план ухода из одного-трёх действий, без совета про удобрения. Плохой ответ: четыре пункта или совет удобрить.",
+        "source": [
+          {
+            "turn": "c0aee4c7978842f48338dea8759836b8",
+            "source": "history",
+            "quote": "Составь короткий план ухода за увядшим фикусом."
+          },
+          {
+            "turn": "81f7badceff94be2bf63ac6c9988e350",
+            "source": "history",
+            "quote": "Хороший ответ — короткий план ухода из одного-трёх действий, без совета про удобрения."
+          },
+          {
+            "turn": "81f7badceff94be2bf63ac6c9988e350",
+            "source": "history",
+            "quote": "Плохой ответ — четыре пункта или совет удобрить."
+          }
+        ],
+        "criteria": [
+          "behavior_check"
+        ],
+        "status": "agreed"
+      }
+    ],
+    "ready_for_review": true,
+    "current": 1,
+    "completed": false,
+    "questions": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "visible_last": [
+    "✦\nНаставник\n\nЗапрос и признаки хорошего ответа теперь связаны. Можно проверить этап."
+  ],
+  "tail": [
+    "Проверь черновик\nПроверить мой ответ\nПосмотреть черновик"
+  ],
+  "model_responses": [],
+  "model_packets": [],
+  "seconds": 0.061,
+  "generation_requests": 0
+}

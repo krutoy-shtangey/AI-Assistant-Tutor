@@ -737,6 +737,8 @@ class RemoteModel:
             "Каждое решение: {source,quote,meaning,criteria}. Одна запись — одно решение. source — ID записи, "
             "quote — короткий дословный отрывок с этим решением, не вся реплика. "
             "meaning — краткий смысл, criteria — идентификаторы из learning_criteria. "
+            "В meaning передай конкретное решение ученика своими словами. Название критерия или описание задания "
+            "не заменяет ответ. Разные критерии связывай с отдельными цитатами и смыслами, если они различаются. "
             "Разбери все предложения, включая уточнение после примера и решения будущих этапов. "
             "Сохраняй числа, отрицания, исключения и условия. Короткий ответ свяжи с active_question. "
             "Выбирай текущий этап для материала этого этапа; не переписывай принятый раздел без явной правки. "
@@ -747,7 +749,10 @@ class RemoteModel:
         if index == 1:
             task += (" Для observable_behavior зафиксируй действие с наблюдаемым результатом. "
                      "Ответ на behavior_check связывает конкретный запрос и наблюдаемый результат. "
-                     "Не относись к такому ответу как к смене источника или формата.")
+                     "Не относись к такому ответу как к смене источника или формата. "
+                     "При активном behavior_check добавь exercise_parts с дословными фрагментами текущей реплики: "
+                     "[{part,quote}], part — query, expected или bad. "
+                     "Сохраняй даже одну часть. Не заполняй отсутствующие части и не включай текст наставника.")
         elif index == 2:
             task += (" project_material — черновик системной инструкции будущего ассистента. "
                      "Распредели по целям instruction: роль, поведение, источники, ограничения, формат, исключения, обоснование. "
@@ -775,7 +780,8 @@ class RemoteModel:
             if isinstance(claim, dict) and (section := claim.get("section")) in DECISION_SECTIONS:
                 changes.append({**{key:claim.get(key) for key in ("field","source","quote","value")},
                                 "stage":DECISION_SECTIONS.index(section)})
-        return {"kind":result["kind"], "changes":changes, "decisions":decisions}
+        return {"kind":result["kind"], "changes":changes, "decisions":decisions,
+                "exercise_parts":result.get("exercise_parts")}
 
     def discussion_json(self, task, data):
         try:

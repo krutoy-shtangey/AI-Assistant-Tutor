@@ -1,0 +1,15 @@
+{
+  "added_rub": "3.1824",
+  "with_reserves": "367.7304",
+  "limit": "389.0388",
+  "requests": 1,
+  "tokenizer_calls": 1,
+  "preflight": [
+    {
+      "test": "stage-3-turn-01",
+      "input_tokens": 2383,
+      "output_cap": 650,
+      "reserve_rub": "3.7932"
+    }
+  ]
+}

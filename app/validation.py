@@ -6,6 +6,17 @@ from app.learning.course import STAGES, TEST_KINDS
 
 CODE = re.compile(r"[A-Za-zА-Яа-я][A-Za-zА-Яа-я0-9_-]{0,15}\Z")
 
+def incomplete_requirement(field, draft):
+    value = draft.get(field, "").strip(" .!?").casefold()
+    if field == "limits":
+        missing = draft.get("missing", "").strip(" .!?").casefold()
+        return value == missing and bool(re.match(r"^(?:спрос|уточн|попрос)",value))
+    if field == "offtopic":
+        return bool(re.fullmatch(r"(?:запросы|вопросы)(?:\s+(?:которые|относящ\w+))?\s+"
+                                 r"(?:совсем\s+)?(?:не по теме|вне темы|вне задачи)(?:\s+совсем)?",
+                                 value.replace(",", "")))
+    return False
+
 def issue(field, message):
     return {"field": field, "message": message}
 
@@ -84,6 +95,10 @@ def unambiguous_content_issues(index, draft):
     if index == 1:
         if draft.get("allowed") and normalized(draft["allowed"]) == normalized(draft["limits"]):
             errors.append(issue("limits", "Одно и то же действие разрешено и запрещено. Уточните условия или оставьте одно решение."))
+        if incomplete_requirement("limits",draft):
+            errors.append(issue("limits", "Действие при нехватке материалов уже известно. Чего помощник не должен делать?"))
+        if incomplete_requirement("offtopic",draft):
+            errors.append(issue("offtopic", "Граница темы понятна. Что помощник скажет на вопрос вне темы?"))
         for row in draft["functions"]:
             if normalized(row["text"]) in {"отвечать на любые вопросы", "отвечать на все вопросы", "помогать всем"}:
                 errors.append(issue("functions", f"Уточните, какой наблюдаемый результат должна давать функция {row['code']}."))

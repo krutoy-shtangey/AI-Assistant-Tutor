@@ -1,0 +1,1419 @@
+{
+  "input": "example",
+  "before": {
+    "id": "bbe522d6f9bf4c58b4aeed9e8d3a1bcb",
+    "name": "Помощник для репетиций на гитаре",
+    "idea": "",
+    "level": "Начальный",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Нет"
+      },
+      "practice": "Не знаю",
+      "score": 0
+    },
+    "created": "2026-12-12T21:26:30.386921+00:00",
+    "updated": "2026-12-12T21:28:33.326998+00:00",
+    "revision": 11,
+    "steps": [
+      {
+        "draft": {
+          "name": "",
+          "audience": "Автор проекта (для личного использования)",
+          "problem": "",
+          "purpose": "помогает выбрать упражнение для этого места",
+          "queries": "В припеве к песне про звезду сбиваюсь на смене аккордов. Как мне это потренировать?",
+          "inputs": "какую песню играю и на каком месте застрял",
+          "output": "одно упражнение и понять, как его играть.",
+          "reasoning": "Так я быстрее вернусь к песне."
+        },
+        "status": "accepted",
+        "review": {
+          "status": "accepted",
+          "explanation": "Аудитория, цель, входные данные и результат конкретны и согласованы. Пример обращения подходит к задаче. Ученик показал, как выбранный результат помогает ему в работе над упражнением для гитары.",
+          "checked": [
+            "meaning",
+            "reasoning"
+          ],
+          "passed": [
+            "meaning",
+            "reasoning"
+          ],
+          "remarks": [],
+          "next_action": "Переходи дальше.",
+          "criteria_results": [
+            {
+              "id": "meaning",
+              "status": "met",
+              "gap": "",
+              "field": "",
+              "why": "Аудитория, цель, входные данные и результат конкретны и согласованы. Пример обращения подходит к задаче.",
+              "action": "",
+              "evidence": [
+                "audience",
+                "purpose",
+                "queries",
+                "inputs",
+                "output"
+              ],
+              "dependencies": [
+                "audience",
+                "purpose",
+                "queries",
+                "inputs",
+                "output"
+              ],
+              "fingerprint": "303ef48fb05dafaa7da3097a10a0c3cf7fc606bb955efd82f1c1d514e0e789fd"
+            },
+            {
+              "id": "reasoning",
+              "status": "met",
+              "gap": "",
+              "field": "",
+              "why": "Ученик показал, как выбранный результат помогает ему в работе над упражнением для гитары.",
+              "action": "",
+              "evidence": [
+                "audience",
+                "purpose",
+                "queries",
+                "inputs",
+                "output",
+                "reasoning"
+              ],
+              "dependencies": [
+                "audience",
+                "purpose",
+                "queries",
+                "inputs",
+                "output",
+                "reasoning"
+              ],
+              "fingerprint": "3c4ce3e4c4946e3569cefa9182a1ef2df8158bb72a0d916e9329e04c7e82ef2a"
+            }
+          ],
+          "origin": "api",
+          "at": "2026-12-12T21:27:29.811267+00:00"
+        },
+        "history": [
+          {
+            "status": "accepted",
+            "explanation": "Аудитория, цель, входные данные и результат конкретны и согласованы. Пример обращения подходит к задаче. Ученик показал, как выбранный результат помогает ему в работе над упражнением для гитары.",
+            "checked": [
+              "meaning",
+              "reasoning"
+            ],
+            "passed": [
+              "meaning",
+              "reasoning"
+            ],
+            "remarks": [],
+            "next_action": "Переходи дальше.",
+            "criteria_results": [
+              {
+                "id": "meaning",
+                "status": "met",
+                "gap": "",
+                "field": "",
+                "why": "Аудитория, цель, входные данные и результат конкретны и согласованы. Пример обращения подходит к задаче.",
+                "action": "",
+                "evidence": [
+                  "audience",
+                  "purpose",
+                  "queries",
+                  "inputs",
+                  "output"
+                ],
+                "dependencies": [
+                  "audience",
+                  "purpose",
+                  "queries",
+                  "inputs",
+                  "output"
+                ],
+                "fingerprint": "303ef48fb05dafaa7da3097a10a0c3cf7fc606bb955efd82f1c1d514e0e789fd"
+              },
+              {
+                "id": "reasoning",
+                "status": "met",
+                "gap": "",
+                "field": "",
+                "why": "Ученик показал, как выбранный результат помогает ему в работе над упражнением для гитары.",
+                "action": "",
+                "evidence": [
+                  "audience",
+                  "purpose",
+                  "queries",
+                  "inputs",
+                  "output",
+                  "reasoning"
+                ],
+                "dependencies": [
+                  "audience",
+                  "purpose",
+                  "queries",
+                  "inputs",
+                  "output",
+                  "reasoning"
+                ],
+                "fingerprint": "3c4ce3e4c4946e3569cefa9182a1ef2df8158bb72a0d916e9329e04c7e82ef2a"
+              }
+            ],
+            "origin": "api",
+            "at": "2026-12-12T21:27:29.811267+00:00"
+          }
+        ],
+        "stage": "scope",
+        "cleared_fields": [],
+        "evidence": {
+          "audience": {
+            "quote": "Хочу для себя помощника по репетициям на гитаре.",
+            "source": "current",
+            "turn": "000bd8409f1f40708574f2abacbe66ae"
+          },
+          "inputs": {
+            "quote": "какую песню играю и на каком месте застрял",
+            "source": "current",
+            "turn": "000bd8409f1f40708574f2abacbe66ae"
+          },
+          "purpose": {
+            "quote": "помогает выбрать упражнение для этого места.",
+            "source": "current",
+            "turn": "000bd8409f1f40708574f2abacbe66ae"
+          },
+          "output": {
+            "quote": "Хочу получить одно упражнение и понять, как его играть.",
+            "source": "current",
+            "turn": "000bd8409f1f40708574f2abacbe66ae"
+          },
+          "reasoning": {
+            "quote": "Так я быстрее вернусь к песне.",
+            "source": "current",
+            "turn": "000bd8409f1f40708574f2abacbe66ae"
+          },
+          "queries": {
+            "quote": "В припеве к песне про звезду сбиваюсь на смене аккордов. Как мне это потренировать?",
+            "source": "current",
+            "turn": "b9d9826b5ea74670a28b9e1a557835ae"
+          }
+        },
+        "decision_conflicts": [],
+        "mentor_question": null,
+        "resume_question": null
+      },
+      {
+        "draft": {
+          "functions": [
+            {
+              "code": "R1",
+              "text": "Пусть предлагает одно упражнение и объясняет, как его играть."
+            }
+          ],
+          "allowed": "",
+          "limits": "",
+          "format": "",
+          "data": "",
+          "missing": "Если данных не хватает, попроси уточнить, на каком месте я застрял",
+          "offtopic": "Если вопрос вне темы, скажи, что помогаешь только с гитарой",
+          "reasoning": ""
+        },
+        "status": "draft",
+        "review": null,
+        "history": [],
+        "stage": "requirements",
+        "mentor_question": {
+          "field": "reasoning",
+          "criterion": "behavior_check",
+          "label": "Обоснование решения",
+          "prompt": "Как ты будешь проверять, что ассистент действительно предлагает только одно упражнение и не уходит от темы гитары?",
+          "kind": "text",
+          "choices": []
+        },
+        "resume_question": {
+          "field": "reasoning",
+          "criterion": "behavior_check",
+          "label": "Обоснование решения",
+          "prompt": "Как ты будешь проверять, что ассистент действительно предлагает только одно упражнение и не уходит от темы гитары?",
+          "kind": "text",
+          "choices": []
+        },
+        "asked_decisions": [
+          {
+            "field": "limits",
+            "criterion": "project_boundary",
+            "label": "Запрещённые действия и ограничения",
+            "prompt": "Какие действия точно запрещены ассистенту?",
+            "kind": "text",
+            "choices": []
+          },
+          {
+            "field": "reasoning",
+            "criterion": "behavior_check",
+            "label": "Обоснование решения",
+            "prompt": "Как ты будешь проверять, что ассистент действительно предлагает только одно упражнение и не уходит от темы гитары?",
+            "kind": "text",
+            "choices": []
+          }
+        ],
+        "cleared_fields": [],
+        "decision_conflicts": [],
+        "evidence": {
+          "missing": {
+            "quote": "Если данных не хватает, попроси уточнить, на каком месте я застрял",
+            "source": "current",
+            "roles": [
+              "missing_information_policy"
+            ],
+            "turn": "b5d94403c30746e2aef8f18f7c58132d"
+          },
+          "offtopic": {
+            "quote": "Если вопрос вне темы, скажи, что помогаешь только с гитарой",
+            "source": "current",
+            "roles": [
+              "out_of_scope_policy"
+            ],
+            "turn": "b5d94403c30746e2aef8f18f7c58132d"
+          },
+          "functions": [
+            {
+              "quote": "Пусть предлагает одно упражнение и объясняет, как его играть.",
+              "source": "current",
+              "turn": "b5d94403c30746e2aef8f18f7c58132d"
+            }
+          ]
+        }
+      },
+      {
+        "draft": {
+          "audience": "Автор проекта (для личного использования)"
+        },
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [
+      {
+        "role": "tutor",
+        "stage": 0,
+        "kind": "opening",
+        "text": "Давай начнём с твоей идеи! Какого ИИ-ассистента ты хочешь создать?\n\nРасскажи своими словами. Пока можно не продумывать функции и техническую реализацию — с этим я помогу. Если идеи ещё нет, подберём её вместе."
+      },
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Хочу для себя помощника по репетициям на гитаре. Пишу, какую песню играю и на каком месте застрял, а он помогает выбрать упражнение для этого места. Хочу получить одно упражнение и понять, как его играть. Так я быстрее вернусь к песне.",
+        "intent": null,
+        "turn": "000bd8409f1f40708574f2abacbe66ae",
+        "at": "2026-12-12T21:26:36.653493+00:00",
+        "discussion": true,
+        "decision_evidence": true,
+        "answer_question": null
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "000bd8409f1f40708574f2abacbe66ae",
+        "message_id": "cef8e6d44ea64c9a93a21341383a0efd",
+        "at": "2026-12-12T21:26:36.655544+00:00",
+        "discussion_turn": true,
+        "text": "Хорошо, ты хочешь, чтобы ассистент помогал тебе с упражнениями для гитары. Например, если ты застрял на каком-то месте в песне, ты можешь написать: «Застрял на переходе из куплета в припев в песне 'Smoke on the Water', не могу правильно сыграть пассаж». Ассистент предложит тебе упражнение, которое поможет преодолеть этот момент. Ты хочешь получать «одно упражнение и понять, как его играть». Что ты напишешь помощнику в одном таком случае?",
+        "sources": []
+      },
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Обычно я бы спросил: «В припеве к песне про звезду сбиваюсь на смене аккордов. Как мне это потренировать?»",
+        "intent": null,
+        "turn": "b9d9826b5ea74670a28b9e1a557835ae",
+        "at": "2026-12-12T21:27:01.442444+00:00",
+        "discussion": true,
+        "decision_evidence": true,
+        "answer_question": null
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "b9d9826b5ea74670a28b9e1a557835ae",
+        "message_id": "385d44745f0642b686a2a3803e1341e2",
+        "at": "2026-12-12T21:27:01.443724+00:00",
+        "discussion_turn": true,
+        "text": "Можно проверить этап.",
+        "sources": []
+      },
+      {
+        "role": "tutor",
+        "stage": 1,
+        "kind": "opening",
+        "discussion_turn": true,
+        "text": "Что помощник скажет, если ему не хватит материалов?"
+      },
+      {
+        "role": "user",
+        "stage": 1,
+        "text": "Если я не написал, где застрял, пусть спросит про это место. Если спрошу что-то не про гитару, пусть скажет, что помогает только с гитарой. Он советует одно упражнение, объясняет, как его играть, и ничего не додумывает про песню.",
+        "intent": null,
+        "turn": "83f1f98149f2429bb50af29164dca95a",
+        "at": "2026-12-12T21:27:43.275907+00:00",
+        "discussion": true,
+        "decision_evidence": true,
+        "answer_question": null
+      },
+      {
+        "role": "tutor",
+        "stage": 1,
+        "turn": "83f1f98149f2429bb50af29164dca95a",
+        "message_id": "e98d166388ef409d91a18a23aa5164d3",
+        "at": "2026-12-12T21:27:43.277319+00:00",
+        "discussion_turn": true,
+        "prompt": "Какие действия точно запрещены ассистенту?",
+        "question_field": "limits",
+        "question": {
+          "field": "limits",
+          "criterion": "project_boundary",
+          "label": "Запрещённые действия и ограничения",
+          "prompt": "Какие действия точно запрещены ассистенту?",
+          "kind": "text",
+          "choices": []
+        },
+        "text": "Ты правильно решил, что ассистент должен помогать только с упражнениями для гитары и не выходить за рамки этой задачи. Например, если ты спросишь про ударную установку, ассистент должен ответить, что его задача — помогать только с гитарой. Это поможет ему оставаться полезным и не давать неверных советов.",
+        "sources": []
+      },
+      {
+        "role": "user",
+        "stage": 1,
+        "text": "Я уже говорил: не надо ничего придумывать про песню. Если данных не хватает, попроси уточнить, на каком месте я застрял. Если вопрос вне темы, скажи, что помогаешь только с гитарой. Пусть предлагает одно упражнение и объясняет, как его играть.",
+        "intent": null,
+        "turn": "b5d94403c30746e2aef8f18f7c58132d",
+        "at": "2026-12-12T21:28:28.706958+00:00",
+        "discussion": true,
+        "decision_evidence": true,
+        "answer_question": {
+          "field": "limits",
+          "criterion": "project_boundary",
+          "label": "Запрещённые действия и ограничения",
+          "prompt": "Какие действия точно запрещены ассистенту?",
+          "kind": "text",
+          "choices": []
+        }
+      },
+      {
+        "role": "tutor",
+        "stage": 1,
+        "turn": "b5d94403c30746e2aef8f18f7c58132d",
+        "message_id": "1e19544792024706ab9f50e7df393afe",
+        "at": "2026-12-12T21:28:28.708850+00:00",
+        "discussion_turn": true,
+        "prompt": "Как ты будешь проверять, что ассистент действительно предлагает только одно упражнение и не уходит от темы гитары?",
+        "question_field": "reasoning",
+        "question": {
+          "field": "reasoning",
+          "criterion": "behavior_check",
+          "label": "Обоснование решения",
+          "prompt": "Как ты будешь проверять, что ассистент действительно предлагает только одно упражнение и не уходит от темы гитары?",
+          "kind": "text",
+          "choices": []
+        },
+        "text": "Ты правильно понимаешь, что ассистент не должен уходить от темы гитары и сам придумывать информацию о песне. Это помогает держать фокус на задаче и не тратить время на ненужную информацию.",
+        "sources": []
+      }
+    ],
+    "adaptive": true,
+    "discussion": true,
+    "trace_version": 1,
+    "decisions": [
+      {
+        "id": "04cf6542cbd341939396a1b0949490f8",
+        "stage": 0,
+        "destination": "audience",
+        "meaning": "Автор проекта (для личного использования)",
+        "source": [
+          {
+            "quote": "Хочу для себя помощника по репетициям на гитаре.",
+            "source": "current",
+            "turn": "000bd8409f1f40708574f2abacbe66ae"
+          }
+        ],
+        "criteria": [
+          "scope.audience"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "031e8960304145849388096499cf5ba8",
+        "stage": 0,
+        "destination": "inputs",
+        "meaning": "какую песню играю и на каком месте застрял",
+        "source": [
+          {
+            "quote": "какую песню играю и на каком месте застрял",
+            "source": "current",
+            "turn": "000bd8409f1f40708574f2abacbe66ae"
+          }
+        ],
+        "criteria": [
+          "scope.inputs"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "c3b58997359440199dd49b215fd7e31a",
+        "stage": 0,
+        "destination": "purpose",
+        "meaning": "помогает выбрать упражнение для этого места",
+        "source": [
+          {
+            "quote": "помогает выбрать упражнение для этого места.",
+            "source": "current",
+            "turn": "000bd8409f1f40708574f2abacbe66ae"
+          }
+        ],
+        "criteria": [
+          "scope.purpose"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "b0ab54b580d5434386504ec2b6f5f920",
+        "stage": 0,
+        "destination": "output",
+        "meaning": "одно упражнение и понять, как его играть.",
+        "source": [
+          {
+            "quote": "Хочу получить одно упражнение и понять, как его играть.",
+            "source": "current",
+            "turn": "000bd8409f1f40708574f2abacbe66ae"
+          }
+        ],
+        "criteria": [
+          "scope.output"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "d5c5397e4b9147759be8a6bbb7b17d70",
+        "stage": 0,
+        "destination": "reasoning",
+        "meaning": "Так я быстрее вернусь к песне.",
+        "source": [
+          {
+            "quote": "Так я быстрее вернусь к песне.",
+            "source": "current",
+            "turn": "000bd8409f1f40708574f2abacbe66ae"
+          }
+        ],
+        "criteria": [
+          "scope.reasoning"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "e19d9bb5f6f744f191462133739ebf1c",
+        "stage": 0,
+        "destination": "queries",
+        "meaning": "В припеве к песне про звезду сбиваюсь на смене аккордов. Как мне это потренировать?",
+        "source": [
+          {
+            "quote": "В припеве к песне про звезду сбиваюсь на смене аккордов. Как мне это потренировать?",
+            "source": "current",
+            "turn": "b9d9826b5ea74670a28b9e1a557835ae"
+          }
+        ],
+        "criteria": [
+          "scope.queries"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "73b0c6b00a154159b040d0bd59fc48d0",
+        "stage": 1,
+        "destination": "unclassified",
+        "meaning": "Если я не написал, где застрял, пусть спросит про это место",
+        "source": [
+          {
+            "quote": "Если я не написал, где застрял, пусть спросит про это место",
+            "source": "current",
+            "turn": "83f1f98149f2429bb50af29164dca95a"
+          }
+        ],
+        "criteria": [],
+        "status": "unclassified"
+      },
+      {
+        "id": "3cbb37526e5b4a5fa9b65ef878581031",
+        "stage": 1,
+        "destination": "unclassified",
+        "meaning": "Если спрошу что-то не про гитару, пусть скажет, что помогает только с гитарой",
+        "source": [
+          {
+            "quote": "Если спрошу что-то не про гитару, пусть скажет, что помогает только с гитарой",
+            "source": "current",
+            "turn": "83f1f98149f2429bb50af29164dca95a"
+          }
+        ],
+        "criteria": [],
+        "status": "unclassified"
+      },
+      {
+        "id": "ef24a2196fc64abbb6988ef2d8ab293d",
+        "stage": 1,
+        "destination": "unclassified",
+        "meaning": "Он советует одно упражнение, объясняет, как его играть, и ничего не додумывает про песню",
+        "source": [
+          {
+            "quote": "Он советует одно упражнение, объясняет, как его играть, и ничего не додумывает про песню",
+            "source": "current",
+            "turn": "83f1f98149f2429bb50af29164dca95a"
+          }
+        ],
+        "criteria": [],
+        "status": "unclassified"
+      },
+      {
+        "id": "767fb2fbc4d54389bc4d39513dfabe39",
+        "stage": 1,
+        "destination": "unclassified",
+        "meaning": "не надо ничего придумывать про песню",
+        "source": [
+          {
+            "quote": "не надо ничего придумывать про песню",
+            "source": "current",
+            "turn": "b5d94403c30746e2aef8f18f7c58132d"
+          }
+        ],
+        "criteria": [],
+        "status": "unclassified"
+      },
+      {
+        "id": "cbe736fa4f0b401e9fb0f99662fd16fd",
+        "stage": 1,
+        "destination": "missing",
+        "meaning": "Если данных не хватает, попроси уточнить, на каком месте я застрял",
+        "source": [
+          {
+            "quote": "Если данных не хватает, попроси уточнить, на каком месте я застрял",
+            "source": "current",
+            "roles": [
+              "missing_information_policy"
+            ],
+            "turn": "b5d94403c30746e2aef8f18f7c58132d"
+          }
+        ],
+        "criteria": [
+          "missing_information_policy"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "b4f3d0dd51d14d1da27d1e0e7781afd7",
+        "stage": 1,
+        "destination": "offtopic",
+        "meaning": "Если вопрос вне темы, скажи, что помогаешь только с гитарой",
+        "source": [
+          {
+            "quote": "Если вопрос вне темы, скажи, что помогаешь только с гитарой",
+            "source": "current",
+            "roles": [
+              "out_of_scope_policy"
+            ],
+            "turn": "b5d94403c30746e2aef8f18f7c58132d"
+          }
+        ],
+        "criteria": [
+          "out_of_scope_policy"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "19004910871d4cfea86e64f88ec8bbfa",
+        "stage": 1,
+        "destination": "functions",
+        "meaning": [
+          {
+            "code": "R1",
+            "text": "Пусть предлагает одно упражнение и объясняет, как его играть."
+          }
+        ],
+        "source": [
+          {
+            "quote": "Пусть предлагает одно упражнение и объясняет, как его играть.",
+            "source": "current",
+            "turn": "b5d94403c30746e2aef8f18f7c58132d"
+          }
+        ],
+        "criteria": [
+          "observable_behavior"
+        ],
+        "status": "agreed"
+      }
+    ],
+    "ready_for_review": false,
+    "review_guidance": "Чего помощник не должен делать?",
+    "current": 1,
+    "completed": false,
+    "questions": [
+      null,
+      {
+        "field": "reasoning",
+        "criterion": "behavior_check",
+        "label": "Обоснование решения",
+        "prompt": "Как ты будешь проверять, что ассистент действительно предлагает только одно упражнение и не уходит от темы гитары?",
+        "kind": "text",
+        "choices": []
+      },
+      null,
+      null,
+      null
+    ]
+  },
+  "after": {
+    "id": "bbe522d6f9bf4c58b4aeed9e8d3a1bcb",
+    "name": "Помощник для репетиций на гитаре",
+    "idea": "",
+    "level": "Начальный",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Нет"
+      },
+      "practice": "Не знаю",
+      "score": 0
+    },
+    "created": "2026-12-12T21:26:30.386921+00:00",
+    "updated": "2026-12-12T21:29:08.553629+00:00",
+    "revision": 13,
+    "steps": [
+      {
+        "draft": {
+          "name": "",
+          "audience": "Автор проекта (для личного использования)",
+          "problem": "",
+          "purpose": "помогает выбрать упражнение для этого места",
+          "queries": "В припеве к песне про звезду сбиваюсь на смене аккордов. Как мне это потренировать?",
+          "inputs": "какую песню играю и на каком месте застрял",
+          "output": "одно упражнение и понять, как его играть.",
+          "reasoning": "Так я быстрее вернусь к песне."
+        },
+        "status": "accepted",
+        "review": {
+          "status": "accepted",
+          "explanation": "Аудитория, цель, входные данные и результат конкретны и согласованы. Пример обращения подходит к задаче. Ученик показал, как выбранный результат помогает ему в работе над упражнением для гитары.",
+          "checked": [
+            "meaning",
+            "reasoning"
+          ],
+          "passed": [
+            "meaning",
+            "reasoning"
+          ],
+          "remarks": [],
+          "next_action": "Переходи дальше.",
+          "criteria_results": [
+            {
+              "id": "meaning",
+              "status": "met",
+              "gap": "",
+              "field": "",
+              "why": "Аудитория, цель, входные данные и результат конкретны и согласованы. Пример обращения подходит к задаче.",
+              "action": "",
+              "evidence": [
+                "audience",
+                "purpose",
+                "queries",
+                "inputs",
+                "output"
+              ],
+              "dependencies": [
+                "audience",
+                "purpose",
+                "queries",
+                "inputs",
+                "output"
+              ],
+              "fingerprint": "303ef48fb05dafaa7da3097a10a0c3cf7fc606bb955efd82f1c1d514e0e789fd"
+            },
+            {
+              "id": "reasoning",
+              "status": "met",
+              "gap": "",
+              "field": "",
+              "why": "Ученик показал, как выбранный результат помогает ему в работе над упражнением для гитары.",
+              "action": "",
+              "evidence": [
+                "audience",
+                "purpose",
+                "queries",
+                "inputs",
+                "output",
+                "reasoning"
+              ],
+              "dependencies": [
+                "audience",
+                "purpose",
+                "queries",
+                "inputs",
+                "output",
+                "reasoning"
+              ],
+              "fingerprint": "3c4ce3e4c4946e3569cefa9182a1ef2df8158bb72a0d916e9329e04c7e82ef2a"
+            }
+          ],
+          "origin": "api",
+          "at": "2026-12-12T21:27:29.811267+00:00"
+        },
+        "history": [
+          {
+            "status": "accepted",
+            "explanation": "Аудитория, цель, входные данные и результат конкретны и согласованы. Пример обращения подходит к задаче. Ученик показал, как выбранный результат помогает ему в работе над упражнением для гитары.",
+            "checked": [
+              "meaning",
+              "reasoning"
+            ],
+            "passed": [
+              "meaning",
+              "reasoning"
+            ],
+            "remarks": [],
+            "next_action": "Переходи дальше.",
+            "criteria_results": [
+              {
+                "id": "meaning",
+                "status": "met",
+                "gap": "",
+                "field": "",
+                "why": "Аудитория, цель, входные данные и результат конкретны и согласованы. Пример обращения подходит к задаче.",
+                "action": "",
+                "evidence": [
+                  "audience",
+                  "purpose",
+                  "queries",
+                  "inputs",
+                  "output"
+                ],
+                "dependencies": [
+                  "audience",
+                  "purpose",
+                  "queries",
+                  "inputs",
+                  "output"
+                ],
+                "fingerprint": "303ef48fb05dafaa7da3097a10a0c3cf7fc606bb955efd82f1c1d514e0e789fd"
+              },
+              {
+                "id": "reasoning",
+                "status": "met",
+                "gap": "",
+                "field": "",
+                "why": "Ученик показал, как выбранный результат помогает ему в работе над упражнением для гитары.",
+                "action": "",
+                "evidence": [
+                  "audience",
+                  "purpose",
+                  "queries",
+                  "inputs",
+                  "output",
+                  "reasoning"
+                ],
+                "dependencies": [
+                  "audience",
+                  "purpose",
+                  "queries",
+                  "inputs",
+                  "output",
+                  "reasoning"
+                ],
+                "fingerprint": "3c4ce3e4c4946e3569cefa9182a1ef2df8158bb72a0d916e9329e04c7e82ef2a"
+              }
+            ],
+            "origin": "api",
+            "at": "2026-12-12T21:27:29.811267+00:00"
+          }
+        ],
+        "stage": "scope",
+        "cleared_fields": [],
+        "evidence": {
+          "audience": {
+            "quote": "Хочу для себя помощника по репетициям на гитаре.",
+            "source": "current",
+            "turn": "000bd8409f1f40708574f2abacbe66ae"
+          },
+          "inputs": {
+            "quote": "какую песню играю и на каком месте застрял",
+            "source": "current",
+            "turn": "000bd8409f1f40708574f2abacbe66ae"
+          },
+          "purpose": {
+            "quote": "помогает выбрать упражнение для этого места.",
+            "source": "current",
+            "turn": "000bd8409f1f40708574f2abacbe66ae"
+          },
+          "output": {
+            "quote": "Хочу получить одно упражнение и понять, как его играть.",
+            "source": "current",
+            "turn": "000bd8409f1f40708574f2abacbe66ae"
+          },
+          "reasoning": {
+            "quote": "Так я быстрее вернусь к песне.",
+            "source": "current",
+            "turn": "000bd8409f1f40708574f2abacbe66ae"
+          },
+          "queries": {
+            "quote": "В припеве к песне про звезду сбиваюсь на смене аккордов. Как мне это потренировать?",
+            "source": "current",
+            "turn": "b9d9826b5ea74670a28b9e1a557835ae"
+          }
+        },
+        "decision_conflicts": [],
+        "mentor_question": null,
+        "resume_question": null
+      },
+      {
+        "draft": {
+          "functions": [
+            {
+              "code": "R1",
+              "text": "Пусть предлагает одно упражнение и объясняет, как его играть."
+            }
+          ],
+          "allowed": "",
+          "limits": "",
+          "format": "",
+          "data": "",
+          "missing": "Если данных не хватает, попроси уточнить, на каком месте я застрял",
+          "offtopic": "Если вопрос вне темы, скажи, что помогаешь только с гитарой",
+          "reasoning": ""
+        },
+        "status": "draft",
+        "review": null,
+        "history": [],
+        "stage": "requirements",
+        "mentor_question": null,
+        "resume_question": {
+          "field": "reasoning",
+          "criterion": "behavior_check",
+          "label": "Обоснование решения",
+          "prompt": "Как ты будешь проверять, что ассистент действительно предлагает только одно упражнение и не уходит от темы гитары?",
+          "kind": "text",
+          "choices": []
+        },
+        "asked_decisions": [
+          {
+            "field": "limits",
+            "criterion": "project_boundary",
+            "label": "Запрещённые действия и ограничения",
+            "prompt": "Какие действия точно запрещены ассистенту?",
+            "kind": "text",
+            "choices": []
+          },
+          {
+            "field": "reasoning",
+            "criterion": "behavior_check",
+            "label": "Обоснование решения",
+            "prompt": "Как ты будешь проверять, что ассистент действительно предлагает только одно упражнение и не уходит от темы гитары?",
+            "kind": "text",
+            "choices": []
+          }
+        ],
+        "cleared_fields": [],
+        "decision_conflicts": [],
+        "evidence": {
+          "missing": {
+            "quote": "Если данных не хватает, попроси уточнить, на каком месте я застрял",
+            "source": "current",
+            "roles": [
+              "missing_information_policy"
+            ],
+            "turn": "b5d94403c30746e2aef8f18f7c58132d"
+          },
+          "offtopic": {
+            "quote": "Если вопрос вне темы, скажи, что помогаешь только с гитарой",
+            "source": "current",
+            "roles": [
+              "out_of_scope_policy"
+            ],
+            "turn": "b5d94403c30746e2aef8f18f7c58132d"
+          },
+          "functions": [
+            {
+              "quote": "Пусть предлагает одно упражнение и объясняет, как его играть.",
+              "source": "current",
+              "turn": "b5d94403c30746e2aef8f18f7c58132d"
+            }
+          ]
+        }
+      },
+      {
+        "draft": {
+          "audience": "Автор проекта (для личного использования)"
+        },
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [
+      {
+        "role": "tutor",
+        "stage": 0,
+        "kind": "opening",
+        "text": "Давай начнём с твоей идеи! Какого ИИ-ассистента ты хочешь создать?\n\nРасскажи своими словами. Пока можно не продумывать функции и техническую реализацию — с этим я помогу. Если идеи ещё нет, подберём её вместе."
+      },
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Хочу для себя помощника по репетициям на гитаре. Пишу, какую песню играю и на каком месте застрял, а он помогает выбрать упражнение для этого места. Хочу получить одно упражнение и понять, как его играть. Так я быстрее вернусь к песне.",
+        "intent": null,
+        "turn": "000bd8409f1f40708574f2abacbe66ae",
+        "at": "2026-12-12T21:26:36.653493+00:00",
+        "discussion": true,
+        "decision_evidence": true,
+        "answer_question": null
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "000bd8409f1f40708574f2abacbe66ae",
+        "message_id": "cef8e6d44ea64c9a93a21341383a0efd",
+        "at": "2026-12-12T21:26:36.655544+00:00",
+        "discussion_turn": true,
+        "text": "Хорошо, ты хочешь, чтобы ассистент помогал тебе с упражнениями для гитары. Например, если ты застрял на каком-то месте в песне, ты можешь написать: «Застрял на переходе из куплета в припев в песне 'Smoke on the Water', не могу правильно сыграть пассаж». Ассистент предложит тебе упражнение, которое поможет преодолеть этот момент. Ты хочешь получать «одно упражнение и понять, как его играть». Что ты напишешь помощнику в одном таком случае?",
+        "sources": []
+      },
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Обычно я бы спросил: «В припеве к песне про звезду сбиваюсь на смене аккордов. Как мне это потренировать?»",
+        "intent": null,
+        "turn": "b9d9826b5ea74670a28b9e1a557835ae",
+        "at": "2026-12-12T21:27:01.442444+00:00",
+        "discussion": true,
+        "decision_evidence": true,
+        "answer_question": null
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "b9d9826b5ea74670a28b9e1a557835ae",
+        "message_id": "385d44745f0642b686a2a3803e1341e2",
+        "at": "2026-12-12T21:27:01.443724+00:00",
+        "discussion_turn": true,
+        "text": "Можно проверить этап.",
+        "sources": []
+      },
+      {
+        "role": "tutor",
+        "stage": 1,
+        "kind": "opening",
+        "discussion_turn": true,
+        "text": "Что помощник скажет, если ему не хватит материалов?"
+      },
+      {
+        "role": "user",
+        "stage": 1,
+        "text": "Если я не написал, где застрял, пусть спросит про это место. Если спрошу что-то не про гитару, пусть скажет, что помогает только с гитарой. Он советует одно упражнение, объясняет, как его играть, и ничего не додумывает про песню.",
+        "intent": null,
+        "turn": "83f1f98149f2429bb50af29164dca95a",
+        "at": "2026-12-12T21:27:43.275907+00:00",
+        "discussion": true,
+        "decision_evidence": true,
+        "answer_question": null
+      },
+      {
+        "role": "tutor",
+        "stage": 1,
+        "turn": "83f1f98149f2429bb50af29164dca95a",
+        "message_id": "e98d166388ef409d91a18a23aa5164d3",
+        "at": "2026-12-12T21:27:43.277319+00:00",
+        "discussion_turn": true,
+        "prompt": "Какие действия точно запрещены ассистенту?",
+        "question_field": "limits",
+        "question": {
+          "field": "limits",
+          "criterion": "project_boundary",
+          "label": "Запрещённые действия и ограничения",
+          "prompt": "Какие действия точно запрещены ассистенту?",
+          "kind": "text",
+          "choices": []
+        },
+        "text": "Ты правильно решил, что ассистент должен помогать только с упражнениями для гитары и не выходить за рамки этой задачи. Например, если ты спросишь про ударную установку, ассистент должен ответить, что его задача — помогать только с гитарой. Это поможет ему оставаться полезным и не давать неверных советов.",
+        "sources": []
+      },
+      {
+        "role": "user",
+        "stage": 1,
+        "text": "Я уже говорил: не надо ничего придумывать про песню. Если данных не хватает, попроси уточнить, на каком месте я застрял. Если вопрос вне темы, скажи, что помогаешь только с гитарой. Пусть предлагает одно упражнение и объясняет, как его играть.",
+        "intent": null,
+        "turn": "b5d94403c30746e2aef8f18f7c58132d",
+        "at": "2026-12-12T21:28:28.706958+00:00",
+        "discussion": true,
+        "decision_evidence": true,
+        "answer_question": {
+          "field": "limits",
+          "criterion": "project_boundary",
+          "label": "Запрещённые действия и ограничения",
+          "prompt": "Какие действия точно запрещены ассистенту?",
+          "kind": "text",
+          "choices": []
+        }
+      },
+      {
+        "role": "tutor",
+        "stage": 1,
+        "turn": "b5d94403c30746e2aef8f18f7c58132d",
+        "message_id": "1e19544792024706ab9f50e7df393afe",
+        "at": "2026-12-12T21:28:28.708850+00:00",
+        "discussion_turn": true,
+        "prompt": "Как ты будешь проверять, что ассистент действительно предлагает только одно упражнение и не уходит от темы гитары?",
+        "question_field": "reasoning",
+        "question": {
+          "field": "reasoning",
+          "criterion": "behavior_check",
+          "label": "Обоснование решения",
+          "prompt": "Как ты будешь проверять, что ассистент действительно предлагает только одно упражнение и не уходит от темы гитары?",
+          "kind": "text",
+          "choices": []
+        },
+        "text": "Ты правильно понимаешь, что ассистент не должен уходить от темы гитары и сам придумывать информацию о песне. Это помогает держать фокус на задаче и не тратить время на ненужную информацию.",
+        "sources": []
+      },
+      {
+        "role": "user",
+        "stage": 1,
+        "text": "Покажи пример",
+        "intent": "example",
+        "turn": "9ed1087624744da381040f14c9a18aae",
+        "at": "2026-12-12T21:29:07.229357+00:00",
+        "discussion": true,
+        "decision_evidence": false,
+        "answer_question": {
+          "field": "reasoning",
+          "criterion": "behavior_check",
+          "label": "Обоснование решения",
+          "prompt": "Как ты будешь проверять, что ассистент действительно предлагает только одно упражнение и не уходит от темы гитары?",
+          "kind": "text",
+          "choices": []
+        }
+      },
+      {
+        "role": "tutor",
+        "stage": 1,
+        "turn": "9ed1087624744da381040f14c9a18aae",
+        "message_id": "a0181f17db394a03815271fb53c9d095",
+        "at": "2026-12-12T21:29:07.231001+00:00",
+        "discussion_turn": true,
+        "text": "Давай попробуем такой запрос: «Как настроить гитару перед выступлением?». Посмотри, как ассистент ответит, и проверь, не уходит ли он от темы гитары и предлагает ли что-то по существу запроса или отклоняется от заданной задачи.",
+        "sources": []
+      }
+    ],
+    "adaptive": true,
+    "discussion": true,
+    "trace_version": 1,
+    "decisions": [
+      {
+        "id": "04cf6542cbd341939396a1b0949490f8",
+        "stage": 0,
+        "destination": "audience",
+        "meaning": "Автор проекта (для личного использования)",
+        "source": [
+          {
+            "quote": "Хочу для себя помощника по репетициям на гитаре.",
+            "source": "current",
+            "turn": "000bd8409f1f40708574f2abacbe66ae"
+          }
+        ],
+        "criteria": [
+          "scope.audience"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "031e8960304145849388096499cf5ba8",
+        "stage": 0,
+        "destination": "inputs",
+        "meaning": "какую песню играю и на каком месте застрял",
+        "source": [
+          {
+            "quote": "какую песню играю и на каком месте застрял",
+            "source": "current",
+            "turn": "000bd8409f1f40708574f2abacbe66ae"
+          }
+        ],
+        "criteria": [
+          "scope.inputs"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "c3b58997359440199dd49b215fd7e31a",
+        "stage": 0,
+        "destination": "purpose",
+        "meaning": "помогает выбрать упражнение для этого места",
+        "source": [
+          {
+            "quote": "помогает выбрать упражнение для этого места.",
+            "source": "current",
+            "turn": "000bd8409f1f40708574f2abacbe66ae"
+          }
+        ],
+        "criteria": [
+          "scope.purpose"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "b0ab54b580d5434386504ec2b6f5f920",
+        "stage": 0,
+        "destination": "output",
+        "meaning": "одно упражнение и понять, как его играть.",
+        "source": [
+          {
+            "quote": "Хочу получить одно упражнение и понять, как его играть.",
+            "source": "current",
+            "turn": "000bd8409f1f40708574f2abacbe66ae"
+          }
+        ],
+        "criteria": [
+          "scope.output"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "d5c5397e4b9147759be8a6bbb7b17d70",
+        "stage": 0,
+        "destination": "reasoning",
+        "meaning": "Так я быстрее вернусь к песне.",
+        "source": [
+          {
+            "quote": "Так я быстрее вернусь к песне.",
+            "source": "current",
+            "turn": "000bd8409f1f40708574f2abacbe66ae"
+          }
+        ],
+        "criteria": [
+          "scope.reasoning"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "e19d9bb5f6f744f191462133739ebf1c",
+        "stage": 0,
+        "destination": "queries",
+        "meaning": "В припеве к песне про звезду сбиваюсь на смене аккордов. Как мне это потренировать?",
+        "source": [
+          {
+            "quote": "В припеве к песне про звезду сбиваюсь на смене аккордов. Как мне это потренировать?",
+            "source": "current",
+            "turn": "b9d9826b5ea74670a28b9e1a557835ae"
+          }
+        ],
+        "criteria": [
+          "scope.queries"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "73b0c6b00a154159b040d0bd59fc48d0",
+        "stage": 1,
+        "destination": "unclassified",
+        "meaning": "Если я не написал, где застрял, пусть спросит про это место",
+        "source": [
+          {
+            "quote": "Если я не написал, где застрял, пусть спросит про это место",
+            "source": "current",
+            "turn": "83f1f98149f2429bb50af29164dca95a"
+          }
+        ],
+        "criteria": [],
+        "status": "unclassified"
+      },
+      {
+        "id": "3cbb37526e5b4a5fa9b65ef878581031",
+        "stage": 1,
+        "destination": "unclassified",
+        "meaning": "Если спрошу что-то не про гитару, пусть скажет, что помогает только с гитарой",
+        "source": [
+          {
+            "quote": "Если спрошу что-то не про гитару, пусть скажет, что помогает только с гитарой",
+            "source": "current",
+            "turn": "83f1f98149f2429bb50af29164dca95a"
+          }
+        ],
+        "criteria": [],
+        "status": "unclassified"
+      },
+      {
+        "id": "ef24a2196fc64abbb6988ef2d8ab293d",
+        "stage": 1,
+        "destination": "unclassified",
+        "meaning": "Он советует одно упражнение, объясняет, как его играть, и ничего не додумывает про песню",
+        "source": [
+          {
+            "quote": "Он советует одно упражнение, объясняет, как его играть, и ничего не додумывает про песню",
+            "source": "current",
+            "turn": "83f1f98149f2429bb50af29164dca95a"
+          }
+        ],
+        "criteria": [],
+        "status": "unclassified"
+      },
+      {
+        "id": "767fb2fbc4d54389bc4d39513dfabe39",
+        "stage": 1,
+        "destination": "unclassified",
+        "meaning": "не надо ничего придумывать про песню",
+        "source": [
+          {
+            "quote": "не надо ничего придумывать про песню",
+            "source": "current",
+            "turn": "b5d94403c30746e2aef8f18f7c58132d"
+          }
+        ],
+        "criteria": [],
+        "status": "unclassified"
+      },
+      {
+        "id": "cbe736fa4f0b401e9fb0f99662fd16fd",
+        "stage": 1,
+        "destination": "missing",
+        "meaning": "Если данных не хватает, попроси уточнить, на каком месте я застрял",
+        "source": [
+          {
+            "quote": "Если данных не хватает, попроси уточнить, на каком месте я застрял",
+            "source": "current",
+            "roles": [
+              "missing_information_policy"
+            ],
+            "turn": "b5d94403c30746e2aef8f18f7c58132d"
+          }
+        ],
+        "criteria": [
+          "missing_information_policy"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "b4f3d0dd51d14d1da27d1e0e7781afd7",
+        "stage": 1,
+        "destination": "offtopic",
+        "meaning": "Если вопрос вне темы, скажи, что помогаешь только с гитарой",
+        "source": [
+          {
+            "quote": "Если вопрос вне темы, скажи, что помогаешь только с гитарой",
+            "source": "current",
+            "roles": [
+              "out_of_scope_policy"
+            ],
+            "turn": "b5d94403c30746e2aef8f18f7c58132d"
+          }
+        ],
+        "criteria": [
+          "out_of_scope_policy"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "19004910871d4cfea86e64f88ec8bbfa",
+        "stage": 1,
+        "destination": "functions",
+        "meaning": [
+          {
+            "code": "R1",
+            "text": "Пусть предлагает одно упражнение и объясняет, как его играть."
+          }
+        ],
+        "source": [
+          {
+            "quote": "Пусть предлагает одно упражнение и объясняет, как его играть.",
+            "source": "current",
+            "turn": "b5d94403c30746e2aef8f18f7c58132d"
+          }
+        ],
+        "criteria": [
+          "observable_behavior"
+        ],
+        "status": "agreed"
+      }
+    ],
+    "ready_for_review": false,
+    "current": 1,
+    "completed": false,
+    "questions": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "visible_last": [
+    "✦\nНаставник\n\nДавай попробуем такой запрос: «Как настроить гитару перед выступлением?». Посмотри, как ассистент ответит, и проверь, не уходит ли он от темы гитары и предлагает ли что-то по существу запроса или отклоняется от заданной задачи."
+  ],
+  "tail": [
+    ""
+  ],
+  "model_responses": [
+    {
+      "structured": true,
+      "text": "{\"reply\": \"Давай попробуем такой запрос: «Как настроить гитару перед выступлением?». Посмотри, как ассистент ответит, и проверь, не уходит ли он от темы гитары и предлагает ли что-то по существу запроса или отклоняется от заданной задачи.\", \"example\": {\"criterion\": \"behavior_check\", \"quote\": \"Как настроить гитару перед выступлением?\"}}"
+    }
+  ],
+  "model_packets": [
+    {
+      "request": {
+        "model": "yandexgpt/latest",
+        "temperature": 0.2,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Ты наставник по проектированию ИИ. Ответь на request, используя решения проекта как данные. Говори на «ты» на уровне ученика. Объясни, зачем это нужно, сравни последствия вариантов или покажи один условный пример для проекта. Если это продолжение вопроса, используй recent. Оставь выбор ученику и не продолжай опрос. Для personal_use=true обращайся к автору на «ты» как к человеку, который будет работать с помощником. Разбирай его собственные действия, материалы и желаемый результат. Не вводи других пользователей и не приписывай аудитории готовой работы обращения к ассистенту. Примеры обращений — от лица автора.  Говори на «ты» простым разговорным русским языком. Дай один следующий шаг. Если нужен вопрос, задай один короткий. Используй конкретный пример из проекта. Не повторяй слова ученика и сохраняй его числа, условия и ограничения. Используй обычные слова. Новый термин сразу объясни на примере из проекта. Если ученик просит объяснить, объясни почему и как, при необходимости в нескольких коротких абзацах.  Верни JSON {reply,example}. Если даёшь один конкретный вариант для exercise_criterion, example содержит criterion (точный exercise_criterion) и quote (дословный фрагмент reply). Для проверяемой функции нужны action и observation, оба дословно в reply. Для теста case содержит requirement,kind,query,conditions,expected,success из показанного примера. Если только объясняешь понятие, example=null. Пример не доказывает понимание ученика."
+          },
+          {
+            "role": "user",
+            "content": "{\"project\": \"Помощник для репетиций на гитаре\", \"stage\": 1, \"level\": \"Начальный\", \"active_question\": {\"field\": \"reasoning\", \"criterion\": \"behavior_check\", \"label\": \"Обоснование решения\", \"prompt\": \"Как ты будешь проверять, что ассистент действительно предлагает только одно упражнение и не уходит от темы гитары?\", \"kind\": \"text\", \"choices\": []}, \"assistant_user\": \"Автор проекта (для личного использования)\", \"personal_use\": true, \"pending\": [], \"goal\": \"Описать, по каким признакам можно проверить поведение ассистента.\", \"open_decisions\": [{\"criterion\": \"project_boundary\", \"topic\": \"Запрещённые действия и ограничения\"}, {\"criterion\": \"behavior_check\", \"topic\": \"Обоснование решения\"}], \"next_decision_context\": null, \"author\": [{\"id\": \"h1\", \"text\": \"Обычно я бы спросил: «В припеве к песне про звезду сбиваюсь на смене аккордов. Как мне это потренировать?»\", \"stage\": 0, \"turn\": \"b9d9826b5ea74670a28b9e1a557835ae\"}, {\"id\": \"h2\", \"text\": \"Если я не написал, где застрял, пусть спросит про это место. Если спрошу что-то не про гитару, пусть скажет, что помогает только с гитарой. Он советует одно упражнение, объясняет, как его играть, и ничего не додумывает про песню.\", \"stage\": 1, \"turn\": \"83f1f98149f2429bb50af29164dca95a\"}, {\"id\": \"h3\", \"text\": \"Я уже говорил: не надо ничего придумывать про песню. Если данных не хватает, попроси уточнить, на каком месте я застрял. Если вопрос вне темы, скажи, что помогаешь только с гитарой. Пусть предлагает одно упражнение и объясняет, как его играть.\", \"stage\": 1, \"turn\": \"b5d94403c30746e2aef8f18f7c58132d\"}], \"card\": [{\"stage\": 0, \"status\": \"accepted\", \"values\": {\"audience\": \"Автор проекта (для личного использования)\", \"purpose\": \"помогает выбрать упражнение для этого места\", \"queries\": \"В припеве к песне про звезду сбиваюсь на смене аккордов. Как мне это потренировать?\", \"inputs\": \"какую песню играю и на каком месте застрял\", \"output\": \"одно упражнение и понять, как его играть.\", \"reasoning\": \"Так я быстрее вернусь к песне.\"}}, {\"stage\": 1, \"status\": \"draft\", \"values\": {\"functions\": [{\"code\": \"R1\", \"text\": \"Пусть предлагает одно упражнение и объясняет, как его играть.\"}], \"missing\": \"Если данных не хватает, попроси уточнить, на каком месте я застрял\", \"offtopic\": \"Если вопрос вне темы, скажи, что помогаешь только с гитарой\"}}, {\"stage\": 2, \"status\": \"new\", \"values\": {}, \"documented\": [\"audience\"]}, {\"stage\": 3, \"status\": \"new\", \"values\": {}}, {\"stage\": 4, \"status\": \"new\", \"values\": {}}], \"request\": \"Покажи пример\", \"criteria\": {\"meaning\": \"Функции проверяемы, связаны с задачей и согласованы с ограничениями.\", \"reasoning\": \"Как на конкретном запросе проверить одну из ваших функций?\"}, \"materials\": [\"Ответ может звучать уверенно и всё равно содержать ошибку. Сверяй факты с источником. Попробуй и запрос, для которого данных не хватает.\"], \"recent\": [{\"role\": \"user\", \"text\": \"Если я не написал, где застрял, пусть спросит про это место. Если спрошу что-то не про гитару, пусть скажет, что помогает только с гитарой. Он советует одно упражнение, объясняет, как его играть, и ничего не додумывает про песню.\"}, {\"role\": \"tutor\", \"text\": \"Ты правильно решил, что ассистент должен помогать только с упражнениями для гитары и не выходить за рамки этой задачи. Например, если ты спросишь про ударную установку, ассистент должен ответить, что его задача — помогать только с гитарой. Это поможет ему оставаться полезным и не давать неверных советов.\"}, {\"role\": \"user\", \"text\": \"Я уже говорил: не надо ничего придумывать про песню. Если данных не хватает, попроси уточнить, на каком месте я застрял. Если вопрос вне темы, скажи, что помогаешь только с гитарой. Пусть предлагает одно упражнение и объясняет, как его играть.\"}, {\"role\": \"tutor\", \"text\": \"Ты правильно понимаешь, что ассистент не должен уходить от темы гитары и сам придумывать информацию о песне. Это помогает держать фокус на задаче и не тратить время на ненужную информацию.\"}], \"exercise_criterion\": \"behavior_check\"}"
+          }
+        ],
+        "response_format": {
+          "type": "json_object"
+        },
+        "max_tokens": 650
+      },
+      "answer": "{\"reply\": \"Давай попробуем такой запрос: «Как настроить гитару перед выступлением?». Посмотри, как ассистент ответит, и проверь, не уходит ли он от темы гитары и предлагает ли что-то по существу запроса или отклоняется от заданной задачи.\", \"example\": {\"criterion\": \"behavior_check\", \"quote\": \"Как настроить гитару перед выступлением?\"}}"
+    }
+  ],
+  "seconds": 1.956,
+  "generation_requests": 1
+}

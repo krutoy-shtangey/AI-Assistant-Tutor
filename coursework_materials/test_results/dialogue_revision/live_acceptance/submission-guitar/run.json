@@ -1,0 +1,30 @@
+{
+  "previous": "397.8588",
+  "limit": "455.4864",
+  "model": "yandexgpt/latest",
+  "resume": false,
+  "app_sha256": {
+    "app/service.py": "3427554a295ebddfd5782423b10183c23892b32a47381d2d71f15051f5496448",
+    "app/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "app/llm.py": "94281f7917dde0ffe5fc1e9109feceb4e4f8bbf76a2430433b0d1cd52d92041a",
+    "app/storage.py": "f4e78c791e20ca81cb002165403db8ef40d634bf904a7316f5d7a51c4d2ba456",
+    "app/main.py": "a8e51399aeac8a9127b801dfc932e4cabd030959408ab6c369c53d5876f1f4ab",
+    "app/validation.py": "94c5c6f20213bcf99fecd44d8009c4af5edec5678392d0a67638d7e939a2fb59",
+    "app/learning/course.py": "1001b91ae07aaf015c51ad6367749b3cb9e68816fc2dfc6952dc250eb267cff6",
+    "app/learning/diagnostics.py": "9fd1f255e45fe61cdd37ca0753c1dace45db0758fd374e606129a4fc72262400",
+    "app/learning/behavior_check.py": "89ad30e6f0f84fb88788d2e9f5ffbcf9f2814da6233b82c24ff5004dcb99f9c8",
+    "app/learning/decisions.py": "3b711068ece6cd3f09516bc7098a164484c0eafa4a733e608f989171cd5d0d40",
+    "app/learning/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "app/learning/review.py": "316684536dbfbc6875c66a3d40f3e0490d2d086451549ec3ede0b15d9521b72c",
+    "app/learning/adaptive.py": "55d9c30cf643dc475d71e3766541178dd47744d422e5112d650497d02cc2a26c",
+    "app/learning/dialogue.py": "35ca808738eda8558e592aba63faca2a9de6d685bc4d392e902071aed7e3946f",
+    "app/learning/discussion.py": "89d7ac03739a3673507222dc7001bc6096c95e0dcdaa08a7c6ce8651c88c0fa8",
+    "app/learning/traceability.py": "470bb1c0c565e73c8c17265340e918c1cd8c4bfbc2a3c159c904ecebf5bf7cec",
+    "app/learning/guidance.py": "2696bd5867565122e456134dde59b6331f4fdfa177b01ca8e07edbff83da3ad3",
+    "app/learning/knowledge.py": "b499a93cd5ec188476b4bcef8f00e7da402e57724de6b7dd40e3e798e52e0d95",
+    "app/static/conversation.js": "eacdebffeecaa6d10fe89eccf8b240ac99fb27034c29edb7b7de6980bbde22b2",
+    "app/static/index.html": "9b56e33036ff9b09580c1bf9400dd44ab679c95e0907fefd21b9dcb13ae86583",
+    "app/static/style.css": "9481a270d0d7450e840ec388c0c8e0c52500e02abe3a8f6fbc7ec492709f2648",
+    "app/static/app.js": "d738cdc428dfbb4a00ebc85fe23a3ab8d3ea2db84907effa8adbccddba69fc29"
+  }
+}

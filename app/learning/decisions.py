@@ -29,11 +29,12 @@ TENTATIVE = re.compile(r"^(?:я\s+)?(?:возможно|наверное|мож�
 UNDECIDED = re.compile(r"^(?:например)\b", re.I)
 MISSING = re.compile(
     r"\b(?:нет\s+\w+|(?:названи\w*|данных|материал\w*)\s+нет\b|без\s+\w+|не\s+(?:хватает|указан\w*|назва[лн]\w*|предоставл\w*|"
-    r"извест\w*|прилож\w*|прикреп\w*|присла\w*|переда\w*)|"
+    r"извест\w*|написа\w*|описал\w*|прилож\w*|прикреп\w*|присла\w*|переда\w*)|"
     r"забы\w*\s+(?:приложить|прикрепить|прислать|передать|указать)|"
     r"нехватк\w*|недостат\w*|отсутств\w*|пропущен\w*)\b", re.I,
 )
 OFFTOPIC = re.compile(r"\b(?:вне\s+(?:темы|задачи|области)|не\s+по\s+тем[еы]|не\s+относится\s+к|"
+                      r"(?:спро[сш]\w*|попро\w*)\s+(?:что[- ]то\s+)?не\s+(?:про|об?|по)\s+\w+|"
                       r"(?:вопрос\w*|запрос\w*)\s+не\s+(?:про|об?|по)\s+\w+|"
                       r"(?:посторонн\w*|нерелевантн\w*|другие|чужие)\s+(?:вопрос\w*|запрос\w*|тем\w*))\b", re.I)
 REACTION = re.compile(r"\b(?:уточн\w*|спрос\w*|запрос\w*|запраш\w*|попрос\w*|сообщ\w*|ска(?:жи|жет|зать)|отвеч\w*|ответ\w*|"
@@ -44,6 +45,7 @@ TEST_WITH_OUTCOME = re.compile(
     r"\b[^:!?]{0,160}(?:\s*:\s*|,\s*(?:что|ли)\s+)[^!?]{8,}", re.I,
 )
 CONDITION = re.compile(r"\b(?:если|при|когда|без)\b", re.I)
+ABSENCE_CONDITION = re.compile(r"\b(?:если|при|когда)\b|^без\s+",re.I)
 BOUNDARY = re.compile(r"\b(?:нельзя|запрещ\w*|не\s+\w+|никогда\s+\w+|только)\b", re.I)
 
 
@@ -64,7 +66,7 @@ def classify_rule(text):
                     if missing else ("behavior_check",))
         if off_topic:
             return ("out_of_scope_policy",)
-        if missing and CONDITION.search(text):
+        if missing and ABSENCE_CONDITION.search(text):
             return ("missing_information_policy",)
     return ()
 

@@ -5,7 +5,8 @@ import re
 from app.learning.decisions import clauses, key, projected_draft
 
 CRITERION = "behavior_check"
-QUERY = re.compile(r'^\s*(?:(?:проверочный\s+)?запрос\s*[:—-]|(?:я\s+)?(?:спрошу|напишу|попрошу)\s*[:—-])\s*(.+)', re.I)
+QUERY = re.compile(r'^\s*(?:(?:мой\s+|проверочный\s+)?запрос\b\s*(?:был\s+бы\s*[:—-]?|[:—-]|(?=[«"]))|'
+                   r'(?:я\s+)?(?:спрошу|напишу|попрошу)\s*[:—-])\s*(.+)', re.I)
 COMMAND = re.compile(r"^(?:придумай|составь|подготовь|напиши|покажи|найди|сравни|объясни|посчитай|"
                      r"выбери|подбери|проверь|проанализируй|предложи|сделай|разбери|собери|подскажи|расскажи)\b", re.I)
 OUTCOME = re.compile(r"^\s*(хорош(?:ий|им)|удачн(?:ый|ым)|ожидаемый|правильный|плох(?:ой|им)|неудачн(?:ый|ым)|"
@@ -27,7 +28,7 @@ def parts(message):
         return
     for part in clauses(text):
         if match := QUERY.match(part):
-            yield "query", part, match[1].strip(" «»\"")
+            yield "query", part, match[1].rstrip(".").strip(" «»\"")
         elif match := OUTCOME.match(part):
             label = "bad" if match[1].lower().startswith(("плох","неудач","неправ","ошиб","провал")) else "expected"
             yield label, part, re.sub(r"^(?:это\s+)?где\s+", "", match[2].strip(), flags=re.I)
@@ -91,12 +92,22 @@ def exercise(project, *, classified=(), turn=None):
     if not {"query","expected"} <= packet.keys():
         return {"parts":packet, "missing":"expected" if "query" in packet else "query", "patch":{}, "evidence":{}}
     query, expected = (packet[name]["value"].rstrip(".!") for name in ("query","expected"))
-    if not terms(query) & terms(expected):
-        return {"parts":packet,"missing":"alignment","patch":{},"evidence":{}}
-    candidates = [(len(terms(query) & terms(row["text"])),row) for row in draft.get("functions", [])]
+    query_terms, expected_terms = terms(query), terms(expected)
+    candidates = [(len(query_terms & terms(row["text"])),len(expected_terms & terms(row["text"])),row)
+                  for row in draft.get("functions", [])]
     candidates.sort(key=lambda hit:hit[0],reverse=True)
-    function = (candidates[0][1] if candidates and candidates[0][0] >= 2
+    function = (candidates[0][2] if candidates and candidates[0][0] >= 2
                 and (len(candidates)==1 or candidates[0][0] > candidates[1][0]) else None)
+    scope = projected_draft(project,0)
+    matches_example = len(query_terms & terms(scope.get("queries",""))) >= 2
+    anchored_expectation = len(candidates) == 1 and candidates[0][1] >= 2 and matches_example
+    if not query_terms & expected_terms and not anchored_expectation:
+        return {"parts":packet,"missing":"alignment","patch":{},"evidence":{}}
+    if not function and len(candidates) == 1 and candidates[0][1] >= 2:
+        # A concrete request describes the situation, while the expected
+        # result may be the only part that names the already agreed action.
+        if candidates[0][0] or matches_example:
+            function = candidates[0][2]
     approval = (attempts and (attempts[-1].get("answer_question") or {}).get("part") == "function"
                 and APPROVE.fullmatch(attempts[-1]["text"].strip()))
     if not function:

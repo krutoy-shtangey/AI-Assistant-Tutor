@@ -21,7 +21,7 @@ from app.learning.discussion import (
 from app.learning.guidance import fields
 from app.learning.knowledge import for_stage
 from app.learning.traceability import (
-    VERSION as TRACE_VERSION, TARGETS as TRACE_TARGETS, certificate, exact_links, first_gap, model_links,
+    VERSION as TRACE_VERSION, TARGETS as TRACE_TARGETS, certificate, compound_test_gap, exact_links, first_gap, model_links,
     obligations, selected_source_modes, witness_options, witnesses,
 )
 from app.learning.review import (RUBRICS, open_criteria, reusable_findings, review_fingerprint, review_material,
@@ -477,6 +477,10 @@ class RemoteModel:
         required = obligations(project,index) if traced else {}
         targets = witnesses(project,index) if traced else {}
         options = witness_options(index,targets) if traced else {}
+        if traced and index == 4 and (compound := compound_test_gap(required,targets)):
+            gap = {"id":"meaning","status":"missing","gap":"coverage","field":"cases",
+                   "evidence":[key for key in evidence if key.startswith("case")],
+                   "why":compound["message"],"action":compound["action"]}
         if traced and index == 3:
             modes = selected_source_modes(project,index)
             options = {identity:entry for identity,entry in options.items()
@@ -518,10 +522,11 @@ class RemoteModel:
                 data["required_links"] = [{"id":identity,"text":item["text"]} for identity,item in required.items()
                                           if identity not in exact]
                 data["destination_excerpts"] = {identity:excerpt for identity,(_,_,excerpt) in options.items()}
-                task += (" Добавь links: [{id,witness,trigger?}]. id бери из required_links, witness — точный ключ "
-                         "из destination_excerpts, который подтверждает решение. Для теста witness из expected или success, "
-                         "trigger — ключ из query или conditions того же случая. Для остальных этапов trigger опусти. "
-                         "Один тест может доказать несколько связей. Не копируй текст в witness и trigger. "
+                task += (" Добавь links: [{id,witness}]. id бери из required_links, witness — точный ключ "
+                         "из destination_excerpts, который подтверждает решение. Для теста выбери witness из expected или success "
+                         "только если query и conditions того же случая действительно проверяют это решение. "
+                         "Если ключ условия точнее ключа запроса, укажи его в trigger. "
+                         "Один тест может доказать несколько связей. Не копируй текст в ключи. "
                          "Оставь пробел без связи и объясни его в findings.")
             for attempt in range(2):
                 try:
@@ -537,7 +542,7 @@ class RemoteModel:
         if trace and findings["meaning"]["status"] == "met" and (missing := first_gap(project,index,trace)):
             findings["meaning"] = {"id":"meaning","status":"missing","gap":next(iter(RUBRICS[index]["meaning"])),
                                    "field":missing["field"],"evidence":[],"why":missing["message"],
-                                   "action":"Продолжи с этого решения. Остальные части этапа можно оставить."}
+                                   "action":missing.get("action","Доработай только это решение. Остальные ответы уже есть.")}
         ordered = []
         for key in RUBRICS[index]:
             finding = findings[key]
@@ -716,6 +721,10 @@ class RemoteModel:
                          "Для проверяемой функции нужны action и observation, оба дословно в reply. Для теста case "
                          "содержит requirement,kind,query,conditions,expected,success из показанного примера. "
                          "Если только объясняешь понятие, example=null. Пример не доказывает понимание ученика.")
+                if index == 1:
+                    task += (" Для примера выбери конкретную функцию из уже названных учеником. "
+                             "То, что пример относится к теме проекта, ещё не делает его проверкой этой функции. "
+                             "Покажи один запрос, один признак хорошего ответа и поясни, почему он важен.")
             raw = self.send(task,json.dumps(help_data,ensure_ascii=False),structured=structured)
             if structured:
                 try:

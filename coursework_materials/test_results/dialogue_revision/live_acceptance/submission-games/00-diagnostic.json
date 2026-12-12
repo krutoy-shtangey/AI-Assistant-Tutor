@@ -1,0 +1,77 @@
+{
+  "id": "f7d8b51334fe48a59b02595f883a7da9",
+  "name": "Помощник обмена настольными играми",
+  "idea": "",
+  "level": "Начальный",
+  "diagnostic": {
+    "answers": {
+      "usage": "Иногда",
+      "created": "Нет",
+      "rules": "Нет"
+    },
+    "practice": "Не знаю",
+    "score": 0
+  },
+  "created": "2026-12-12T21:23:27.973638+00:00",
+  "updated": "2026-12-12T21:23:28.141225+00:00",
+  "revision": 1,
+  "steps": [
+    {
+      "draft": {},
+      "status": "new",
+      "review": null,
+      "history": [],
+      "stage": "scope"
+    },
+    {
+      "draft": {},
+      "status": "new",
+      "review": null,
+      "history": [],
+      "stage": "requirements"
+    },
+    {
+      "draft": {},
+      "status": "new",
+      "review": null,
+      "history": [],
+      "stage": "instruction"
+    },
+    {
+      "draft": {},
+      "status": "new",
+      "review": null,
+      "history": [],
+      "stage": "knowledge"
+    },
+    {
+      "draft": {},
+      "status": "new",
+      "review": null,
+      "history": [],
+      "stage": "tests"
+    }
+  ],
+  "versions": [],
+  "messages": [
+    {
+      "role": "tutor",
+      "stage": 0,
+      "kind": "opening",
+      "text": "Давай начнём с твоей идеи! Какого ИИ-ассистента ты хочешь создать?\n\nРасскажи своими словами. Пока можно не продумывать функции и техническую реализацию — с этим я помогу. Если идеи ещё нет, подберём её вместе."
+    }
+  ],
+  "adaptive": true,
+  "discussion": true,
+  "trace_version": 1,
+  "ready_for_review": false,
+  "current": 0,
+  "completed": false,
+  "questions": [
+    null,
+    null,
+    null,
+    null,
+    null
+  ]
+}

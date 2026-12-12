@@ -19,7 +19,7 @@ from app.learning.discussion import (
     displayed_discussion_question, example_match, exercise_focus, exercise_question, finish_discussion, instruction_exercise, lesson_state,
     literal_claims, personal_project,
     previous_choice_for_revision, question_matches_lesson, readiness_issues, reasoning_prompt, recent_example, recover_personal_audience,
-    unsuitable_question, upgrade,
+    same_source_rule, unsuitable_question, upgrade,
 )
 from app.learning.guidance import HELP, fields, next_question
 from app.learning.knowledge import for_stage
@@ -179,8 +179,6 @@ class Tutor:
         if stage.get("proposal") or stage.get("decision_conflicts"):
             return
         draft = projected_draft(project,3)
-        if not draft.get("strategy"):
-            return
         recent = next((message for message in reversed(project["messages"])
                        if message["stage"] == 3 and message["role"] == "user" and not message.get("intent")),{})
         if not recent.get("decision_evidence") or not recent.get("turn") or recent.get("adopted_example"):
@@ -188,7 +186,8 @@ class Tutor:
         patch, evidence = {}, {}
         for claim in literal_claims(recent["text"],3):
             field, value = claim["field"], claim["value"]
-            if field == "strategy" or draft.get(field) or field in stage.get("cleared_fields", []):
+            separate = field == "sources" and same_source_rule(draft.get("sources"),draft.get("rules"))
+            if (draft.get(field) and not separate) or field in stage.get("cleared_fields", []):
                 continue
             if claim["quote"] in patch.get(field,"").splitlines():
                 continue

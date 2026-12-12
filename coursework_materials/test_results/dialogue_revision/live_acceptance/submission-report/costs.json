@@ -1,0 +1,56 @@
+{
+  "submission-plants": {
+    "previous": "382.68",
+    "spent": "12.8064",
+    "estimated_with_token_stats": "12.8064",
+    "reserve_without_token_stats": "0.0000",
+    "with_reserves": "395.4864",
+    "calls": 5,
+    "limit": "402.68"
+  },
+  "submission-games": {
+    "previous": "395.4864",
+    "spent": "2.3724",
+    "estimated_with_token_stats": "2.3724",
+    "reserve_without_token_stats": "0.0000",
+    "with_reserves": "397.8588",
+    "calls": 2,
+    "limit": "455.4864"
+  },
+  "submission-guitar": {
+    "previous": "397.8588",
+    "spent": "2.2068",
+    "estimated_with_token_stats": "2.2068",
+    "reserve_without_token_stats": "0.0000",
+    "with_reserves": "400.0656",
+    "calls": 2,
+    "limit": "455.4864"
+  },
+  "submission-guitar-final": {
+    "previous": "400.0656",
+    "spent": "37.3728",
+    "estimated_with_token_stats": "33.6252",
+    "reserve_without_token_stats": "3.7476",
+    "with_reserves": "437.4384",
+    "calls": 21,
+    "limit": "455.4864"
+  },
+  "submission-guitar-resumed": {
+    "previous": "437.4384",
+    "spent": "10.5312",
+    "estimated_with_token_stats": "10.5312",
+    "reserve_without_token_stats": "0.0000",
+    "with_reserves": "447.9696",
+    "calls": 5,
+    "limit": "455.4864"
+  },
+  "submission-guitar-sources": {
+    "previous": "447.9696",
+    "spent": "5.3820",
+    "estimated_with_token_stats": "5.3820",
+    "reserve_without_token_stats": "0.0000",
+    "with_reserves": "453.3516",
+    "calls": 2,
+    "limit": "455.4864"
+  }
+}

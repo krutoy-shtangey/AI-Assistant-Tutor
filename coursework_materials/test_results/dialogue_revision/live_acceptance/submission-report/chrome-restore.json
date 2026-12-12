@@ -1,0 +1,25 @@
+{
+  "browser": "158.0.8127.108",
+  "runs": [
+    {
+      "current": 5,
+      "completed": true,
+      "cases": 3,
+      "downloaded": [
+        "md",
+        "json"
+      ]
+    },
+    {
+      "current": 5,
+      "completed": true,
+      "cases": 3,
+      "downloaded": [
+        "md",
+        "json"
+      ]
+    }
+  ],
+  "generation_calls": 0,
+  "browser_errors": []
+}

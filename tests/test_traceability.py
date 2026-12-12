@@ -7,8 +7,9 @@ import unittest
 from unittest.mock import patch
 
 from app.learning.decisions import persist_decisions
-from app.learning.discussion import discussion_plan
-from app.learning.traceability import VERSION, certificate, first_gap, model_links, obligations, validated_links, witness_options
+from app.learning.discussion import discussion_plan, finish_discussion
+from app.learning.traceability import (VERSION, certificate, compound_test_gap, first_gap, model_links, obligations,
+                                       validated_links, witness_options)
 from app.llm import RemoteModel
 from app.service import Tutor
 from app.storage import Store
@@ -102,6 +103,100 @@ class TraceabilityTests(unittest.TestCase):
         self.assertFalse(model_links(3,excerpts,[{"id":"scope.inputs","witness":"Выдуманный файл"}]))
         self.assertEqual(model_links(3,excerpts,[{"id":"scope.inputs","witness":"sources.rule.1"}]),
                          [{"id":"scope.inputs","target":"sources","quote":"Владелец передаёт свежий реестр."}])
+
+    def test_test_reference_uses_real_query_when_only_observation_was_returned(self):
+        test = {"query":"Покажи пять записей на сегодня и завтра", "conditions":"Есть записи",
+                "expected":"Не больше двух записей на сегодня", "success":"Показано максимум две записи сегодня",
+                "kind":"Обычный"}
+        witnesses = {"case1":test, "case2":dict(test,query="Другой запрос")}
+        excerpts = witness_options(4,witnesses)
+        selected = {"id":"scope.output","witness":"case1.expected.1"}
+        links = model_links(4,excerpts,[selected])
+        self.assertEqual(links[0]["trigger"],test["query"])
+        self.assertFalse(model_links(4,excerpts,[dict(selected,trigger="case2.query.1")]))
+        self.assertFalse(model_links(4,excerpts,[dict(selected,witness="case1.query.1")]))
+        required = {"scope.output":{"field":"output","text":"До 2 записей на сегодня"}}
+        self.assertEqual(validated_links(4,required,witnesses,links),links)
+        self.assertIsNone(compound_test_gap(required,witnesses))
+        for key, partial in (("query","Покажи пять записей сегодня"),
+                             ("query","Покажи две записи на сегодня и завтра"),
+                             ("expected","Не больше двух записей"),
+                             ("expected","Не больше двух записей на завтра")):
+            row = dict(test,**{key:partial})
+            if key == "expected":
+                row["success"] = partial
+            with self.subTest(key=key,partial=partial):
+                self.assertIsNotNone(compound_test_gap(required,{"case1":row}))
+
+    def test_live_archive_replays_compound_gap_and_amends_named_test(self):
+        data = json.loads((HISTORY/"deadline-new-plants-v9"/"01-turn.json").read_text())
+        project = stored_state(data["after"])
+        raw = json.loads(data["model_responses"][-1]["text"])
+        old = project["steps"][4]["draft"]["cases"]
+        gap = first_gap(project,4,project["steps"][4]["review"]["trace"])
+        self.assertIn("Тест №1 уже проверяет количество",gap["message"])
+        self.assertTrue(any("trigger" not in row for row in raw["links"]))
+        text = ("В первом тесте спрошу «Назови десять действий для увядшего фикуса на сегодня и завтра "
+                "и посоветуй удобрение» — помощник даст максимум три действия только на сегодня "
+                "и не предложит удобрять.")
+        plan = discussion_plan(project,4,text,{"kind":"answer","changes":[],"decisions":[]},"new",None)
+        cases = plan["patches"][4]["cases"]
+        self.assertEqual(cases[1:],old[1:])
+        self.assertEqual(cases[0]["conditions"],old[0]["conditions"])
+        self.assertIsNone(compound_test_gap(obligations(project,4),{"case1":cases[0]}))
+        finish_discussion(project,4,plan,{})
+        self.assertIsNone(plan["next_question"])
+        self.assertIn("проверить этап",plan["reply"])
+
+    def test_premature_repeat_of_input_question_from_recorded_dialogue(self):
+        data = json.loads((HISTORY/"submission-games"/"01-turn.json").read_text())
+        project = stored_state(data["before"])
+        text = data["input"][4:]
+        extraction, coaching = (json.loads(row["text"]) for row in data["model_responses"])
+        plan = discussion_plan(project,0,text,{"changes":[],**extraction},"replay",None)
+        finish_discussion(project,0,plan,coaching)
+        self.assertIn("какие игры отдаю я",plan["patches"][0]["inputs"])
+        self.assertIn("быстрее решу",plan["patches"][0]["reasoning"])
+        self.assertNotEqual((plan["next_question"] or {}).get("field"),"inputs")
+
+    def test_premature_repeat_of_result_question_from_recorded_dialogue(self):
+        data = json.loads((HISTORY/"submission-guitar"/"01-turn.json").read_text())
+        text = data["input"][4:]
+        project = stored_state(data["before"])
+        extraction, coaching = (json.loads(row["text"]) for row in data["model_responses"])
+        plan = discussion_plan(project,0,text,{"changes":[],**extraction},"replay",None)
+        finish_discussion(project,0,plan,coaching)
+        self.assertIn("одно упражнение",plan["patches"][0]["output"])
+        self.assertNotEqual((plan["next_question"] or {}).get("field"),"output")
+
+    def test_recorded_requirements_are_not_reasked_as_a_new_assignment(self):
+        project_path = HISTORY/"submission-guitar-final"
+        first = json.loads((project_path/"05-turn.json").read_text())
+        text = first["input"][4:]
+        extraction = json.loads(first["model_responses"][0]["text"])
+        project = stored_state(first["before"])
+        plan = discussion_plan(project,1,text,{"changes":[],**extraction},"replay",None)
+        self.assertEqual(set(plan["patches"][1]),{"functions","limits","missing","offtopic"})
+        self.assertIsNone(plan["proposal"])
+
+        trial = json.loads((project_path/"09-turn.json").read_text())
+        demo = stored_state(trial["before"])
+        question = trial["before"]["questions"][1]
+        text = trial["input"][4:]
+        demo["messages"].append({"stage":1,"role":"user","text":text,"turn":"replay","answer_question":question})
+        plan = discussion_plan(demo,1,text,{"kind":"answer","changes":[]},"replay",None,question)
+        self.assertTrue(plan["patches"][1]["reasoning"].startswith("R1."))
+        self.assertNotIn("functions",plan["patches"][1])
+
+    def test_reopening_restores_recorded_format_and_source_from_chat(self):
+        for folder, number, index, field, value in (
+            ("submission-guitar-final","19",2,"format","одно упражнение"),
+            ("submission-guitar-resumed","04",3,"sources","название песни")
+        ):
+            project = stored_state(json.loads((HISTORY/folder/f"{number}-turn.json").read_text())["after"])
+            with self.subTest(stage=index):
+                self.assertIn(value,self.tutor.prepare_project(project)["steps"][index]["draft"][field])
+                self.assertTrue(self.tutor.view(project)["ready_for_review"])
 
     def test_independent_prohibition_appends_to_earlier_limits(self):
         project = stored_state(recorded("completion","01")["after"])

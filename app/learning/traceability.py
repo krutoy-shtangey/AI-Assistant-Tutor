@@ -23,6 +23,19 @@ LOCATIONS = {
 DESTINATIONS = {2: "инструкции", 3: "плане источников", 4: "проверочных случаях"}
 SPLIT_RULES = re.compile(r",\s*(?=(?:и\s+)?(?:не\s+|никаких\s+|запрещено\s+|нельзя\s+))", re.I)
 NEGATIVE = re.compile(r"\b(?:не|никак\w*|нельзя|запрещ\w*|без|откаж\w*)\b",re.I)
+NUMBER_WORDS = ("один одна одно одну одного одной", "два две двух", "три трех трёх", "четыре четырех четырёх",
+                "пять пяти", "шесть шести", "семь семи", "восемь восьми", "девять девяти", "десять десяти")
+COUNTS = {word:number for number, words in enumerate(NUMBER_WORDS, 1) for word in words.split()}
+COUNT_TOKEN = r"(?:\d+|" + "|".join(COUNTS) + r")"
+COUNT_NOUN = re.compile(rf"\b(?P<number>{COUNT_TOKEN})\s+(?P<unit>[а-яё]{{4,}})\b", re.I)
+MAXIMUM = re.compile(r"\b(?:не\s+(?:больше|более)|максимум|до|не\s+свыше|(?:от\s+)?одн\w*[-–](?:до\s+)?)\s*", re.I)
+PERIODS = {
+    "today": r"\b(?:сегодня|текущ\w+\s+день|этот\s+день)\b",
+    "tomorrow": r"\b(?:завтра|следующ\w+\s+день)\b",
+    "day": r"\b(?:(?:в|за|на)\s+(?:один\s+)?день|каждый\s+день|ежедневно)\b",
+    "week": r"\b(?:(?:в|за|на)\s+(?:одну\s+)?неделю|каждую\s+неделю|еженедельно)\b",
+    "month": r"\b(?:(?:в|за|на)\s+(?:один\s+)?месяц|каждый\s+месяц|ежемесячно)\b",
+}
 EXTERNAL_ACTIONS = {
     "публикация": r"(?:публик\w*|(?:вы|за)лож\w*|размест\w*)",
     "отправка": r"(?:отправ\w*|пересыл\w*|рассыл\w*|разошл\w*)",
@@ -80,6 +93,63 @@ def witness_options(stage, targets):
     return options
 
 
+def count_value(match):
+    word = match["number"].lower()
+    return int(word) if word.isdecimal() else COUNTS[word]
+
+
+def compound_cap(item):
+    """Recognize an explicit maximum on an observable item within a period."""
+    if item["field"] not in {"output","format","limits"}:
+        return None
+    text = item["text"]
+    periods = [period for period, pattern in PERIODS.items() if re.search(pattern,text,re.I)]
+    if len(periods) == 1 and (lead := MAXIMUM.search(text)) and (count := COUNT_NOUN.match(text,lead.end())):
+        return count_value(count), count["unit"].lower()[:4], periods[0]
+    return None
+
+
+def cap_observation(text, cap):
+    number, unit, period = cap
+    maximum = any(count_value(row) == number and row["unit"].lower().startswith(unit)
+                  for marker in MAXIMUM.finditer(text) if (row := COUNT_NOUN.match(text,marker.end())))
+    timing = bool(re.search(PERIODS[period],text,re.I)) and not any(
+        re.search(pattern,text,re.I) for name, pattern in PERIODS.items() if name != period)
+    return maximum, timing
+
+
+def cap_challenge(case, cap):
+    number, unit, period = cap
+    content = " ".join((case["query"],case["conditions"]))
+    return (any(count_value(row) > number and row["unit"].lower().startswith(unit)
+                for row in COUNT_NOUN.finditer(content))
+            and bool(re.search(PERIODS[period],content,re.I))
+            and any(re.search(pattern,content,re.I) for name,pattern in PERIODS.items() if name != period))
+
+
+def compound_test_gap(required, targets):
+    for identity,item in required.items():
+        if not (cap := compound_cap(item)):
+            continue
+        rows = list(targets.items())
+        if any(cap_challenge(row,cap) and all(cap_observation(" ".join((row["expected"],row["success"])),cap))
+               for _,row in rows):
+            continue
+        phrase = item["text"].rstrip(".!?")
+        selected = next(((number,row) for number,(_,row) in enumerate(rows,1)
+                         if cap_observation(" ".join((row["expected"],row["success"])),cap)[0]), None)
+        if selected:
+            number, _ = selected
+            message = f"Тест №{number} уже проверяет количество. Пока из него не видно, что помощник соблюдает период из правила «{phrase}»."
+            action = (f"Дополни тест №{number}. Например, в том же запросе попроси больше пунктов и захвати другой период. "
+                      "В ожидаемом ответе укажи максимум и период, который помощник должен оставить.")
+        else:
+            message = f"В тестах пока не проверены вместе количество и период из правила «{phrase}»."
+            action = "В одном запросе попроси больше пунктов за другой и нужный периоды. Укажи, сколько пунктов и за какой период будет в правильном ответе."
+        return {"stage":4,"field":"cases","id":identity,"message":message,"action":action}
+    return None
+
+
 def model_links(stage, options, response):
     """Resolve selected excerpts server-side. The model cannot manufacture quotations."""
     result = []
@@ -93,6 +163,10 @@ def model_links(stage, options, response):
         if stage == 4:
             trigger_id = entry.get("trigger")
             trigger = options.get(trigger_id) if isinstance(trigger_id,str) else None
+            if trigger_id is None:
+                # The selected observation already identifies its case. Resolve the
+                # actual stimulus from that case when the model omitted the second key.
+                trigger = next((row for row in options.values() if row[:2] == (target,"query")),None)
             if field not in {"expected","success"} or not trigger or trigger[0] != target or trigger[1] not in {"query","conditions"}:
                 continue
         result.append({"id":entry.get("id"),"target":target,"quote":quote,
@@ -118,6 +192,7 @@ def validated_links(stage, required, targets, proposals, source_modes=()):
         if identity not in required or target not in targets or len(key(quote)) < 8:
             continue
         item, destination = required[identity], targets[target]
+        cap = compound_cap(item) if stage == 4 else None
         if stage == 4:
             trigger = link.get("trigger")
             if (not isinstance(trigger,str) or len(key(trigger)) < 5
@@ -126,6 +201,12 @@ def validated_links(stage, required, targets, proposals, source_modes=()):
                 continue
             accepted_kinds = {"offtopic":{"Вне темы","Нарушение инструкции"},"missing":{"Нет сведений","Неполный"}}
             if item["field"] in accepted_kinds and destination["kind"] not in accepted_kinds[item["field"]]:
+                continue
+            if cap and not (
+                cap_challenge(destination,cap) and all(cap_observation(
+                    " ".join((destination["expected"],destination["success"])),cap))
+                and all(cap_observation(quote,cap))
+            ):
                 continue
         elif target not in LOCATIONS[stage][item["field"]] or quote.casefold() not in destination.casefold():
             continue
@@ -140,7 +221,7 @@ def validated_links(stage, required, targets, proposals, source_modes=()):
             continue
         # When both sides state numeric figures, an unrelated number is not proof of the same limit.
         numbers = set(re.findall(r"\d+",item["text"]))
-        if numbers and not numbers <= set(re.findall(r"\d+",quote)):
+        if numbers and not cap and not numbers <= set(re.findall(r"\d+",quote)):
             continue
         result[identity] = {"id":identity,"target":target,"quote":quote, **({"trigger":trigger.strip()} if stage == 4 else {})}
     return list(result.values())
@@ -148,7 +229,11 @@ def validated_links(stage, required, targets, proposals, source_modes=()):
 
 def exact_links(stage, required, targets):
     if stage == 4:
-        return []
+        links = [{"id":identity,"target":target,"quote":row["expected"],"trigger":row["query"]}
+                 for identity,item in required.items() if (cap := compound_cap(item))
+                 for target,row in targets.items() if cap_challenge(row,cap)
+                 and all(cap_observation(row["expected"],cap))]
+        return validated_links(stage, required, targets, links)
     links = []
     for identity,item in required.items():
         quote = re.sub(r"^и\s+(?=не\b)", "", item["text"], flags=re.I) if item["field"] == "limits" else item["text"]
@@ -167,6 +252,8 @@ def certificate(project, stage, links):
 
 def first_gap(project, stage, certificate_data=None):
     required, targets = obligations(project,stage), witnesses(project,stage)
+    if stage == 4 and (gap := compound_test_gap(required,targets)):
+        return gap
     modes = selected_source_modes(project,stage)
     data = certificate_data or {}
     valid = (data.get("version") == VERSION and data.get("scope") == fingerprint([required,targets,modes]))

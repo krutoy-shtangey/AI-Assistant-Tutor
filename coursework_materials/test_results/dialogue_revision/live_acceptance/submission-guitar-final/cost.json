@@ -1,0 +1,135 @@
+{
+  "added_rub": "37.3728",
+  "with_reserves": "437.4384",
+  "limit": "455.4864",
+  "requests": 21,
+  "tokenizer_calls": 21,
+  "preflight": [
+    {
+      "test": "stage-1-turn-01",
+      "input_tokens": 906,
+      "output_cap": 650,
+      "reserve_rub": "2.0208"
+    },
+    {
+      "test": "stage-1-turn-01",
+      "input_tokens": 716,
+      "output_cap": 650,
+      "reserve_rub": "1.7928"
+    },
+    {
+      "test": "stage-1-turn-02",
+      "input_tokens": 1021,
+      "output_cap": 650,
+      "reserve_rub": "2.1588"
+    },
+    {
+      "test": "stage-1-turn-02",
+      "input_tokens": 672,
+      "output_cap": 650,
+      "reserve_rub": "1.7400"
+    },
+    {
+      "test": "stage-1-turn-03",
+      "input_tokens": 1076,
+      "output_cap": 1100,
+      "reserve_rub": "2.7648"
+    },
+    {
+      "test": "stage-2-turn-05",
+      "input_tokens": 1261,
+      "output_cap": 650,
+      "reserve_rub": "2.4468"
+    },
+    {
+      "test": "stage-2-turn-05",
+      "input_tokens": 758,
+      "output_cap": 650,
+      "reserve_rub": "1.8432"
+    },
+    {
+      "test": "stage-2-turn-06",
+      "input_tokens": 1408,
+      "output_cap": 650,
+      "reserve_rub": "2.6232"
+    },
+    {
+      "test": "stage-2-turn-06",
+      "input_tokens": 820,
+      "output_cap": 650,
+      "reserve_rub": "1.9176"
+    },
+    {
+      "test": "stage-2-turn-07",
+      "input_tokens": 1367,
+      "output_cap": 650,
+      "reserve_rub": "2.5740"
+    },
+    {
+      "test": "stage-2-turn-08",
+      "input_tokens": 1558,
+      "output_cap": 650,
+      "reserve_rub": "2.8032"
+    },
+    {
+      "test": "stage-2-turn-09",
+      "input_tokens": 1680,
+      "output_cap": 650,
+      "reserve_rub": "2.9496"
+    },
+    {
+      "test": "stage-2-turn-10",
+      "input_tokens": 1775,
+      "output_cap": 650,
+      "reserve_rub": "3.0636"
+    },
+    {
+      "test": "stage-2-turn-13",
+      "input_tokens": 1559,
+      "output_cap": 1100,
+      "reserve_rub": "3.3444"
+    },
+    {
+      "test": "stage-3-turn-15",
+      "input_tokens": 1243,
+      "output_cap": 650,
+      "reserve_rub": "2.4252"
+    },
+    {
+      "test": "stage-3-turn-16",
+      "input_tokens": 1810,
+      "output_cap": 650,
+      "reserve_rub": "3.1056"
+    },
+    {
+      "test": "stage-3-turn-16",
+      "input_tokens": 895,
+      "output_cap": 650,
+      "reserve_rub": "2.0076"
+    },
+    {
+      "test": "stage-3-turn-17",
+      "input_tokens": 1828,
+      "output_cap": 650,
+      "reserve_rub": "3.1272"
+    },
+    {
+      "test": "stage-3-turn-17",
+      "input_tokens": 877,
+      "output_cap": 650,
+      "reserve_rub": "1.9860"
+    },
+    {
+      "test": "stage-3-turn-18",
+      "input_tokens": 1923,
+      "output_cap": 650,
+      "reserve_rub": "3.2412"
+    },
+    {
+      "test": "stage-3-turn-18",
+      "input_tokens": 914,
+      "output_cap": 650,
+      "reserve_rub": "2.0304"
+    }
+  ]
+}

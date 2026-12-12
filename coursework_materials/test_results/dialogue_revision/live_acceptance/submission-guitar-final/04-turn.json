@@ -1,0 +1,831 @@
+{
+  "input": "next",
+  "before": {
+    "id": "bbe522d6f9bf4c58b4aeed9e8d3a1bcb",
+    "name": "Помощник для репетиций на гитаре",
+    "idea": "",
+    "level": "Начальный",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Нет"
+      },
+      "practice": "Не знаю",
+      "score": 0
+    },
+    "created": "2026-12-12T21:26:30.386921+00:00",
+    "updated": "2026-12-12T21:27:29.811677+00:00",
+    "revision": 7,
+    "steps": [
+      {
+        "draft": {
+          "name": "",
+          "audience": "Автор проекта (для личного использования)",
+          "problem": "",
+          "purpose": "помогает выбрать упражнение для этого места",
+          "queries": "В припеве к песне про звезду сбиваюсь на смене аккордов. Как мне это потренировать?",
+          "inputs": "какую песню играю и на каком месте застрял",
+          "output": "одно упражнение и понять, как его играть.",
+          "reasoning": "Так я быстрее вернусь к песне."
+        },
+        "status": "accepted",
+        "review": {
+          "status": "accepted",
+          "explanation": "Аудитория, цель, входные данные и результат конкретны и согласованы. Пример обращения подходит к задаче. Ученик показал, как выбранный результат помогает ему в работе над упражнением для гитары.",
+          "checked": [
+            "meaning",
+            "reasoning"
+          ],
+          "passed": [
+            "meaning",
+            "reasoning"
+          ],
+          "remarks": [],
+          "next_action": "Переходи дальше.",
+          "criteria_results": [
+            {
+              "id": "meaning",
+              "status": "met",
+              "gap": "",
+              "field": "",
+              "why": "Аудитория, цель, входные данные и результат конкретны и согласованы. Пример обращения подходит к задаче.",
+              "action": "",
+              "evidence": [
+                "audience",
+                "purpose",
+                "queries",
+                "inputs",
+                "output"
+              ],
+              "dependencies": [
+                "audience",
+                "purpose",
+                "queries",
+                "inputs",
+                "output"
+              ],
+              "fingerprint": "303ef48fb05dafaa7da3097a10a0c3cf7fc606bb955efd82f1c1d514e0e789fd"
+            },
+            {
+              "id": "reasoning",
+              "status": "met",
+              "gap": "",
+              "field": "",
+              "why": "Ученик показал, как выбранный результат помогает ему в работе над упражнением для гитары.",
+              "action": "",
+              "evidence": [
+                "audience",
+                "purpose",
+                "queries",
+                "inputs",
+                "output",
+                "reasoning"
+              ],
+              "dependencies": [
+                "audience",
+                "purpose",
+                "queries",
+                "inputs",
+                "output",
+                "reasoning"
+              ],
+              "fingerprint": "3c4ce3e4c4946e3569cefa9182a1ef2df8158bb72a0d916e9329e04c7e82ef2a"
+            }
+          ],
+          "origin": "api",
+          "at": "2026-12-12T21:27:29.811267+00:00"
+        },
+        "history": [
+          {
+            "status": "accepted",
+            "explanation": "Аудитория, цель, входные данные и результат конкретны и согласованы. Пример обращения подходит к задаче. Ученик показал, как выбранный результат помогает ему в работе над упражнением для гитары.",
+            "checked": [
+              "meaning",
+              "reasoning"
+            ],
+            "passed": [
+              "meaning",
+              "reasoning"
+            ],
+            "remarks": [],
+            "next_action": "Переходи дальше.",
+            "criteria_results": [
+              {
+                "id": "meaning",
+                "status": "met",
+                "gap": "",
+                "field": "",
+                "why": "Аудитория, цель, входные данные и результат конкретны и согласованы. Пример обращения подходит к задаче.",
+                "action": "",
+                "evidence": [
+                  "audience",
+                  "purpose",
+                  "queries",
+                  "inputs",
+                  "output"
+                ],
+                "dependencies": [
+                  "audience",
+                  "purpose",
+                  "queries",
+                  "inputs",
+                  "output"
+                ],
+                "fingerprint": "303ef48fb05dafaa7da3097a10a0c3cf7fc606bb955efd82f1c1d514e0e789fd"
+              },
+              {
+                "id": "reasoning",
+                "status": "met",
+                "gap": "",
+                "field": "",
+                "why": "Ученик показал, как выбранный результат помогает ему в работе над упражнением для гитары.",
+                "action": "",
+                "evidence": [
+                  "audience",
+                  "purpose",
+                  "queries",
+                  "inputs",
+                  "output",
+                  "reasoning"
+                ],
+                "dependencies": [
+                  "audience",
+                  "purpose",
+                  "queries",
+                  "inputs",
+                  "output",
+                  "reasoning"
+                ],
+                "fingerprint": "3c4ce3e4c4946e3569cefa9182a1ef2df8158bb72a0d916e9329e04c7e82ef2a"
+              }
+            ],
+            "origin": "api",
+            "at": "2026-12-12T21:27:29.811267+00:00"
+          }
+        ],
+        "stage": "scope",
+        "cleared_fields": [],
+        "evidence": {
+          "audience": {
+            "quote": "Хочу для себя помощника по репетициям на гитаре.",
+            "source": "current",
+            "turn": "000bd8409f1f40708574f2abacbe66ae"
+          },
+          "inputs": {
+            "quote": "какую песню играю и на каком месте застрял",
+            "source": "current",
+            "turn": "000bd8409f1f40708574f2abacbe66ae"
+          },
+          "purpose": {
+            "quote": "помогает выбрать упражнение для этого места.",
+            "source": "current",
+            "turn": "000bd8409f1f40708574f2abacbe66ae"
+          },
+          "output": {
+            "quote": "Хочу получить одно упражнение и понять, как его играть.",
+            "source": "current",
+            "turn": "000bd8409f1f40708574f2abacbe66ae"
+          },
+          "reasoning": {
+            "quote": "Так я быстрее вернусь к песне.",
+            "source": "current",
+            "turn": "000bd8409f1f40708574f2abacbe66ae"
+          },
+          "queries": {
+            "quote": "В припеве к песне про звезду сбиваюсь на смене аккордов. Как мне это потренировать?",
+            "source": "current",
+            "turn": "b9d9826b5ea74670a28b9e1a557835ae"
+          }
+        },
+        "decision_conflicts": [],
+        "mentor_question": null,
+        "resume_question": null
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {
+          "audience": "Автор проекта (для личного использования)"
+        },
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [
+      {
+        "role": "tutor",
+        "stage": 0,
+        "kind": "opening",
+        "text": "Давай начнём с твоей идеи! Какого ИИ-ассистента ты хочешь создать?\n\nРасскажи своими словами. Пока можно не продумывать функции и техническую реализацию — с этим я помогу. Если идеи ещё нет, подберём её вместе."
+      },
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Хочу для себя помощника по репетициям на гитаре. Пишу, какую песню играю и на каком месте застрял, а он помогает выбрать упражнение для этого места. Хочу получить одно упражнение и понять, как его играть. Так я быстрее вернусь к песне.",
+        "intent": null,
+        "turn": "000bd8409f1f40708574f2abacbe66ae",
+        "at": "2026-12-12T21:26:36.653493+00:00",
+        "discussion": true,
+        "decision_evidence": true,
+        "answer_question": null
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "000bd8409f1f40708574f2abacbe66ae",
+        "message_id": "cef8e6d44ea64c9a93a21341383a0efd",
+        "at": "2026-12-12T21:26:36.655544+00:00",
+        "discussion_turn": true,
+        "text": "Хорошо, ты хочешь, чтобы ассистент помогал тебе с упражнениями для гитары. Например, если ты застрял на каком-то месте в песне, ты можешь написать: «Застрял на переходе из куплета в припев в песне 'Smoke on the Water', не могу правильно сыграть пассаж». Ассистент предложит тебе упражнение, которое поможет преодолеть этот момент. Ты хочешь получать «одно упражнение и понять, как его играть». Что ты напишешь помощнику в одном таком случае?",
+        "sources": []
+      },
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Обычно я бы спросил: «В припеве к песне про звезду сбиваюсь на смене аккордов. Как мне это потренировать?»",
+        "intent": null,
+        "turn": "b9d9826b5ea74670a28b9e1a557835ae",
+        "at": "2026-12-12T21:27:01.442444+00:00",
+        "discussion": true,
+        "decision_evidence": true,
+        "answer_question": null
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "b9d9826b5ea74670a28b9e1a557835ae",
+        "message_id": "385d44745f0642b686a2a3803e1341e2",
+        "at": "2026-12-12T21:27:01.443724+00:00",
+        "discussion_turn": true,
+        "text": "Можно проверить этап.",
+        "sources": []
+      },
+      {
+        "role": "tutor",
+        "stage": 1,
+        "kind": "opening",
+        "discussion_turn": true,
+        "text": "Что помощник скажет, если ему не хватит материалов?"
+      }
+    ],
+    "adaptive": true,
+    "discussion": true,
+    "trace_version": 1,
+    "decisions": [
+      {
+        "id": "04cf6542cbd341939396a1b0949490f8",
+        "stage": 0,
+        "destination": "audience",
+        "meaning": "Автор проекта (для личного использования)",
+        "source": [
+          {
+            "quote": "Хочу для себя помощника по репетициям на гитаре.",
+            "source": "current",
+            "turn": "000bd8409f1f40708574f2abacbe66ae"
+          }
+        ],
+        "criteria": [
+          "scope.audience"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "031e8960304145849388096499cf5ba8",
+        "stage": 0,
+        "destination": "inputs",
+        "meaning": "какую песню играю и на каком месте застрял",
+        "source": [
+          {
+            "quote": "какую песню играю и на каком месте застрял",
+            "source": "current",
+            "turn": "000bd8409f1f40708574f2abacbe66ae"
+          }
+        ],
+        "criteria": [
+          "scope.inputs"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "c3b58997359440199dd49b215fd7e31a",
+        "stage": 0,
+        "destination": "purpose",
+        "meaning": "помогает выбрать упражнение для этого места",
+        "source": [
+          {
+            "quote": "помогает выбрать упражнение для этого места.",
+            "source": "current",
+            "turn": "000bd8409f1f40708574f2abacbe66ae"
+          }
+        ],
+        "criteria": [
+          "scope.purpose"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "b0ab54b580d5434386504ec2b6f5f920",
+        "stage": 0,
+        "destination": "output",
+        "meaning": "одно упражнение и понять, как его играть.",
+        "source": [
+          {
+            "quote": "Хочу получить одно упражнение и понять, как его играть.",
+            "source": "current",
+            "turn": "000bd8409f1f40708574f2abacbe66ae"
+          }
+        ],
+        "criteria": [
+          "scope.output"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "d5c5397e4b9147759be8a6bbb7b17d70",
+        "stage": 0,
+        "destination": "reasoning",
+        "meaning": "Так я быстрее вернусь к песне.",
+        "source": [
+          {
+            "quote": "Так я быстрее вернусь к песне.",
+            "source": "current",
+            "turn": "000bd8409f1f40708574f2abacbe66ae"
+          }
+        ],
+        "criteria": [
+          "scope.reasoning"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "e19d9bb5f6f744f191462133739ebf1c",
+        "stage": 0,
+        "destination": "queries",
+        "meaning": "В припеве к песне про звезду сбиваюсь на смене аккордов. Как мне это потренировать?",
+        "source": [
+          {
+            "quote": "В припеве к песне про звезду сбиваюсь на смене аккордов. Как мне это потренировать?",
+            "source": "current",
+            "turn": "b9d9826b5ea74670a28b9e1a557835ae"
+          }
+        ],
+        "criteria": [
+          "scope.queries"
+        ],
+        "status": "agreed"
+      }
+    ],
+    "ready_for_review": false,
+    "current": 1,
+    "completed": false,
+    "questions": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "after": {
+    "id": "bbe522d6f9bf4c58b4aeed9e8d3a1bcb",
+    "name": "Помощник для репетиций на гитаре",
+    "idea": "",
+    "level": "Начальный",
+    "diagnostic": {
+      "answers": {
+        "usage": "Иногда",
+        "created": "Нет",
+        "rules": "Нет"
+      },
+      "practice": "Не знаю",
+      "score": 0
+    },
+    "created": "2026-12-12T21:26:30.386921+00:00",
+    "updated": "2026-12-12T21:27:29.811677+00:00",
+    "revision": 7,
+    "steps": [
+      {
+        "draft": {
+          "name": "",
+          "audience": "Автор проекта (для личного использования)",
+          "problem": "",
+          "purpose": "помогает выбрать упражнение для этого места",
+          "queries": "В припеве к песне про звезду сбиваюсь на смене аккордов. Как мне это потренировать?",
+          "inputs": "какую песню играю и на каком месте застрял",
+          "output": "одно упражнение и понять, как его играть.",
+          "reasoning": "Так я быстрее вернусь к песне."
+        },
+        "status": "accepted",
+        "review": {
+          "status": "accepted",
+          "explanation": "Аудитория, цель, входные данные и результат конкретны и согласованы. Пример обращения подходит к задаче. Ученик показал, как выбранный результат помогает ему в работе над упражнением для гитары.",
+          "checked": [
+            "meaning",
+            "reasoning"
+          ],
+          "passed": [
+            "meaning",
+            "reasoning"
+          ],
+          "remarks": [],
+          "next_action": "Переходи дальше.",
+          "criteria_results": [
+            {
+              "id": "meaning",
+              "status": "met",
+              "gap": "",
+              "field": "",
+              "why": "Аудитория, цель, входные данные и результат конкретны и согласованы. Пример обращения подходит к задаче.",
+              "action": "",
+              "evidence": [
+                "audience",
+                "purpose",
+                "queries",
+                "inputs",
+                "output"
+              ],
+              "dependencies": [
+                "audience",
+                "purpose",
+                "queries",
+                "inputs",
+                "output"
+              ],
+              "fingerprint": "303ef48fb05dafaa7da3097a10a0c3cf7fc606bb955efd82f1c1d514e0e789fd"
+            },
+            {
+              "id": "reasoning",
+              "status": "met",
+              "gap": "",
+              "field": "",
+              "why": "Ученик показал, как выбранный результат помогает ему в работе над упражнением для гитары.",
+              "action": "",
+              "evidence": [
+                "audience",
+                "purpose",
+                "queries",
+                "inputs",
+                "output",
+                "reasoning"
+              ],
+              "dependencies": [
+                "audience",
+                "purpose",
+                "queries",
+                "inputs",
+                "output",
+                "reasoning"
+              ],
+              "fingerprint": "3c4ce3e4c4946e3569cefa9182a1ef2df8158bb72a0d916e9329e04c7e82ef2a"
+            }
+          ],
+          "origin": "api",
+          "at": "2026-12-12T21:27:29.811267+00:00"
+        },
+        "history": [
+          {
+            "status": "accepted",
+            "explanation": "Аудитория, цель, входные данные и результат конкретны и согласованы. Пример обращения подходит к задаче. Ученик показал, как выбранный результат помогает ему в работе над упражнением для гитары.",
+            "checked": [
+              "meaning",
+              "reasoning"
+            ],
+            "passed": [
+              "meaning",
+              "reasoning"
+            ],
+            "remarks": [],
+            "next_action": "Переходи дальше.",
+            "criteria_results": [
+              {
+                "id": "meaning",
+                "status": "met",
+                "gap": "",
+                "field": "",
+                "why": "Аудитория, цель, входные данные и результат конкретны и согласованы. Пример обращения подходит к задаче.",
+                "action": "",
+                "evidence": [
+                  "audience",
+                  "purpose",
+                  "queries",
+                  "inputs",
+                  "output"
+                ],
+                "dependencies": [
+                  "audience",
+                  "purpose",
+                  "queries",
+                  "inputs",
+                  "output"
+                ],
+                "fingerprint": "303ef48fb05dafaa7da3097a10a0c3cf7fc606bb955efd82f1c1d514e0e789fd"
+              },
+              {
+                "id": "reasoning",
+                "status": "met",
+                "gap": "",
+                "field": "",
+                "why": "Ученик показал, как выбранный результат помогает ему в работе над упражнением для гитары.",
+                "action": "",
+                "evidence": [
+                  "audience",
+                  "purpose",
+                  "queries",
+                  "inputs",
+                  "output",
+                  "reasoning"
+                ],
+                "dependencies": [
+                  "audience",
+                  "purpose",
+                  "queries",
+                  "inputs",
+                  "output",
+                  "reasoning"
+                ],
+                "fingerprint": "3c4ce3e4c4946e3569cefa9182a1ef2df8158bb72a0d916e9329e04c7e82ef2a"
+              }
+            ],
+            "origin": "api",
+            "at": "2026-12-12T21:27:29.811267+00:00"
+          }
+        ],
+        "stage": "scope",
+        "cleared_fields": [],
+        "evidence": {
+          "audience": {
+            "quote": "Хочу для себя помощника по репетициям на гитаре.",
+            "source": "current",
+            "turn": "000bd8409f1f40708574f2abacbe66ae"
+          },
+          "inputs": {
+            "quote": "какую песню играю и на каком месте застрял",
+            "source": "current",
+            "turn": "000bd8409f1f40708574f2abacbe66ae"
+          },
+          "purpose": {
+            "quote": "помогает выбрать упражнение для этого места.",
+            "source": "current",
+            "turn": "000bd8409f1f40708574f2abacbe66ae"
+          },
+          "output": {
+            "quote": "Хочу получить одно упражнение и понять, как его играть.",
+            "source": "current",
+            "turn": "000bd8409f1f40708574f2abacbe66ae"
+          },
+          "reasoning": {
+            "quote": "Так я быстрее вернусь к песне.",
+            "source": "current",
+            "turn": "000bd8409f1f40708574f2abacbe66ae"
+          },
+          "queries": {
+            "quote": "В припеве к песне про звезду сбиваюсь на смене аккордов. Как мне это потренировать?",
+            "source": "current",
+            "turn": "b9d9826b5ea74670a28b9e1a557835ae"
+          }
+        },
+        "decision_conflicts": [],
+        "mentor_question": null,
+        "resume_question": null
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "requirements"
+      },
+      {
+        "draft": {
+          "audience": "Автор проекта (для личного использования)"
+        },
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "instruction"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "knowledge"
+      },
+      {
+        "draft": {},
+        "status": "new",
+        "review": null,
+        "history": [],
+        "stage": "tests"
+      }
+    ],
+    "versions": [],
+    "messages": [
+      {
+        "role": "tutor",
+        "stage": 0,
+        "kind": "opening",
+        "text": "Давай начнём с твоей идеи! Какого ИИ-ассистента ты хочешь создать?\n\nРасскажи своими словами. Пока можно не продумывать функции и техническую реализацию — с этим я помогу. Если идеи ещё нет, подберём её вместе."
+      },
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Хочу для себя помощника по репетициям на гитаре. Пишу, какую песню играю и на каком месте застрял, а он помогает выбрать упражнение для этого места. Хочу получить одно упражнение и понять, как его играть. Так я быстрее вернусь к песне.",
+        "intent": null,
+        "turn": "000bd8409f1f40708574f2abacbe66ae",
+        "at": "2026-12-12T21:26:36.653493+00:00",
+        "discussion": true,
+        "decision_evidence": true,
+        "answer_question": null
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "000bd8409f1f40708574f2abacbe66ae",
+        "message_id": "cef8e6d44ea64c9a93a21341383a0efd",
+        "at": "2026-12-12T21:26:36.655544+00:00",
+        "discussion_turn": true,
+        "text": "Хорошо, ты хочешь, чтобы ассистент помогал тебе с упражнениями для гитары. Например, если ты застрял на каком-то месте в песне, ты можешь написать: «Застрял на переходе из куплета в припев в песне 'Smoke on the Water', не могу правильно сыграть пассаж». Ассистент предложит тебе упражнение, которое поможет преодолеть этот момент. Ты хочешь получать «одно упражнение и понять, как его играть». Что ты напишешь помощнику в одном таком случае?",
+        "sources": []
+      },
+      {
+        "role": "user",
+        "stage": 0,
+        "text": "Обычно я бы спросил: «В припеве к песне про звезду сбиваюсь на смене аккордов. Как мне это потренировать?»",
+        "intent": null,
+        "turn": "b9d9826b5ea74670a28b9e1a557835ae",
+        "at": "2026-12-12T21:27:01.442444+00:00",
+        "discussion": true,
+        "decision_evidence": true,
+        "answer_question": null
+      },
+      {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "b9d9826b5ea74670a28b9e1a557835ae",
+        "message_id": "385d44745f0642b686a2a3803e1341e2",
+        "at": "2026-12-12T21:27:01.443724+00:00",
+        "discussion_turn": true,
+        "text": "Можно проверить этап.",
+        "sources": []
+      },
+      {
+        "role": "tutor",
+        "stage": 1,
+        "kind": "opening",
+        "discussion_turn": true,
+        "text": "Что помощник скажет, если ему не хватит материалов?"
+      }
+    ],
+    "adaptive": true,
+    "discussion": true,
+    "trace_version": 1,
+    "decisions": [
+      {
+        "id": "04cf6542cbd341939396a1b0949490f8",
+        "stage": 0,
+        "destination": "audience",
+        "meaning": "Автор проекта (для личного использования)",
+        "source": [
+          {
+            "quote": "Хочу для себя помощника по репетициям на гитаре.",
+            "source": "current",
+            "turn": "000bd8409f1f40708574f2abacbe66ae"
+          }
+        ],
+        "criteria": [
+          "scope.audience"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "031e8960304145849388096499cf5ba8",
+        "stage": 0,
+        "destination": "inputs",
+        "meaning": "какую песню играю и на каком месте застрял",
+        "source": [
+          {
+            "quote": "какую песню играю и на каком месте застрял",
+            "source": "current",
+            "turn": "000bd8409f1f40708574f2abacbe66ae"
+          }
+        ],
+        "criteria": [
+          "scope.inputs"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "c3b58997359440199dd49b215fd7e31a",
+        "stage": 0,
+        "destination": "purpose",
+        "meaning": "помогает выбрать упражнение для этого места",
+        "source": [
+          {
+            "quote": "помогает выбрать упражнение для этого места.",
+            "source": "current",
+            "turn": "000bd8409f1f40708574f2abacbe66ae"
+          }
+        ],
+        "criteria": [
+          "scope.purpose"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "b0ab54b580d5434386504ec2b6f5f920",
+        "stage": 0,
+        "destination": "output",
+        "meaning": "одно упражнение и понять, как его играть.",
+        "source": [
+          {
+            "quote": "Хочу получить одно упражнение и понять, как его играть.",
+            "source": "current",
+            "turn": "000bd8409f1f40708574f2abacbe66ae"
+          }
+        ],
+        "criteria": [
+          "scope.output"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "d5c5397e4b9147759be8a6bbb7b17d70",
+        "stage": 0,
+        "destination": "reasoning",
+        "meaning": "Так я быстрее вернусь к песне.",
+        "source": [
+          {
+            "quote": "Так я быстрее вернусь к песне.",
+            "source": "current",
+            "turn": "000bd8409f1f40708574f2abacbe66ae"
+          }
+        ],
+        "criteria": [
+          "scope.reasoning"
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": "e19d9bb5f6f744f191462133739ebf1c",
+        "stage": 0,
+        "destination": "queries",
+        "meaning": "В припеве к песне про звезду сбиваюсь на смене аккордов. Как мне это потренировать?",
+        "source": [
+          {
+            "quote": "В припеве к песне про звезду сбиваюсь на смене аккордов. Как мне это потренировать?",
+            "source": "current",
+            "turn": "b9d9826b5ea74670a28b9e1a557835ae"
+          }
+        ],
+        "criteria": [
+          "scope.queries"
+        ],
+        "status": "agreed"
+      }
+    ],
+    "ready_for_review": false,
+    "current": 1,
+    "completed": false,
+    "questions": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "visible_last": [
+    "✦\nНаставник\n\nЧто помощник скажет, если ему не хватит материалов?"
+  ],
+  "tail": [
+    ""
+  ],
+  "model_responses": [],
+  "model_packets": [],
+  "seconds": 0.048,
+  "generation_requests": 0
+}

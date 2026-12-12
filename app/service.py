@@ -166,6 +166,13 @@ class Tutor:
         ):
             public["messages"] = [*public["messages"], opening_message(project,index)]
         if project.get("discussion"):
+            # Earlier exercise replies stored the visible prompt in both fields.
+            public["messages"] = [
+                dict(message,text=message["text"].removesuffix(message["prompt"]).rstrip())
+                if message["role"] == "tutor" and (message.get("question") or {}).get("origin") == "exercise"
+                and message.get("prompt") and message["text"].endswith(message["prompt"]) else message
+                for message in public["messages"]
+            ]
             public["steps"] = [dict(step,draft=projected_draft(project,i)) for i,step in enumerate(project["steps"])]
             public["ready_for_review"] = False
             if index < len(STAGES):

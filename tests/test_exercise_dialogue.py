@@ -8,7 +8,7 @@ from unittest.mock import patch
 from uuid import uuid4
 
 from app.learning.decisions import criterion_id, projected_draft
-from app.learning.discussion import discussion_plan, example_match, example_material
+from app.learning.discussion import discussion_plan, example_match, example_material, exercise_question, reply_with_active_question
 from app.llm import RemoteModel
 from app.service import Tutor
 from app.storage import Store
@@ -71,6 +71,9 @@ class ExerciseDialogueTests(unittest.TestCase):
                 self.assertIsNone(step.get("proposal"))
                 self.assertFalse(result["ready_for_review"])
                 self.assertEqual(result["questions"][1]["criterion"],"behavior_check")
+                mentor = result["messages"][-1]
+                self.assertEqual(mentor["prompt"], result["questions"][1]["prompt"])
+                self.assertNotIn(mentor["prompt"], mentor["text"])
                 self.assertEqual(step["evidence"]["functions"][0]["example"]["turn"],helped["messages"][-1]["turn"])
                 self.assertEqual(projected_draft(self.store.find(project["id"]),1)["functions"],[row])
                 with patch.object(self.model,"discuss",return_value={
@@ -81,6 +84,7 @@ class ExerciseDialogueTests(unittest.TestCase):
                 self.assertFalse(repeated["steps"][1]["draft"].get("reasoning"))
                 self.assertFalse(repeated["ready_for_review"])
                 self.assertNotEqual(repeated["questions"][1]["prompt"],result["questions"][1]["prompt"])
+                self.assertNotIn(repeated["messages"][-1]["prompt"],repeated["messages"][-1]["text"])
 
     def test_examples_on_other_stages_save_only_the_offered_decision(self):
         variants = [
@@ -111,7 +115,25 @@ class ExerciseDialogueTests(unittest.TestCase):
                 self.assertTrue(project["steps"][index]["draft"][field])
                 self.assertFalse(project["steps"][index]["draft"].get("reasoning"))
                 self.assertEqual(project["questions"][index]["field"],"reasoning")
+                mentor = project["messages"][-1]
+                self.assertEqual(mentor["prompt"],project["questions"][index]["prompt"])
+                self.assertNotIn(mentor["prompt"],mentor["text"])
                 self.assertEqual(project["current"],index)
+
+    def test_commentary_preserves_quoted_examples_but_not_parallel_assignments(self):
+        comment = "Проверка покажет, где помощник ошибается. Пример запроса: «Где акт?»"
+        aliases = [
+            "Назови, чего будет не хватать в другом результате.",
+            "Сформулируй обращение и укажи, что выдаст неудачу.",
+            "Придумай обращение и опиши ошибку, которую остановит правило.",
+            "Объясни, когда источника хватит и почему он надёжен.",
+            "Укажи, какое нарушение выявит этот сценарий.",
+        ]
+        for index,alias in enumerate(aliases):
+            with self.subTest(stage=index+1):
+                question = exercise_question(index,"reasoning","Как проверишь это решение?")
+                reply = f"{comment} {alias} Чем это проверишь? {question['prompt']}"
+                self.assertEqual(reply_with_active_question(reply),comment)
 
     def test_negation_or_mismatched_metadata_is_not_consent(self):
         reply = "Попроси помощника сверить номера на актах. Видимым признаком будет список несовпадений."

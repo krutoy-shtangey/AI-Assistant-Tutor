@@ -1445,6 +1445,24 @@ def is_conversation_prompt(sentence, index, draft):
     return bool(draft.get(question_subject(index,sentence)))
 
 
+def reply_with_active_question(reply):
+    """Keep commentary separate from the single structured learner action."""
+    reply = re.sub(r'([!?][»”"])[ \t]+(?=[А-ЯЁA-Z])',r"\1\n",reply)
+    parts = []
+    for part in clauses(reply):
+        prose = re.sub(r'«[^»]+»|"[^"]+"|“[^”]+”', "", part)
+        if "?" in prose:
+            continue
+        directive = re.match(
+            r"^(?:теперь\s+|пожалуйста[, ]+|попробуй\s+)?(?:уточни|расскажи|назови|опиши|укажи|"
+            r"объясни|выбери|придумай|сформулируй|напиши|подумай|представь|реши|проверь)\b", prose, re.I,
+        )
+        if directive:
+            continue
+        parts.append(part)
+    return " ".join(parts)
+
+
 def finish_discussion(project, index, plan, response):
     kind = plan["kind"]
     preview = prospective_project(project, plan)
@@ -1548,8 +1566,7 @@ def finish_discussion(project, index, plan, response):
     elif plan["adopted_example"] and not plan["proposal"] and not plan["decision_conflicts"]:
         if "reasoning" in gaps:
             question = exercise_question(index,"reasoning",EXERCISE_REASONING[index])
-            reply = ("Используем этот пример. Теперь попробуй применить тот же подход в своей ситуации. "
-                     + question["prompt"])
+            reply = "Используем этот пример."
         elif issues:
             reply = "Используем этот пример. " + discussion_guidance(preview,index,issues)
         else:
@@ -1568,9 +1585,9 @@ def finish_discussion(project, index, plan, response):
                 # The visible explanation changes according to the open course criterion.
                 retry = EXERCISE_REASONING[index] if focus == "reasoning" else discussion_guidance(preview,index,issues)
             question = exercise_question(index,focus,retry)
-            reply = ("Из ответа пока не получается выделить один конкретный пример для проверки. "
+            reply = ("Из ответа пока не получается выделить один конкретный пример для проверки."
                      if focus in {"reasoning","functions","cases"} else
-                     "В ответе пока не выделилось решение, которое можно применить. ") + retry
+                     "В ответе пока не выделилось решение, которое можно применить.")
     if not any((question, plan["teaching"], instruction, plan["proposal"], plan["unresolved_reference"],
                 project["steps"][index].get("proposal"))) and issues:
         active = plan["active_question"] or {}
@@ -1589,6 +1606,8 @@ def finish_discussion(project, index, plan, response):
             and not gaps and not issues
             and "провер" not in reply.casefold()):
         reply += " Можно проверить этап."
+    if question:
+        reply = reply_with_active_question(reply)
     plan.update(next_question=question,contextual=question,reply=reply)
 
 

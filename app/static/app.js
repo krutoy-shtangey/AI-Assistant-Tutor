@@ -257,7 +257,8 @@ function guidanceBlock(step) {
   const proposal = step.proposal;
   if (proposal) {
     const changes = proposal.changes ?? [{stage: index, field: proposal.field, value: proposal.value}];
-    const heading = proposal.changes ? "Подтвердить изменение?" : "Ответ из предыдущего диалога";
+    const heading = proposal.kind === "reuse" ? "Использовать уже согласованное решение?"
+      : proposal.changes ? "Подтвердить изменение?" : "Ответ из предыдущего диалога";
     return `<section class="action-card prompt"><h2>${heading}</h2>
       <dl class="stage-summary">${changes.map(change => {
         const label = stageFields(change.stage).find(([key]) => key === change.field)?.[1];
@@ -274,7 +275,9 @@ function guidanceBlock(step) {
     const last = state.project.messages.findLast(item => item.stage === index && item.question_field);
     const prompt = question && (last?.question_field !== question.field || last?.prompt !== question.prompt)
       ? assistantMessage(question.prompt) : "";
-    if (state.project.ready_for_review && index === state.project.current) return ready;
+    if (state.project.ready_for_review && index === state.project.current) {
+      return (step.completion_note ? assistantMessage(step.completion_note) : "") + ready;
+    }
     const guidance = !question && index === state.project.current ? separateReviewGuidance(index) : "";
     return prompt || (guidance ? assistantMessage(guidance) : "");
   }

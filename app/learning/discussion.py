@@ -171,6 +171,7 @@ FUNCTION_DIRECTIVE = re.compile(r"^(?:и\s+)?(?:(?:по|из|на основе)\
                                 r"(?:пусть\s+|(?:он|ассистент|помощник|бот)\s+должен\s+)\S",re.I)
 EXPLICIT_PROHIBITION = re.compile(r"^(?:ничего\s+не\s+|никогда\s+не\s+|никаких\s+|не\s+(?:надо|выполнять|"
                                   r"публиковать|выдумывать|отправлять|обещать|раскрывать)\b)",re.I)
+FINAL_PROHIBITION = re.compile(r"[^.!?;,]{5,150}\b\w+(?:ть|ти|чь)\s+не\s+(?:надо|нужно|следует)[.!]*$",re.I)
 
 
 def normalized(text):
@@ -567,6 +568,11 @@ def question_for(project, index, draft, raw, messages, kind):
     described = question_subject(index,prompt) or field
     if described != field:
         return None
+    if index == 2 and field == "exceptions" and re.search(r"\b(?:неполн\w*|не хватает|недоста\w*|нет данных)\b",prompt,re.I):
+        # A recorded policy can already answer the question even before the
+        # learner has copied it into the system instruction.
+        if project.get("trace_version") and projected_draft(project,1).get("missing"):
+            return None
     audience = (draft if index == 0 else projected_draft(project, 0)).get("audience")
     if unsuitable_question(prompt, personal_project(audience), index):
         return None
@@ -936,6 +942,10 @@ def literal_claims(text, index):
                 yield {"stage":1,"field":"limits","source":"current","quote":clause,"value":clause,"literal":True}
             elif FUNCTION_DIRECTIVE.match(clause) and not EXPLICIT_REQUIREMENT.fullmatch(clause.rstrip('.!;')):
                 yield {"stage":1,"field":"functions","source":"current","quote":clause,"value":clause,"literal":True}
+            for part in re.split(r",\s*",clause):
+                if FINAL_PROHIBITION.fullmatch(part.strip()):
+                    yield {"stage":1,"field":"limits","source":"current","quote":part.strip(),"value":part.strip(),
+                           "literal":True,"addition":True}
 
 
 def instruction_exercise(text, draft):
@@ -1018,6 +1028,7 @@ def discussion_plan(project, index, text, answer, turn, intent, active_question=
             claims = requirement_claims([*claims, *neutral], author, text, index, kind)
     candidates = []
     instruction_fields = set()
+    additions = set()
     literal = (direct_context_answer(text, field)
                if field and not intent and not reference and kind == "answer" and not active_question.get("choices")
                else None)
@@ -1046,6 +1057,11 @@ def discussion_plan(project, index, text, answer, turn, intent, active_question=
                     explicit.extend(tests)
                     break
         if index == 1:
+            additions = {item["quote"] for item in explicit if item.get("addition")}
+            if additions:
+                candidates = [(candidate,recovery) for candidate,recovery in candidates
+                              if not (candidate[:2] in {(1,"limits"),(1,"allowed")} and candidate[3]["source"] == "current"
+                                      and any(part in candidate[3]["quote"] for part in additions))]
             missing = {name for name in ("functions","limits","offtopic") if not drafts[index].get(name)}
             for row in rows[:-1]:
                 if row["stage"] != index:
@@ -1079,6 +1095,8 @@ def discussion_plan(project, index, text, answer, turn, intent, active_question=
                     explicit.append({"stage":4,"field":"reasoning","quote":part,"value":part,"source":"current"})
         if literal and not any(found[3]["source"] == "current" for found, _ in candidates):
             explicit.insert(0, {"stage":index, "field":field, "source":"current", "quote":text, "value":literal})
+        if additions:
+            explicit.sort(key=lambda item: bool(item.get("addition")))
         for item in explicit:
             if found := _candidate(item, author, index, kind, active_question):
                 candidates.append((found, True))
@@ -1128,12 +1146,15 @@ def discussion_plan(project, index, text, answer, turn, intent, active_question=
         collects_requirements = index == 1 and field == "functions"
         instruction_rule = target == 2 and field in instruction_fields
         previous_evidence = step.get("evidence", {}).get(field)
+        adds_limit = (target == 1 and field == "limits" and proof["quote"] in additions and current_source
+                      and (old or field in patches.get(target,{})) and step["status"] != "accepted"
+                      and field not in step.get("decision_conflicts", []))
         refines_source = (recovery and target == 3 and field == "sources" and old
                           and proof["source"] == "current" and isinstance(previous_evidence,dict)
                           and previous_evidence.get("selected") and step["status"] != "accepted")
         if recovery and ((field != "cases" and (old or (field in patches.get(target, {}) and not collects_requirements)))
                          or (target, field) in disputed
-                         or field in step.get("cleared_fields", [])) and not (instruction_rule or refines_source):
+                         or field in step.get("cleared_fields", [])) and not (instruction_rule or refines_source or adds_limit):
             continue
         if recovery and collects_requirements and any(
             key[0:2] == (target,field) and key[3]["source"] == proof["source"]
@@ -1161,10 +1182,16 @@ def discussion_plan(project, index, text, answer, turn, intent, active_question=
             prior_proof = previous_proposal["evidence"] if previous_proposal else evidence.get(target, {}).get(
                 field, step.get("evidence", {}).get(field))
             proof = [*(prior_proof if isinstance(prior_proof, list) else [prior_proof] if prior_proof else []), proof]
-        elif field in RULE_FIELDS and kind == "answer" and field in patches.get(target, {}):
+        elif field in RULE_FIELDS and kind == "answer" and field in patches.get(target, {}) and not adds_limit:
             value, proof = append_rules(existing, value, evidence[target][field], proof)
         elif instruction_rule and previous_proposal:
             value, proof = append_rules(previous_proposal["value"],value,previous_proposal["evidence"],proof)
+        if adds_limit:
+            previous = evidence.get(target,{}).get(field,previous_evidence)
+            prior = previous if isinstance(previous,list) else [previous] if previous else []
+            if normalized(value) in {normalized(line) for line in existing.splitlines()}:
+                continue
+            value, proof = existing + "\n" + value, [*prior,proof]
         if refines_source and normalized(value) != normalized(old):
             value, proof = old + "\n" + value, [previous_evidence,proof]
             if previous_proposal and previous_proposal["evidence"]["turn"] == turn and (
@@ -1186,7 +1213,7 @@ def discussion_plan(project, index, text, answer, turn, intent, active_question=
                 resolved.setdefault(target, set()).add(field)
             continue
         if (kind == "conflict" or target < index or step["status"] == "accepted"
-                or (old and not collection and not supplementary_exercise and not refines_source)):
+                or (old and not collection and not supplementary_exercise and not refines_source and not adds_limit)):
             disputed[(target, field)] = {"stage":target,"field":field,"value":value,"evidence":proof}
             continue
         patches.setdefault(target,{})[field] = value

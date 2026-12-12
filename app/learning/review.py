@@ -6,6 +6,7 @@ import re
 
 from app.learning.course import STAGES, criteria
 from app.learning.decisions import OFFTOPIC, clauses, projected_draft
+from app.learning.traceability import EXTERNAL_ACTIONS
 
 
 RUBRICS = {
@@ -69,12 +70,6 @@ MISSING_CONDITION = re.compile(r"^(?:если|когда|при)\b.*\b(?:нет|
 POSSIBLE_BOUNDARY = re.compile(r"\b(?:друг\w*|посторонн\w*|тем\w*|област\w*|рамк\w*|"
                                r"отказ\w*|вопрос\w*|запрос\w*|умест\w*|релевант\w*|помога\w*|"
                                r"обсужда\w*|отвеча\w*)\b",re.I)
-EXTERNAL_ACTIONS = {
-    "публикация": r"(?:публик\w*|(?:вы|за)лож\w*|размест\w*)",
-    "отправка": r"(?:отправ\w*|пересыл\w*|рассыл\w*|разошл\w*)",
-    "удаление": r"(?:удал\w*|сотри\w*)",
-    "покупка": r"(?:покуп\w*|куп\w*|закаж\w*)",
-}
 
 
 def digest(value):

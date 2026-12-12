@@ -1,0 +1,14 @@
+{
+  "added_rub": "2.6748",
+  "with_reserves": "314.39457652",
+  "limit": "318.80457652",
+  "requests": 1,
+  "preflight": [
+    {
+      "test": "source-links",
+      "input_tokens": 1996,
+      "output_cap": 850,
+      "reserve_rub": "3.5688"
+    }
+  ]
+}

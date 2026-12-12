@@ -18,7 +18,8 @@ from app.learning.discussion import (
 )
 from app.learning.guidance import HELP, fields, next_question
 from app.learning.knowledge import for_stage
-from app.learning.review import RUBRICS, review_affected
+from app.learning.review import RUBRICS, review_affected, review_material, uncovered_instruction_boundary
+from app.learning.traceability import TARGETS as TRACE_TARGETS, certificate, completion_gap, first_gap, obligations
 from app.llm import RemoteModel, InvalidModelResponse, ModelError, StreamUnsupported, guarded_message, response_text, validate_review
 from app.validation import formal, review_result, text_field, unambiguous_content_issues
 
@@ -105,6 +106,8 @@ class Tutor:
             project["adaptive"] = True
         if discussion is True and isinstance(self.model, RemoteModel):
             upgrade(project)
+            if self.model.trace_version:
+                project["trace_version"] = self.model.trace_version
         self.store.insert(project)
         return project
 
@@ -113,8 +116,19 @@ class Tutor:
         if project is None:
             raise Problem(404, "Проект не найден.")
         if project.get("discussion"):
+            if getattr(self.model,"trace_version",0):
+                project.setdefault("trace_version",self.model.trace_version)
             self.restore_personal_audience(project)
+            self.reopen_incomplete(project)
         return project
+
+    def reopen_incomplete(self, project):
+        if gap := completion_gap(project):
+            step = project["steps"][gap["stage"]]
+            step.update(status="draft",review=None,completion_note=gap["message"])
+            if gap["stage"] == 2:
+                for version in project["versions"]:
+                    version["active"] = False
 
     def restore_personal_audience(self, project):
         proof = recover_personal_audience(project)
@@ -155,6 +169,8 @@ class Tutor:
                              if msg["stage"] == index and msg["role"] == "user"), None)
                 if issues and any(draft.values()) and not (last and (last.get("intent") or asks_for_options(last["text"]))):
                     public["review_guidance"] = discussion_guidance(project,index,issues)
+                if message := project["steps"][index].get("completion_note"):
+                    public["review_guidance"] = message
         question_for_stage = displayed_discussion_question if project.get("discussion") else next_question
         questions = [question_for_stage(project, stage) for stage in range(len(STAGES))]
         return self.redact({**public, "current": index, "completed": index == len(STAGES), "questions": questions})
@@ -224,6 +240,7 @@ class Tutor:
             self.save(project, op)
             if action == "review":
                 self.review(project, index)
+                self.reopen_incomplete(project)
                 following_stage = current(project)
                 if (project.get("discussion") and following_stage == index + 1 < len(STAGES)
                         and not any(m["stage"] == following_stage for m in project["messages"])):
@@ -396,6 +413,11 @@ class Tutor:
                 review_project["steps"][index] = dict(step,draft=draft)
                 result = validate_review(self.model.review(review_project, index), index,
                                          include_findings=project.get("discussion") and index in RUBRICS)
+                if (project.get("trace_version") and index in TRACE_TARGETS and result["status"] == "accepted"
+                        and (gap := first_gap(review_project,index,result.get("trace")))):
+                    result = {**result, "status":"insufficient", "passed":["reasoning"],
+                              "explanation":gap["message"], "remarks":[{"field":gap["field"],"message":gap["message"]}],
+                              "next_action":"Доработай это решение, остальные ответы можно оставить."}
             except ModelError as error:
                 result = review_result("insufficient", str(error), next_action="Попробуйте проверить снова.")
                 origin = "model_error"
@@ -403,13 +425,34 @@ class Tutor:
             step["status"] = result["status"]
         entry = {**self.redact(result), "origin": origin, "at": now()}
         step["review"] = entry
+        step.pop("completion_note",None)
         step["history"].append(entry)
+        if project.get("trace_version") and index == 2 and entry["status"] == "insufficient" and origin == "api":
+            self.offer_confirmed_boundary(project,draft)
         if step["status"] == "accepted" and index == 2:
             final = instruction(draft)
             for version in project["versions"]:
                 version["active"] = False
             project["versions"].append({"number": len(project["versions"]) + 1, "text": final,
                                         "active": True, "at": now()})
+
+    def offer_confirmed_boundary(self, project, draft):
+        stage, field = 2, "exceptions"
+        step = project["steps"][stage]
+        if step.get("proposal") or not uncovered_instruction_boundary(*review_material(project,stage)):
+            return
+        item = obligations(project,stage).get("out_of_scope_policy")
+        original = next((record for record in project.get("decisions",[]) if item and record["id"] == item["decision_id"]),None)
+        if not original or not original["source"]:
+            return
+        prior = step.get("evidence",{}).get(field)
+        history = prior if isinstance(prior,list) else [prior] if prior else []
+        value = "\n".join(text for text in (draft.get(field),item["text"]) if text)
+        if any(record["stage"] == stage and record["destination"] == field and record["status"] == "dismissed"
+               and record["meaning"] == value for record in project.get("decisions",[])):
+            return
+        step["proposal"] = {"id":uuid4().hex,"kind":"reuse","changes":[{"stage":stage,"field":field,"value":value,
+                            "evidence":[*history,*original["source"]]}]}
 
     def chat(self, project, index, message, op):
         if not isinstance(message, str) or not 0 < len(message.strip()) <= 2000:
@@ -748,14 +791,16 @@ class Tutor:
     def export(self, project, kind):
         if kind not in ("json", "md"):
             raise Problem(404, "Поддерживаются Markdown и JSON.")
-        complete = current(project) == len(STAGES)
+        gap = completion_gap(project)
+        complete = current(project) == len(STAGES) and gap is None
         sections = []
         for index, (stage, step) in enumerate(zip(STAGES, project["steps"])):
             draft = {} if step["status"] == "stale" else projected_draft(project,index)
             descriptors = [*stage["fields"], ("reasoning", "Обоснование решения")] if project.get("discussion") else stage["fields"]
             fields = {field[1]: draft[field[0]] for field in descriptors if field[0] in draft
                       and (not project.get("discussion") or draft[field[0]])}
-            sections.append({"id": stage["id"], "title": stage["title"], "status": step["status"], "fields": fields})
+            status = "insufficient" if gap and gap["stage"] == index else step["status"]
+            sections.append({"id": stage["id"], "title": stage["title"], "status":status,"fields":fields})
         data = self.redact({
             "title": project["steps"][0]["draft"].get("name") or project["name"],
             "status": "Завершён" if complete else "Черновик",
@@ -767,9 +812,21 @@ class Tutor:
                 "Выполните тестовые запросы и сравните ответы с ожидаемым поведением.",
             ],
         })
+        if project.get("trace_version"):
+            links = {}
+            for index in TRACE_TARGETS:
+                previous = (project["steps"][index].get("review") or {}).get("trace",{})
+                verified = certificate(project,index,previous.get("links",[]))
+                links[STAGES[index]["id"]] = {"requirements":list(obligations(project,index).values()),
+                    "evidence":verified["links"] if verified["scope"] == previous.get("scope") else []}
+            data["traceability"] = self.redact(links)
+        if note := gap or next((step["completion_note"] for step in project["steps"] if step.get("completion_note")), None):
+            data["completion_note"] = self.redact(note["message"] if isinstance(note,dict) else note)
         if kind == "json":
             return json_dump(data)
         lines = [f'# {data["title"]}', "", f'Статус — {data["status"]}', ""]
+        if data.get("completion_note"):
+            lines.extend([data["completion_note"],""])
         for stage in data["sections"]:
             state = STATUS_TEXT.get(stage["status"], {"new": "Не начат", "stale": "Требует актуализации",
                                                        "draft": "Черновик"}.get(stage["status"], stage["status"]))

@@ -61,7 +61,7 @@ def formal(index, data, project):
         actual = {row["requirement"].strip() for row in data["cases"]}
         if actual - required:
             errors.append(issue("cases", "Неизвестные коды требований: " + ", ".join(sorted(actual - required))))
-        if required - actual:
+        if required - actual and not project.get("trace_version"):
             errors.append(issue("cases", "Нет тестов для требований: " + ", ".join(sorted(required - actual))))
         kinds = {row["kind"] for row in data["cases"]}
         if not kinds.issubset(TEST_KINDS):

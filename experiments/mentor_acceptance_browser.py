@@ -12,6 +12,7 @@ from experiments.mentor_acceptance_cases import CASES, claim, extraction, projec
 
 
 class OfflineMentor(RemoteModel):
+    trace_version = 0
     def __init__(self):
         super().__init__("local-fixture", "https://example.test", "Локальный проверочный адаптер", 0, 1)
         self.records = {}

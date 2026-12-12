@@ -1,0 +1,35 @@
+{
+  "historical": {
+    "version": 1,
+    "scope": "0c45a7837a715b4548adc17baef4375187084894449358498e68c01ec1dc3748",
+    "links": [
+      {
+        "id": "scope.inputs",
+        "target": "sources",
+        "quote": "Я буду прикладывать конкретный выпуск и свежую выгрузку просмотров из своего кабинета."
+      },
+      {
+        "id": "instruction.sources",
+        "target": "sources",
+        "quote": "Загружать данные вручную"
+      }
+    ]
+  },
+  "rechecked": {
+    "version": 1,
+    "scope": "192af24a4323413ffd09a22fba734baf532801c18e35338c5f170dc16afe45ba",
+    "links": [
+      {
+        "id": "scope.inputs",
+        "target": "sources",
+        "quote": "Я буду прикладывать конкретный выпуск и свежую выгрузку просмотров из своего кабинета."
+      }
+    ]
+  },
+  "gap": {
+    "stage": 3,
+    "field": "sources",
+    "id": "instruction.sources",
+    "message": "В плане источников нужно подтвердить решение «Используй только выпуск и мою таблицу просмотров.»."
+  }
+}

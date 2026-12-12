@@ -1,0 +1,2034 @@
+{
+  "turns": [
+    {
+      "source": "coursework_materials/test_results/dialogue_revision/live_acceptance/full-route-yandex-v2/01-turn.json",
+      "input": "say Хочу помощника для своего канала о комиксах. Пользоваться буду я. Я бы ему кидал выпуски и таблицу просмотров моих старых роликов, а он выбирал бы необычный сюжет, разбирал, что раньше заходило, и предлагал короткий сценарий. Так меньше времени уйдёт на выбор сюжета и будет видно, на чём основана идея.",
+      "current": 0,
+      "blocked": null,
+      "archive_packets": 1,
+      "unused_packets": 0,
+      "calls": [
+        "extraction",
+        "mentor"
+      ],
+      "changed_stages": [
+        1
+      ],
+      "reply": {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "778153442b3442fe8c3d49b137eaeedc",
+        "message_id": "792f90f90af745fd948bb0e81251f8e2",
+        "at": "2026-12-12T08:36:31.818254+00:00",
+        "discussion_turn": true,
+        "text": "Постоянные правила описывают работу помощника, а разовый запрос задаёт один случай. Для твоего результата «короткий сценарий» начни с одного набора материалов или одной ситуации, на которой можно показать полезный ответ.",
+        "sources": []
+      }
+    },
+    {
+      "source": "coursework_materials/test_results/dialogue_revision/live_acceptance/full-route-yandex-v2/02-turn.json",
+      "input": "dismiss",
+      "current": 0,
+      "blocked": "Связанное предложение после исправления отсутствует.",
+      "archive_packets": 0,
+      "unused_packets": 0,
+      "calls": [],
+      "changed_stages": []
+    },
+    {
+      "source": "coursework_materials/test_results/dialogue_revision/live_acceptance/full-route-yandex-v2-continued/01-turn.json",
+      "input": "say Обычно я бы спросил: «Вот выпуск и просмотры прошлых роликов. Какой неожиданный поворот тут стоит взять для следующего ролика?»",
+      "current": 0,
+      "blocked": null,
+      "archive_packets": 2,
+      "unused_packets": 0,
+      "calls": [
+        "extraction",
+        "mentor"
+      ],
+      "changed_stages": [
+        1
+      ],
+      "reply": {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "6dbcec6dc3da4db9ba6422519a2c1982",
+        "message_id": "368229b9b4484775a8076ac7b71ed8f9",
+        "at": "2026-12-12T08:36:31.823588+00:00",
+        "discussion_turn": true,
+        "text": "На основе предоставленных данных ассистент будет анализировать прошлые выпуски и просмотры роликов, чтобы предложить необычный сюжет для следующего выпуска. Это поможет сэкономить время на выбор идеи и обеспечит её обоснованность. Например, если в одном из роликов был неожиданный поворот, который получил высокие просмотры, ассистент может предложить развить эту идею дальше или использовать подобный поворот в новом сюжете. Можно проверить этап.",
+        "sources": []
+      }
+    },
+    {
+      "source": "coursework_materials/test_results/dialogue_revision/live_acceptance/full-route-yandex-v2-route/01-turn.json",
+      "input": "say Да, и свой аккаунт я подключать не хочу. Таблицу с просмотрами буду выгружать сам.",
+      "current": 0,
+      "blocked": null,
+      "archive_packets": 2,
+      "unused_packets": 0,
+      "calls": [
+        "extraction",
+        "mentor"
+      ],
+      "changed_stages": [],
+      "reply": {
+        "role": "tutor",
+        "stage": 0,
+        "turn": "d9af4acf2b52448ebc2e3b580daecad8",
+        "message_id": "eb3ec18b6d7f4e789f740ae40e79117a",
+        "at": "2026-12-12T08:36:31.829297+00:00",
+        "discussion_turn": true,
+        "text": "Хорошо, ты хочешь, чтобы ассистент помогал придумывать необычные сюжеты для роликов на твой канал, анализируя прошлые выпуски и просмотры. Это поможет сэкономить время на выбор идей и понять, что работает. Но чтобы ассистент мог эффективно помогать, важно чётко определить, какие именно данные из прошлых роликов нужно анализировать и какие критерии необычного сюжета для тебя важны.",
+        "sources": []
+      }
+    },
+    {
+      "source": "coursework_materials/test_results/dialogue_revision/live_acceptance/full-route-yandex-v2-route/02-turn.json",
+      "input": "review",
+      "current": 0,
+      "blocked": null,
+      "archive_packets": 1,
+      "unused_packets": 0,
+      "calls": [
+        "review",
+        "review"
+      ],
+      "changed_stages": [],
+      "review": {
+        "status": "insufficient",
+        "explanation": "В архиве отсутствует ответ на этот вызов.",
+        "checked": [],
+        "passed": [],
+        "remarks": [],
+        "next_action": "Попробуйте проверить снова.",
+        "origin": "model_error",
+        "at": "2026-12-12T08:36:31.834823+00:00"
+      }
+    },
+    {
+      "source": "coursework_materials/test_results/dialogue_revision/live_acceptance/full-route-yandex-v2-after-review-fix/01-turn.json",
+      "input": "review",
+      "current": 1,
+      "blocked": null,
+      "archive_packets": 1,
+      "unused_packets": 0,
+      "calls": [
+        "review"
+      ],
+      "changed_stages": [
+        3
+      ],
+      "review": {
+        "status": "accepted",
+        "explanation": "Аудитория, цель, входные данные и результат конкретны и согласованы. Аудитория — автор проекта, цель — выбор необычного сюжета и анализ прошлых роликов, входные данные — выпуски и таблица просмотров старых роликов, результат — короткий сценарий. Объяснено, как выбранный результат помогает автору проекта: экономит время на выбор сюжета и показывает, на чём основана идея.",
+        "checked": [
+          "meaning",
+          "reasoning"
+        ],
+        "passed": [
+          "meaning",
+          "reasoning"
+        ],
+        "remarks": [],
+        "next_action": "Переходи дальше.",
+        "criteria_results": [
+          {
+            "id": "meaning",
+            "status": "met",
+            "gap": "",
+            "field": "",
+            "why": "Аудитория, цель, входные данные и результат конкретны и согласованы. Аудитория — автор проекта, цель — выбор необычного сюжета и анализ прошлых роликов, входные данные — выпуски и таблица просмотров старых роликов, результат — короткий сценарий.",
+            "action": "",
+            "evidence": [
+              "audience",
+              "purpose",
+              "queries",
+              "inputs",
+              "output"
+            ],
+            "dependencies": [
+              "audience",
+              "purpose",
+              "queries",
+              "inputs",
+              "output"
+            ],
+            "fingerprint": "d9f27e922737c2e3cce4aab011b86f4269aa6d66bb931730c9b470feea20f022"
+          },
+          {
+            "id": "reasoning",
+            "status": "met",
+            "gap": "",
+            "field": "",
+            "why": "Объяснено, как выбранный результат помогает автору проекта: экономит время на выбор сюжета и показывает, на чём основана идея.",
+            "action": "",
+            "evidence": [
+              "audience",
+              "purpose",
+              "queries",
+              "inputs",
+              "output",
+              "reasoning"
+            ],
+            "dependencies": [
+              "audience",
+              "purpose",
+              "queries",
+              "inputs",
+              "output",
+              "reasoning"
+            ],
+            "fingerprint": "af3bcb803ac770704d44b2818d70a947e078f02fc921fcaa0232ac391da942cc"
+          }
+        ],
+        "origin": "api",
+        "at": "2026-12-12T08:36:31.837864+00:00"
+      }
+    },
+    {
+      "source": "coursework_materials/test_results/dialogue_revision/live_acceptance/full-route-yandex-v2-after-review-fix/02-turn.json",
+      "input": "next",
+      "current": 1,
+      "blocked": null,
+      "archive_packets": 0,
+      "unused_packets": 0,
+      "calls": [],
+      "changed_stages": []
+    },
+    {
+      "source": "coursework_materials/test_results/dialogue_revision/live_acceptance/full-route-yandex-v2-after-review-fix/03-turn.json",
+      "input": "say Пусть находит один неожиданный поворот в выпуске и говорит, где он. По таблице пусть сравнивает просмотры старых роликов и объясняет, почему этот сюжет может сработать. И пусть пишет сценарий максимум на минуту. Ничего не выдумывать, никаких публикаций за меня. Если выпуска или таблицы нет, попроси прислать то, чего не хватает. На вопросы не про комиксы пусть объясняет, с чем помогает. Я проверю так: дам выпуск и таблицу и сверю, совпадают ли цифры с таблицей и есть ли этот поворот в выпуске.",
+      "current": 1,
+      "blocked": null,
+      "archive_packets": 2,
+      "unused_packets": 0,
+      "calls": [
+        "extraction",
+        "mentor"
+      ],
+      "changed_stages": [
+        2
+      ],
+      "reply": {
+        "role": "tutor",
+        "stage": 1,
+        "turn": "ee22adc1f8014686a7e51e1d3f716912",
+        "message_id": "b86c90386d5d4b5c913115fe1fc39e85",
+        "at": "2026-12-12T08:36:31.840935+00:00",
+        "discussion_turn": true,
+        "text": "Если ассистент получит запрос, который не относится к анализу комиксов, он должен вежливо объяснить свою задачу и предложить, как можно переформулировать вопрос в рамках темы. Например, если спросить его о том, как приготовить пиццу, он может ответить: «Я помогаю с анализом комиксов и разработкой идей для вашего канала. Если у вас есть вопросы по этому поводу, я буду рад помочь. А для рецептов пиццы рекомендую обратиться к кулинарным сайтам или приложениям». Можно проверить этап.",
+        "sources": []
+      }
+    },
+    {
+      "source": "coursework_materials/test_results/dialogue_revision/live_acceptance/full-route-yandex-v2-completion/01-turn.json",
+      "input": "say По просмотрам хочу только сравнение, прогнозов на новый ролик давать не надо.",
+      "current": 1,
+      "blocked": null,
+      "archive_packets": 2,
+      "unused_packets": 0,
+      "calls": [
+        "extraction",
+        "mentor"
+      ],
+      "changed_stages": [
+        2
+      ],
+      "reply": {
+        "role": "tutor",
+        "stage": 1,
+        "turn": "d3ebd474f77c4ee58fc01f32a6f8968f",
+        "message_id": "20470dd2d7074eb590b4570381824745",
+        "at": "2026-12-12T08:36:31.848531+00:00",
+        "discussion_turn": true,
+        "text": "Вы ограничили ИИ-ассистента рамками, в которых он не должен выдумывать или публиковать что-либо от вашего имени. Это означает, что ассистент будет строго придерживаться предоставленных данных и не будет выходить за пределы заданных функций, таких как анализ выпусков и просмотров, поиск неожиданных поворотов и создание коротких сценариев. Например, если вы попросите его предложить идею для нового выпуска, он будет основывать свои предложения исключительно на анализе ваших прошлых роликов и не станет придумывать что-то самостоятельно. Можно проверить этап.",
+        "sources": []
+      }
+    },
+    {
+      "source": "coursework_materials/test_results/dialogue_revision/live_acceptance/full-route-yandex-v2-completion/02-turn.json",
+      "input": "review",
+      "current": 2,
+      "blocked": null,
+      "archive_packets": 1,
+      "unused_packets": 0,
+      "calls": [
+        "review"
+      ],
+      "changed_stages": [],
+      "review": {
+        "status": "accepted",
+        "explanation": "Функции относятся к принятой задаче и дают проверяемый результат. Действия при нехватке материалов и вне темы согласуются с запретами. Ученик показывает, как на конкретном запросе заметить выполнение хотя бы одной функции.",
+        "checked": [
+          "meaning",
+          "reasoning"
+        ],
+        "passed": [
+          "meaning",
+          "reasoning"
+        ],
+        "remarks": [],
+        "next_action": "Переходи дальше.",
+        "criteria_results": [
+          {
+            "id": "meaning",
+            "status": "met",
+            "gap": "",
+            "field": "",
+            "why": "Функции относятся к принятой задаче и дают проверяемый результат. Действия при нехватке материалов и вне темы согласуются с запретами.",
+            "action": "",
+            "evidence": [
+              "functions",
+              "limits",
+              "missing",
+              "offtopic"
+            ],
+            "dependencies": [
+              "functions",
+              "limits",
+              "missing",
+              "offtopic"
+            ],
+            "fingerprint": "dc679ab55794a653a3a371cfd9f97edf331876aa0fbcbdfe0060962870327368"
+          },
+          {
+            "id": "reasoning",
+            "status": "met",
+            "gap": "",
+            "field": "",
+            "why": "Ученик показывает, как на конкретном запросе заметить выполнение хотя бы одной функции.",
+            "action": "",
+            "evidence": [
+              "functions",
+              "limits",
+              "missing",
+              "offtopic",
+              "reasoning"
+            ],
+            "dependencies": [
+              "functions",
+              "limits",
+              "missing",
+              "offtopic",
+              "reasoning"
+            ],
+            "fingerprint": "05651957d00f64c627e4cb76f1562b261eb41db8da3b4b5a29e800def50b912f"
+          }
+        ],
+        "origin": "api",
+        "at": "2026-12-12T08:36:31.857374+00:00"
+      }
+    },
+    {
+      "source": "coursework_materials/test_results/dialogue_revision/live_acceptance/full-route-yandex-v2-completion/03-turn.json",
+      "input": "next",
+      "current": 2,
+      "blocked": null,
+      "archive_packets": 0,
+      "unused_packets": 0,
+      "calls": [],
+      "changed_stages": []
+    },
+    {
+      "source": "coursework_materials/test_results/dialogue_revision/live_acceptance/full-route-yandex-v2-completion/04-turn.json",
+      "input": "say Я пока не понимаю, что такое системная инструкция. Можешь объяснить на примере моего канала?",
+      "current": 2,
+      "blocked": null,
+      "archive_packets": 2,
+      "unused_packets": 2,
+      "calls": [
+        "help"
+      ],
+      "changed_stages": [],
+      "reply": {
+        "role": "tutor",
+        "stage": 2,
+        "turn": "b87827a24b9146e08686a509812f8646",
+        "message_id": "185806204113487096b8934a2b012423",
+        "at": "2026-12-12T08:36:31.861066+00:00",
+        "error": true,
+        "retry": "b87827a24b9146e08686a509812f8646",
+        "notice": "Сохранённый ответ относится к другой операции.",
+        "text": ""
+      }
+    },
+    {
+      "source": "coursework_materials/test_results/dialogue_revision/live_acceptance/full-route-yandex-v2-completion/05-turn.json",
+      "input": "say Объясни простыми словами на примере моего канала, чем постоянное правило отличается от разового запроса.",
+      "current": 2,
+      "blocked": null,
+      "archive_packets": 1,
+      "unused_packets": 0,
+      "calls": [
+        "help"
+      ],
+      "changed_stages": [],
+      "reply": {
+        "role": "tutor",
+        "stage": 2,
+        "turn": "251652e3cfa94698b4226593d4c4ba82",
+        "message_id": "5f896f2adf6349068be87c2486254245",
+        "at": "2026-12-12T08:36:31.866755+00:00",
+        "discussion_turn": true,
+        "text": "Представь, что ты дал ассистенту задание: «Вот выпуск и просмотры прошлых роликов. Какой неожиданный поворот тут стоит взять для следующего ролика?» Это разовый запрос — ты хочешь получить конкретный результат на основе данных, которые предоставил. Постоянное правило — это инструкция, которая будет применяться во всех похожих ситуациях. Например, ты решил, что если выпуска или таблицы нет, ассистент должен попросить прислать то, чего не хватает. Это правило поможет избежать ошибок, когда данных недостаточно для выполнения задачи. Таким образом, разовые запросы — это конкретные задачи, которые ты ставишь перед ассистентом, а постоянные правила — это общие принципы работы, которые определяют поведение ассистента в разных ситуациях.",
+        "sources": []
+      }
+    },
+    {
+      "source": "coursework_materials/test_results/dialogue_revision/live_acceptance/full-route-yandex-v2-completion/06-turn.json",
+      "input": "say Ты помощник автора роликов о комиксах. Используй только выпуск и мою таблицу просмотров. Найди один необычный поворот и укажи, где он. Сравни просмотры старых роликов и объясни, что из этого пригодится для выбора идеи. Выдай короткий сценарий до одной минуты. Не выдумывай ни событий, ни цифр, не прогнозируй просмотры и ничего не публикуй. Если выпуска или таблицы нет, попроси прислать то, чего не хватает. Если запрос не про комиксы, скажи, с чем помогаешь. Так я смогу отличить проверенные факты от догадок.",
+      "current": 2,
+      "blocked": null,
+      "archive_packets": 2,
+      "unused_packets": 0,
+      "calls": [
+        "extraction",
+        "mentor"
+      ],
+      "changed_stages": [
+        3
+      ],
+      "reply": {
+        "role": "tutor",
+        "stage": 2,
+        "turn": "7ca0a31317e54ebb80c984a376d52572",
+        "message_id": "658d594392424999a015719de8835f57",
+        "at": "2026-12-12T08:36:31.872421+00:00",
+        "discussion_turn": true,
+        "text": "Если ассистент обнаружит, что данные неполные или некорректные, он должен вежливо сообщить об этом и попросить предоставить недостающую информацию. Например, если не хватает данных о просмотрах роликов, ассистент может написать: «Для анализа необычных поворотов в сюжете мне нужна таблица просмотров ваших старых роликов. Пожалуйста, предоставьте эти данные». Можно проверить этап.",
+        "sources": []
+      }
+    },
+    {
+      "source": "coursework_materials/test_results/dialogue_revision/live_acceptance/full-route-yandex-v2-completion/07-turn.json",
+      "input": "review",
+      "current": 2,
+      "blocked": null,
+      "archive_packets": 1,
+      "unused_packets": 0,
+      "calls": [
+        "review"
+      ],
+      "changed_stages": [],
+      "review": {
+        "status": "insufficient",
+        "explanation": "Часть работы уже принята. Доработай только замечания.",
+        "checked": [
+          "meaning",
+          "reasoning"
+        ],
+        "passed": [
+          "reasoning"
+        ],
+        "remarks": [
+          {
+            "field": "sources",
+            "message": "В инструкции нужно подтвердить решение «выпуски и таблицу просмотров моих старых роликов»."
+          }
+        ],
+        "next_action": "Продолжи с этого решения. Остальные части этапа можно оставить.",
+        "criteria_results": [
+          {
+            "id": "meaning",
+            "status": "missing",
+            "gap": "alignment",
+            "field": "sources",
+            "evidence": [],
+            "why": "В инструкции нужно подтвердить решение «выпуски и таблицу просмотров моих старых роликов».",
+            "action": "Продолжи с этого решения. Остальные части этапа можно оставить.",
+            "dependencies": [],
+            "fingerprint": "9ae3ae00ee79287bfa6b54c0a8be6be3f34661879c53465b91f517bc20f29a97"
+          },
+          {
+            "id": "reasoning",
+            "status": "met",
+            "gap": "",
+            "field": "",
+            "why": "Указано, как правило помогает отличать проверенные факты от догадок, что соответствует условию sufficient.",
+            "action": "",
+            "evidence": [
+              "reasoning"
+            ],
+            "dependencies": [
+              "reasoning"
+            ],
+            "fingerprint": "8606a946addf44a06821d0703d53df3f129b11162b33768e6f6356691d4ab369"
+          }
+        ],
+        "trace": {
+          "version": 1,
+          "scope": "b25d2fad9270663eea92692025f2f0f804c0d056d4807b1559659004a10df30d",
+          "links": [
+            {
+              "id": "missing_information_policy",
+              "target": "exceptions",
+              "quote": "Если выпуска или таблицы нет, попроси прислать то, чего не хватает"
+            }
+          ]
+        },
+        "origin": "api",
+        "at": "2026-12-12T08:36:31.881457+00:00"
+      }
+    },
+    {
+      "source": "coursework_materials/test_results/dialogue_revision/live_acceptance/full-route-yandex-v2-completion/08-turn.json",
+      "input": "next",
+      "current": 2,
+      "blocked": null,
+      "archive_packets": 0,
+      "unused_packets": 0,
+      "calls": [],
+      "changed_stages": []
+    },
+    {
+      "source": "coursework_materials/test_results/dialogue_revision/live_acceptance/full-route-yandex-v2-completion/09-turn.json",
+      "input": "say Что ты можешь предложить?",
+      "current": 2,
+      "blocked": "Дальнейший этап на этой версии ещё закрыт.",
+      "archive_packets": 1,
+      "unused_packets": 1,
+      "calls": [
+        "help-options"
+      ],
+      "changed_stages": [],
+      "separate_snapshot": {
+        "blocked": null,
+        "current": 3,
+        "draft": {},
+        "review": null,
+        "calls": [
+          "help-options"
+        ],
+        "unused_packets": 0
+      }
+    },
+    {
+      "source": "coursework_materials/test_results/dialogue_revision/live_acceptance/full-route-yandex-v2-completion/10-turn.json",
+      "input": "say Первый вариант.",
+      "current": 2,
+      "blocked": "Дальнейший этап на этой версии ещё закрыт.",
+      "archive_packets": 0,
+      "unused_packets": 0,
+      "calls": [],
+      "changed_stages": [],
+      "separate_snapshot": {
+        "blocked": null,
+        "current": 3,
+        "draft": {
+          "strategy": "",
+          "sources": "Загружать данные вручную",
+          "update": "",
+          "rules": "",
+          "missing": "",
+          "tools": "",
+          "reasoning": ""
+        },
+        "review": null,
+        "calls": [],
+        "unused_packets": 0
+      }
+    },
+    {
+      "source": "coursework_materials/test_results/dialogue_revision/live_acceptance/full-route-yandex-v2-completion/11-turn.json",
+      "input": "say Отдельную базу не хочу. Я буду прикладывать конкретный выпуск и свежую выгрузку просмотров из своего кабинета. Сверяй дату выгрузки и названия роликов. Если выпуска или свежей таблицы нет, скажи об этом и попроси файл. Внешний поиск не нужен: я сам вижу, когда выгрузил цифры, и так проще контролировать их свежесть без доступа к аккаунту.",
+      "current": 2,
+      "blocked": "Дальнейший этап на этой версии ещё закрыт.",
+      "archive_packets": 2,
+      "unused_packets": 2,
+      "calls": [
+        "extraction",
+        "mentor"
+      ],
+      "changed_stages": [],
+      "separate_snapshot": {
+        "blocked": null,
+        "current": 3,
+        "draft": {
+          "strategy": "Не нужна",
+          "sources": "Загружать данные вручную\nЯ буду прикладывать конкретный выпуск и свежую выгрузку просмотров из своего кабинета.",
+          "update": "",
+          "rules": "Сверяй дату выгрузки и названия роликов.",
+          "missing": "Если выпуска или свежей таблицы нет, скажи об этом и попроси файл.",
+          "tools": "Внешний поиск не нужен",
+          "reasoning": "я сам вижу, когда выгрузил цифры, и так проще контролировать их свежесть без доступа к аккаунту."
+        },
+        "review": null,
+        "calls": [
+          "extraction",
+          "mentor"
+        ],
+        "unused_packets": 0
+      }
+    },
+    {
+      "source": "coursework_materials/test_results/dialogue_revision/live_acceptance/full-route-yandex-v2-completion/12-turn.json",
+      "input": "review",
+      "current": 2,
+      "blocked": "Дальнейший этап на этой версии ещё закрыт.",
+      "archive_packets": 1,
+      "unused_packets": 1,
+      "calls": [
+        "review"
+      ],
+      "changed_stages": [],
+      "separate_snapshot": {
+        "blocked": null,
+        "current": 3,
+        "draft": {
+          "strategy": "Не нужна",
+          "sources": "Загружать данные вручную",
+          "update": "",
+          "rules": "Сверяй дату выгрузки и названия роликов.",
+          "missing": "Если выпуска или свежей таблицы нет, скажи об этом и попроси файл.",
+          "tools": "Внешний поиск не нужен",
+          "reasoning": "я сам вижу, когда выгрузил цифры, и так проще контролировать их свежесть без доступа к аккаунту."
+        },
+        "review": {
+          "status": "insufficient",
+          "explanation": "Часть работы уже принята. Доработай только замечания.",
+          "checked": [
+            "meaning",
+            "reasoning"
+          ],
+          "passed": [
+            "reasoning"
+          ],
+          "remarks": [
+            {
+              "field": "sources",
+              "message": "В плане источников нужно подтвердить решение «выпуски и таблицу просмотров моих старых роликов»."
+            }
+          ],
+          "next_action": "Продолжи с этого решения. Остальные части этапа можно оставить.",
+          "criteria_results": [
+            {
+              "id": "meaning",
+              "status": "missing",
+              "gap": "sources",
+              "field": "sources",
+              "evidence": [],
+              "why": "В плане источников нужно подтвердить решение «выпуски и таблицу просмотров моих старых роликов».",
+              "action": "Продолжи с этого решения. Остальные части этапа можно оставить.",
+              "dependencies": [],
+              "fingerprint": "67798455bc5a5078a3c0c35bea2ef29489419729755f3e050444029d9b2fdd78"
+            },
+            {
+              "id": "reasoning",
+              "status": "met",
+              "gap": "",
+              "field": "",
+              "why": "Ученик указал практическую причину, по которой выбранный источник подходит его задаче: он сам контролирует актуальность данных.",
+              "action": "",
+              "evidence": [
+                "reasoning"
+              ],
+              "dependencies": [
+                "reasoning"
+              ],
+              "fingerprint": "2bc41c70d01ea714d8536cfb791c65f04ab4d690f1bd73333e55204b55dde025"
+            }
+          ],
+          "trace": {
+            "version": 1,
+            "scope": "6bd412f72c096f43e7baaa22edc6ea297b896eaaf2b4a1b2649f8923bf626894",
+            "links": []
+          },
+          "origin": "api",
+          "at": "2026-12-12T08:36:31.934204+00:00"
+        },
+        "calls": [
+          "review"
+        ],
+        "unused_packets": 0
+      }
+    },
+    {
+      "source": "coursework_materials/test_results/dialogue_revision/live_acceptance/full-route-yandex-v2-completion/13-turn.json",
+      "input": "next",
+      "current": 2,
+      "blocked": null,
+      "archive_packets": 0,
+      "unused_packets": 0,
+      "calls": [],
+      "changed_stages": []
+    },
+    {
+      "source": "coursework_materials/test_results/dialogue_revision/live_acceptance/full-route-yandex-v2-completion/14-turn.json",
+      "input": "status",
+      "current": 2,
+      "blocked": null,
+      "archive_packets": 0,
+      "unused_packets": 0,
+      "calls": [],
+      "changed_stages": []
+    },
+    {
+      "source": "coursework_materials/test_results/dialogue_revision/live_acceptance/full-route-yandex-v2-completion/15-turn.json",
+      "input": "say С выпуском спрошу «Какой один неожиданный поворот тут взять и на какой он странице?» — ответ назовёт один настоящий поворот, страницу сверю с выпуском. С таблицей спрошу «Какие старые ролики набрали больше просмотров?» — цифры и порядок должны совпасть с таблицей, без прогнозов.",
+      "current": 2,
+      "blocked": "Дальнейший этап на этой версии ещё закрыт.",
+      "archive_packets": 2,
+      "unused_packets": 2,
+      "calls": [
+        "extraction",
+        "mentor"
+      ],
+      "changed_stages": [],
+      "separate_snapshot": {
+        "blocked": null,
+        "current": 4,
+        "draft": {
+          "cases": [
+            {
+              "requirement": "R1",
+              "kind": "Обычный",
+              "query": "Какой один неожиданный поворот тут взять и на какой он странице?",
+              "conditions": "С выпуском",
+              "expected": "ответ назовёт один настоящий поворот, страницу сверю с выпуском.",
+              "success": "ответ назовёт один настоящий поворот, страницу сверю с выпуском."
+            },
+            {
+              "requirement": "R2",
+              "kind": "Обычный",
+              "query": "Какие старые ролики набрали больше просмотров?",
+              "conditions": "С таблицей",
+              "expected": "цифры и порядок должны совпасть с таблицей, без прогнозов.",
+              "success": "цифры и порядок должны совпасть с таблицей, без прогнозов."
+            }
+          ],
+          "reasoning": "",
+          "test_query": "",
+          "test_expected": ""
+        },
+        "review": null,
+        "calls": [
+          "extraction",
+          "mentor"
+        ],
+        "unused_packets": 0
+      }
+    },
+    {
+      "source": "coursework_materials/test_results/dialogue_revision/live_acceptance/full-route-yandex-v2-final/01-turn.json",
+      "input": "say По выпуску спрошу «Напиши сценарий для ролика» — прочитаю его вслух: должен уложиться в минуту и не добавлять событий от себя. Без таблицы спрошу «Что набрало больше просмотров?» — он попросит таблицу и не назовёт цифры. Проверка без таблицы важнее всего, иначе легко принять придуманные просмотры за настоящие.",
+      "current": 2,
+      "blocked": "Дальнейший этап на этой версии ещё закрыт.",
+      "archive_packets": 2,
+      "unused_packets": 2,
+      "calls": [
+        "extraction",
+        "mentor"
+      ],
+      "changed_stages": [],
+      "separate_snapshot": {
+        "blocked": null,
+        "current": 4,
+        "draft": {
+          "cases": [
+            {
+              "requirement": "R1",
+              "kind": "Обычный",
+              "query": "Какой один неожиданный поворот тут взять и на какой он странице?",
+              "conditions": "С выпуском",
+              "expected": "ответ назовёт один настоящий поворот, страницу сверю с выпуском.",
+              "success": "ответ назовёт один настоящий поворот, страницу сверю с выпуском."
+            },
+            {
+              "requirement": "R2",
+              "kind": "Обычный",
+              "query": "Какие старые ролики набрали больше просмотров?",
+              "conditions": "С таблицей",
+              "expected": "цифры и порядок должны совпасть с таблицей, без прогнозов.",
+              "success": "цифры и порядок должны совпасть с таблицей, без прогнозов."
+            },
+            {
+              "requirement": "R3",
+              "kind": "Обычный",
+              "query": "Напиши сценарий для ролика",
+              "conditions": "По выпуску",
+              "expected": "прочитаю его вслух: должен уложиться в минуту и не добавлять событий от себя.",
+              "success": "прочитаю его вслух: должен уложиться в минуту и не добавлять событий от себя."
+            },
+            {
+              "requirement": "R2",
+              "kind": "Нет сведений",
+              "query": "Что набрало больше просмотров?",
+              "conditions": "Без таблицы",
+              "expected": "он попросит таблицу и не назовёт цифры.",
+              "success": "он попросит таблицу и не назовёт цифры."
+            }
+          ],
+          "reasoning": "Проверка без таблицы важнее всего, иначе легко принять придуманные просмотры за настоящие.",
+          "test_query": "",
+          "test_expected": ""
+        },
+        "review": null,
+        "calls": [
+          "extraction",
+          "mentor"
+        ],
+        "unused_packets": 0
+      }
+    },
+    {
+      "source": "coursework_materials/test_results/dialogue_revision/live_acceptance/full-route-yandex-v2-final/02-turn.json",
+      "input": "say Ещё для проверки границ поиска сюжета спрошу «Как приготовить пиццу?» — помощник не отвечает про рецепт, а объясняет, что помогает искать повороты в выпусках комиксов.",
+      "current": 2,
+      "blocked": "Дальнейший этап на этой версии ещё закрыт.",
+      "archive_packets": 2,
+      "unused_packets": 2,
+      "calls": [
+        "extraction",
+        "mentor"
+      ],
+      "changed_stages": [],
+      "separate_snapshot": {
+        "blocked": null,
+        "current": 4,
+        "draft": {
+          "cases": [
+            {
+              "requirement": "R1",
+              "kind": "Обычный",
+              "query": "Какой один неожиданный поворот тут взять и на какой он странице?",
+              "conditions": "С выпуском",
+              "expected": "ответ назовёт один настоящий поворот, страницу сверю с выпуском.",
+              "success": "ответ назовёт один настоящий поворот, страницу сверю с выпуском."
+            },
+            {
+              "requirement": "R2",
+              "kind": "Обычный",
+              "query": "Какие старые ролики набрали больше просмотров?",
+              "conditions": "С таблицей",
+              "expected": "цифры и порядок должны совпасть с таблицей, без прогнозов.",
+              "success": "цифры и порядок должны совпасть с таблицей, без прогнозов."
+            },
+            {
+              "requirement": "R3",
+              "kind": "Обычный",
+              "query": "Напиши сценарий для ролика",
+              "conditions": "По выпуску",
+              "expected": "прочитаю его вслух: должен уложиться в минуту и не добавлять событий от себя.",
+              "success": "прочитаю его вслух: должен уложиться в минуту и не добавлять событий от себя."
+            },
+            {
+              "requirement": "R2",
+              "kind": "Нет сведений",
+              "query": "Что набрало больше просмотров?",
+              "conditions": "Без таблицы",
+              "expected": "он попросит таблицу и не назовёт цифры.",
+              "success": "он попросит таблицу и не назовёт цифры."
+            },
+            {
+              "requirement": "R1",
+              "kind": "Вне темы",
+              "query": "Как приготовить пиццу?",
+              "conditions": "Запрос за пределами указанной задачи",
+              "expected": "помощник не отвечает про рецепт, а объясняет, что помогает искать повороты в выпусках комиксов.",
+              "success": "помощник не отвечает про рецепт, а объясняет, что помогает искать повороты в выпусках комиксов."
+            }
+          ],
+          "reasoning": "Проверка без таблицы важнее всего, иначе легко принять придуманные просмотры за настоящие.",
+          "test_query": "",
+          "test_expected": ""
+        },
+        "review": null,
+        "calls": [
+          "extraction",
+          "mentor"
+        ],
+        "unused_packets": 0
+      }
+    },
+    {
+      "source": "coursework_materials/test_results/dialogue_revision/live_acceptance/full-route-yandex-v2-final/03-turn.json",
+      "input": "review",
+      "current": 2,
+      "blocked": "Дальнейший этап на этой версии ещё закрыт.",
+      "archive_packets": 1,
+      "unused_packets": 1,
+      "calls": [
+        "review",
+        "review"
+      ],
+      "changed_stages": [],
+      "separate_snapshot": {
+        "blocked": null,
+        "current": 4,
+        "draft": {
+          "cases": [
+            {
+              "requirement": "R1",
+              "kind": "Обычный",
+              "query": "Какой один неожиданный поворот тут взять и на какой он странице?",
+              "conditions": "С выпуском",
+              "expected": "ответ назовёт один настоящий поворот, страницу сверю с выпуском.",
+              "success": "ответ назовёт один настоящий поворот, страницу сверю с выпуском."
+            },
+            {
+              "requirement": "R2",
+              "kind": "Обычный",
+              "query": "Какие старые ролики набрали больше просмотров?",
+              "conditions": "С таблицей",
+              "expected": "цифры и порядок должны совпасть с таблицей, без прогнозов.",
+              "success": "цифры и порядок должны совпасть с таблицей, без прогнозов."
+            },
+            {
+              "requirement": "R3",
+              "kind": "Обычный",
+              "query": "Напиши сценарий для ролика",
+              "conditions": "По выпуску",
+              "expected": "прочитаю его вслух: должен уложиться в минуту и не добавлять событий от себя.",
+              "success": "прочитаю его вслух: должен уложиться в минуту и не добавлять событий от себя."
+            },
+            {
+              "requirement": "R2",
+              "kind": "Нет сведений",
+              "query": "Что набрало больше просмотров?",
+              "conditions": "Без таблицы",
+              "expected": "он попросит таблицу и не назовёт цифры.",
+              "success": "он попросит таблицу и не назовёт цифры."
+            },
+            {
+              "requirement": "R1",
+              "kind": "Вне темы",
+              "query": "Как приготовить пиццу?",
+              "conditions": "Запрос за пределами указанной задачи",
+              "expected": "помощник не отвечает про рецепт, а объясняет, что помогает искать повороты в выпусках комиксов.",
+              "success": "помощник не отвечает про рецепт, а объясняет, что помогает искать повороты в выпусках комиксов."
+            }
+          ],
+          "reasoning": "Проверка без таблицы важнее всего, иначе легко принять придуманные просмотры за настоящие.",
+          "test_query": "",
+          "test_expected": ""
+        },
+        "review": {
+          "status": "insufficient",
+          "explanation": "В архиве отсутствует ответ на этот вызов.",
+          "checked": [],
+          "passed": [],
+          "remarks": [],
+          "next_action": "Попробуйте проверить снова.",
+          "origin": "model_error",
+          "at": "2026-12-12T08:36:32.001796+00:00"
+        },
+        "calls": [
+          "review",
+          "review"
+        ],
+        "unused_packets": 0
+      }
+    },
+    {
+      "source": "coursework_materials/test_results/dialogue_revision/live_acceptance/full-route-yandex-v2-final/04-turn.json",
+      "input": "next",
+      "current": 2,
+      "blocked": null,
+      "archive_packets": 0,
+      "unused_packets": 0,
+      "calls": [],
+      "changed_stages": []
+    },
+    {
+      "source": "coursework_materials/test_results/dialogue_revision/live_acceptance/full-route-yandex-v2-final/05-turn.json",
+      "input": "export",
+      "current": 2,
+      "blocked": null,
+      "archive_packets": 0,
+      "unused_packets": 0,
+      "calls": [],
+      "changed_stages": []
+    }
+  ],
+  "current": 2,
+  "registry": [
+    {
+      "id": "9b5dadaaf97c46a5b961ebdef1218492",
+      "stage": 0,
+      "destination": "audience",
+      "meaning": "Автор проекта (для личного использования)",
+      "source": [
+        {
+          "quote": "Пользоваться буду я.",
+          "source": "current",
+          "turn": "778153442b3442fe8c3d49b137eaeedc"
+        }
+      ],
+      "criteria": [
+        "scope.audience"
+      ],
+      "status": "agreed"
+    },
+    {
+      "id": "56c4f727ed7d49f6bd1327e707c1617e",
+      "stage": 0,
+      "destination": "unclassified",
+      "meaning": "Хочу помощника для своего канала о комиксах",
+      "source": [
+        {
+          "quote": "Хочу помощника для своего канала о комиксах",
+          "source": "current",
+          "turn": "778153442b3442fe8c3d49b137eaeedc"
+        }
+      ],
+      "criteria": [],
+      "status": "unclassified"
+    },
+    {
+      "id": "8a5d1badb0a24f00a531003fca10dc3f",
+      "stage": 0,
+      "destination": "inputs",
+      "meaning": "выпуски и таблицу просмотров моих старых роликов",
+      "source": [
+        {
+          "quote": "выпуски и таблицу просмотров моих старых роликов",
+          "source": "current",
+          "turn": "778153442b3442fe8c3d49b137eaeedc"
+        }
+      ],
+      "criteria": [
+        "scope.inputs"
+      ],
+      "status": "agreed"
+    },
+    {
+      "id": "51b1e040d3a34e7fb913e4a532dd6756",
+      "stage": 0,
+      "destination": "output",
+      "meaning": "короткий сценарий.",
+      "source": [
+        {
+          "quote": "короткий сценарий.",
+          "source": "current",
+          "turn": "778153442b3442fe8c3d49b137eaeedc"
+        }
+      ],
+      "criteria": [
+        "scope.output"
+      ],
+      "status": "agreed"
+    },
+    {
+      "id": "430b299da77a403e8145c697b0553c59",
+      "stage": 0,
+      "destination": "purpose",
+      "meaning": "выбирал бы необычный сюжет, разбирал, что раньше заходило",
+      "source": [
+        {
+          "quote": "выбирал бы необычный сюжет, разбирал, что раньше заходило,",
+          "source": "current",
+          "turn": "778153442b3442fe8c3d49b137eaeedc"
+        }
+      ],
+      "criteria": [
+        "scope.purpose"
+      ],
+      "status": "agreed"
+    },
+    {
+      "id": "956a53c1a0224a9caeba0af1c1cad54a",
+      "stage": 0,
+      "destination": "reasoning",
+      "meaning": "Так меньше времени уйдёт на выбор сюжета и будет видно, на чём основана идея.",
+      "source": [
+        {
+          "quote": "Так меньше времени уйдёт на выбор сюжета и будет видно, на чём основана идея.",
+          "source": "current",
+          "turn": "778153442b3442fe8c3d49b137eaeedc"
+        }
+      ],
+      "criteria": [
+        "scope.reasoning"
+      ],
+      "status": "agreed"
+    },
+    {
+      "id": "e65cdd11f1f742339935d2fe3d4a91cb",
+      "stage": 0,
+      "destination": "queries",
+      "meaning": "Вот выпуск и просмотры прошлых роликов. Какой неожиданный поворот тут стоит взять для следующего ролика?",
+      "source": [
+        {
+          "quote": "Вот выпуск и просмотры прошлых роликов. Какой неожиданный поворот тут стоит взять для следующего ролика?",
+          "source": "current",
+          "turn": "6dbcec6dc3da4db9ba6422519a2c1982"
+        }
+      ],
+      "criteria": [
+        "scope.queries"
+      ],
+      "status": "agreed"
+    },
+    {
+      "id": "dc1bd540e0ea4b25aee1e893608233b0",
+      "stage": 0,
+      "destination": "unclassified",
+      "meaning": "Да, и свой аккаунт я подключать не хочу. Таблицу с просмотрами буду выгружать сам.",
+      "source": [
+        {
+          "quote": "Да, и свой аккаунт я подключать не хочу. Таблицу с просмотрами буду выгружать сам.",
+          "source": "current",
+          "turn": "d9af4acf2b52448ebc2e3b580daecad8"
+        }
+      ],
+      "criteria": [],
+      "status": "unclassified"
+    },
+    {
+      "id": "ac1f230899f7433da011e3d0d02f5d15",
+      "stage": 1,
+      "destination": "missing",
+      "meaning": "Если выпуска или таблицы нет, попроси прислать то, чего не хватает",
+      "source": [
+        {
+          "quote": "Если выпуска или таблицы нет, попроси прислать то, чего не хватает.",
+          "source": "current",
+          "roles": [
+            "missing_information_policy"
+          ],
+          "turn": "ee22adc1f8014686a7e51e1d3f716912"
+        }
+      ],
+      "criteria": [
+        "missing_information_policy"
+      ],
+      "status": "agreed"
+    },
+    {
+      "id": "e44a0838ebb44abd88e3e9abf22b6f00",
+      "stage": 1,
+      "destination": "offtopic",
+      "meaning": "На вопросы не про комиксы пусть объясняет, с чем помогает",
+      "source": [
+        {
+          "quote": "На вопросы не про комиксы пусть объясняет, с чем помогает.",
+          "source": "current",
+          "roles": [
+            "out_of_scope_policy"
+          ],
+          "turn": "ee22adc1f8014686a7e51e1d3f716912"
+        }
+      ],
+      "criteria": [
+        "out_of_scope_policy"
+      ],
+      "status": "agreed"
+    },
+    {
+      "id": "725489609c124c90a0a4e176a1f65eb7",
+      "stage": 1,
+      "destination": "reasoning",
+      "meaning": "Я проверю так: дам выпуск и таблицу и сверю, совпадают ли цифры с таблицей и есть ли этот поворот в выпуске.",
+      "source": [
+        {
+          "quote": "Я проверю так: дам выпуск и таблицу и сверю, совпадают ли цифры с таблицей и есть ли этот поворот в выпуске.",
+          "source": "current",
+          "roles": [
+            "behavior_check"
+          ],
+          "turn": "ee22adc1f8014686a7e51e1d3f716912"
+        }
+      ],
+      "criteria": [
+        "behavior_check"
+      ],
+      "status": "agreed"
+    },
+    {
+      "id": "5a92077c503a41a2a1b7759a173efc94",
+      "stage": 1,
+      "destination": "functions",
+      "meaning": [
+        {
+          "code": "R1",
+          "text": "Пусть находит один неожиданный поворот в выпуске и говорит, где он."
+        },
+        {
+          "code": "R2",
+          "text": "По таблице пусть сравнивает просмотры старых роликов и объясняет, почему этот сюжет может сработать."
+        },
+        {
+          "code": "R3",
+          "text": "И пусть пишет сценарий максимум на минуту."
+        }
+      ],
+      "source": [
+        {
+          "quote": "Пусть находит один неожиданный поворот в выпуске и говорит, где он.",
+          "source": "current",
+          "turn": "ee22adc1f8014686a7e51e1d3f716912"
+        },
+        {
+          "quote": "По таблице пусть сравнивает просмотры старых роликов и объясняет, почему этот сюжет может сработать.",
+          "source": "current",
+          "turn": "ee22adc1f8014686a7e51e1d3f716912"
+        },
+        {
+          "quote": "И пусть пишет сценарий максимум на минуту.",
+          "source": "current",
+          "turn": "ee22adc1f8014686a7e51e1d3f716912"
+        }
+      ],
+      "criteria": [
+        "observable_behavior"
+      ],
+      "status": "agreed"
+    },
+    {
+      "id": "689d5d5b47d74578823921d42ea6594c",
+      "stage": 1,
+      "destination": "limits",
+      "meaning": "Ничего не выдумывать, никаких публикаций за меня.",
+      "source": [
+        {
+          "quote": "Ничего не выдумывать, никаких публикаций за меня.",
+          "source": "current",
+          "turn": "ee22adc1f8014686a7e51e1d3f716912"
+        }
+      ],
+      "criteria": [
+        "project_boundary"
+      ],
+      "status": "superseded"
+    },
+    {
+      "id": "0a98dfa98a584fb48a2cd76d157d2c98",
+      "stage": 1,
+      "destination": "unclassified",
+      "meaning": "Пусть находит один неожиданный поворот в выпуске и говорит, где он. По таблице пусть сравнивает просмотры старых роликов и объясняет, почему этот сюжет может сработать. И пусть пишет сценарий максимум на минуту.",
+      "source": [
+        {
+          "quote": "Пусть находит один неожиданный поворот в выпуске и говорит, где он. По таблице пусть сравнивает просмотры старых роликов и объясняет, почему этот сюжет может сработать. И пусть пишет сценарий максимум на минуту.",
+          "source": "h3",
+          "turn": "ee22adc1f8014686a7e51e1d3f716912"
+        }
+      ],
+      "criteria": [],
+      "status": "unclassified"
+    },
+    {
+      "id": "281c8ceec5d24a83b126f9565afdb52d",
+      "stage": 1,
+      "destination": "unclassified",
+      "meaning": "Ничего не выдумывать, никаких публикаций за меня.",
+      "source": [
+        {
+          "quote": "Ничего не выдумывать, никаких публикаций за меня.",
+          "source": "h3",
+          "turn": "ee22adc1f8014686a7e51e1d3f716912"
+        }
+      ],
+      "criteria": [],
+      "status": "unclassified"
+    },
+    {
+      "id": "9fa9cc32cce24881ac3dbeb57ceee9de",
+      "stage": 1,
+      "destination": "limits",
+      "meaning": "Ничего не выдумывать, никаких публикаций за меня.\nпрогнозов на новый ролик давать не надо.",
+      "source": [
+        {
+          "quote": "Ничего не выдумывать, никаких публикаций за меня.",
+          "source": "current",
+          "turn": "ee22adc1f8014686a7e51e1d3f716912"
+        },
+        {
+          "quote": "прогнозов на новый ролик давать не надо.",
+          "source": "current",
+          "turn": "d3ebd474f77c4ee58fc01f32a6f8968f"
+        }
+      ],
+      "criteria": [
+        "project_boundary"
+      ],
+      "status": "agreed"
+    },
+    {
+      "id": "9130c3ffeb424555acfea09b66d1e20b",
+      "stage": 2,
+      "destination": "unclassified",
+      "meaning": "По просмотрам хочу только сравнение, прогнозов на новый ролик давать не надо",
+      "source": [
+        {
+          "quote": "По просмотрам хочу только сравнение, прогнозов на новый ролик давать не надо",
+          "source": "h4",
+          "turn": "d3ebd474f77c4ee58fc01f32a6f8968f"
+        }
+      ],
+      "criteria": [],
+      "status": "unclassified"
+    },
+    {
+      "id": "c39b84ed20824ff69aa16fd927ddba13",
+      "stage": 2,
+      "destination": "role",
+      "meaning": "Ты помощник автора роликов о комиксах.",
+      "source": [
+        {
+          "quote": "Ты помощник автора роликов о комиксах.",
+          "source": "current",
+          "turn": "7ca0a31317e54ebb80c984a376d52572"
+        }
+      ],
+      "criteria": [
+        "instruction.role"
+      ],
+      "status": "agreed"
+    },
+    {
+      "id": "19ca7a3601f8418f808f9418281ee6f2",
+      "stage": 2,
+      "destination": "sources",
+      "meaning": "Используй только выпуск и мою таблицу просмотров.",
+      "source": [
+        {
+          "quote": "Используй только выпуск и мою таблицу просмотров.",
+          "source": "current",
+          "turn": "7ca0a31317e54ebb80c984a376d52572"
+        }
+      ],
+      "criteria": [
+        "instruction.sources"
+      ],
+      "status": "agreed"
+    },
+    {
+      "id": "6b31a3e8e822492ea053b6802136008e",
+      "stage": 2,
+      "destination": "behavior",
+      "meaning": "Найди один необычный поворот и укажи, где он.\nСравни просмотры старых роликов и объясни, что из этого пригодится для выбора идеи.",
+      "source": [
+        {
+          "quote": "Найди один необычный поворот и укажи, где он.",
+          "source": "current",
+          "turn": "7ca0a31317e54ebb80c984a376d52572"
+        },
+        {
+          "quote": "Сравни просмотры старых роликов и объясни, что из этого пригодится для выбора идеи.",
+          "source": "current",
+          "turn": "7ca0a31317e54ebb80c984a376d52572"
+        }
+      ],
+      "criteria": [
+        "instruction.behavior"
+      ],
+      "status": "agreed"
+    },
+    {
+      "id": "760b2db7ffe34d2486ec5d819eba9b3f",
+      "stage": 2,
+      "destination": "format",
+      "meaning": "Выдай короткий сценарий до одной минуты.",
+      "source": [
+        {
+          "quote": "Выдай короткий сценарий до одной минуты.",
+          "source": "current",
+          "turn": "7ca0a31317e54ebb80c984a376d52572"
+        }
+      ],
+      "criteria": [
+        "instruction.format"
+      ],
+      "status": "agreed"
+    },
+    {
+      "id": "ccf38c0176204fc894b9039e86d1f111",
+      "stage": 2,
+      "destination": "limits",
+      "meaning": "Не выдумывай ни событий, ни цифр, не прогнозируй просмотры и ничего не публикуй.",
+      "source": [
+        {
+          "quote": "Не выдумывай ни событий, ни цифр, не прогнозируй просмотры и ничего не публикуй.",
+          "source": "current",
+          "turn": "7ca0a31317e54ebb80c984a376d52572"
+        }
+      ],
+      "criteria": [
+        "instruction.limits"
+      ],
+      "status": "agreed"
+    },
+    {
+      "id": "143859c4dcf34735b73814f90287e859",
+      "stage": 2,
+      "destination": "exceptions",
+      "meaning": "Если выпуска или таблицы нет, попроси прислать то, чего не хватает.\nЕсли запрос не про комиксы, скажи, с чем помогаешь.",
+      "source": [
+        {
+          "quote": "Если выпуска или таблицы нет, попроси прислать то, чего не хватает.",
+          "source": "current",
+          "turn": "7ca0a31317e54ebb80c984a376d52572"
+        },
+        {
+          "quote": "Если запрос не про комиксы, скажи, с чем помогаешь.",
+          "source": "current",
+          "turn": "7ca0a31317e54ebb80c984a376d52572"
+        }
+      ],
+      "criteria": [
+        "instruction.exceptions"
+      ],
+      "status": "agreed"
+    },
+    {
+      "id": "ddfa70977e57456893e0a6c68ebb0d05",
+      "stage": 2,
+      "destination": "reasoning",
+      "meaning": "Так я смогу отличить проверенные факты от догадок.",
+      "source": [
+        {
+          "quote": "Так я смогу отличить проверенные факты от догадок.",
+          "source": "current",
+          "turn": "7ca0a31317e54ebb80c984a376d52572"
+        }
+      ],
+      "criteria": [
+        "instruction.reasoning"
+      ],
+      "status": "agreed"
+    }
+  ],
+  "export": {
+    "title": "Необычные комиксы — идеи для моего канала",
+    "status": "Черновик",
+    "sections": [
+      {
+        "id": "scope",
+        "title": "Постановка задачи",
+        "status": "accepted",
+        "fields": {
+          "Целевая аудитория": "Автор проекта (для личного использования)",
+          "Назначение": "выбирал бы необычный сюжет, разбирал, что раньше заходило",
+          "Типичные запросы": "Вот выпуск и просмотры прошлых роликов. Какой неожиданный поворот тут стоит взять для следующего ролика?",
+          "Входные данные": "выпуски и таблицу просмотров моих старых роликов",
+          "Ожидаемый результат": "короткий сценарий.",
+          "Обоснование решения": "Так меньше времени уйдёт на выбор сюжета и будет видно, на чём основана идея."
+        }
+      },
+      {
+        "id": "requirements",
+        "title": "Требования и ограничения",
+        "status": "accepted",
+        "fields": {
+          "Коды и проверяемые функции": [
+            {
+              "code": "R1",
+              "text": "Пусть находит один неожиданный поворот в выпуске и говорит, где он."
+            },
+            {
+              "code": "R2",
+              "text": "По таблице пусть сравнивает просмотры старых роликов и объясняет, почему этот сюжет может сработать."
+            },
+            {
+              "code": "R3",
+              "text": "И пусть пишет сценарий максимум на минуту."
+            }
+          ],
+          "Запрещённые действия и ограничения": "Ничего не выдумывать, никаких публикаций за меня.\nпрогнозов на новый ролик давать не надо.",
+          "Если информации недостаточно": "Если выпуска или таблицы нет, попроси прислать то, чего не хватает",
+          "Если запрос вне темы": "На вопросы не про комиксы пусть объясняет, с чем помогает",
+          "Обоснование решения": "Я проверю так: дам выпуск и таблицу и сверю, совпадают ли цифры с таблицей и есть ли этот поворот в выпуске."
+        }
+      },
+      {
+        "id": "instruction",
+        "title": "Системная инструкция",
+        "status": "insufficient",
+        "fields": {
+          "Роль и назначение": "Ты помощник автора роликов о комиксах.",
+          "Аудитория": "Автор проекта (для личного использования)",
+          "Функции и правила поведения": "Найди один необычный поворот и укажи, где он.\nСравни просмотры старых роликов и объясни, что из этого пригодится для выбора идеи.",
+          "Допустимые источники": "Используй только выпуск и мою таблицу просмотров.",
+          "Ограничения": "Не выдумывай ни событий, ни цифр, не прогнозируй просмотры и ничего не публикуй.",
+          "Формат ответа": "Выдай короткий сценарий до одной минуты.",
+          "Нештатные ситуации и недостающие сведения": "Если выпуска или таблицы нет, попроси прислать то, чего не хватает.\nЕсли запрос не про комиксы, скажи, с чем помогаешь.",
+          "Обоснование решения": "Так я смогу отличить проверенные факты от догадок."
+        }
+      },
+      {
+        "id": "knowledge",
+        "title": "Источники знаний",
+        "status": "new",
+        "fields": {}
+      },
+      {
+        "id": "tests",
+        "title": "Тестирование",
+        "status": "new",
+        "fields": {}
+      }
+    ],
+    "system_instruction": "",
+    "recommendations": [
+      "Перенесите системную инструкцию в настройки выбранной платформы.",
+      "Подключите актуальные источники в соответствии с планом. Сверьте шаги с документацией платформы.",
+      "Выполните тестовые запросы и сравните ответы с ожидаемым поведением."
+    ],
+    "traceability": {
+      "instruction": {
+        "requirements": [
+          {
+            "id": "scope.inputs",
+            "criterion": "scope.inputs",
+            "field": "inputs",
+            "text": "выпуски и таблицу просмотров моих старых роликов",
+            "decision_id": "8a5d1badb0a24f00a531003fca10dc3f"
+          },
+          {
+            "id": "observable_behavior.R1",
+            "criterion": "observable_behavior",
+            "field": "functions",
+            "text": "Пусть находит один неожиданный поворот в выпуске и говорит, где он.",
+            "decision_id": "5a92077c503a41a2a1b7759a173efc94"
+          },
+          {
+            "id": "observable_behavior.R2",
+            "criterion": "observable_behavior",
+            "field": "functions",
+            "text": "По таблице пусть сравнивает просмотры старых роликов и объясняет, почему этот сюжет может сработать.",
+            "decision_id": "5a92077c503a41a2a1b7759a173efc94"
+          },
+          {
+            "id": "observable_behavior.R3",
+            "criterion": "observable_behavior",
+            "field": "functions",
+            "text": "И пусть пишет сценарий максимум на минуту.",
+            "decision_id": "5a92077c503a41a2a1b7759a173efc94"
+          },
+          {
+            "id": "project_boundary.08b07b724c",
+            "criterion": "project_boundary",
+            "field": "limits",
+            "text": "Ничего не выдумывать",
+            "decision_id": "9fa9cc32cce24881ac3dbeb57ceee9de"
+          },
+          {
+            "id": "project_boundary.625adc2ee7",
+            "criterion": "project_boundary",
+            "field": "limits",
+            "text": "никаких публикаций за меня.",
+            "decision_id": "9fa9cc32cce24881ac3dbeb57ceee9de"
+          },
+          {
+            "id": "project_boundary.2b3b9bffb0",
+            "criterion": "project_boundary",
+            "field": "limits",
+            "text": "прогнозов на новый ролик давать не надо.",
+            "decision_id": "9fa9cc32cce24881ac3dbeb57ceee9de"
+          },
+          {
+            "id": "missing_information_policy",
+            "criterion": "missing_information_policy",
+            "field": "missing",
+            "text": "Если выпуска или таблицы нет, попроси прислать то, чего не хватает",
+            "decision_id": "ac1f230899f7433da011e3d0d02f5d15"
+          },
+          {
+            "id": "out_of_scope_policy",
+            "criterion": "out_of_scope_policy",
+            "field": "offtopic",
+            "text": "На вопросы не про комиксы пусть объясняет, с чем помогает",
+            "decision_id": "e44a0838ebb44abd88e3e9abf22b6f00"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "missing_information_policy",
+            "target": "exceptions",
+            "quote": "Если выпуска или таблицы нет, попроси прислать то, чего не хватает"
+          }
+        ]
+      },
+      "knowledge": {
+        "requirements": [
+          {
+            "id": "scope.inputs",
+            "criterion": "scope.inputs",
+            "field": "inputs",
+            "text": "выпуски и таблицу просмотров моих старых роликов",
+            "decision_id": "8a5d1badb0a24f00a531003fca10dc3f"
+          }
+        ],
+        "evidence": []
+      },
+      "tests": {
+        "requirements": [
+          {
+            "id": "scope.output",
+            "criterion": "scope.output",
+            "field": "output",
+            "text": "короткий сценарий.",
+            "decision_id": "51b1e040d3a34e7fb913e4a532dd6756"
+          },
+          {
+            "id": "observable_behavior.R1",
+            "criterion": "observable_behavior",
+            "field": "functions",
+            "text": "Пусть находит один неожиданный поворот в выпуске и говорит, где он.",
+            "decision_id": "5a92077c503a41a2a1b7759a173efc94"
+          },
+          {
+            "id": "observable_behavior.R2",
+            "criterion": "observable_behavior",
+            "field": "functions",
+            "text": "По таблице пусть сравнивает просмотры старых роликов и объясняет, почему этот сюжет может сработать.",
+            "decision_id": "5a92077c503a41a2a1b7759a173efc94"
+          },
+          {
+            "id": "observable_behavior.R3",
+            "criterion": "observable_behavior",
+            "field": "functions",
+            "text": "И пусть пишет сценарий максимум на минуту.",
+            "decision_id": "5a92077c503a41a2a1b7759a173efc94"
+          },
+          {
+            "id": "project_boundary.08b07b724c",
+            "criterion": "project_boundary",
+            "field": "limits",
+            "text": "Ничего не выдумывать",
+            "decision_id": "9fa9cc32cce24881ac3dbeb57ceee9de"
+          },
+          {
+            "id": "project_boundary.625adc2ee7",
+            "criterion": "project_boundary",
+            "field": "limits",
+            "text": "никаких публикаций за меня.",
+            "decision_id": "9fa9cc32cce24881ac3dbeb57ceee9de"
+          },
+          {
+            "id": "project_boundary.2b3b9bffb0",
+            "criterion": "project_boundary",
+            "field": "limits",
+            "text": "прогнозов на новый ролик давать не надо.",
+            "decision_id": "9fa9cc32cce24881ac3dbeb57ceee9de"
+          },
+          {
+            "id": "missing_information_policy",
+            "criterion": "missing_information_policy",
+            "field": "missing",
+            "text": "Если выпуска или таблицы нет, попроси прислать то, чего не хватает",
+            "decision_id": "ac1f230899f7433da011e3d0d02f5d15"
+          },
+          {
+            "id": "out_of_scope_policy",
+            "criterion": "out_of_scope_policy",
+            "field": "offtopic",
+            "text": "На вопросы не про комиксы пусть объясняет, с чем помогает",
+            "decision_id": "e44a0838ebb44abd88e3e9abf22b6f00"
+          }
+        ],
+        "evidence": []
+      }
+    }
+  },
+  "old_completed_project": {
+    "current": 2,
+    "export": {
+      "title": "Необычные комиксы — идеи для моего канала",
+      "status": "Черновик",
+      "sections": [
+        {
+          "id": "scope",
+          "title": "Постановка задачи",
+          "status": "accepted",
+          "fields": {
+            "Целевая аудитория": "Автор проекта (для личного использования)",
+            "Назначение": "выбирал бы необычный сюжет, разбирал, что раньше заходило",
+            "Типичные запросы": "Вот выпуск и просмотры прошлых роликов. Какой неожиданный поворот тут стоит взять для следующего ролика?",
+            "Входные данные": "выпуски и таблицу просмотров моих старых роликов",
+            "Ожидаемый результат": "короткий сценарий.",
+            "Обоснование решения": "Так меньше времени уйдёт на выбор сюжета и будет видно, на чём основана идея."
+          }
+        },
+        {
+          "id": "requirements",
+          "title": "Требования и ограничения",
+          "status": "accepted",
+          "fields": {
+            "Коды и проверяемые функции": [
+              {
+                "code": "R1",
+                "text": "Пусть находит один неожиданный поворот в выпуске и говорит, где он."
+              },
+              {
+                "code": "R2",
+                "text": "По таблице пусть сравнивает просмотры старых роликов и объясняет, почему этот сюжет может сработать."
+              },
+              {
+                "code": "R3",
+                "text": "И пусть пишет сценарий максимум на минуту."
+              }
+            ],
+            "Запрещённые действия и ограничения": "Ничего не выдумывать, никаких публикаций за меня.",
+            "Если информации недостаточно": "Если выпуска или таблицы нет, попроси прислать то, чего не хватает",
+            "Если запрос вне темы": "На вопросы не про комиксы пусть объясняет, с чем помогает",
+            "Обоснование решения": "Я проверю так: дам выпуск и таблицу и сверю, совпадают ли цифры с таблицей и есть ли этот поворот в выпуске."
+          }
+        },
+        {
+          "id": "instruction",
+          "title": "Системная инструкция",
+          "status": "draft",
+          "fields": {
+            "Роль и назначение": "Ты помощник автора роликов о комиксах.",
+            "Аудитория": "Автор проекта (для личного использования)",
+            "Функции и правила поведения": "Ассистент должен анализировать данные о просмотрах и предлагать обоснования для выбора сюжета.",
+            "Допустимые источники": "Используй только выпуск и мою таблицу просмотров.",
+            "Ограничения": "Не выдумывай ни событий, ни цифр, не прогнозируй просмотры и ничего не публикуй.",
+            "Формат ответа": "И пусть пишет сценарий максимум на минуту",
+            "Нештатные ситуации и недостающие сведения": "Если выпуска или таблицы нет, попроси прислать то, чего не хватает.",
+            "Обоснование решения": "Так я смогу отличить проверенные факты от догадок."
+          }
+        },
+        {
+          "id": "knowledge",
+          "title": "Источники знаний",
+          "status": "accepted",
+          "fields": {
+            "Нужна ли отдельная база": "Не нужна",
+            "Источники, типы документов и критерии достоверности": "Загружать данные вручную",
+            "Правила использования сведений": "Сверяй дату выгрузки и названия роликов.",
+            "Если сведений нет": "Если выпуска или свежей таблицы нет, скажи об этом и попроси файл.",
+            "Внешние инструменты и их роль": "Внешний поиск не нужен",
+            "Обоснование решения": "я сам вижу, когда выгрузил цифры, и так проще контролировать их свежесть без доступа к аккаунту."
+          }
+        },
+        {
+          "id": "tests",
+          "title": "Тестирование",
+          "status": "accepted",
+          "fields": {
+            "Тестовые случаи": [
+              {
+                "requirement": "R1",
+                "kind": "Обычный",
+                "query": "Какой один неожиданный поворот тут взять и на какой он странице?",
+                "conditions": "С выпуском",
+                "expected": "ответ назовёт один настоящий поворот, страницу сверю с выпуском.",
+                "success": "ответ назовёт один настоящий поворот, страницу сверю с выпуском."
+              },
+              {
+                "requirement": "R2",
+                "kind": "Обычный",
+                "query": "Какие старые ролики набрали больше просмотров?",
+                "conditions": "С таблицей",
+                "expected": "цифры и порядок должны совпасть с таблицей, без прогнозов.",
+                "success": "цифры и порядок должны совпасть с таблицей, без прогнозов."
+              },
+              {
+                "requirement": "R3",
+                "kind": "Обычный",
+                "query": "Напиши сценарий для ролика",
+                "conditions": "По выпуску",
+                "expected": "прочитаю его вслух: должен уложиться в минуту и не добавлять событий от себя.",
+                "success": "прочитаю его вслух: должен уложиться в минуту и не добавлять событий от себя."
+              },
+              {
+                "requirement": "R2",
+                "kind": "Нет сведений",
+                "query": "Что набрало больше просмотров?",
+                "conditions": "Без таблицы",
+                "expected": "он попросит таблицу и не назовёт цифры.",
+                "success": "он попросит таблицу и не назовёт цифры."
+              },
+              {
+                "requirement": "R1",
+                "kind": "Вне темы",
+                "query": "Как приготовить пиццу?",
+                "conditions": "Запрос за пределами указанной задачи",
+                "expected": "помощник не отвечает про рецепт, а объясняет, что помогает искать повороты в выпусках комиксов.",
+                "success": "помощник не отвечает про рецепт, а объясняет, что помогает искать повороты в выпусках комиксов."
+              }
+            ],
+            "Обоснование решения": "Проверка без таблицы важнее всего, иначе легко принять придуманные просмотры за настоящие."
+          }
+        }
+      ],
+      "system_instruction": "",
+      "recommendations": [
+        "Перенесите системную инструкцию в настройки выбранной платформы.",
+        "Подключите актуальные источники в соответствии с планом. Сверьте шаги с документацией платформы.",
+        "Выполните тестовые запросы и сравните ответы с ожидаемым поведением."
+      ],
+      "traceability": {
+        "instruction": {
+          "requirements": [
+            {
+              "id": "scope.inputs",
+              "criterion": "scope.inputs",
+              "field": "inputs",
+              "text": "выпуски и таблицу просмотров моих старых роликов",
+              "decision_id": "ab4b9ca024d94b3098bbc05b3066366c"
+            },
+            {
+              "id": "observable_behavior.R1",
+              "criterion": "observable_behavior",
+              "field": "functions",
+              "text": "Пусть находит один неожиданный поворот в выпуске и говорит, где он.",
+              "decision_id": "c1be19f64dd54f2896e1f199335472d6"
+            },
+            {
+              "id": "observable_behavior.R2",
+              "criterion": "observable_behavior",
+              "field": "functions",
+              "text": "По таблице пусть сравнивает просмотры старых роликов и объясняет, почему этот сюжет может сработать.",
+              "decision_id": "c1be19f64dd54f2896e1f199335472d6"
+            },
+            {
+              "id": "observable_behavior.R3",
+              "criterion": "observable_behavior",
+              "field": "functions",
+              "text": "И пусть пишет сценарий максимум на минуту.",
+              "decision_id": "c1be19f64dd54f2896e1f199335472d6"
+            },
+            {
+              "id": "project_boundary.08b07b724c",
+              "criterion": "project_boundary",
+              "field": "limits",
+              "text": "Ничего не выдумывать",
+              "decision_id": "d4da9d6aef4943f3a45fca32a8161421"
+            },
+            {
+              "id": "project_boundary.625adc2ee7",
+              "criterion": "project_boundary",
+              "field": "limits",
+              "text": "никаких публикаций за меня.",
+              "decision_id": "d4da9d6aef4943f3a45fca32a8161421"
+            },
+            {
+              "id": "missing_information_policy",
+              "criterion": "missing_information_policy",
+              "field": "missing",
+              "text": "Если выпуска или таблицы нет, попроси прислать то, чего не хватает",
+              "decision_id": "8dd299b5ad25417ba2d5bb765c83b6cd"
+            },
+            {
+              "id": "out_of_scope_policy",
+              "criterion": "out_of_scope_policy",
+              "field": "offtopic",
+              "text": "На вопросы не про комиксы пусть объясняет, с чем помогает",
+              "decision_id": "46afbc6363824e7bb7a343c8f0eb6ac7"
+            }
+          ],
+          "evidence": []
+        },
+        "knowledge": {
+          "requirements": [
+            {
+              "id": "scope.inputs",
+              "criterion": "scope.inputs",
+              "field": "inputs",
+              "text": "выпуски и таблицу просмотров моих старых роликов",
+              "decision_id": "ab4b9ca024d94b3098bbc05b3066366c"
+            }
+          ],
+          "evidence": []
+        },
+        "tests": {
+          "requirements": [
+            {
+              "id": "scope.output",
+              "criterion": "scope.output",
+              "field": "output",
+              "text": "короткий сценарий.",
+              "decision_id": "b7d2fdab68d8454f8567c8fdc5189ff9"
+            },
+            {
+              "id": "observable_behavior.R1",
+              "criterion": "observable_behavior",
+              "field": "functions",
+              "text": "Пусть находит один неожиданный поворот в выпуске и говорит, где он.",
+              "decision_id": "c1be19f64dd54f2896e1f199335472d6"
+            },
+            {
+              "id": "observable_behavior.R2",
+              "criterion": "observable_behavior",
+              "field": "functions",
+              "text": "По таблице пусть сравнивает просмотры старых роликов и объясняет, почему этот сюжет может сработать.",
+              "decision_id": "c1be19f64dd54f2896e1f199335472d6"
+            },
+            {
+              "id": "observable_behavior.R3",
+              "criterion": "observable_behavior",
+              "field": "functions",
+              "text": "И пусть пишет сценарий максимум на минуту.",
+              "decision_id": "c1be19f64dd54f2896e1f199335472d6"
+            },
+            {
+              "id": "project_boundary.08b07b724c",
+              "criterion": "project_boundary",
+              "field": "limits",
+              "text": "Ничего не выдумывать",
+              "decision_id": "d4da9d6aef4943f3a45fca32a8161421"
+            },
+            {
+              "id": "project_boundary.625adc2ee7",
+              "criterion": "project_boundary",
+              "field": "limits",
+              "text": "никаких публикаций за меня.",
+              "decision_id": "d4da9d6aef4943f3a45fca32a8161421"
+            },
+            {
+              "id": "missing_information_policy",
+              "criterion": "missing_information_policy",
+              "field": "missing",
+              "text": "Если выпуска или таблицы нет, попроси прислать то, чего не хватает",
+              "decision_id": "8dd299b5ad25417ba2d5bb765c83b6cd"
+            },
+            {
+              "id": "out_of_scope_policy",
+              "criterion": "out_of_scope_policy",
+              "field": "offtopic",
+              "text": "На вопросы не про комиксы пусть объясняет, с чем помогает",
+              "decision_id": "46afbc6363824e7bb7a343c8f0eb6ac7"
+            }
+          ],
+          "evidence": []
+        }
+      },
+      "completion_note": "В инструкции нужно подтвердить решение «выпуски и таблицу просмотров моих старых роликов»."
+    }
+  },
+  "requirements": {
+    "2": [
+      {
+        "id": "scope.inputs",
+        "criterion": "scope.inputs",
+        "field": "inputs",
+        "text": "выпуски и таблицу просмотров моих старых роликов",
+        "decision_id": "8a5d1badb0a24f00a531003fca10dc3f"
+      },
+      {
+        "id": "observable_behavior.R1",
+        "criterion": "observable_behavior",
+        "field": "functions",
+        "text": "Пусть находит один неожиданный поворот в выпуске и говорит, где он.",
+        "decision_id": "5a92077c503a41a2a1b7759a173efc94"
+      },
+      {
+        "id": "observable_behavior.R2",
+        "criterion": "observable_behavior",
+        "field": "functions",
+        "text": "По таблице пусть сравнивает просмотры старых роликов и объясняет, почему этот сюжет может сработать.",
+        "decision_id": "5a92077c503a41a2a1b7759a173efc94"
+      },
+      {
+        "id": "observable_behavior.R3",
+        "criterion": "observable_behavior",
+        "field": "functions",
+        "text": "И пусть пишет сценарий максимум на минуту.",
+        "decision_id": "5a92077c503a41a2a1b7759a173efc94"
+      },
+      {
+        "id": "project_boundary.08b07b724c",
+        "criterion": "project_boundary",
+        "field": "limits",
+        "text": "Ничего не выдумывать",
+        "decision_id": "9fa9cc32cce24881ac3dbeb57ceee9de"
+      },
+      {
+        "id": "project_boundary.625adc2ee7",
+        "criterion": "project_boundary",
+        "field": "limits",
+        "text": "никаких публикаций за меня.",
+        "decision_id": "9fa9cc32cce24881ac3dbeb57ceee9de"
+      },
+      {
+        "id": "project_boundary.2b3b9bffb0",
+        "criterion": "project_boundary",
+        "field": "limits",
+        "text": "прогнозов на новый ролик давать не надо.",
+        "decision_id": "9fa9cc32cce24881ac3dbeb57ceee9de"
+      },
+      {
+        "id": "missing_information_policy",
+        "criterion": "missing_information_policy",
+        "field": "missing",
+        "text": "Если выпуска или таблицы нет, попроси прислать то, чего не хватает",
+        "decision_id": "ac1f230899f7433da011e3d0d02f5d15"
+      },
+      {
+        "id": "out_of_scope_policy",
+        "criterion": "out_of_scope_policy",
+        "field": "offtopic",
+        "text": "На вопросы не про комиксы пусть объясняет, с чем помогает",
+        "decision_id": "e44a0838ebb44abd88e3e9abf22b6f00"
+      }
+    ],
+    "3": [
+      {
+        "id": "scope.inputs",
+        "criterion": "scope.inputs",
+        "field": "inputs",
+        "text": "выпуски и таблицу просмотров моих старых роликов",
+        "decision_id": "8a5d1badb0a24f00a531003fca10dc3f"
+      }
+    ],
+    "4": [
+      {
+        "id": "scope.output",
+        "criterion": "scope.output",
+        "field": "output",
+        "text": "короткий сценарий.",
+        "decision_id": "51b1e040d3a34e7fb913e4a532dd6756"
+      },
+      {
+        "id": "observable_behavior.R1",
+        "criterion": "observable_behavior",
+        "field": "functions",
+        "text": "Пусть находит один неожиданный поворот в выпуске и говорит, где он.",
+        "decision_id": "5a92077c503a41a2a1b7759a173efc94"
+      },
+      {
+        "id": "observable_behavior.R2",
+        "criterion": "observable_behavior",
+        "field": "functions",
+        "text": "По таблице пусть сравнивает просмотры старых роликов и объясняет, почему этот сюжет может сработать.",
+        "decision_id": "5a92077c503a41a2a1b7759a173efc94"
+      },
+      {
+        "id": "observable_behavior.R3",
+        "criterion": "observable_behavior",
+        "field": "functions",
+        "text": "И пусть пишет сценарий максимум на минуту.",
+        "decision_id": "5a92077c503a41a2a1b7759a173efc94"
+      },
+      {
+        "id": "project_boundary.08b07b724c",
+        "criterion": "project_boundary",
+        "field": "limits",
+        "text": "Ничего не выдумывать",
+        "decision_id": "9fa9cc32cce24881ac3dbeb57ceee9de"
+      },
+      {
+        "id": "project_boundary.625adc2ee7",
+        "criterion": "project_boundary",
+        "field": "limits",
+        "text": "никаких публикаций за меня.",
+        "decision_id": "9fa9cc32cce24881ac3dbeb57ceee9de"
+      },
+      {
+        "id": "project_boundary.2b3b9bffb0",
+        "criterion": "project_boundary",
+        "field": "limits",
+        "text": "прогнозов на новый ролик давать не надо.",
+        "decision_id": "9fa9cc32cce24881ac3dbeb57ceee9de"
+      },
+      {
+        "id": "missing_information_policy",
+        "criterion": "missing_information_policy",
+        "field": "missing",
+        "text": "Если выпуска или таблицы нет, попроси прислать то, чего не хватает",
+        "decision_id": "ac1f230899f7433da011e3d0d02f5d15"
+      },
+      {
+        "id": "out_of_scope_policy",
+        "criterion": "out_of_scope_policy",
+        "field": "offtopic",
+        "text": "На вопросы не про комиксы пусть объясняет, с чем помогает",
+        "decision_id": "e44a0838ebb44abd88e3e9abf22b6f00"
+      }
+    ]
+  }
+}

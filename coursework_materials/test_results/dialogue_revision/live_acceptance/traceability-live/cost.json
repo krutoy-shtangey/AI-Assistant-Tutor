@@ -1,0 +1,32 @@
+{
+  "added_rub": "7.9152",
+  "with_reserves": "311.71977652",
+  "limit": "318.80457652",
+  "requests": 4,
+  "preflight": [
+    {
+      "test": "explicit-decisions",
+      "input_tokens": 1471,
+      "output_cap": 850,
+      "reserve_rub": "2.9388"
+    },
+    {
+      "test": "explicit-decisions",
+      "input_tokens": 834,
+      "output_cap": 850,
+      "reserve_rub": "2.1744"
+    },
+    {
+      "test": "missing-instruction-rule",
+      "input_tokens": 1848,
+      "output_cap": 850,
+      "reserve_rub": "3.3912"
+    },
+    {
+      "test": "uncovered-test-limit",
+      "input_tokens": 1971,
+      "output_cap": 850,
+      "reserve_rub": "3.5388"
+    }
+  ]
+}

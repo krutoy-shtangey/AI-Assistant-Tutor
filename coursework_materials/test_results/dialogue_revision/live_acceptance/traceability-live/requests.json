@@ -1,0 +1,46 @@
+[
+  {
+    "test": "explicit-decisions",
+    "estimated_input_tokens": 1471,
+    "limit": 850,
+    "status": "ok",
+    "reserve_rub": "2.0256",
+    "seconds": 3.43,
+    "phase": null,
+    "input_tokens": 1471,
+    "output_tokens": 217
+  },
+  {
+    "test": "explicit-decisions",
+    "estimated_input_tokens": 834,
+    "limit": 850,
+    "status": "ok",
+    "reserve_rub": "1.0956",
+    "seconds": 1.387,
+    "phase": null,
+    "input_tokens": 834,
+    "output_tokens": 79
+  },
+  {
+    "test": "missing-instruction-rule",
+    "estimated_input_tokens": 1848,
+    "limit": 850,
+    "status": "ok",
+    "reserve_rub": "2.3364",
+    "seconds": 2.056,
+    "phase": null,
+    "input_tokens": 1848,
+    "output_tokens": 99
+  },
+  {
+    "test": "uncovered-test-limit",
+    "estimated_input_tokens": 1971,
+    "limit": 850,
+    "status": "ok",
+    "reserve_rub": "2.4576",
+    "seconds": 1.467,
+    "phase": null,
+    "input_tokens": 1971,
+    "output_tokens": 77
+  }
+]

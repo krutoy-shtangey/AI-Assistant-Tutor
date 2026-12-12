@@ -262,7 +262,10 @@ function guidanceBlock(step) {
     return `<section class="action-card prompt"><h2>${heading}</h2>
       <dl class="stage-summary">${changes.map(change => {
         const label = stageFields(change.stage).find(([key]) => key === change.field)?.[1];
-        return `<div><dt>${esc(label)}</dt><dd>${fieldSummary(change.value)}</dd></div>`;
+        const previous = state.project.steps[change.stage].draft[change.field];
+        const before = previous && (!Array.isArray(previous) || previous.length)
+          ? `<dd><strong>Сейчас</strong> ${fieldSummary(previous)}</dd>` : "";
+        return `<div><dt>${esc(label)}</dt>${before}<dd><strong>Предложение</strong> ${fieldSummary(change.value)}</dd></div>`;
       }).join("")}</dl>
       <div class="row">${button("Подтвердить", "confirm", "primary", busy())}
         ${button("Оставить как есть", "dismiss", "ghost", busy())}</div></section>`;
@@ -309,7 +312,8 @@ function tailMarkup() {
       button("Повторить запрос", "retry-guide", "", `data-turn="${esc(lastTurn.turn)}"${busy()}`), "error") : "";
   const failure = state.failed ? `<div class="prompt"><p class="inline-error" role="alert">${esc(state.failed.message)}</p>
       ${state.failed.retry ? `<div>${button("Повторить", "retry-network", "", busy())}</div>` : ""}</div>` : "";
-  return pending + retry + failure + reportBlock(project.steps[index]) + guidanceBlock(project.steps[index]);
+  const step = project.steps[index];
+  return pending + retry + failure + (step.proposal ? "" : reportBlock(step)) + guidanceBlock(step);
 }
 function renderThread() {
   const {project, index} = state;

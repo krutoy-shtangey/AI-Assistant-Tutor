@@ -13,8 +13,9 @@ from app.learning.course import DIAGNOSTIC_QUESTIONS, DIAGNOSTIC_TASK, LEVELS, S
 from app.learning.dialogue import KINDS, SOURCES, WRITING_KINDS, clarification, learning_hint, meaningless, plan_turn, source_links
 from app.learning.discussion import (
     PERSONAL_USER, asks_for_options, contextual_answer, discussion_guidance, discussion_plan,
-    displayed_discussion_question, finish_discussion, lesson_state, personal_project, previous_choice_for_revision,
-    question_matches_lesson, readiness_issues, recover_personal_audience, unsuitable_question, upgrade,
+    displayed_discussion_question, example_match, exercise_focus, exercise_question, finish_discussion, lesson_state, personal_project,
+    previous_choice_for_revision, question_matches_lesson, readiness_issues, recent_example, recover_personal_audience,
+    unsuitable_question, upgrade,
 )
 from app.learning.guidance import HELP, fields, next_question
 from app.learning.knowledge import for_stage
@@ -175,10 +176,14 @@ class Tutor:
                                                                     for item in review.get("remarks", [])))))
                 needs_revision = (review.get("status") in {"insufficient", "revise"}
                                   and review.get("origin") != "model_error" and not replaced_review)
-                public["ready_for_review"] = not (issues or needs_revision)
+                pending = project["steps"][index].get("proposal")
+                public["ready_for_review"] = not (issues or needs_revision or pending)
                 last = next((msg for msg in reversed(project["messages"])
                              if msg["stage"] == index and msg["role"] == "user"), None)
-                if issues and any(draft.values()) and not (last and (last.get("intent") or asks_for_options(last["text"]))):
+                last_reply = next((msg for msg in reversed(project["messages"])
+                                   if msg["stage"] == index and msg["role"] == "tutor"), {})
+                if (issues and not pending and any(draft.values()) and not last_reply.get("exercise_example")
+                        and not (last and (last.get("intent") or asks_for_options(last["text"])))):
                     public["review_guidance"] = discussion_guidance(project,index,issues)
                 if message := project["steps"][index].get("completion_note"):
                     public["review_guidance"] = message
@@ -524,7 +529,7 @@ class Tutor:
             if project.get("discussion") and (next_stage := current(project)) < len(STAGES):
                 draft = projected_draft(project,next_stage)
                 issues = readiness_issues(project,next_stage,draft)
-                continuation = (discussion_guidance(project,next_stage,issues) if issues
+                continuation = ("Правка применена. " + discussion_guidance(project,next_stage,issues) if issues
                                 else "Теперь проверь, согласуются ли обновлённые решения с остальной работой.")
                 project["messages"].append({
                     "role":"tutor", "stage":next_stage, "discussion_turn":True,
@@ -584,6 +589,10 @@ class Tutor:
                         draft, _, gaps = lesson_state(project,index)
                         if question_matches_lesson(project,index,resume,draft,gaps):
                             question = resume
+                    if not question and index == 1 and (focus := exercise_focus(project,index)) in {"functions","reasoning"}:
+                        _, issues, _ = lesson_state(project,index)
+                        if issues:
+                            question = exercise_question(index,focus,discussion_guidance(project,index,issues))
                 user.update(discussion=True, decision_evidence=False, answer_question=question)
             last_prompt = next((m for m in reversed(messages) if m["stage"] == index and m.get("question_field")), {})
             if question and (not project.get("discussion") or question == displayed) and (question["field"] != last_prompt.get("question_field") or
@@ -628,18 +637,23 @@ class Tutor:
                     if question and question["field"] == "inputs":
                         entry["question_field"] = "inputs"
                 elif project.get("discussion") and isinstance(self.model, RemoteModel):
-                    selected, reference = contextual_answer(text,question) if not intent else (None,False)
-                    if reference:
+                    focus = exercise_focus(project,index,question)
+                    example = (recent_example(project,index,focus) if not intent and not (question or {}).get("choices")
+                               and not project["steps"][index].get("proposal") else None)
+                    extra = example_match(text,example)
+                    selected, reference = contextual_answer(text,question) if not intent and extra is None else (None,False)
+                    if extra == "":
+                        analysis = {"kind":"answer","changes":[]}
+                    elif reference:
                         analysis = {"kind":"answer" if selected else "uncertain","changes":[]}
                     else:
                         analysis = cached_analysis or self.model.discuss(self.redact(project), index, text, question, turn, intent)
-                    plan = discussion_plan(project, index, text, self.redact(analysis), turn, intent, question)
+                    plan = discussion_plan(project, index, text, self.redact(analysis), turn, intent, question, example)
                     response = analysis
-                    if plan["proposal"] and not plan["teaching"]:
-                        response = {"reply":"Сравни предлагаемую правку с текущим решением в карточке. "
-                                            "Подтверди её, если хочешь применить."}
-                    elif (not reference and not plan["unresolved_reference"] and plan["kind"] not in {"off_topic", "explain"}
-                          and not cancelled()):
+                    waiting = (plan["proposal"] or project["steps"][index].get("proposal")) and not plan["teaching"]
+                    if (not waiting and not reference and not plan["unresolved_reference"]
+                            and plan["kind"] not in {"off_topic", "explain"} and not plan["adopted_example"]
+                            and not cancelled()):
                         try:
                             response = self.model.respond_to_discussion(self.redact(project), index, text, question, turn, plan)
                         except ModelError:
@@ -759,6 +773,10 @@ class Tutor:
             following = plan["next_question"]
             if plan.get("discussion"):
                 entry["discussion_turn"] = True
+                if plan.get("exercise_example"):
+                    entry["exercise_example"] = plan["exercise_example"]
+                if plan.get("adopted_example"):
+                    user["adopted_example"] = plan["adopted_example"]
                 step = project["steps"][index]
                 remember_unclassified(project,plan["unknown_decisions"])
                 for target, patch in plan["patches"].items():

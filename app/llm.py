@@ -12,10 +12,10 @@ from urllib.request import HTTPHandler, HTTPRedirectHandler, HTTPSHandler, Reque
 
 from app.learning.adaptive import clean_decision, knowledge_decision, open_decisions
 from app.learning.course import LEVELS, STAGES, TEST_KINDS, criteria
-from app.learning.decisions import clauses, projected_draft, teaching_history
+from app.learning.decisions import clauses, criterion_id, projected_draft, teaching_history
 from app.learning.dialogue import KINDS
 from app.learning.discussion import (
-    DECISION_SECTIONS, asks_for_options, discussion_history, mentor_payload, model_context, personal_project,
+    DECISION_SECTIONS, asks_for_options, discussion_history, exercise_focus, mentor_payload, model_context, personal_project,
     prospective_project, wants_explanation,
 )
 from app.learning.guidance import fields
@@ -678,8 +678,13 @@ class RemoteModel:
             task += " " + LATER_STAGE_TEACHING.get(index, "")
             if help_data.get("revision_feedback"):
                 task += " Объясни замечание из revision_feedback и помоги на примере; уже принятые части не пересматривай."
-            structured = options and not (question or {}).get("choices")
-            if structured:
+            offer_choices = options and not (question or {}).get("choices")
+            asks_for_example = clear_help and re.search(r"\bпример\w*\b",message,re.I)
+            focus = (exercise_focus(project,index,question)
+                     if (intent in {"hint","example","simple"} or asks_for_example)
+                     and not (question or {}).get("choices") else None)
+            structured = offer_choices or bool(focus)
+            if offer_choices:
                 task += (" Верни JSON {reply,question}. Если предлагаешь сделать выбор сейчас, "
                          "передай его в question с полями criterion, prompt, choices, allow_multiple и recommended. "
                          "Выбери цель из open_decisions. choices — тексты вариантов в порядке показа, "
@@ -687,6 +692,13 @@ class RemoteModel:
                          "не дублируя список и не предлагая другой выбор. Если выбора нет, question=null.")
             elif question and question.get("choices"):
                 task += " Объясни уже показанные варианты по их номерам. Не меняй порядок и не добавляй новый список."
+            elif focus:
+                help_data["exercise_criterion"] = criterion_id(index,focus)
+                task += (" Верни JSON {reply,example}. Если даёшь один конкретный вариант для exercise_criterion, "
+                         "example содержит criterion (точный exercise_criterion) и quote (дословный фрагмент reply). "
+                         "Для проверяемой функции нужны action и observation, оба дословно в reply. Для теста case "
+                         "содержит requirement,kind,query,conditions,expected,success из показанного примера. "
+                         "Если только объясняешь понятие, example=null. Пример не доказывает понимание ученика.")
             raw = self.send(task,json.dumps(help_data,ensure_ascii=False),structured=structured)
             if structured:
                 try:
@@ -694,8 +706,12 @@ class RemoteModel:
                 except ValueError:
                     result = None
                 if isinstance(result, dict) and response_text(result.get("reply")):
-                    return {"kind":"explain","reply":result["reply"],"changes":[],"question":result.get("question"),
-                            "offers_choices":True}
+                    answer = {"kind":"explain","reply":result["reply"],"changes":[],"question":result.get("question")}
+                    if offer_choices:
+                        answer["offers_choices"] = True
+                    else:
+                        answer["example"] = result.get("example")
+                    return answer
             return {"kind":"explain","reply":raw,"changes":[],"question":None}
         task = (
             "Извлеки утверждённые учеником проектные решения. Ты аналитик текста, а не помощник из проекта. "
@@ -711,7 +727,11 @@ class RemoteModel:
             "Учебный пример записывай только когда ученик использует его для обязательного обоснования или теста. "
             "Аудитория ассистента — те, кто с ним работает, включая автора личного проекта."
         )
-        if index == 2:
+        if index == 1:
+            task += (" Для observable_behavior зафиксируй действие с наблюдаемым результатом. "
+                     "Ответ на behavior_check связывает конкретный запрос и наблюдаемый результат. "
+                     "Не относись к такому ответу как к смене источника или формата.")
+        elif index == 2:
             task += (" project_material — черновик системной инструкции будущего ассистента. "
                      "Распредели по целям instruction: роль, поведение, источники, ограничения, формат, исключения, обоснование. "
                      "Цитируй каждое отдельно, включая случаи нехватки данных и постороннего запроса. "

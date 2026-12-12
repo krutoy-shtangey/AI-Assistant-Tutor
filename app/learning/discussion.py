@@ -5,8 +5,8 @@ from uuid import uuid4
 
 from app.learning.adaptive import clean_decision, knowledge_decision
 from app.learning.decisions import (
-    active_decisions, classify_rule, clauses, criterion_id, learning_criteria, make_decision, projected_draft, requirement_claims,
-    route_decisions, teaching_history, tentative_quote, unresolved_topics,
+    MISSING, OFFTOPIC, active_decisions, classify_rule, clauses, criterion_id, learning_criteria, make_decision,
+    projected_draft, requirement_claims, route_decisions, teaching_history, tentative_quote, unresolved_topics,
 )
 from app.learning.course import STAGES, TEST_KINDS, criteria
 from app.learning.guidance import fields
@@ -335,6 +335,143 @@ def lesson_state(project, index):
     return draft, issues, gaps
 
 
+def exercise_focus(project, index, question=None):
+    """Use the currently assigned decision, or the first actionable course gap."""
+    _, issues, gaps = lesson_state(project, index)
+    if question and not question.get("choices") and question["field"] in gaps:
+        return question["field"]
+    missing = {issue["field"] for issue in issues}
+    if index == 1:
+        for field in ("missing","offtopic","functions"):
+            if field in missing:
+                return field
+    feedback = revision_feedback(project["steps"][index])
+    return next((field for field in [*(note["field"] for note in feedback), *gaps]
+                 if field in decision_fields(index)), None)
+
+
+EXAMPLE_AGREEMENT = re.compile(
+    r"^(?:да(?:[, ]+подходит)?|подходит|давай(?:те)?\s+так|(?:возьм[её]м|бер[её]м|используй(?:те)?)\s+"
+    r"(?:этот\s+)?(?:пример|вариант)|как\s+ты\s+предложил[аи]?)(?:[,.!;]|$)", re.I,
+)
+EXAMPLE_ACTION = re.compile(
+    r"(?:^|\b)(?:действие\s*[:—]\s*|попрос(?:ил[аи]?|ить|и)\s+(?:ассистента|помощника)\s+)(.+?)(?:[.!?]|$)", re.I,
+)
+EXAMPLE_OBSERVATION = re.compile(
+    r"(?:^|\b)(?:признак\s*[:—]\s*|(?:видимым|наблюдаемым)\s+признаком\b[^.!?]*?"
+    r"\b(?:может быть|будет|служит|станет)\s+)(.+?)(?:[.!?]|$)", re.I,
+)
+EXAMPLE_CONDITION = re.compile(r"^(?:(?:но|и)\s+)?(?:только|при условии|при этом|не (?:больше|более|меньше))\b",re.I)
+
+
+def example_material(index, field, reply, raw=None):
+    if not field or not isinstance(reply, str) or not reply:
+        return None
+    raw = raw if isinstance(raw, dict) and raw.get("criterion") == criterion_id(index, field) else {}
+    if field == "functions":
+        action, observation = (raw.get(key) for key in ("action", "observation"))
+        if not (has_content(action) and has_content(observation)
+                and action in reply and observation in reply):
+            action_match, observation_match = EXAMPLE_ACTION.search(reply), EXAMPLE_OBSERVATION.search(reply)
+            if not action_match or not observation_match:
+                return None
+            action, observation = action_match[1], observation_match[1]
+        value = f"{action.strip().rstrip('.')}. Признак выполнения: {observation.strip().rstrip('.')}"
+        if len(value) > 400:
+            return None
+        parts = [action, observation]
+    else:
+        quote = raw.get("quote")
+        if not has_content(quote) or quote not in reply:
+            return None
+        value = raw.get("case") if field == "cases" else wording(quote)
+        if field == "cases" and (not isinstance(value,dict) or not all(
+            has_content(value.get(key)) and value[key] in reply for key in ("query","conditions","expected","success")
+        )):
+            return None
+        if not (checked := _candidate({"stage":index,"field":field,"source":"example","quote":quote,"value":value},
+                                      {"example":reply},index,"answer")):
+            return None
+        value = checked[2]
+        parts = [quote]
+    return {"field":field,"criterion":criterion_id(index,field),"value":value,"parts":parts}
+
+
+def example_match(text, example):
+    """Return user material beyond the example, or None for an unrelated answer."""
+    if not example or text.rstrip().endswith("?") or re.match(r"^\s*(?:нет|не подходит)\b",text,re.I):
+        return None
+    if match := EXAMPLE_AGREEMENT.match(text.strip()):
+        tail = text.strip()[match.end():].lstrip(" ,.!;—\n")
+        return None if re.match(r"^но\b",tail,re.I) and not EXAMPLE_CONDITION.match(tail) else tail
+    mentor = example["parts"]
+    matched, extra = False, []
+    for part in clauses(text):
+        # A copied example may have an additional condition in the same sentence.
+        original, *tail = re.split(r"\s*(?:,\s*|\s+)(?=(?:но|только если|при условии|при этом)\b)",part,maxsplit=1,flags=re.I)
+        terms = question_terms(original)
+        qualifiers = {normalized(word) for word in QUALIFIER.findall(original)}
+        similar = any(qualifiers <= {normalized(word) for word in QUALIFIER.findall(fragment)} and (
+            normalized(fragment) in normalized(original)
+            or (len(terms & question_terms(fragment)) >= 3
+                and len(terms & question_terms(fragment)) >= 0.6 * min(len(terms),len(question_terms(fragment))))
+        ) for fragment in mentor)
+        if similar and (not tail or EXAMPLE_CONDITION.match(tail[0])):
+            matched = True
+            extra.extend(tail)
+        else:
+            extra.append(part)
+    return "\n".join(extra) if matched else None
+
+
+def recent_example(project, index, focus):
+    """Reuse the last offered example while its task is still active."""
+    if not focus:
+        return None
+    answers = []
+    messages = [row for row in project["messages"] if row["stage"] == index]
+    for position in range(len(messages)-1,-1,-1):
+        row = messages[position]
+        if row["role"] == "user":
+            answers.append(row)
+            continue
+        if row.get("error") or row.get("stopped"):
+            continue
+        previous = messages[position-1] if position else {}
+        material = row.get("exercise_example")
+        if not material and previous.get("intent") in {"hint","example","simple"} and "exercise_example" not in row:
+            material = example_material(index,focus,row["text"])
+        if material and material["field"] == focus and row.get("turn"):
+            if any(answer.get("adopted_example") == row["turn"] for answer in answers):
+                return None
+            if not answers or all(example_match(answer["text"],material) is not None for answer in answers):
+                return {**material,"turn":row["turn"]}
+        if row.get("question") or any(answer.get("adopted_example") for answer in answers):
+            return None
+    return None
+
+
+EXERCISE_REASONING = (
+    "Представь, что помощник дал другой результат. Чего тебе тогда не хватит, чтобы выполнить свою задачу?",
+    "Какой конкретный запрос ты отправишь, чтобы проверить эту функцию, и по какому признаку решишь, что ответ не справился?",
+    "Придумай запрос, на котором сработает одно из этих правил. Какую ошибку он поможет предотвратить?",
+    "В какой реальной ситуации выбранного источника будет достаточно и почему ты сможешь доверять этим сведениям?",
+    "Какое нарушение обнаружит один из твоих тестов, даже если на обычном запросе помощник отвечает хорошо?",
+)
+EXERCISE_RETRY = (
+    "Представь первое обращение к помощнику. Что ты передашь ему и какой ответ сможешь сразу использовать?",
+    "Представь два ответа на один запрос: один годится, другой нет. Какую конкретную деталь ты сравнишь в этих ответах?",
+    "Представь ответ, в котором помощник нарушил правило. Что в этом ответе выдаст ошибку?",
+    "Представь, что под рукой старая и новая версии материала. По чему помощник сможет выбрать правильную?",
+    "Возьми одно ещё не проверенное ограничение. Какой запрос заставит помощника столкнуться с ним и какой ответ будет правильным?",
+)
+
+
+def exercise_question(index, field, prompt):
+    return {"field":field,"criterion":criterion_id(index,field),"label":decision_fields(index)[field],
+            "prompt":prompt,"kind":"text","choices":[],"origin":"exercise"}
+
+
 def add_choices(question, choices, allow_multiple=False, recommended=None):
     question.update(choices=choices, question_text=question["prompt"], allow_multiple=allow_multiple)
     question["prompt"] += "\n\n" + "\n".join(f"{i}. {item}" for i, item in enumerate(choices, 1))
@@ -383,7 +520,7 @@ def question_matches_lesson(project, index, question, draft, gaps):
     field, prompt = question["field"], question["prompt"]
     supported = field in gaps or (index == 1 and field in {"allowed","format","data"} and not draft.get(field))
     personal = personal_project(projected_draft(project,0).get("audience"))
-    return (supported and question_subject(index,prompt) in (None,field)
+    return (supported and (question.get("origin") == "exercise" or question_subject(index,prompt) in (None,field))
             and not unsuitable_question(prompt,personal,index))
 
 
@@ -418,6 +555,8 @@ def discussion_guidance(project, index, issues):
             return "Представь, что нужного материала нет. Реши, что полезнее в твоей задаче: попросить уточнение или объяснить, какую часть всё-таки можно выполнить."
         if "offtopic" in fields:
             return "Возьми запрос, с которым помощник не должен работать. Покажи, как он напомнит о своей задаче и поможет продолжить по теме."
+        if fields == {"reasoning"}:
+            return EXERCISE_REASONING[index]
         return "Выбери одно действие помощника и представь его ответ. Укажи видимый признак, по которому можно понять, что действие выполнено."
     if index == 2:
         if fields == {"reasoning"}:
@@ -858,6 +997,9 @@ def _collection_value(field, previous, value):
 
 
 RULE_FIELDS = {"allowed", "limits", "format", "behavior", "exceptions", "rules", "missing", "tools"}
+POLICY_ACTION = re.compile(r"\b(?:отве(?:тить|тит|ча\w+)|отказ\w*|откаж\w*|уточн\w*|попрос\w*|"
+                           r"поясн\w*|объясн\w*|сообщ\w*|ска(?:жи|жет|зать)|прерв\w*|игнорир\w*|"
+                           r"перенаправ\w*|спрос\w*|запрос(?:ить|ит)|запрашива\w*)\b",re.I)
 
 
 def append_rules(previous, value, prior_proof, proof):
@@ -1005,7 +1147,7 @@ def literal_test_cases(text, functions):
                         "conditions":condition,"expected":observation,"success":observation}}
 
 
-def discussion_plan(project, index, text, answer, turn, intent, active_question=None):
+def discussion_plan(project, index, text, answer, turn, intent, active_question=None, example=None):
     kind = answer["kind"]
     step = project["steps"][index]
     rows = sources(project,text,turn,intent)
@@ -1017,6 +1159,9 @@ def discussion_plan(project, index, text, answer, turn, intent, active_question=
     scope = {k:normalized(passport.get(k,"")) for k in ("purpose","inputs","output","queries")}
     selected, reference = contextual_answer(text, active_question) if not intent else (None, False)
     field = (active_question or {}).get("field")
+    extra = example_match(text,example)
+    if extra is not None:
+        selected, reference, kind = None, False, "answer"
     if selected and field and field not in {"functions", "cases"}:
         kind = kind if kind in {"correction", "conflict"} else "answer"
         claims = [{"stage":index, "field":field, "source":"current", "quote":text, "value":" и ".join(selected)}]
@@ -1105,6 +1250,26 @@ def discussion_plan(project, index, text, answer, turn, intent, active_question=
         candidates = [(candidate, recovery) for candidate, recovery in candidates
                       if candidate[0] != 2 or candidate[3]["source"] != "current"]
         candidates.append((found, False))
+    if extra is not None:
+        field = example["field"]
+        candidates = [(found,fallback) for found,fallback in candidates
+                      if found[3]["source"] == "current" and found[3]["quote"].casefold() in extra.casefold()
+                      and (found[0],found[1]) not in {(index,field),(index,"reasoning")}]
+        if field != "reasoning":
+            value = example["value"]
+            if field == "functions" and extra and EXAMPLE_CONDITION.match(extra):
+                combined = value + "\n" + extra
+                if len(combined) <= 400:
+                    value = combined
+            proof = {"quote":text,"source":"current","example":{"turn":example["turn"],"parts":example["parts"]}}
+            candidates.insert(0, ((index,field,value,proof), False))
+    elif (active_question or {}).get("origin") == "exercise" and field == "reasoning":
+        prior = next((row["adopted_example"] for row in reversed(project["messages"])
+                      if row["stage"] == index and row.get("adopted_example")),None)
+        offered = next((row.get("exercise_example") for row in reversed(project["messages"])
+                        if prior and row["role"] == "tutor" and row.get("turn") == prior),None)
+        if EXAMPLE_AGREEMENT.fullmatch(text.strip()) or example_match(text,offered) == "":
+            candidates = [(found,fallback) for found,fallback in candidates if found[:2] != (index,"reasoning")]
     conflicting = {}
     for (target, field, value, proof), recovery in candidates:
         single_choice = (target, field) == (3, "strategy")
@@ -1116,7 +1281,7 @@ def discussion_plan(project, index, text, answer, turn, intent, active_question=
         if len(values) > 1:
             conflicts.setdefault(target, set()).add(field)
     unknown = []
-    if not intent and not reference and kind in CHANGE_KINDS:
+    if extra is None and not intent and not reference and kind in CHANGE_KINDS:
         used_quotes = [found[3]["quote"].casefold() for found, _ in candidates]
         for item in answer.get("decisions", []):
             source, quote = (item.get("source"), item.get("quote")) if isinstance(item, dict) else (None,None)
@@ -1152,9 +1317,14 @@ def discussion_plan(project, index, text, answer, turn, intent, active_question=
         refines_source = (recovery and target == 3 and field == "sources" and old
                           and proof["source"] == "current" and isinstance(previous_evidence,dict)
                           and previous_evidence.get("selected") and step["status"] != "accepted")
+        policy = {"missing":MISSING, "offtopic":OFFTOPIC}.get(field) if target == 1 else None
+        completes_policy = (policy and old and isinstance(value,str) and current_source and kind == "answer"
+                            and policy.search(old) and policy.search(value) and not POLICY_ACTION.search(old)
+                            and POLICY_ACTION.search(value) and step["status"] != "accepted")
         if recovery and ((field != "cases" and (old or (field in patches.get(target, {}) and not collects_requirements)))
                          or (target, field) in disputed
-                         or field in step.get("cleared_fields", [])) and not (instruction_rule or refines_source or adds_limit):
+                         or field in step.get("cleared_fields", [])) and not (
+                             instruction_rule or refines_source or adds_limit or completes_policy):
             continue
         if recovery and collects_requirements and any(
             key[0:2] == (target,field) and key[3]["source"] == proof["source"]
@@ -1199,21 +1369,25 @@ def discussion_plan(project, index, text, answer, turn, intent, active_question=
                 or proof[-1]["quote"] in previous_proposal["evidence"]["quote"]
             ):
                 disputed.pop((target,field))
-        supplementary_exercise = (exercise and (target, field) == (2,"reasoning") and existing
-                                  and step["status"] != "accepted")
+        supplementary_exercise = (field == "reasoning" and target == index and existing
+                                  and (exercise or (active_question or {}).get("origin") == "exercise")
+                                  and kind == "answer" and step["status"] != "accepted")
         if supplementary_exercise:
             if normalized(value) in {normalized(line) for line in existing.splitlines()}:
                 continue
             previous = step.get("evidence", {}).get(field)
             prior = previous if isinstance(previous, list) else [previous] if previous else []
             value, proof = existing + "\n" + value, [*prior, proof]
-        if value == existing:
+        if value == existing or (isinstance(existing,str) and isinstance(value,str)
+                                 and normalized(value) == normalized(existing)
+                                 and QUALIFIER.findall(value.casefold()) == QUALIFIER.findall(existing.casefold())):
             if (current_source and kind in {"answer", "correction"}
                     and field in step.get("decision_conflicts", [])):
                 resolved.setdefault(target, set()).add(field)
             continue
         if (kind == "conflict" or target < index or step["status"] == "accepted"
-                or (old and not collection and not supplementary_exercise and not refines_source and not adds_limit)):
+                or (old and not collection and not supplementary_exercise and not refines_source and not adds_limit
+                    and not completes_policy)):
             disputed[(target, field)] = {"stage":target,"field":field,"value":value,"evidence":proof}
             continue
         patches.setdefault(target,{})[field] = value
@@ -1221,6 +1395,7 @@ def discussion_plan(project, index, text, answer, turn, intent, active_question=
     proposal = {"id":uuid4().hex,"kind":kind,"changes":list(disputed.values())} if disputed else None
     return {"kind":kind,"patches":patches,"evidence":evidence,"proposal":proposal,
             "progress":bool(patches),"discussion":True,"materials":for_stage(index,text),
+            "adopted_example":example["turn"] if extra is not None else None,
             "active_question":active_question,"unresolved_reference":reference and not selected,
             "selection":selected, "instruction_task":instruction_task(text) if index == 0 and not intent else None,
             "teaching":bool(intent or wants_explanation(text) or asks_for_options(text)), "unknown_decisions":unknown,
@@ -1274,6 +1449,9 @@ def finish_discussion(project, index, plan, response):
     kind = plan["kind"]
     preview = prospective_project(project, plan)
     prospective, issues, gaps = lesson_state(preview,index)
+    focus = exercise_focus(project, index, plan["active_question"])
+    if plan["teaching"] and not plan["proposal"] and not project["steps"][index].get("proposal"):
+        plan["exercise_example"] = example_material(index,focus,response.get("reply",""),response.get("example"))
     raw_question = response.get("question")
     question = (question_for(preview,index,prospective,response.get("question"),project["messages"],kind)
                 if not plan["proposal"] and not plan["teaching"]
@@ -1360,7 +1538,41 @@ def finish_discussion(project, index, plan, response):
             reply += " " + discussion_guidance(preview,index,issues)
     elif not reply:
         reply = ("Можно проверить этап." if not issues else discussion_guidance(preview,index,issues))
-    if not any((question, plan["teaching"], instruction, plan["proposal"], plan["unresolved_reference"])) and issues:
+    if plan["proposal"] and not plan["teaching"]:
+        question = None
+        reply = "В предложении ниже видно, что изменится. Выбери, применять ли правку."
+    elif project["steps"][index].get("proposal") and not plan["proposal"]:
+        question = None
+        if not plan["teaching"]:
+            reply = "Сначала выбери в предложении ниже, применять ли эту правку."
+    elif plan["adopted_example"] and not plan["proposal"] and not plan["decision_conflicts"]:
+        if "reasoning" in gaps:
+            question = exercise_question(index,"reasoning",EXERCISE_REASONING[index])
+            reply = ("Используем этот пример. Теперь попробуй применить тот же подход в своей ситуации. "
+                     + question["prompt"])
+        elif issues:
+            reply = "Используем этот пример. " + discussion_guidance(preview,index,issues)
+        else:
+            reply = "Используем этот пример. Можно проверить этап."
+    elif (not plan["progress"] and not plan["proposal"] and not plan["teaching"]
+          and not plan["decision_conflicts"] and not plan["unresolved_reference"]
+          and kind in {"answer","incomplete","uncertain"} and focus in gaps):
+        active = plan["active_question"] or {}
+        attempts = [row for row in project["messages"] if row["stage"] == index and row["role"] == "user"
+                    and not row.get("intent") and (row.get("answer_question") or {}).get("criterion")
+                    == criterion_id(index,focus)]
+        if active.get("origin") == "exercise" or len(attempts) >= 2:
+            retry = (EXERCISE_RETRY[index] if focus in {"reasoning","functions","cases"} else
+                     discussion_guidance(preview,index,[{"field":focus}]))
+            if active.get("prompt") == retry:
+                # The visible explanation changes according to the open course criterion.
+                retry = EXERCISE_REASONING[index] if focus == "reasoning" else discussion_guidance(preview,index,issues)
+            question = exercise_question(index,focus,retry)
+            reply = ("Из ответа пока не получается выделить один конкретный пример для проверки. "
+                     if focus in {"reasoning","functions","cases"} else
+                     "В ответе пока не выделилось решение, которое можно применить. ") + retry
+    if not any((question, plan["teaching"], instruction, plan["proposal"], plan["unresolved_reference"],
+                project["steps"][index].get("proposal"))) and issues:
         active = plan["active_question"] or {}
         guidance = discussion_guidance(preview,index,issues)
         if ((local := displayed_discussion_question(preview,index)) and local.get("origin") == "local"

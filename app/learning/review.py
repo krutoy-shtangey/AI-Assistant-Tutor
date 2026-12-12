@@ -78,7 +78,7 @@ def digest(value):
 
 def proof(value):
     rows = value if isinstance(value, list) else [value]
-    return [{key: row[key] for key in ("quote", "turn", "source") if row.get(key)}
+    return [{key: row[key] for key in ("quote", "turn", "source", "example") if row.get(key)}
             for row in rows if isinstance(row, dict) and isinstance(row.get("quote"), str)]
 
 

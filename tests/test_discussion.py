@@ -159,7 +159,8 @@ class DiscussionTests(unittest.TestCase):
         def respond(_system, payload, structured=False):
             if not structured:
                 return reply
-            return json.dumps(answer if "saved_now" in json.loads(payload) else extraction(kind,changes),
+            context = json.loads(payload)
+            return json.dumps(answer if {"saved_now","exercise_criterion"} & context.keys() else extraction(kind,changes),
                               ensure_ascii=False)
         with patch.object(self.model,"send",side_effect=respond) as send:
             self.call("guide", stage=0, message=text)

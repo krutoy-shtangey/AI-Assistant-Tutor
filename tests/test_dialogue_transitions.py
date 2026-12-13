@@ -1,0 +1,171 @@
+"""Cross-turn checks. Every model call is either archived or explicitly unavailable."""
+
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from uuid import uuid4
+
+from app.learning.discussion import discussion_plan, exercise_question, lesson_action
+from app.learning.drafts import apply_patch, prospective_project
+from app.learning.instruction import measure_changes
+from app.learning.traceability import exact_links
+from app.service import Tutor, proposal_choice
+from app.storage import Store
+from experiments.trace_replay import Archive, ROOT, event, read, stored_state
+from tests.http_client import Client
+
+
+class DialogueTransitions(unittest.TestCase):
+    def setUp(self):
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.store = Store(Path(tmp.name) / "copy.db")
+        self.model = Archive()
+        self.model.load({})
+        self.tutor = Tutor(self.store,self.model)
+        self.client = Client(self.tutor)
+
+    def start(self):
+        p = self.tutor.create("Короткие обзоры",adaptive=True,discussion=True)
+        self.url = "/api/projects/"+p["id"]
+        p["level"] = "basic"
+        p["steps"][0].update(status="accepted",draft=dict(audience="Автор канала",purpose="Помочь написать обзор",
+                              queries="Напиши обзор выпуска",inputs="Мои выпуски",output="Сценарий обзора"))
+        p["steps"][1].update(status="accepted",draft=dict(
+            functions=[{"code":"R1","text":"Предложить сценарий обзора"}],
+            limits="Не придумывать факты",missing="Попросить выпуск",offtopic="Предложить вернуться к обзорам"))
+        return self.tutor.prepare_project(p)
+
+    def guide(self,text):
+        before = self.client.get(self.url)
+        response = self.client.post(self.url+"/guide-stream",dict(message=text,stage=before["current"],
+                                revision=before["revision"],operation=uuid4().hex))
+        self.assertIn("event: done", response)
+        return Client(Tutor(Store(self.store.path),self.model)).get(self.url)
+
+    def test_partial_example_survives_reload_then_joins_the_actual_request(self):
+        p = self.start()
+        effect = "Помощник не придумает факты о выпуске и попросит материал."
+        p["messages"].append(dict(role="tutor",stage=2,text=effect,turn="offer",exercise_example={
+            "field":"reasoning","criterion":"instruction.reasoning","parts":[effect],"value":effect}))
+        self.store.update(p)
+        partial = self.guide("Да")
+        self.assertFalse(partial["ready_for_review"])
+        self.assertEqual(partial["next_action"]["question"]["field"],"reasoning")
+        query = "Напиши обзор нового выпуска"
+        state = self.guide(query)
+        step = state["steps"][2]
+        self.assertIn(query,step["draft"]["reasoning"])
+        self.assertIn(effect,step["draft"]["reasoning"])
+        self.assertEqual(step["evidence"]["reasoning"][0]["example"]["turn"],"offer")
+        self.assertEqual(step["evidence"]["reasoning"][1]["quote"],query)
+        self.assertTrue(state["ready_for_review"])
+        self.assertEqual(state["current"],2)
+        self.assertFalse(self.model.sent)
+
+    def test_both_choices_apply_only_to_the_displayed_revision(self):
+        for response,seconds in [("Да","30 секунд"),("Нет","40–60 секунд")]:
+            with self.subTest(response=response):
+                p = self.start()
+                draft = dict(p["steps"][2]["draft"])
+                draft["format"] += "\nНужно 40–60 секунд и внимание с первой секунды."
+                draft["behavior"] += "\nСценарий для ролика длиной 40–60 секунд"
+                apply_patch(p,2,{k:draft[k] for k in ("format","behavior")},{})
+                text = "Измени длительность на 30 секунд."
+                plan = discussion_plan(p,2,text,{"kind":"correction","changes":[]},"new",None)
+                preview = prospective_project(p,2,plan)
+                self.assertIsNone(p["steps"][2].get("proposal"))
+                self.assertEqual(lesson_action(preview,2),{"kind":"confirm"})
+                self.store.update(preview)
+                state = self.guide(response)
+                step = state["steps"][2]
+                self.assertFalse(step.get("proposal"))
+                self.assertIn("с первой секунды",step["draft"]["format"])
+                for field in ("format","behavior"):
+                    self.assertIn(seconds,step["draft"][field])
+                self.assertEqual(state["messages"][-2]["turn"],state["messages"][-1]["turn"])
+                self.assertEqual(state["current"],2)
+                self.assertEqual(state["next_action"]["kind"],"ask")
+                self.assertFalse(self.model.sent)
+        for text in ("Да, но с поправкой","Нет?","Почему?", "Подтверждаю только первое"):
+            self.assertIsNone(proposal_choice(text))
+        self.assertFalse(measure_changes("Теперь 30 секунд",
+                          {"format":"Максимум 60 секунд, вступление 5 секунд"},{}))
+
+    def test_archived_first_two_stages_advance_without_repeating_the_guitar_exercise(self):
+        directory = ROOT/"submission-guitar-final"
+        entries = [read(directory/f"{num:02d}-turn.json") for num in (1,2,3,5,9,13)]
+        p = stored_state(entries[0]["before"])
+        self.store.insert(p)
+        url = "/api/projects/"+p["id"]
+        for entry in entries:
+            state = self.client.get(url)
+            self.model.load(entry)
+            if entry["input"] == "review":
+                self.assertTrue(state["ready_for_review"])
+            state,stop = event(self.client,state,entry)
+            self.assertIsNone(stop)
+            self.assertFalse(state["messages"][-1].get("error"))
+        self.assertEqual(state["current"],2)
+        self.assertIn("В припеве",state["steps"][0]["draft"]["queries"])
+        self.assertIn("Am",state["steps"][1]["draft"]["reasoning"])
+        self.assertIn("ничего не додумывает",state["steps"][2]["draft"]["limits"])
+        self.assertFalse(state["steps"][2].get("review"))
+
+    def test_missing_case_controls_the_next_question(self):
+        p = self.start()
+        step = p["steps"][4]
+        step["draft"]["cases"] = [dict(kind="Обычный",requirement="R1",query="Текст",conditions="Есть выпуск",
+                                      expected="Обзор",success="Есть заголовок")]
+        step["mentor_question"] = exercise_question(4,"cases","Назови обычный случай.")
+        self.assertIn("рамки",lesson_action(p,4)["question"]["prompt"])
+        step["draft"]["cases"].append(dict(step["draft"]["cases"][0],kind="Вне темы"))
+        self.assertIn("не хватает",lesson_action(p,4)["question"]["prompt"])
+
+    def test_exact_short_rule_is_traceable_but_a_substring_is_not(self):
+        required = {"format":{"text":"PDF","field":"format"}}
+        self.assertTrue(exact_links(2,required,{"format":"PDF"}))
+        self.assertFalse(exact_links(2,required,{"format":"Не использовать PDF"}))
+
+    def test_no_archive_is_not_a_pass_and_does_not_consume_a_second_operation(self):
+        p = self.start()
+        p["steps"][2]["draft"]["reasoning"] = "Если нет материала, помощник не выдумает содержание выпуска."
+        self.store.update(p)
+        payload = dict(stage=2,revision=p["revision"],operation=uuid4().hex)
+        state = self.client.post(self.url+"/review",payload)
+        again = self.client.post(self.url+"/review",payload)
+        self.assertEqual(state["revision"],again["revision"])
+        self.assertEqual(state["steps"][2]["review"]["origin"],"model_error")
+        self.assertEqual(state["current"],2)
+        self.assertFalse(state["versions"])
+        self.assertEqual(self.model.sent,["review"])
+
+    def test_followup_does_not_hide_unfiled_source_or_test_explanation(self):
+        for number,stage,field in [("01",3,"sources"),("04",4,"reasoning")]:
+            with self.subTest(stage=stage):
+                snap = read(ROOT/"submission-guitar-sources"/(number+"-turn.json"))
+                p = stored_state(snap["before"])
+                # Simulate the missing destination in a legacy snapshot.
+                p["steps"][stage]["draft"].pop(field,None)
+                p["decisions"] = [d for d in p.get("decisions",[]) if (d["stage"],d["destination"]) != (stage,field)]
+                p["messages"].append(dict(role="user",stage=stage,text="Как это работает?",
+                                          decision_evidence=False,turn="later"))
+                self.tutor.prepare_project(p)
+                step = p["steps"][stage]
+                self.assertTrue(step["draft"].get(field))
+                proof = step["evidence"][field]
+                evidence = proof[0] if isinstance(proof,list) else proof
+                self.assertNotEqual(evidence["turn"],"later")
+                self.assertEqual(step["status"],"draft")
+                self.assertFalse(self.model.sent)
+
+    def test_self_search_decision_and_access_are_two_distinct_fields(self):
+        p = self.start()
+        source = "Помощник сам ищет выпуски на сайтах издательств."
+        access = "Нужен доступ к поиску в интернете."
+        question = exercise_question(3,"sources","Откуда взять материалы?")
+        for suffix,expected in [(".",{"sources","tools"}),("?",set())]:
+            text = " ".join(line[:-1]+suffix for line in (source,access))
+            plan = discussion_plan(p,3,text,{"kind":"answer","changes":[]},"search",None,question)
+            self.assertEqual(set(plan["patches"].get(3,{})),expected)
+        self.assertFalse(self.model.sent)

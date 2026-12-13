@@ -235,9 +235,14 @@ def validated_links(stage, required, targets, proposals, source_modes=()):
         if not isinstance(link, dict) or not all(isinstance(link.get(k),str) for k in ("id","target","quote")):
             continue
         identity, target, quote = (link[k].strip() for k in ("id","target","quote"))
-        if identity not in required or target not in targets or len(key(quote)) < 8:
+        if identity not in required or target not in targets or not key(quote):
             continue
         item, destination = required[identity], targets[target]
+        # An entire brief instruction (e.g. «PDF») is not a fragment.
+        # Short substrings and partial quotes in tests still do not count.
+        if len(key(quote)) < 8 and (stage == 4 or key(quote) != key(item["text"])
+                                    or key(quote) != key(destination)):
+            continue
         cap = compound_cap(item) if stage in {2,4} else None
         if stage == 4:
             trigger = link.get("trigger")

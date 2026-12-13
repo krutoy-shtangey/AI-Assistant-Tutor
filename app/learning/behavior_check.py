@@ -71,6 +71,15 @@ def exercise(project, *, classified=(), turn=None):
                 if row["stage"] == 1 and row["role"] == "user" and not row.get("intent") and row.get("turn")
                 and (row.get("answer_question") or {}).get("criterion") == CRITERION and not row.get("adopted_example")][-12:]
     supplied = {}
+    # A confirmed result is evidence, even when the learner supplies the
+    # matching request later. Never attribute the example to the learner.
+    accepted = step.get("accepted_example")
+    if accepted:
+        value = accepted["value"]
+        proof = accepted["evidence"]
+        if proof.get("turn") and len(terms(value))>=2:
+            role = "query" if COMMAND.match(value) or QUERY.match(value) else "expected"
+            supplied[role] = {**proof,"value":value}
     for row in attempts:
         extracted = list(parts(row))
         fragments = classified if turn == row["turn"] else row.get("exercise_parts",[])
@@ -93,21 +102,21 @@ def exercise(project, *, classified=(), turn=None):
         return {"parts":packet, "missing":"expected" if "query" in packet else "query", "patch":{}, "evidence":{}}
     query, expected = (packet[name]["value"].rstrip(".!") for name in ("query","expected"))
     query_terms, expected_terms = terms(query), terms(expected)
-    candidates = [(len(query_terms & terms(row["text"])),len(expected_terms & terms(row["text"])),row)
-                  for row in draft.get("functions", [])]
-    candidates.sort(key=lambda hit:hit[0],reverse=True)
-    function = (candidates[0][2] if candidates and candidates[0][0] >= 2
-                and (len(candidates)==1 or candidates[0][0] > candidates[1][0]) else None)
-    scope = projected_draft(project,0)
-    matches_example = len(query_terms & terms(scope.get("queries",""))) >= 2
-    anchored_expectation = len(candidates) == 1 and candidates[0][1] >= 2 and matches_example
-    if not query_terms & expected_terms and not anchored_expectation:
-        return {"parts":packet,"missing":"alignment","patch":{},"evidence":{}}
-    if not function and len(candidates) == 1 and candidates[0][1] >= 2:
-        # A concrete request describes the situation, while the expected
-        # result may be the only part that names the already agreed action.
-        if candidates[0][0] or matches_example:
-            function = candidates[0][2]
+    # Matching words help assign the function code, but they cannot grade
+    # a request/response pair. A request describes a problem, its result
+    # usually describes a solution. The semantic review checks their fit.
+    ranked = sorted(((len(query_terms & terms(row["text"])),
+                      len(expected_terms & terms(row["text"])),row)
+                     for row in draft.get("functions", [])), key=lambda r: r[:2], reverse=True)
+    function = None
+    if ranked:
+        query_hits, result_hits, best = ranked[0]
+        if query_hits >= 2 and (len(ranked) == 1 or ranked[1][:2] != ranked[0][:2]):
+            function = best
+        else:
+            matches = [row for _,hits,row in ranked if hits >= 2]
+            if len(matches) == 1:
+                function = matches[0]
     approval = (attempts and (attempts[-1].get("answer_question") or {}).get("part") == "function"
                 and APPROVE.fullmatch(attempts[-1]["text"].strip()))
     if not function:

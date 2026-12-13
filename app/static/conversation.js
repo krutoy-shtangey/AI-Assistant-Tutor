@@ -175,27 +175,41 @@ const tutorChat = (() => {
   }
 
   function reveal(text, paint, active) {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (document.hidden || matchMedia("(prefers-reduced-motion: reduce)").matches) {
       if (active()) paint(text);
       return Promise.resolve();
     }
     const duration = Math.min(1650, Math.max(150, text.length * 4));
     const letters = Array.from(text);
-    return new Promise(resolve => {
-      let start;
-      let previous = 0;
+    // Chrome may pause animation frames in an occluded window. The completed
+    // response and unlocked composer must never depend on another frame.
+    return new Promise((resolve, reject) => {
+      let start, frameId, finished = false, previous = 0;
+      const deadline = setTimeout(finish, duration + 200);
+      document.addEventListener("visibilitychange", finish);
+      function finish() {
+        if (finished) return;
+        finished = true;
+        clearTimeout(deadline);
+        cancelAnimationFrame(frameId);
+        document.removeEventListener("visibilitychange", finish);
+        try {
+          if (active()) paint(text);
+          resolve();
+        } catch (error) { reject(error); }
+      }
       function frame(time) {
-        if (!active()) { resolve(); return; }
+        if (finished) return;
         start ??= time;
-        const count = Math.min(letters.length, Math.max(4, Math.round((time - start) / duration * letters.length)));
+        const count = Math.max(4, Math.round((time - start) / duration * letters.length));
+        if (!active() || count >= letters.length) return finish();
         if (count > previous) {
           paint(letters.slice(0, count).join(""));
           previous = count;
         }
-        if (count === letters.length) resolve();
-        else requestAnimationFrame(frame);
+        frameId = requestAnimationFrame(frame);
       }
-      requestAnimationFrame(frame);
+      frameId = requestAnimationFrame(frame);
     });
   }
 

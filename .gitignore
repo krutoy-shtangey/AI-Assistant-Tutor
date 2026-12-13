@@ -19,3 +19,6 @@ __pycache__/
 .DS_Store
 node_modules/
 *.log
+
+# Local recovery snapshots (contain private project data)
+data/backup-*/

@@ -198,10 +198,16 @@ function loadingStatus() {
 function revisionButton(index, key, label = "Изменить") {
   return button(label, "edit-field", "text", `data-index="${index}" data-field="${esc(key)}"${busy()}`);
 }
-function separateReviewGuidance(index) {
-  const guidance = state.project.review_guidance;
-  const last = state.project.messages.findLast(item => item.stage === index && item.role === "tutor");
-  return guidance && !last?.discussion_turn && last?.text !== guidance ? guidance : "";
+function instructionPreview() {
+  const {project, index} = state;
+  if (index !== 2 || !project.discussion || project.current !== 2 || !instructionText()) return "";
+  const first = !project.messages.some(item => item.stage === 2 && item.role === "user");
+  return `<details class="prompt instruction-preview" ${first ? "open" : ""}>
+    <summary>Черновик системной инструкции</summary>
+    <p class="small muted">Эти правила действуют при каждом запросе. Если хочешь что-то изменить, напиши об этом в чате.</p>
+    <pre class="preview-text small">${esc(instructionText())}</pre>
+    ${button("Копировать", "copy-draft", "text")}
+  </details>`;
 }
 function reportBlock(step) {
   const result = step.review;
@@ -209,11 +215,11 @@ function reportBlock(step) {
   const index = state.index;
   if (result.status === "accepted") {
     const descriptions = [
-      "Вы определили, кому помогает ассистент и какую задачу он решает.",
-      "Вы описали, что ассистент должен делать и где проходят его границы.",
-      "Вы превратили требования в правила, которые можно передать модели.",
-      "Вы определили, откуда помощник получает сведения и как ими пользуется.",
-      "Вы составили запросы, по которым можно проверить поведение ассистента.",
+      "Ты определил, кому помогает ассистент и какую задачу он решает.",
+      "Ты описал, что ассистент должен делать и где проходят его границы.",
+      "Ты превратил требования в правила, которые можно передать модели.",
+      "Ты определил, откуда помощник получает сведения и как ими пользуется.",
+      "Ты составил запросы, по которым можно проверить поведение ассистента.",
     ];
     return `<section class="feedback success prompt">
       <h2 class="result-title">${icon("check")} Этап пройден</h2><p>${descriptions[index]}</p>
@@ -223,16 +229,13 @@ function reportBlock(step) {
       ${button("Подробности в карточке", "open-drawer", "text")}</div></section>`;
   }
   const failed = result.origin === "model_error";
-  if (state.project.discussion && result.origin === "formal") {
-    if (state.project.questions?.[index] || separateReviewGuidance(index)) return "";
-    return assistantMessage(result.next_action);
-  }
+  if (state.project.discussion && state.project.next_action?.kind !== (failed ? "review" : "revise")) return "";
   if (state.project.discussion && result.criteria_results?.length) {
     const remaining = result.criteria_results.filter(item => item.status !== "met");
     return `<section class="feedback prompt warn">
       <h2 class="result-title">Что осталось доработать</h2>
       <p>${esc(result.explanation)}</p>
-      ${remaining.map(item => `<p>${esc(item.why)}</p><p>${esc(item.action)}</p>`).join("")}
+      ${remaining.slice(0, 1).map(item => `<p>${esc(item.why)}</p><p>${esc(item.action)}</p>`).join("")}
     </section>`;
   }
   const fields = stageFields(index);
@@ -275,17 +278,22 @@ function guidanceBlock(step) {
     <div class="row">${button("Проверить мой ответ", "review", "primary", busy())}
     ${button("Посмотреть черновик", "open-drawer", "text")}</div></section>`;
   if (state.project.discussion) {
-    const last = state.project.messages.findLast(item => item.stage === index && item.question_field);
-    const prompt = question && (last?.question_field !== question.field || last?.prompt !== question.prompt)
-      ? assistantMessage(question.prompt) : "";
-    if (state.project.ready_for_review && index === state.project.current) {
-      return (step.completion_note ? assistantMessage(step.completion_note) : "") + ready;
+    if (index !== state.project.current) return "";
+    const action = state.project.next_action;
+    if (!action || action.kind === "revise" || action.kind === "done") return "";
+    if (action.kind === "review") return step.review?.origin === "model_error" ? "" : ready;
+    const last = state.project.messages.findLast(item => item.stage === index && item.role === "tutor");
+    if (last?.retry) return "";
+    if (action.example) {
+      return `<div class="prompt row">${button("Использовать этот пример", "adopt-example", "ghost", busy())}</div>`;
     }
-    if (step.completion_note && index === state.project.current && state.project.review_guidance) {
-      return assistantMessage(state.project.review_guidance);
-    }
-    const guidance = !question && index === state.project.current ? separateReviewGuidance(index) : "";
-    return prompt || (guidance ? assistantMessage(guidance) : "");
+    const prompt = action.question?.prompt;
+    // A saved inline flag can refer to an older reply. Hide only a prompt
+    // actually visible in this turn, including after help or a page reload.
+    if (!prompt || last?.text.includes(prompt) || last?.prompt === prompt) return "";
+    if (action.kind === "clarify") return assistantMessage(prompt);
+    if (last?.kind === "opening" && index === 0) return "";
+    return assistantMessage(prompt);
   }
   if (!question) {
     return ready;
@@ -316,7 +324,8 @@ function tailMarkup() {
   const failure = state.failed ? `<div class="prompt"><p class="inline-error" role="alert">${esc(state.failed.message)}</p>
       ${state.failed.retry ? `<div>${button("Повторить", "retry-network", "", busy())}</div>` : ""}</div>` : "";
   const step = project.steps[index];
-  return pending + retry + failure + (step.proposal ? "" : reportBlock(step)) + guidanceBlock(step);
+  if (pending || retry || failure) return pending + retry + failure;
+  return instructionPreview() + (step.proposal ? "" : reportBlock(step)) + guidanceBlock(step);
 }
 function renderThread() {
   const {project, index} = state;
@@ -345,7 +354,7 @@ function renderFinal() {
   const version = project.versions.find(item => item.active);
   return `<div class="focus-wrap"><section class="completion">
     <div class="completion-top"><span class="success-mark">${icon("check")}</span><div>
-      <h2>${esc(scope.name || project.name)}</h2><p>Вы прошли все пять этапов и подготовили материалы для настройки.</p>
+      <h2>${esc(scope.name || project.name)}</h2><p>Ты прошёл все пять этапов и подготовил материалы для настройки.</p>
     </div></div>
     ${scope.purpose ? `<p>${esc(scope.purpose)}</p>` : ""}
     <h3>Системная инструкция</h3><pre class="preview-text">${esc(version?.text)}</pre>
@@ -406,6 +415,9 @@ function drawerSection(index) {
     main = `${draft.functions?.length ? "<h4>Возможности</h4>" + list(draft.functions.map(row => row.text)) : ""}
       ${draft.limits ? "<h4>Ограничения</h4>" + list(draft.limits.split(/[;\n]+/).filter(Boolean)) : ""}`;
   }
+  if (index === 1 && Object.keys(state.project.refinements ?? {}).length) {
+    main += "<h4>Уточнения из системной инструкции</h4>" + list(Object.values(state.project.refinements).flatMap(text => text.split("\n")));
+  }
   if (index === 2) {
     shown = stageAt(2).fields.map(([key]) => key);
     main = instructionText() ? `<pre class="preview-text small">${esc(instructionText())}</pre>${button("Копировать", "copy-draft", "text")}` : "";
@@ -415,17 +427,17 @@ function drawerSection(index) {
         <pre class="preview-text small">${esc(v.text)}</pre></details>`).join("")}</details>`;
   }
   if (index === 3) {
-    shown = ["strategy", "tools", ...(draft.strategy === "Не нужна" ? [] : ["sources", "rules", "update"])];
+    shown = ["strategy", "sources", "rules", "tools", ...(draft.strategy === "Не нужна" ? [] : ["update"])];
     main = `<dl class="stage-summary">${pick(shown)}</dl>`;
   }
   if (index === 4) {
     shown = ["cases"];
     main = draft.cases?.length ? `<ol class="drawer-tests">${draft.cases.map(row => `<li>
       <strong>${esc(row.query)}</strong><p class="small muted">${esc(row.kind)} · ${esc(row.conditions)}</p>
-      <p>${esc(row.expected)}</p></li>`).join("")}</ol>` : "";
+      <p>${esc(row.expected)}</p><p class="small muted">${esc(row.requirement)} · Признак успеха — ${esc(row.success)}</p></li>`).join("")}</ol>` : "";
   }
   const technical = pick(stageFields(index).map(([key]) => key).filter(key =>
-    !shown.includes(key) && !(index === 3 && draft.strategy === "Не нужна" && ["sources", "rules", "update"].includes(key))));
+    !shown.includes(key) && !(index === 3 && draft.strategy === "Не нужна" && key === "update")));
   return main + (technical ? `<details class="details"><summary>Подробная информация</summary>
     <dl class="stage-summary">${technical}</dl></details>` : "");
 }
@@ -582,7 +594,7 @@ async function navigate() {
     const id = /^project\/([a-f0-9]{32})$/.exec(hash)?.[1];
     if (id) {
       let project = await api("/api/projects/" + id);
-      if (!project.adaptive || (!project.discussion && state.course.model.mode === "api")) {
+      if (!project.completed && (!project.adaptive || (!project.discussion && state.course.model.mode === "api"))) {
         try {
           project = await api("/api/projects/" + id + "/adapt", {
             revision: project.revision, operation: crypto.randomUUID(), discussion: true,
@@ -949,6 +961,7 @@ document.addEventListener("click", async event => {
       renderProject({focus: "#diagnostic-question"});
       break;
     case "quick-answer": request("guide", {message: control.dataset.value}, {label: "Наставник отвечает…"}); break;
+    case "adopt-example": request("guide", {message: "Используй этот пример"}, {label: "Сохраняем пример…"}); break;
     case "help": request("guide", {intent: control.dataset.intent}, {label: "Наставник отвечает…"}); break;
     case "retry-guide": request("guide", {retry: control.dataset.turn}, {label: "Наставник отвечает…"}); break;
     case "retry-network": {

@@ -61,14 +61,14 @@ def formal(index, data, project):
             errors.append(issue(key, f"Заполните поле «{label}» (до 4000 символов)."))
     if not has_content(data.get("reasoning")):
         errors.append(issue("reasoning", "Ответьте на вопрос об обосновании решения."))
-    if errors:
+    if any(note["field"]!="reasoning" for note in errors):
         return errors
     if index == 1:
         codes = [row["code"].strip() for row in data["functions"]]
         if len(set(codes)) != len(codes) or any(not CODE.fullmatch(code) for code in codes):
             errors.append(issue("functions", "У функций должны быть уникальные коды до 16 символов, начиная с буквы."))
     if index == 4:
-        required = {row["code"].strip() for row in project["steps"][1]["draft"]["functions"]}
+        required = {row["code"].strip() for row in project["steps"][1]["draft"].get("functions",[])}
         actual = {row["requirement"].strip() for row in data["cases"]}
         if actual - required:
             errors.append(issue("cases", "Неизвестные коды требований: " + ", ".join(sorted(actual - required))))

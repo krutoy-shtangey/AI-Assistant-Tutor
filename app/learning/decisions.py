@@ -16,14 +16,6 @@ REQUIREMENT_FIELDS = {
     "behavior_check": "reasoning",
 }
 REQUIREMENT_KEYS = {field: key for key, field in REQUIREMENT_FIELDS.items()}
-LEARNING_GOALS = (
-    ("purpose", "audience", "queries", "inputs", "output", "reasoning"),
-    ("functions", "limits", "missing", "offtopic", "reasoning"),
-    ("role", "audience", "behavior", "sources", "limits", "format", "exceptions", "reasoning"),
-    ("strategy", "sources", "update", "rules", "missing", "tools", "reasoning"),
-    ("cases", "reasoning"),
-)
-
 CLAUSES = re.compile(r"(?<=[.!?;])\s+|\n|,\s*(?=(?:сам\b|(?:он|она|ассистент|помощник)\s+(?:не|никогда)\b))", re.I)
 TENTATIVE = re.compile(r"^(?:я\s+)?(?:возможно|наверное|может быть|не знаю|не уверен\w*|предположим|если бы)\b", re.I)
 UNDECIDED = re.compile(r"^(?:например)\b", re.I)
@@ -158,7 +150,7 @@ def learning_criteria():
              if field not in {"name", "problem"}} for stage,spec in enumerate(STAGES)]
 
 
-def route_decisions(decisions):
+def route_decisions(decisions, active=None):
     """Convert proposed semantic links to candidates, keeping evidence checks downstream."""
     routes = {criterion_id(stage, field):(stage,field)
               for stage,spec in enumerate(STAGES) for field,*_ in [*spec["fields"], ("reasoning",)]
@@ -173,7 +165,12 @@ def route_decisions(decisions):
             if not isinstance(link, str) or link not in routes:
                 continue
             stage, field = routes[link]
-            if stage != 1 or field not in {"missing","offtopic","reasoning"}:
+            # A short answer can omit the condition because the question
+            # already states it. Only bind it to the current pending policy.
+            scoped = (claim["source"] == "current" and field in {"missing","offtopic"}
+                      and (active or {}).get("field") == field and isinstance(claim["quote"],str)
+                      and REACTION.search(claim["quote"]))
+            if scoped or stage != 1 or field not in {"missing","offtopic","reasoning"}:
                 yield dict(claim, stage=stage, field=field)
         # A criterion recognized from the evidence always outranks a hint.
         yield claim
@@ -269,34 +266,10 @@ def projected_draft(project, index):
     step = project["steps"][index]
     draft = step["draft"] | {record["destination"]:record["meaning"] for record in active_decisions(project)
                              if record["stage"] == index and record["current"]}
-    if index == 1 and project.get("discussion"):
-        recovered, _ = recover_requirements(project)
-        draft = recovered | {key:value for key,value in draft.items() if value or key not in recovered}
-        if "limits" in recovered and incomplete_requirement("limits",draft):
-            draft["limits"] = recovered["limits"]
-    if index == 2 and project.get("discussion") and not draft.get("audience"):
+    if index == 2 and project.get("discussion") and not draft.get("audience") and "audience" not in step.get("cleared_fields",()):
         if project["steps"][0]["status"] == "accepted" and (audience := projected_draft(project, 0).get("audience")):
             draft["audience"] = audience
     return draft
-
-
-def unresolved_topics(project, index, draft):
-    """Decide what needs discussion independently of document validation."""
-    agreed = {criterion for item in active_decisions(project) if item["stage"] == index and item["current"]
-              for criterion in item["criteria"]}
-    blocked = set(project["steps"][index].get("decision_conflicts", []))
-    for step in project["steps"]:
-        blocked.update(change["field"] for change in (step.get("proposal") or {}).get("changes", [])
-                       if change["stage"] == index)
-    needed = []
-    for field in LEARNING_GOALS[index]:
-        value = draft.get(field)
-        if index == 3 and field == "update" and draft.get("strategy") == "Не нужна":
-            continue
-        covered = has_content(value) or (field in {"functions","cases"} and isinstance(value,list) and bool(value))
-        if field in blocked or (not covered and criterion_id(index,field) not in agreed):
-            needed.append(field)
-    return needed
 
 
 def recover_boundaries(project, history):
@@ -342,7 +315,7 @@ def recover_requirements(project):
     step = project["steps"][1]
     if step["status"] in {"accepted", "stale"} or step.get("proposal"):
         return {}, {}
-    draft = step["draft"]
+    draft = projected_draft(project,1)
     cleared = set(step.get("cleared_fields", [])) | set(step.get("decision_conflicts", []))
     cited_turns = set()
     for evidence in step.get("evidence", {}).values():

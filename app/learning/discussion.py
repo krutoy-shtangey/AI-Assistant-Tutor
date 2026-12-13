@@ -8,7 +8,8 @@ from app.learning.behavior_check import (
     CRITERION as BEHAVIOR_CHECK, classified_parts, exercise as behavior_exercise, parts as behavior_parts,
 )
 from app.learning.decisions import (
-    MISSING, OFFTOPIC, active_decisions, classify_rule, clauses, criterion_id, learning_criteria, make_decision,
+    BOUNDARY_REVISION, MISSING, OFFTOPIC, active_decisions, boundary_action, classify_rule, clauses, criterion_id,
+    learning_criteria, make_decision,
     projected_draft, requirement_claims, route_decisions, teaching_history, tentative_quote, unresolved_topics,
 )
 from app.learning.course import LEVELS, STAGES, TEST_KINDS, criteria
@@ -16,7 +17,7 @@ from app.learning.guidance import fields
 from app.learning.knowledge import for_stage
 from app.learning.review import review_affected, revision_feedback
 from app.learning.traceability import COUNT_TOKEN, compound_test_gap, obligations, witnesses
-from app.validation import formal, has_content, unambiguous_content_issues
+from app.validation import formal, has_content, incomplete_requirement, unambiguous_content_issues
 
 CHANGE_KINDS = {"answer", "correction", "conflict"}
 
@@ -35,6 +36,9 @@ QUESTION_CONCEPTS = (
      r"на каких источниках)\b", {2:"sources",3:"sources"}),
     (r"\b(?:как часто|кто будет)\s+[^?]{0,35}\b(?:обновлять|проверять верси\w*)\b", {3:"update"}),
     (r"\b(?:в каком формате|как будет выглядеть ответ)\b", {0:"output",1:"format",2:"format"}),
+    (r"\b(?:чего\s+(?:помощник|ассистент)\s+не должен делать|"
+     r"какие\s+действия\s+(?:точно\s+)?(?:запрещены|недопустимы)|"
+     r"что\s+(?:ты\s+)?(?:запретишь|запрещено))\b", {1:"limits",2:"limits"}),
 )
 FIELD_PREFIX = re.compile(
     r"^(?:идея|цель|назначение|(?:типичный\s+)?запрос|аудитория|вход(?:ные данные)?|"
@@ -598,6 +602,9 @@ def discussion_guidance(project, index, issues):
                 return tips[field]
     if index == 1:
         if "missing" in fields:
+            materials = projected_draft(project,0).get("inputs","").strip(".!? ")
+            if 0 < len(materials) <= 100 and "\n" not in materials:
+                return f"Помощник опирается на «{materials}». Что он сделает, если этих сведений не будет?"
             return "Что помощник скажет, если ему не хватит материалов?"
         if "offtopic" in fields:
             return "Что помощник скажет, если его спросят о чём-то не по теме?"
@@ -635,6 +642,94 @@ def discussion_guidance(project, index, issues):
         if not kinds.intersection({"Нет сведений","Неполный"}):
             return "Какой запрос проверит, что помощник замечает, когда материалов не хватает?"
     return "Давай начнём с обычной задачи. Какой запрос ты отправишь помощнику?"
+
+
+GUIDANCE_ORDER = (
+    ("purpose","audience","inputs","output","queries"),
+    ("missing","offtopic","limits","functions"),
+    ("role","behavior","sources","limits","exceptions","format"),
+    ("strategy","sources","update","tools","rules","missing"),
+    ("cases",),
+)
+
+
+def guidance_question(project, index, issues):
+    """Use the same issue for the visible prompt and the next answer's context."""
+    if not issues or project["steps"][index].get("decision_conflicts"):
+        return None
+    fields = {note["field"] for note in issues} & decision_fields(index).keys()
+    field = next((name for name in GUIDANCE_ORDER[index] if name in fields),
+                 "reasoning" if "reasoning" in fields else None)
+    if not field:
+        return None
+    if (index,field) == (0,"inputs"):
+        return input_choices(projected_draft(project,0))
+    # Generate the prompt only for the chosen criterion, so an unrelated open
+    # field cannot turn a specific question back into a general one.
+    return exercise_question(index,field,discussion_guidance(project,index,[{"field":field}]))
+
+
+RETRY_HELP = (
+    {
+        "purpose":"Назови одну реальную задачу, с которой тебе нужна помощь. Можно начать с «мне нужно, чтобы помощник…».",
+        "audience":"Пользователь — тот, кто сам пишет помощнику. Если будешь обращаться только ты, так и укажи.",
+        "inputs":"Возьми одну рабочую ситуацию. Можно прислать помощнику уже готовый материал или поручить ему искать самому. Во втором случае понадобится доступ к источникам.",
+        "queries":"Для примера подойдёт просьба, которую можно отправить в чат. Возьми одну обычную задачу и напиши, как попросишь её выполнить.",
+        "output":"Представь, что ответ уже пришёл. Скажи, что в нём нужно увидеть: например, список, объяснение или готовый черновик.",
+        "reasoning":"Подойдёт короткая причина из твоей работы. Например, что станет проще или какую ошибку поможет избежать твой выбор.",
+    },
+    {
+        "missing":"Допустим, для ответа не хватает важного факта. Помощник может спросить именно этот факт или сказать, что без него ответ будет ненадёжным. Выбери подход для своей задачи.",
+        "offtopic":"Представь запрос совсем из другой области. Помощник может коротко сказать, в чём он помогает, и предложить вернуться к задаче.",
+        "limits":"Здесь нужна конкретная граница. Можно выбрать действие, которое помощник не должен выполнять, или указать, какие материалы ему разрешено использовать.",
+        "functions":"Возьми одну задачу из паспорта проекта. Запиши действие и результат, который можно увидеть в ответе.",
+        "reasoning":"Представь один обычный запрос и два ответа. В хорошем есть результат, который нужен тебе. В плохом не хватает одной важной детали. Начни с этой детали.",
+    },
+    {
+        "role":"Начни инструкцию с одной фразы о том, кому и с какой задачей помогает ассистент.",
+        "behavior":"Возьми уже согласованную функцию и запиши её как постоянное правило. Так помощник сможет применять её в каждом разговоре.",
+        "sources":"В инструкции достаточно назвать, каким сведениям помощник может доверять, например только тому, что ты ему отправил.",
+        "limits":"Запиши одно уже согласованное ограничение как прямое правило для помощника. Если есть условия или исключения, сохрани их в той же фразе.",
+        "exceptions":"Возьми один трудный случай. В правиле сначала опиши, когда он возникает, затем — что должен сделать помощник.",
+        "format":"Опиши, из чего должен состоять ответ. Сохрани важные детали из паспорта, например количество, язык или срок.",
+        "reasoning":"Покажи действие правила на одном запросе. Напиши, что сделает помощник с этим правилом и какой ошибки избежит.",
+    },
+    {
+        "strategy":"Если всё нужное помещается в сообщение или приложенный файл, отдельная база может не понадобиться. Она уместна, когда нужно обращаться к одним и тем же материалам много раз.",
+        "sources":"Назови конкретный материал, который помощник будет читать. Сообщение, файл и самостоятельный поиск — разные способы получить сведения.",
+        "update":"Для меняющихся сведений можно указывать дату или версию. Реши, кто передаст более свежий материал, когда он появится.",
+        "tools":"Отдельный инструмент нужен, когда помощник должен сам что-то получить или сделать. Для работы только с присланным текстом можно обойтись без него.",
+        "rules":"Выбери одно правило работы с материалом. Например, при расхождении версий помощник может опираться на самую свежую из присланных.",
+        "missing":"Если помощник не получил нужный материал, он может назвать, чего не хватает, и попросить прислать именно это.",
+        "reasoning":"Свяжи выбор с реальной работой: что ты сможешь присылать сам и почему этого достаточно либо зачем нужно хранить материалы отдельно.",
+    },
+    {
+        "cases":"Возьми один запрос и опиши наблюдаемый результат. Для сложного случая измени одно условие: убери важные сведения или попроси нарушить правило.",
+        "reasoning":"Выбери сохранённый тест. Укажи одну ошибку, которую покажет его результат — например, ответ не уточнил важный факт или нарушил выбранный предел.",
+    },
+)
+
+
+def stalled_question(project, index, question, plan):
+    field = question["field"]
+    recent = project["messages"][-1] if project["messages"] else {}
+    active = plan["active_question"] or recent.get("answer_guidance") or {}
+    if (plan["teaching"] or plan["proposal"] or field in plan["patches"].get(index,{})
+            or active.get("criterion") != question["criterion"] or active.get("part") != question.get("part")):
+        return False
+    count = 0
+    for row in reversed(project["messages"]):
+        if row["stage"] != index or row["role"] != "user" or row.get("intent") or row.get("decision_intent") == "explain":
+            continue
+        prior = row.get("answer_question") or row.get("answer_guidance") or {}
+        if prior.get("criterion") != question["criterion"] or prior.get("part") != question.get("part"):
+            break
+        if field in row.get("resolved_fields",[]):
+            break
+        count += 1
+        if count >= 2:
+            return True
+    return False
 
 
 def model_context(project, index, message, question, turn, intent):
@@ -1141,8 +1236,9 @@ def literal_claims(text, index):
         for clause in clauses(text):
             if "?" in clause or classify_rule(clause):
                 continue
-            if EXPLICIT_PROHIBITION.match(clause):
-                yield {"stage":1,"field":"limits","source":"current","quote":clause,"value":clause,"literal":True}
+            if boundary_action(clause) or EXPLICIT_PROHIBITION.match(clause):
+                yield {"stage":1,"field":"limits","source":"current","quote":clause,"value":clause,"literal":True,
+                       "roles":["project_boundary"]}
             elif FUNCTION_DIRECTIVE.match(clause) and not EXPLICIT_REQUIREMENT.fullmatch(clause.rstrip('.!;')):
                 yield {"stage":1,"field":"functions","source":"current","quote":clause,"value":clause,"literal":True}
             elif DECLARED_FUNCTION.match(clause):
@@ -1307,10 +1403,12 @@ def discussion_plan(project, index, text, answer, turn, intent, active_question=
                     break
         if index == 1:
             additions = {item["quote"] for item in explicit if item.get("addition")}
-            if additions:
+            explicit_boundaries = {item["quote"] for item in explicit if item["field"] == "limits" and boundary_action(item["quote"])}
+            if additions or explicit_boundaries:
                 candidates = [(candidate,recovery) for candidate,recovery in candidates
                               if not (candidate[:2] in {(1,"limits"),(1,"allowed")} and candidate[3]["source"] == "current"
-                                      and any(part in candidate[3]["quote"] for part in additions))]
+                                      and any(part in candidate[3]["quote"] or candidate[3]["quote"] in part
+                                              for part in additions | explicit_boundaries))]
             missing = {name for name in ("functions","limits","offtopic") if not drafts[index].get(name)}
             for row in rows[:-1]:
                 if row["stage"] != index:
@@ -1355,7 +1453,8 @@ def discussion_plan(project, index, text, answer, turn, intent, active_question=
             explicit.sort(key=lambda item: bool(item.get("addition")))
         for item in explicit:
             if found := _candidate(item, author, index, kind, active_question):
-                candidates.append((found, True))
+                stated_boundary = found[:2] == (1,"limits") and boundary_action(item["quote"])
+                candidates.append((found, not stated_boundary))
     exercise = instruction_exercise(text, drafts[2]) if index == 2 and kind == "answer" and not intent else None
     if exercise and (found := _candidate(exercise, author, index, kind, active_question)):
         candidates = [(candidate, recovery) for candidate, recovery in candidates
@@ -1441,8 +1540,17 @@ def discussion_plan(project, index, text, answer, turn, intent, active_question=
                                and all(item.get("turn") in earlier_turns for item in previous_citations)
                                and bool(question_terms(old) & question_terms(value))
                                and step["status"] != "accepted")
-        adds_limit = (target == 1 and field == "limits" and proof["quote"] in additions and current_source
-                      and (old or field in patches.get(target,{})) and step["status"] != "accepted"
+        rule_value = patches.get(target,{}).get(field,old)
+        patchable_limit = (index == target == 1 and field == "limits" and current_source and kind == "answer"
+                           and step["status"] not in {"accepted","stale"} and not step.get("proposal")
+                           and not BOUNDARY_REVISION.match(text) and field not in step.get("decision_conflicts", []))
+        repaired_limit = (patchable_limit and incomplete_requirement("limits",drafts[1])
+                          and field not in patches.get(target,{}) and boundary_action(proof["quote"]))
+        action = (boundary_action(proof["quote"]) if index == target == 1 and field == "limits" and current_source else None)
+        independent_limit = (action and all((prior_action := boundary_action(line)) and prior_action != action
+                                            for line in (rule_value or "").splitlines()))
+        adds_limit = (patchable_limit and not repaired_limit and rule_value
+                      and (proof["quote"] in additions or independent_limit)
                       and field not in step.get("decision_conflicts", []))
         refines_source = (recovery and target == 3 and field == "sources" and old
                           and proof["source"] == "current" and isinstance(previous_evidence,dict)
@@ -1456,7 +1564,7 @@ def discussion_plan(project, index, text, answer, turn, intent, active_question=
         if recovery and ((field != "cases" and (old or (field in patches.get(target, {}) and not collects_requirements)))
                          or (target, field) in disputed
                          or field in step.get("cleared_fields", [])) and not (
-                             instruction_rule or refines_source or separates_source or adds_limit or completes_policy):
+                             instruction_rule or refines_source or separates_source or adds_limit or repaired_limit or completes_policy):
             continue
         if recovery and collects_requirements and any(
             key[0:2] == (target,field) and key[3]["source"] == proof["source"]
@@ -1494,6 +1602,17 @@ def discussion_plan(project, index, text, answer, turn, intent, active_question=
             if normalized(value) in {normalized(line) for line in existing.splitlines()}:
                 continue
             value, proof = existing + "\n" + value, [*prior,proof]
+        elif action and old and not repaired_limit and field not in patches.get(target,{}):
+            previous = old.splitlines()
+            matching = [i for i,line in enumerate(previous) if boundary_action(line) == action]
+            if len(matching) == 1:
+                position = matching[0]
+                if normalized(value) == normalized(previous[position]):
+                    continue
+                previous[position] = value
+                unchanged = {normalized(line) for i,line in enumerate(previous) if i != position}
+                proof = [*(item for item in previous_citations if normalized(item.get("quote","")) in unchanged),proof]
+                value = "\n".join(previous)
         if refines_source and normalized(value) != normalized(old):
             value, proof = old + "\n" + value, [previous_evidence,proof]
             if previous_proposal and previous_proposal["evidence"]["turn"] == turn and (
@@ -1519,7 +1638,7 @@ def discussion_plan(project, index, text, answer, turn, intent, active_question=
             continue
         if (kind == "conflict" or target < index or step["status"] == "accepted"
                 or (old and not collection and not supplementary_exercise and not refines_source and not adds_limit
-                    and not refines_instruction and not separates_source
+                    and not refines_instruction and not separates_source and not repaired_limit
                     and not completes_policy)):
             disputed[(target, field)] = {"stage":target,"field":field,"value":value,"evidence":proof}
             continue
@@ -1789,9 +1908,24 @@ def finish_discussion(project, index, plan, response):
             and not gaps and not issues
             and "провер" not in reply.casefold()):
         reply += " Можно проверить этап."
+    fallback = None
+    if not any((question, plan["teaching"], instruction, plan["proposal"], plan["decision_conflicts"],
+                plan["unresolved_reference"], project["steps"][index].get("proposal"))):
+        suggested = guidance_question(preview,index,issues)
+        if suggested and suggested["prompt"] in reply:
+            fallback = suggested
+    if (pending := question or fallback) and stalled_question(project,index,pending,plan):
+        reply = RETRY_HELP[index].get(pending["field"],"Сверь это решение с одним реальным примером из своего проекта.")
+        fallback, question = pending, None
+    elif index == 1 and "limits" in plan["patches"].get(1,{}) and not plan["teaching"] and not plan["proposal"]:
+        reply = "По этим правилам можно проверить, соблюдает ли помощник выбранные границы."
+        if question is None and fallback:
+            reply += " " + fallback["prompt"]
+        elif not issues and not gaps:
+            reply += " Можно проверить этап."
     if question:
         reply = reply_with_active_question(reply)
-    plan.update(next_question=question,contextual=question,reply=reply)
+    plan.update(next_question=question,contextual=question,reply=reply,fallback_question=fallback)
 
 
 def upgrade(project):

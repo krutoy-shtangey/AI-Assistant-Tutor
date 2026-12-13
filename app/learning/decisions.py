@@ -47,6 +47,16 @@ TEST_WITH_OUTCOME = re.compile(
 CONDITION = re.compile(r"\b(?:если|при|когда|без)\b", re.I)
 ABSENCE_CONDITION = re.compile(r"\b(?:если|при|когда)\b|^без\s+",re.I)
 BOUNDARY = re.compile(r"\b(?:нельзя|запрещ\w*|не\s+\w+|никогда\s+\w+|только)\b", re.I)
+BOUNDARY_DIRECTIVE = re.compile(
+    r"^(?:и\s+)?(?:(?:он|она|ассистент\w*|помощник\w*|бот\w*)\s+)?"
+    r"(?:не\s+(?:долж\w*|может|будет)|никогда\s+не|ничего\s+не|нельзя|запрещено|"
+    r"не\s+(?:надо|нужно)(?:\s+ничего)?)(?:\s+(?P<prohibited>[^\W\d_]+))"
+    r"|^(?:он|она|ассистент\w*|помощник\w*|бот\w*)\s+"
+    r"(?:(?:долж\w*|будет|может)\s+)?(?P<restricted>[^\W\d_]+)\s+(?:только|лишь|исключительно)\s+\S",
+    re.I,
+)
+BOUNDARY_REVISION = re.compile(r"^(?:нет[,!]|наоборот\b|(?:я\s+)?передумал\w*\b|вместо\b|"
+                               r"теперь\b|отмен\w*\b|убер\w*\b|поменя\w*\b)",re.I)
 
 
 def key(text):
@@ -85,6 +95,17 @@ def clauses(text):
 
 def tentative_quote(text, quote):
     return any(quote.casefold() in part.casefold() and TENTATIVE.match(part) for part in clauses(text))
+
+
+def boundary_action(part):
+    """Identify a direct project rule, separately from absence policies and examples."""
+    if "?" in part or UNDECIDED.match(part) or TENTATIVE.match(part) or classify_rule(part):
+        return None
+    match = BOUNDARY_DIRECTIVE.match(part.strip())
+    if not match:
+        return None
+    action = match["prohibited"] or match["restricted"]
+    return key(action)[:4] if len(action) >= 4 else None
 
 
 def requirement_claims(claims, author, text, index, kind):
@@ -251,6 +272,8 @@ def projected_draft(project, index):
     if index == 1 and project.get("discussion"):
         recovered, _ = recover_requirements(project)
         draft = recovered | {key:value for key,value in draft.items() if value or key not in recovered}
+        if "limits" in recovered and incomplete_requirement("limits",draft):
+            draft["limits"] = recovered["limits"]
     if index == 2 and project.get("discussion") and not draft.get("audience"):
         if project["steps"][0]["status"] == "accepted" and (audience := projected_draft(project, 0).get("audience")):
             draft["audience"] = audience
@@ -276,6 +299,44 @@ def unresolved_topics(project, index, draft):
     return needed
 
 
+def recover_boundaries(project, history):
+    """Recover stage-two statements, including ones misfiled in a later stale draft."""
+    filtered = {msg.get("turn"):msg["text"] for msg in history if msg["role"] == "user"}
+    misplaced, retired = set(), set()
+    for record in active_decisions(project):
+        if record["destination"] != "limits":
+            continue
+        quotes = {(item.get("turn"),key(item["quote"])) for item in record["source"]
+                  if isinstance(item.get("quote"),str) and not item.get("example")}
+        if (record["stage"] > 1 and record["status"] == "agreed"
+                and project["steps"][record["stage"]]["status"] == "stale"
+                and record["destination"] not in project["steps"][record["stage"]].get("cleared_fields", [])):
+            misplaced.update(quotes)
+        if record["status"] in {"superseded","dismissed","pending"}:
+            retired.update(quotes)
+    rules = {}
+    for message in project["messages"]:
+        origin = message.get("turn")
+        if (message["stage"] != 1 or message["role"] != "user" or not message.get("decision_evidence")
+                or not origin or message.get("adopted_example")
+                or (message.get("answer_question") or {}).get("criterion") == "behavior_check"):
+            continue
+        if message.get("decision_intent") in {"correction","conflict"} or BOUNDARY_REVISION.match(message["text"]):
+            rules.clear()
+        for part in clauses(message["text"]):
+            anchor = origin,key(part)
+            if anchor in retired or not (part in filtered.get(origin,"") or anchor in misplaced):
+                continue
+            if action := boundary_action(part):
+                proof = {"quote":part,"source":"history","turn":origin,"roles":["project_boundary"]}
+                rules.setdefault(action,{})[key(part)] = (part.rstrip(".!"),proof)
+    if rules and all(len(variants) == 1 for variants in rules.values()):
+        lines, sources = zip(*(next(iter(variants.values())) for variants in rules.values()))
+        if sum(map(len,lines)) + len(lines) - 1 <= 4000:
+            return "\n".join(lines), list(sources)
+    return None
+
+
 def recover_requirements(project):
     """Recover confirmed dialogue evidence written before semantic projection existed."""
     step = project["steps"][1]
@@ -289,7 +350,10 @@ def recover_requirements(project):
             if item.get("turn"):
                 cited_turns.add(item["turn"])
     candidates = {}
-    for message in teaching_history(project):
+    bound_to_gap = ("limits" not in cleared and
+                    (not draft.get("limits") or incomplete_requirement("limits",draft)))
+    history = teaching_history(project)
+    for message in history:
         origin = message.get("turn")
         if message.get("role") != "user" or not message.get("decision_evidence") or not origin:
             continue
@@ -318,4 +382,6 @@ def recover_requirements(project):
     for field, unique in candidates.items():
         if len(unique) == 1:
             patches[field], evidence[field] = next(iter(unique.values()))
+    if bound_to_gap and (boundary := recover_boundaries(project,history)):
+        patches["limits"], evidence["limits"] = boundary
     return patches,evidence

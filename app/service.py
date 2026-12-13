@@ -16,7 +16,8 @@ from app.learning.course import DIAGNOSTIC_QUESTIONS, DIAGNOSTIC_TASK, LEVELS, S
 from app.learning.dialogue import KINDS, SOURCES, WRITING_KINDS, clarification, learning_hint, meaningless, plan_turn, source_links
 from app.learning.discussion import (
     PERSONAL_USER, TEST_RATIONALE, asks_for_options, contextual_answer, discussion_guidance, discussion_plan,
-    displayed_discussion_question, example_match, exercise_focus, exercise_question, finish_discussion, instruction_exercise, lesson_state,
+    displayed_discussion_question, example_match, exercise_focus, exercise_question, finish_discussion,
+    instruction_exercise, lesson_state,
     literal_claims, personal_project,
     previous_choice_for_revision, question_matches_lesson, readiness_issues, reasoning_prompt, recent_example, recover_personal_audience,
     same_source_rule, unsuitable_question, upgrade,
@@ -142,7 +143,8 @@ class Tutor:
             if current(project) == 1:
                 stage = project["steps"][1]
                 recovered, recovered_evidence = recover_requirements(project)
-                patch = {field:value for field,value in recovered.items() if incomplete_requirement(field,stage["draft"])}
+                patch = {field:value for field,value in recovered.items()
+                         if incomplete_requirement(field,stage["draft"]) or (field == "limits" and not stage["draft"].get(field))}
                 evidence = {field:recovered_evidence[field] for field in patch}
                 if (behavior := behavior_exercise(project)) and behavior["patch"]:
                     patch.update(behavior["patch"])
@@ -738,7 +740,14 @@ class Tutor:
                     if not question and index == 1 and not intent and behavior_supplement(project,text):
                         question = exercise_question(index,"reasoning","Что будет плохим ответом на этот запрос?")
                         question["part"] = "bad"
+                attempt = project["steps"][index].get("guidance_question")
+                if attempt:
+                    draft, _, gaps = lesson_state(project,index)
+                    if not question_matches_lesson(project,index,attempt,draft,gaps):
+                        attempt = None
                 user.update(discussion=True, decision_evidence=False, answer_question=question)
+                if attempt and not question and not intent:
+                    user["answer_guidance"] = attempt
             last_prompt = next((m for m in reversed(messages) if m["stage"] == index and m.get("question_field")), {})
             if question and (not project.get("discussion") or question == displayed) and (question["field"] != last_prompt.get("question_field") or
                              question["prompt"] != last_prompt.get("prompt")):
@@ -922,6 +931,9 @@ class Tutor:
             following = plan["next_question"]
             if plan.get("discussion"):
                 entry["discussion_turn"] = True
+                user["decision_intent"] = plan["kind"]
+                if saved := plan["patches"].get(index):
+                    user["resolved_fields"] = sorted(saved)
                 if plan.get("exercise_example"):
                     entry["exercise_example"] = plan["exercise_example"]
                 if plan.get("adopted_example"):
@@ -929,6 +941,9 @@ class Tutor:
                 if plan.get("exercise_parts"):
                     user["exercise_parts"] = plan["exercise_parts"]
                 step = project["steps"][index]
+                step["guidance_question"] = plan["fallback_question"] or (
+                    step.get("guidance_question") if plan["teaching"] else None
+                )
                 remember_unclassified(project,plan["unknown_decisions"])
                 for target, patch in plan["patches"].items():
                     persist_decisions(project,target,patch,plan["evidence"].get(target, {}))

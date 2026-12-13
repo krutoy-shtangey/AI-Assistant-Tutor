@@ -5,7 +5,7 @@ import unittest
 from unittest.mock import patch
 from uuid import uuid4
 
-from app.learning.decisions import active_decisions
+from app.learning.decisions import active_decisions, persist_decisions
 from app.learning.discussion import model_context
 from app.llm import RemoteModel
 from app.service import Tutor
@@ -68,6 +68,39 @@ class SemanticDecisionsTests(unittest.TestCase):
         self.assertEqual(after["steps"][1]["draft"]["reasoning"],statement)
         markdown = self.client.get(f"/api/projects/{self.project['id']}/export/md")
         self.assertIn(statement,markdown)
+
+    def test_existing_boundary_answers_replace_the_copied_missing_policy(self):
+        state = self.tutor.get(self.project["id"])
+        copied = "спросить у владельца, что делать"
+        state["steps"][1]["draft"].update(limits=copied,missing=copied)
+        persist_decisions(state,1,{"limits":copied,"missing":copied},{})
+        first = "Он не должен отправлять черновики без моего согласия."
+        second = "Он должен искать только в приложенных файлах, другие источники использовать нельзя."
+        for turn, text in (("first",first),("second",second)):
+            state["messages"].append({"stage":1,"role":"user","text":text,"turn":turn,"decision_evidence":True})
+        state["steps"][2]["status"] = "stale"
+        persist_decisions(state,2,{"limits":first},{"limits":{"turn":"first","quote":first,"source":"current"}})
+        self.tutor.save(state)
+        result = self.tutor.get(state["id"])
+        self.assertEqual(result["steps"][1]["draft"]["limits"].splitlines(),[first.rstrip("."),second.rstrip(".")])
+        self.assertEqual(result["steps"][1]["draft"]["missing"],copied)
+        boundary = next(item for item in active_decisions(result)
+                        if item["stage"] == 1 and item["destination"] == "limits" and item["current"])
+        self.assertEqual([proof["turn"] for proof in boundary["source"]],["first","second"])
+        self.assertEqual(boundary["criteria"],["project_boundary"])
+
+    def test_new_independent_boundary_is_kept_but_replacing_the_same_rule_needs_confirmation(self):
+        first = "Он не должен отправлять черновики."
+        second = "Он должен искать только в приложенных файлах."
+        self.guide(first)
+        self.guide(second)
+        current = self.project["steps"][1]["draft"]["limits"]
+        self.assertEqual(current.splitlines(),[first,second])
+        self.guide("Он должен искать только в публичном реестре.")
+        stage = self.project["steps"][1]
+        self.assertEqual(stage["draft"]["limits"],current)
+        change = stage["proposal"]["changes"][0]
+        self.assertEqual(change["value"].splitlines(),[first,"Он должен искать только в публичном реестре."])
 
     def test_missing_policy_conflict_and_unclassified_evidence_cannot_advance(self):
         statement = ("Если не указано время, помощник запросит его. "

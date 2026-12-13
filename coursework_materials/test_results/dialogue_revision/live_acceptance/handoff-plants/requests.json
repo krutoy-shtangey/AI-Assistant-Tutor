@@ -1,0 +1,24 @@
+[
+  {
+    "test": "stage-2-turn-03",
+    "estimated_input_tokens": 1537,
+    "limit": 1100,
+    "status": "ok",
+    "reserve_rub": "2.0376",
+    "seconds": 2.458,
+    "phase": null,
+    "input_tokens": 1537,
+    "output_tokens": 161
+  },
+  {
+    "test": "stage-3-turn-06",
+    "estimated_input_tokens": 2187,
+    "limit": 1100,
+    "status": "ok",
+    "reserve_rub": "2.9112",
+    "seconds": 3.932,
+    "phase": null,
+    "input_tokens": 2187,
+    "output_tokens": 239
+  }
+]

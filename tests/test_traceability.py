@@ -8,8 +8,8 @@ from unittest.mock import patch
 
 from app.learning.decisions import persist_decisions
 from app.learning.discussion import discussion_plan, finish_discussion
-from app.learning.traceability import (VERSION, certificate, compound_test_gap, first_gap, model_links, obligations,
-                                       validated_links, witness_options)
+from app.learning.traceability import (VERSION, certificate, compound_test_gap, exact_links, first_gap, model_links,
+                                       obligations, validated_links, witness_options)
 from app.llm import RemoteModel
 from app.service import Tutor
 from app.storage import Store
@@ -115,6 +115,10 @@ class TraceabilityTests(unittest.TestCase):
         self.assertEqual(links[0]["trigger"],test["query"])
         self.assertFalse(model_links(4,excerpts,[dict(selected,trigger="case2.query.1")]))
         self.assertFalse(model_links(4,excerpts,[dict(selected,witness="case1.query.1")]))
+        two_sentences = dict(test,query="Есть записи. Покажи пять записей на сегодня и завтра.")
+        values = {"case1":two_sentences}
+        self.assertEqual(model_links(4,witness_options(4,values),[selected],values)[0]["trigger"],
+                         two_sentences["query"])
         required = {"scope.output":{"field":"output","text":"До 2 записей на сегодня"}}
         self.assertEqual(validated_links(4,required,witnesses,links),links)
         self.assertIsNone(compound_test_gap(required,witnesses))
@@ -127,6 +131,44 @@ class TraceabilityTests(unittest.TestCase):
                 row["success"] = partial
             with self.subTest(key=key,partial=partial):
                 self.assertIsNotNone(compound_test_gap(required,{"case1":row}))
+
+    def test_completed_plant_archive_reopens_at_the_incomplete_instruction(self):
+        project = stored_state(json.loads((HISTORY/"submission-plants"/"05-turn.json").read_text())["after"])
+        self.assertTrue(all(step["status"] == "accepted" for step in project["steps"]))
+        self.assertIn("scope.output",obligations(project,2))
+        self.assertEqual(first_gap(project,2,project["steps"][2]["review"]["trace"])["id"],"scope.output")
+        self.tutor.store.insert(project)
+        client = Client(self.tutor)
+        path = f"/api/projects/{project['id']}"
+        opened = client.get(path)
+        self.assertEqual(opened["current"],2)
+        self.assertFalse(opened["ready_for_review"])
+        self.assertIn("на сегодня",opened["review_guidance"])
+        self.assertEqual(client.get(path+"/export/json")["status"],"Черновик")
+        self.assertEqual(self.tutor.store.find(project["id"])["steps"][2]["status"],"accepted")
+
+    def test_instruction_cannot_substitute_or_drop_essential_qualifiers(self):
+        required = {"period":{"field":"output","text":"Не больше трёх действий на сегодня."},
+                    "condition":{"field":"limits","text":"Не отправляй отчёты, кроме черновиков."},
+                    "approval":{"field":"limits","text":"Используй интернет только после моего согласия."}}
+        for identity, field, instruction, accepted in (
+            ("period","format","Максимум 3 действия только на сегодня.",True),
+            ("period","format","Максимум три действия на завтра.",False),
+            ("period","format","Максимум четыре действия на сегодня.",False),
+            ("period","format","Максимум три действия. Сверь исходные записи на сегодня.",False),
+            ("condition","limits","Не отправляй отчёты.",False),
+            ("condition","limits","Не отправляй отчёты, кроме черновиков.",True),
+            ("condition","limits","Отправляй отчёты, кроме черновиков.",False),
+            ("approval","limits","Используй интернет только после обновления.",False),
+            ("approval","limits","Используй интернет только после моего согласия.",True),
+        ):
+            target = {field:instruction}
+            test = {identity:required[identity]}
+            with self.subTest(instruction=instruction):
+                supplied = [{"id":identity,"target":field,"quote":instruction}]
+                self.assertEqual(bool(validated_links(2,test,target,supplied)),accepted)
+                if identity == "period":
+                    self.assertEqual(bool(exact_links(2,test,target)),accepted)
 
     def test_live_archive_replays_compound_gap_and_amends_named_test(self):
         data = json.loads((HISTORY/"deadline-new-plants-v9"/"01-turn.json").read_text())

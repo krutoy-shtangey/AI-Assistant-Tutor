@@ -1,0 +1,19 @@
+{
+  "code": "AI-Assistant-Tutor",
+  "completed": false,
+  "current_stage": 3,
+  "export": "Черновик",
+  "output": "до трёх действий на сегодня.",
+  "format": "Пиши максимум три действия.",
+  "instruction_obligations": [
+    "scope.inputs",
+    "scope.output",
+    "observable_behavior.R1",
+    "project_boundary.0dfbbfa787",
+    "requirements.format",
+    "missing_information_policy",
+    "out_of_scope_policy"
+  ],
+  "completion_note": "В инструкции нет полного правила «до трёх действий на сегодня».",
+  "paid_requests": 0
+}

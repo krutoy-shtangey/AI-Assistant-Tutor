@@ -19,15 +19,16 @@ cd ~/Desktop/AI-Assistant-Tutor
 
 В этом случае откройте [отдельный экземпляр приложения](http://127.0.0.1:8766). Существующий файл по указанному пути будет открыт повторно. Личные проекты останутся в рабочей базе.
 
-Демонстрационная SQLite проекта о растениях подготовлена отдельно на компьютере автора. Для показа сделайте временную копию, затем откройте её в отдельном экземпляре.
+Демонстрационная SQLite содержит два готовых проекта, о комнатных растениях и репетициях на гитаре. Она хранится отдельно от рабочей базы. После входа в macOS откройте новый терминал и запустите приложение с временной копией демонстрационной базы.
 
 ```bash
+cd ~/Desktop/AI-Assistant-Tutor
 demo_dir=$(mktemp -d /tmp/praktikum-defense.XXXXXXXX)
-cp coursework_materials/demo/plants.sqlite3 "$demo_dir/plants.sqlite3"
-.venv/bin/python -m app.main --db "$demo_dir/plants.sqlite3" --port 8766
+cp coursework_materials/demo/defense.sqlite3 "$demo_dir/defense.sqlite3"
+.venv/bin/python -m app.main --db "$demo_dir/defense.sqlite3" --port 8766
 ```
 
-Для показа из архива доступны [снимок итогового экрана](screenshots/defense/08-plants-completed.png) и [живой протокол с обеими выгрузками](test_results/dialogue_revision/live_acceptance/submission-report/report.md). Открытие уже сохранённого проекта и экспорт не вызывают платную генерацию.
+Откройте [локальное приложение на порту 8766](http://127.0.0.1:8766). В списке выберите проект. Для повторного показа сохранённого состояния запускайте сервер с тем же путём к копии. Открытие проекта, просмотр истории и экспорт не вызывают генерацию. В ZIP доступны снимки и выгрузки обоих проектов. [Итоговые материалы и протокол запуска](test_results/dialogue_revision/live_acceptance/handoff-report/report.md)
 
 ## Университетская YandexGPT
 

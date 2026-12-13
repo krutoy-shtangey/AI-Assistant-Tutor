@@ -24,7 +24,9 @@ from app.learning.discussion import (
 from app.learning.guidance import HELP, fields, next_question
 from app.learning.knowledge import for_stage
 from app.learning.review import RUBRICS, review_affected, review_material, uncovered_instruction_boundary
-from app.learning.traceability import TARGETS as TRACE_TARGETS, certificate, completion_gap, first_gap, obligations
+from app.learning.traceability import (
+    TARGETS as TRACE_TARGETS, certificate, completion_gap, compound_instruction_gap, first_gap, obligations, witnesses,
+)
 from app.llm import RemoteModel, InvalidModelResponse, ModelError, StreamUnsupported, guarded_message, response_text, validate_review
 from app.validation import formal, incomplete_requirement, review_result, text_field, unambiguous_content_issues
 
@@ -308,7 +310,9 @@ class Tutor:
                 needs_revision = (review.get("status") in {"insufficient", "revise"}
                                   and review.get("origin") != "model_error" and not replaced_review)
                 pending = project["steps"][index].get("proposal")
-                public["ready_for_review"] = not (issues or needs_revision or pending)
+                compound = (compound_instruction_gap(obligations(project,index),witnesses(project,index))
+                            if index == 2 and project.get("trace_version") else None)
+                public["ready_for_review"] = not (issues or needs_revision or pending or compound)
                 last = next((msg for msg in reversed(project["messages"])
                              if msg["stage"] == index and msg["role"] == "user"), None)
                 last_reply = next((msg for msg in reversed(project["messages"])
@@ -318,6 +322,8 @@ class Tutor:
                     public["review_guidance"] = discussion_guidance(project,index,issues)
                 if message := project["steps"][index].get("completion_note"):
                     public["review_guidance"] = message
+                if compound and not pending:
+                    public["review_guidance"] = f"{compound['message']} {compound['action']}"
         question_for_stage = displayed_discussion_question if project.get("discussion") else next_question
         questions = [question_for_stage(project, stage) for stage in range(len(STAGES))]
         return self.redact({**public, "current": index, "completed": index == len(STAGES), "questions": questions})
@@ -515,8 +521,13 @@ class Tutor:
         status = "stale" if project.get("discussion") and step["status"] == "stale" else "draft"
         review = step.get("review") if project.get("discussion") and not review_affected(step,index,changed) else None
         step.update(draft=draft, status=status, review=review)
+        if manual_fields:
+            step.pop("completion_note",None)
         dismiss_proposal(project,step)
         for later in project["steps"][index + 1:]:
+            if (project.get("trace_version") and index in {1,2} and changed == {"format"}
+                    and later["stage"] == "knowledge"):
+                continue  # The source plan has no dependency on the answer format.
             dismiss_proposal(project,later)
             if later["draft"] and revises_decision:
                 later["status"] = "stale"

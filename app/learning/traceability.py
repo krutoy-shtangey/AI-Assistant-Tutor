@@ -10,12 +10,13 @@ from app.validation import formal, unambiguous_content_issues
 
 VERSION = 1
 TARGETS = {
-    2: {0: ("inputs",), 1: ("functions", "limits", "format", "missing", "offtopic", "data")},
+    2: {0: ("inputs", "output"), 1: ("functions", "limits", "format", "missing", "offtopic", "data")},
     3: {0: ("inputs",), 1: ("data",), 2: ("sources",)},
     4: {0: ("output",), 1: ("functions", "limits", "format", "missing", "offtopic"), 2: ("limits", "format")},
 }
 LOCATIONS = {
     2: {"inputs": {"sources"}, "data": {"sources", "exceptions"}, "format": {"format", "behavior"},
+        "output": {"format", "behavior", "limits", "exceptions"},
         "functions": {"behavior", "format"}, "limits": {"limits", "behavior", "exceptions"},
         "missing": {"exceptions", "behavior"}, "offtopic": {"exceptions", "behavior", "limits"}},
     3: {"inputs": {"sources", "rules"}, "data": {"sources", "rules"}, "sources": {"sources", "rules"}},
@@ -23,6 +24,8 @@ LOCATIONS = {
 DESTINATIONS = {2: "инструкции", 3: "плане источников", 4: "проверочных случаях"}
 SPLIT_RULES = re.compile(r",\s*(?=(?:и\s+)?(?:не\s+|никаких\s+|запрещено\s+|нельзя\s+))", re.I)
 NEGATIVE = re.compile(r"\b(?:не|никак\w*|нельзя|запрещ\w*|без|откаж\w*)\b",re.I)
+CONDITIONAL_LIMIT = re.compile(r"\b(?:только|лишь|исключительно)\s+(?P<condition>если|по|при|после|до|когда|без)\s+",re.I)
+EXCLUSION = re.compile(r"\b(?:за исключением|кроме)\s+",re.I)
 NUMBER_WORDS = ("один одна одно одну одного одной", "два две двух", "три трех трёх", "четыре четырех четырёх",
                 "пять пяти", "шесть шести", "семь семи", "восемь восьми", "девять девяти", "десять десяти")
 COUNTS = {word:number for number, words in enumerate(NUMBER_WORDS, 1) for word in words.split()}
@@ -72,6 +75,10 @@ def obligations(project, stage):
             for identity, text in entries:
                 entry = {"id":identity,"criterion":criterion,"field":field,"text":text,
                          "decision_id":record["id"] if record else None}
+                if stage == 2 and field == "output" and not (
+                    compound_cap(entry) or CONDITIONAL_LIMIT.search(text) or EXCLUSION.search(text)
+                ):
+                    continue
                 result[identity] = entry
     return result
 
@@ -118,6 +125,44 @@ def cap_observation(text, cap):
     return maximum, timing
 
 
+def instruction_preserves_details(item, quote):
+    """Reject missing observable qualifiers even when a reviewer supplies a link."""
+    if item["field"] not in {"output","format","limits"}:
+        return True
+    text = item["text"]
+    if (cap := compound_cap(item)) and not any(all(cap_observation(part,cap)) for part in clauses(quote)):
+        return False
+    for pattern in (CONDITIONAL_LIMIT,EXCLUSION):
+        condition = pattern.search(text)
+        if not condition:
+            continue
+        evidence = pattern.search(quote)
+        if not evidence or condition.groupdict() != evidence.groupdict():
+            return False
+        source_tail = key(re.split(r"[.;!?]",text[condition.end():],maxsplit=1)[0])
+        target_tail = key(re.split(r"[.;!?]",quote[evidence.end():],maxsplit=1)[0])
+        if source_tail != target_tail:
+            return False
+    return True
+
+
+def compound_instruction_gap(required, targets):
+    for identity,item in required.items():
+        if item["field"] in {"output","format","limits"} and (
+            compound_cap(item) or CONDITIONAL_LIMIT.search(item["text"]) or EXCLUSION.search(item["text"])
+        ) and not any(
+            instruction_preserves_details(item,clause) for field,value in targets.items()
+            if field in LOCATIONS[2][item["field"]] for clause in clauses(value)
+        ):
+            field = "limits" if item["field"] == "limits" else "format"
+            action = ("Добавь в одно правило и предел, и период." if compound_cap(item)
+                      else "Верни условие или исключение в то же правило.")
+            return {"stage":2,"field":field,"id":identity,
+                    "message":f"В инструкции нет полного правила «{item['text'].rstrip('.!?')}».",
+                    "action":action + " Остальные части инструкции оставь."}
+    return None
+
+
 def cap_challenge(case, cap):
     number, unit, period = cap
     content = " ".join((case["query"],case["conditions"]))
@@ -150,7 +195,7 @@ def compound_test_gap(required, targets):
     return None
 
 
-def model_links(stage, options, response):
+def model_links(stage, options, response, targets=None):
     """Resolve selected excerpts server-side. The model cannot manufacture quotations."""
     result = []
     for entry in response if isinstance(response,list) and len(response) <= 120 else ():
@@ -166,7 +211,8 @@ def model_links(stage, options, response):
             if trigger_id is None:
                 # The selected observation already identifies its case. Resolve the
                 # actual stimulus from that case when the model omitted the second key.
-                trigger = next((row for row in options.values() if row[:2] == (target,"query")),None)
+                trigger = ((target,"query",targets[target]["query"]) if targets and target in targets else
+                           next((row for row in options.values() if row[:2] == (target,"query")),None))
             if field not in {"expected","success"} or not trigger or trigger[0] != target or trigger[1] not in {"query","conditions"}:
                 continue
         result.append({"id":entry.get("id"),"target":target,"quote":quote,
@@ -192,7 +238,7 @@ def validated_links(stage, required, targets, proposals, source_modes=()):
         if identity not in required or target not in targets or len(key(quote)) < 8:
             continue
         item, destination = required[identity], targets[target]
-        cap = compound_cap(item) if stage == 4 else None
+        cap = compound_cap(item) if stage in {2,4} else None
         if stage == 4:
             trigger = link.get("trigger")
             if (not isinstance(trigger,str) or len(key(trigger)) < 5
@@ -210,9 +256,11 @@ def validated_links(stage, required, targets, proposals, source_modes=()):
                 continue
         elif target not in LOCATIONS[stage][item["field"]] or quote.casefold() not in destination.casefold():
             continue
+        if stage == 2 and not instruction_preserves_details(item,quote):
+            continue
         if target == "sources" and key(quote) in {key(mode) for mode in source_modes} and key(quote) != key(item["text"]):
             continue
-        if item["field"] == "limits" and NEGATIVE.search(item["text"]) and not NEGATIVE.search(quote):
+        if item["field"] == "limits" and not cap and NEGATIVE.search(item["text"]) and not NEGATIVE.search(quote):
             continue
         if item["field"] == "limits" and any(
             re.search(pattern,item["text"],re.I) and not re.search(pattern,quote if stage != 4 else trigger,re.I)
@@ -240,6 +288,10 @@ def exact_links(stage, required, targets):
         for target,value in targets.items():
             if quote.casefold() in value.casefold():
                 links.append({"id":identity,"target":target,"quote":quote})
+            elif stage == 2 and compound_cap(item) and target in LOCATIONS[2][item["field"]]:
+                for clause in clauses(value):
+                    if instruction_preserves_details(item,clause):
+                        links.append({"id":identity,"target":target,"quote":clause})
     return validated_links(stage, required, targets, links)
 
 
@@ -252,6 +304,8 @@ def certificate(project, stage, links):
 
 def first_gap(project, stage, certificate_data=None):
     required, targets = obligations(project,stage), witnesses(project,stage)
+    if stage == 2 and (gap := compound_instruction_gap(required,targets)):
+        return gap
     if stage == 4 and (gap := compound_test_gap(required,targets)):
         return gap
     modes = selected_source_modes(project,stage)

@@ -1,0 +1,62 @@
+{
+  "model": "yandexgpt/latest",
+  "mode": "api",
+  "cycles": [
+    {
+      "process": 99959,
+      "browser": "158.0.8127.108",
+      "items": [
+        {
+          "name": "Личный помощник по домашним растениям",
+          "revision": 54,
+          "messages": 33,
+          "tests": 3,
+          "exports": [
+            "md",
+            "json"
+          ]
+        },
+        {
+          "name": "Помощник для репетиций на гитаре",
+          "revision": 46,
+          "messages": 37,
+          "tests": 3,
+          "exports": [
+            "md",
+            "json"
+          ]
+        }
+      ],
+      "post_requests": 0,
+      "page_errors": []
+    },
+    {
+      "process": 119,
+      "browser": "158.0.8127.108",
+      "items": [
+        {
+          "name": "Личный помощник по домашним растениям",
+          "revision": 54,
+          "messages": 33,
+          "tests": 3,
+          "exports": [
+            "md",
+            "json"
+          ]
+        },
+        {
+          "name": "Помощник для репетиций на гитаре",
+          "revision": 46,
+          "messages": 37,
+          "tests": 3,
+          "exports": [
+            "md",
+            "json"
+          ]
+        }
+      ],
+      "post_requests": 0,
+      "page_errors": []
+    }
+  ]
+}

@@ -21,7 +21,8 @@ from app.learning.discussion import (
 from app.learning.guidance import fields
 from app.learning.knowledge import for_stage
 from app.learning.traceability import (
-    VERSION as TRACE_VERSION, TARGETS as TRACE_TARGETS, certificate, compound_test_gap, exact_links, first_gap, model_links,
+    VERSION as TRACE_VERSION, TARGETS as TRACE_TARGETS, certificate, compound_instruction_gap, compound_test_gap,
+    exact_links, first_gap, model_links,
     obligations, selected_source_modes, witness_options, witnesses,
 )
 from app.learning.review import (RUBRICS, open_criteria, reusable_findings, review_fingerprint, review_material,
@@ -477,6 +478,10 @@ class RemoteModel:
         required = obligations(project,index) if traced else {}
         targets = witnesses(project,index) if traced else {}
         options = witness_options(index,targets) if traced else {}
+        if traced and index == 2 and (compound := compound_instruction_gap(required,targets)):
+            gap = {"id":"meaning","status":"missing","gap":"alignment","field":compound["field"],
+                   "evidence":[compound["field"]] if compound["field"] in evidence else [],
+                   "why":compound["message"],"action":compound["action"]}
         if traced and index == 4 and (compound := compound_test_gap(required,targets)):
             gap = {"id":"meaning","status":"missing","gap":"coverage","field":"cases",
                    "evidence":[key for key in evidence if key.startswith("case")],
@@ -533,7 +538,7 @@ class RemoteModel:
                     raw = self.discussion_json(task, data)
                     findings.update(validate_findings(raw, data))
                     if traced and isinstance(raw.get("links"),list):
-                        links.extend(model_links(index,options,raw["links"]))
+                        links.extend(model_links(index,options,raw["links"],targets))
                     break
                 except InvalidModelResponse:
                     if attempt:

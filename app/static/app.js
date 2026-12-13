@@ -281,6 +281,9 @@ function guidanceBlock(step) {
     if (state.project.ready_for_review && index === state.project.current) {
       return (step.completion_note ? assistantMessage(step.completion_note) : "") + ready;
     }
+    if (step.completion_note && index === state.project.current && state.project.review_guidance) {
+      return assistantMessage(state.project.review_guidance);
+    }
     const guidance = !question && index === state.project.current ? separateReviewGuidance(index) : "";
     return prompt || (guidance ? assistantMessage(guidance) : "");
   }

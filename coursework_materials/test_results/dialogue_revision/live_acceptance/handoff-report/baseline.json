@@ -1,0 +1,18 @@
+{
+  "code": "da4a62d",
+  "completed": true,
+  "current_stage": null,
+  "export": "Завершён",
+  "output": "до трёх действий на сегодня.",
+  "format": "Пиши максимум три действия.",
+  "instruction_obligations": [
+    "scope.inputs",
+    "observable_behavior.R1",
+    "project_boundary.0dfbbfa787",
+    "requirements.format",
+    "missing_information_policy",
+    "out_of_scope_policy"
+  ],
+  "completion_note": null,
+  "paid_requests": 0
+}

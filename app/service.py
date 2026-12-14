@@ -16,7 +16,7 @@ from app.learning.decisions import clauses, dismiss_proposal, projected_draft, r
 from app.learning.course import DIAGNOSTIC_QUESTIONS, DIAGNOSTIC_TASK, LEVELS, STAGES
 from app.learning.dialogue import KINDS, SOURCES, WRITING_KINDS, clarification, learning_hint, meaningless, plan_turn, source_links
 from app.learning.discussion import (
-    PERSONAL_USER, TEST_RATIONALE, asks_for_options, contextual_answer, discussion_guidance, discussion_plan,
+    PERSONAL_USER, TEST_RATIONALE, asks_for_options, choice_notice, contextual_answer, discussion_guidance, discussion_plan,
     displayed_discussion_question, example_match, exercise_focus, exercise_question, finish_discussion,
     lesson_action,
     literal_claims, personal_project,
@@ -164,7 +164,30 @@ class Tutor:
                 self.restore_instruction_parts(project)
             if (index := current(project)) in (3,4):
                 self.restore_later_answers(project,index)
+            if index < len(STAGES):
+                self.restore_rejected_choice(project, index)
         return project
+
+    def restore_rejected_choice(self, project, index):
+        """Replay only the unresolved last turn against its own still pending menu."""
+        step = project["steps"][index]
+        if len(project["messages"]) < 2 or step.get("proposal") or step.get("decision_conflicts"):
+            return
+        user, reply = project["messages"][-2:]
+        q = user.get("answer_question")
+        if (user["role"] != "user" or reply["role"] != "tutor" or user["stage"] != index
+                or reply["stage"] != index or not user.get("turn") or user["turn"] != reply.get("turn")
+                or user.get("decision_intent") != "uncertain" or user.get("intent")
+                or reply.get("error") or reply.get("stopped") or not q or not q.get("choices")
+                or q != step.get("mentor_question") or q["field"] in step.get("cleared_fields", [])
+                or projected_draft(project,index).get(q["field"]) or not contextual_answer(user["text"], q)[0]):
+            return
+        plan = discussion_plan(project,index,user["text"],{"kind":"answer","changes":[]},user["turn"],None,q)
+        field = q["field"]
+        value = plan["patches"].get(index, {}).get(field)
+        if value and not plan["proposal"] and plan["selection"]:
+            apply_patch(project,index,{field:value},{field:plan["evidence"][index][field]})
+            self.continue_after_change(project,index,choice_notice(field,value))
 
     def restore_later_answers(self, project, index):
         """Recover the latest eligible statement per missing field after reopening."""

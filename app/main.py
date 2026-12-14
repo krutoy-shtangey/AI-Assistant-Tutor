@@ -1,6 +1,7 @@
 """Локальный HTTP-интерфейс приложения."""
 
 import argparse
+import hashlib
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
@@ -19,6 +20,20 @@ STATIC = Path(__file__).resolve().parent / "static"
 ROOT = STATIC.parents[1]
 ASSETS = {"/": ("index.html", "text/html"), "/app.js": ("app.js", "text/javascript"),
           "/style.css": ("style.css", "text/css"), "/conversation.js": ("conversation.js", "text/javascript")}
+
+def build_id():
+    digest = hashlib.sha256()
+    for folder, pattern in ((ROOT/"app", "*.py"), (STATIC, "*"), (ROOT/"prompts", "*.txt")):
+        for path in sorted(folder.rglob(pattern)):
+            if path.is_file() and not path.name.startswith("."):
+                digest.update(path.relative_to(ROOT).as_posix().encode())
+                digest.update(path.read_bytes())
+    return digest.hexdigest()[:12]
+
+
+# Snapshot once, so an old Python process cannot claim a newer on-disk build.
+BUILD = build_id()
+
 
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, format, *args):
@@ -129,7 +144,7 @@ class Handler(BaseHTTPRequestHandler):
                 filename, mime = ASSETS[path]
                 return self.reply((STATIC / filename).read_bytes(), mime=mime)
             if path == "/api/course":
-                return self.reply({"stages": STAGES, "kinds": TEST_KINDS, "diagnostic_questions": DIAGNOSTIC_QUESTIONS,
+                return self.reply({"build": BUILD, "stages": STAGES, "kinds": TEST_KINDS, "diagnostic_questions": DIAGNOSTIC_QUESTIONS,
                                    "diagnostic_task": DIAGNOSTIC_TASK, "diagnostic_steps": DIAGNOSTIC_STEPS, "model": self.tutor.model.describe()})
             if path == "/api/knowledge":
                 return self.reply(MATERIALS)
@@ -179,7 +194,7 @@ def main():
     parser.add_argument("--db", type=Path, default=ROOT / "data/projects.sqlite3")
     args = parser.parse_args()
     with make_server(args.db, args.port) as server:
-        print(f"Ассистент Практикум · http://127.0.0.1:{server.server_port} · {server.tutor.model.label}", flush=True)
+        print(f"Ассистент Практикум · http://127.0.0.1:{server.server_port} · {server.tutor.model.label} · {BUILD}", flush=True)
         try:
             server.serve_forever()
         except KeyboardInterrupt:

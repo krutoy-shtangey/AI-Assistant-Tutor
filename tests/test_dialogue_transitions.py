@@ -5,7 +5,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from uuid import uuid4
 
-from app.learning.discussion import discussion_plan, exercise_question, lesson_action
+from app.learning.discussion import add_choices, discussion_plan, exercise_question, lesson_action
 from app.learning.drafts import apply_patch, prospective_project
 from app.learning.instruction import measure_changes
 from app.learning.traceability import exact_links
@@ -42,6 +42,44 @@ class DialogueTransitions(unittest.TestCase):
                                 revision=before["revision"],operation=uuid4().hex))
         self.assertIn("event: done", response)
         return Client(Tutor(Store(self.store.path),self.model)).get(self.url)
+
+    def test_real_binary_menu_survives_stream_and_reload(self):
+        for text, expected in (("2","Не нужна"), ("нет","Не нужна"), ("Второй вариант","Не нужна"),
+                               ("1","Нужна"), ("Да","Нужна"), ("Первый вариант","Нужна"),
+                               ("хочу получать при каждом запросе","Не нужна")):
+            with self.subTest(text=text):
+                p = self.start()
+                p["steps"][2]["status"] = "accepted"
+                q = add_choices(dict(field="strategy", criterion="knowledge.strategy", kind="text",
+                                     label="Нужна ли отдельная база",
+                                     prompt="Нужна ли отдельная база для хранения данных о комиксах Marvel и DC?"),
+                                ["Да", "Нет"])
+                p["messages"].append(dict(role="tutor", stage=3, text=q["prompt"], question=q))
+                if text != "1":
+                    p["steps"][3]["mentor_question"] = q
+                self.store.update(p)
+                state = self.guide(text)
+                self.assertEqual(state["steps"][3]["draft"]["strategy"], expected)
+                self.assertEqual(state["next_action"]["question"]["field"], "sources")
+                self.assertFalse(state["ready_for_review"])
+                self.assertFalse(self.model.sent)
+                stored = self.store.find(p["id"])["steps"][3]
+                self.assertEqual(stored["evidence"]["strategy"]["quote"], text)
+
+    def test_last_unresolved_choice_recovered_once_and_never_overrides_a_decision(self):
+        p = self.start()
+        p["steps"][2]["status"] = "accepted"
+        q = add_choices(exercise_question(3,"strategy","Нужна ли отдельная база?"), ["Нет","Да"])
+        p["steps"][3]["mentor_question"] = q
+        p["messages"].extend([
+            dict(role="user",stage=3,turn="last",text="1",answer_question=q,decision_intent="uncertain"),
+            dict(role="tutor",stage=3,turn="last",text="Какие из показанных вариантов ты имеешь в виду?")])
+        self.tutor.prepare_project(p)
+        self.assertEqual(p["steps"][3]["draft"]["strategy"], "Не нужна")
+        count = len(p["messages"])
+        self.tutor.prepare_project(p)
+        self.assertEqual(len(p["messages"]), count)
+        self.assertEqual(lesson_action(p,3)["question"]["field"], "sources")
 
     def test_partial_example_survives_reload_then_joins_the_actual_request(self):
         p = self.start()

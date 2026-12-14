@@ -597,6 +597,10 @@ def lesson_action(project,index, *, candidate=None, resume=True):
         field = step["decision_conflicts"][0]
         return {"kind":"clarify","question":exercise_question(index,field,discussion_guidance(project,index,issues))}
     held = step.get("mentor_question") if resume else None
+    if resume and not held and project["messages"]:
+        last = project["messages"][-1]
+        if last["role"] == "tutor" and last["stage"] == index and not last.get("error"):
+            held = last.get("question") if (last.get("question") or {}).get("choices") else None
     for question in (candidate,held):
         if question and question_matches_lesson(project,index,question,draft,gaps):
             if index == 4 and draft.get("cases") and question["field"] == "cases":
@@ -958,6 +962,10 @@ def question_for(project, index, draft, raw, messages, kind):
     if (field not in {"functions", "cases"} and isinstance(choices, list) and 1 <= len(choices) <= 4
             and all(has_content(item) and len(item) <= 120 and not re.search(r"[?\n]", item) for item in choices)
             and len({normalized(item) for item in choices}) == len(choices)):
+        if {normalized(item) for item in choices} == {"да", "нет"}:
+            if field == "reasoning":
+                return None
+            raw = dict(raw, allow_multiple=False)
         add_choices(question, [item.strip() for item in choices],
                     raw.get("allow_multiple") is True, raw.get("recommended"))
     return question
@@ -998,6 +1006,17 @@ def contextual_answer(text, question):
     choices = (question or {}).get("choices", [])
     if "?" in text:
         return None, False
+    for choice in choices:
+        if words == normalized(choice):
+            return [choice], True
+    if (question or {}).get("field") == "strategy":
+        approach = re.sub(r"^(?:(?:я )?хочу |будем |давай )", "", words)
+        if re.fullmatch(r"(?:получать|искать|брать)(?: их| данные| информацию| материалы)? при каждом запросе|"
+                        r"(?:обойдемся )?без (?:отдельной )?базы(?: данных)?|(?:отдельная )?база не нужна|"
+                        r"не нужна(?: отдельная база)?", approach):
+            return ["Не нужна"], True
+        if re.fullmatch(r"хранить (?:их|данные|информацию|материалы) отдельно|нужна(?: (?:отдельная )?база)?", approach):
+            return ["Нужна"], True
     if match := ORDINAL.fullmatch(words):
         token = match[1]
         if token.isdecimal() and not choices and words == token:
@@ -1021,9 +1040,36 @@ def contextual_answer(text, question):
         if explicit_recommendation and type(recommended) is int and 1 <= recommended <= len(choices):
             return [choices[recommended-1]], True
         return None, True
-    if choices and any(words == normalized(choice) for choice in choices):
-        return [next(choice for choice in choices if normalized(choice) == words)], True
     return None, False
+
+
+def selection_value(index, question, selected):
+    """Keep the original labels for evidence, map their meaning to the field schema."""
+    label = " и ".join(selected)
+    polarity = normalized(label)
+    descriptor = fields(index).get(question["field"], ())
+    if len(descriptor) == 2 and all(isinstance(v, str) for v in descriptor[1]):
+        options = {normalized(v): v for v in descriptor[1]}
+        if polarity in options:
+            return options[polarity]
+        for positive in options:
+            if "не " + positive in options and polarity in {"да", "нет"}:
+                return options[positive if polarity == "да" else "не " + positive]
+    if polarity in {"да", "нет"}:
+        if question["field"] == "reasoning":
+            return ""
+        subject = question.get("question_text") or question["prompt"].splitlines()[0]
+        return f"{subject} — {label}"
+    return label
+
+
+def choice_notice(field, value):
+    if field == "strategy":
+        if value == "Не нужна":
+            return ("Отдельная база не нужна. Помощник всё равно может искать сведения во внешних "
+                    "источниках при каждом запросе, если подключить поиск.")
+        return "Выбрали отдельную базу. В ней можно хранить материалы, которые нужны снова и снова."
+    return f"Учёл твой выбор «{value}»."
 
 
 def previous_choice_for_revision(project, index, text):
@@ -1421,7 +1467,7 @@ def discussion_plan(project, index, text, answer, turn, intent, active_question=
         selected, reference, kind = None, False, "answer"
     if selected and field and field not in {"functions", "cases"}:
         kind = kind if kind in {"correction", "conflict"} else "answer"
-        claims = [{"stage":index, "field":field, "source":"current", "quote":text, "value":" и ".join(selected)}]
+        claims = [{"stage":index, "field":field, "source":"current", "quote":text, "value":selection_value(index, active_question, selected)}]
     else:
         selected = None
         claims = answer["changes"] if not intent and not reference and kind in CHANGE_KINDS else []
@@ -1940,6 +1986,8 @@ def finish_discussion(project, index, plan, response, *, preview=None):
                  f"«{example_start}, чтобы {instruction}». "
                  "Можно адаптировать этот пример, добавив конкретные материалы или период.")
     elif plan["selection"] and not plan["proposal"] and (active := plan["active_question"]):
+        if value := plan["patches"].get(index, {}).get(active["field"]):
+            reply = choice_notice(active["field"], value)
         if active.get("origin") == "local":
             selected = set(plan["selection"])
             if len(selected) > 1:

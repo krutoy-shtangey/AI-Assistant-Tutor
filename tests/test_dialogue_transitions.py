@@ -150,6 +150,85 @@ class DialogueTransitions(unittest.TestCase):
         self.assertIn("ничего не додумывает",state["steps"][2]["draft"]["limits"])
         self.assertFalse(state["steps"][2].get("review"))
 
+    def project_at_testing(self):
+        p = self.start()
+        p["steps"][2]["status"] = p["steps"][3]["status"] = "accepted"
+        return p
+
+    def test_test_case_is_collected_across_reloads_without_inventing_a_run(self):
+        p = self.project_at_testing()
+        self.store.update(p)
+        query = "Придумай сценарий для нового видео"
+        first = self.guide(query)
+        row, = first["steps"][4]["draft"]["cases"]
+        self.assertEqual((row["query"],row["expected"],row["success"]), (query,"",""))
+        self.assertEqual(first["next_action"]["question"]["part"], "expected")
+        for text in ("Придумай новое видео", "Покажи пример", query, "Нет"):
+            again = self.guide(text)
+            self.assertEqual(again["steps"][4]["draft"]["cases"], [row])
+            self.assertEqual(again["next_action"]["question"]["part"], "expected")
+            self.assertFalse(again["ready_for_review"])
+        self.assertNotIn("suggestion",again["next_action"]["question"])
+        self.assertNotIn("да»",again["messages"][-1]["text"])
+        expected = "Сценарий с названием и номером выпуска"
+        state = self.guide(expected)
+        self.assertEqual(state["next_action"]["question"]["part"],"bad")
+        self.assertFalse(state["ready_for_review"])
+        state = self.guide("Указан несуществующий выпуск")
+        case, = state["steps"][4]["draft"]["cases"]
+        self.assertEqual((case["query"],case["expected"]),(query,expected))
+        self.assertIn("несуществующий выпуск",case["success"])
+        self.assertNotEqual(state["next_action"]["question"]["scenario"],"Обычный")
+        self.assertFalse(self.model.sent)
+        self.assertFalse(state["steps"][4]["review"])
+
+    def test_restore_one_legacy_request_then_confirm_the_displayed_plan(self):
+        p = self.project_at_testing()
+        q = exercise_question(4,"cases","Какой запрос ты отправишь помощнику?")
+        query = "Придумай сценарий для нового видео"
+        p["steps"][4]["mentor_question"] = q
+        p["steps"][4]["draft"]["reasoning"] = "Проверка выявит выдуманный выпуск."
+        apply_patch(p,2,{"format":"Сценарий обзора длиной 40–60 секунд"},{"format":{"source":"editor","quote":"40–60 секунд"}})
+        p["steps"][2]["status"] = "accepted"
+        for text in (query, "Придумай новое видео", query):
+            p["messages"].append(dict(role="user",stage=4,turn=uuid4().hex,text=text,answer_question=q,
+                                      decision_intent="answer",decision_evidence=True))
+        self.store.update(p)
+        for _ in range(2):
+            s = self.client.get(self.url)
+            self.assertEqual(len(s["steps"][4]["draft"]["cases"]),1)
+            self.assertIn("40–60",s["next_action"]["question"]["prompt"])
+        self.guide(query)
+        short = self.guide("Покажи пример")["next_action"]["question"]
+        self.assertIn("40–60",short["full_prompt"])
+        self.assertNotIn("40–60",short["prompt"])
+        s = self.guide("Да")
+        row, = s["steps"][4]["draft"]["cases"]
+        self.assertEqual(row["query"],query)
+        self.assertIn("40–60",row["success"])
+        self.assertEqual(s["steps"][4]["evidence"]["cases"][0]["previous"]["quote"],query)
+        for _ in range(4):
+            if s["ready_for_review"]:
+                break
+            self.assertIn("suggestion",s["next_action"]["question"])
+            s = self.guide("Подходит")
+        self.assertTrue(s["ready_for_review"])
+        self.assertEqual(s["current"],4)
+        self.assertFalse(self.model.sent)
+        self.assertFalse(s["steps"][4]["review"])
+        s = self.client.post(self.url+"/review",dict(stage=4,revision=s["revision"],operation=uuid4().hex))
+        self.assertEqual(s["current"],4)
+        self.assertEqual(s["steps"][4]["review"]["origin"],"model_error")
+
+    def test_approval_of_an_expected_answer_alone_still_needs_an_observable_sign(self):
+        p = self.project_at_testing()
+        self.store.update(p)
+        self.guide("Напиши обзор выпуска")
+        s = self.guide("Да")
+        self.assertEqual(s["next_action"]["question"]["part"],"bad")
+        self.assertFalse(s["ready_for_review"])
+        self.assertFalse(self.model.sent)
+
     def test_missing_case_controls_the_next_question(self):
         p = self.start()
         step = p["steps"][4]

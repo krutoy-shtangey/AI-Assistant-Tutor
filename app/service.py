@@ -15,6 +15,7 @@ from app.learning.diagnostics import assess
 from app.learning.decisions import clauses, dismiss_proposal, projected_draft, recover_requirements, teaching_history
 from app.learning.course import DIAGNOSTIC_QUESTIONS, DIAGNOSTIC_TASK, LEVELS, STAGES
 from app.learning.dialogue import KINDS, SOURCES, WRITING_KINDS, clarification, learning_hint, meaningless, plan_turn, source_links
+from app.learning import casework
 from app.learning.discussion import (
     PERSONAL_USER, TEST_RATIONALE, asks_for_options, choice_notice, contextual_answer, discussion_guidance, discussion_plan,
     displayed_discussion_question, example_match, exercise_focus, exercise_question, finish_discussion,
@@ -195,8 +196,30 @@ class Tutor:
         if stage.get("proposal") or stage.get("decision_conflicts"):
             return
         draft = projected_draft(project,index)
-        if index == 4 and (not draft.get("cases") or draft.get("reasoning")):
-            return
+        if index == 4:
+            if not draft.get("cases") and "cases" not in stage.get("cleared_fields", []):
+                question = lesson_action(project,index).get("question") or {}
+                if question.get("part") == "query":
+                    for msg in reversed(teaching_history(project)):
+                        old = msg.get("answer_question") or {}
+                        if (msg["stage"] != index or msg["role"] != "user" or not msg.get("turn")
+                                or msg.get("intent") or msg.get("decision_intent") != "answer"
+                                or not msg.get("decision_evidence") or old.get("field") != "cases"
+                                or "position" in old or old.get("part") not in {None,"query"}
+                                or not re.search(r"какой запрос ты (?:отправишь|задашь|напишешь)",old.get("prompt",""),re.I)):
+                            continue
+                        text = msg["text"]
+                        part = casework.contribution(project,question,text)
+                        if part and part.get("change"):
+                            plan = discussion_plan(project,index,text,{"kind":"answer","changes":[]},
+                                                   msg["turn"],None,dict(question,prompt=old["prompt"]),contribution=part)
+                            if patch := plan["patches"].get(index):
+                                plan["evidence"][index]["cases"][0]["source"] = "history"
+                                apply_patch(project,index,patch,plan["evidence"][index])
+                                stage.pop("mentor_question",None)
+                        break
+            if draft.get("reasoning"):
+                return
         patch, evidence = {}, {}
         for msg in reversed(teaching_history(project)):
             if (msg["stage"] != index or msg["role"] != "user" or not msg.get("turn")
@@ -720,17 +743,19 @@ class Tutor:
                     completes_example = (index == 2 and part and not intent and not extra
                                          and (question or {}).get("field") == "reasoning"
                                          and complete_application(part["value"], text))
-                    if extra == "" or local_exercise or worked or completes_example:
+                    contribution = (casework.contribution(project,question,text,intent)
+                                    if index==4 and action["kind"]=="ask" and extra is None else None)
+                    if contribution or extra == "" or local_exercise or worked or completes_example:
                         analysis = {"kind":"answer","changes":[]}
                     elif reference:
                         analysis = {"kind":"answer" if selected else "uncertain","changes":[]}
                     else:
                         analysis = cached_analysis or self.model.discuss(self.redact(project), index, text, question, turn, intent)
-                    plan = discussion_plan(project, index, text, self.redact(analysis), turn, intent, question, example)
+                    plan = discussion_plan(project, index, text, self.redact(analysis), turn, intent, question, example, contribution=contribution)
                     preview = prospective_project(project,index,plan)
                     response = analysis
                     waiting = (plan["proposal"] or project["steps"][index].get("proposal")) and not plan["teaching"]
-                    if (not worked and not completes_example and not waiting and not reference and not plan["unresolved_reference"] and not plan["behavior_exercise"]
+                    if (not contribution and not worked and not completes_example and not waiting and not reference and not plan["unresolved_reference"] and not plan["behavior_exercise"]
                             and plan["kind"] not in {"off_topic", "explain"} and not plan["adopted_example"]
                             and not cancelled()):
                         try:
@@ -875,7 +900,7 @@ class Tutor:
                 if plan["contextual"]:
                     project["steps"][index]["mentor_question"] = following
             if following and (plan["progress"] or plan["contextual"]) and (
-                following != question or plan.get("adopted_example")
+                following != question or plan.get("adopted_example") or plan.get("case_part")
             ):
                 entry.update(prompt=following["prompt"], question_field=following["field"])
                 if project.get("discussion"):

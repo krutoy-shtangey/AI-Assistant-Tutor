@@ -4,6 +4,7 @@ import re
 from difflib import SequenceMatcher
 from uuid import uuid4
 
+from app.learning import casework
 from app.learning.adaptive import clean_decision, knowledge_decision
 from app.learning.behavior_check import (
     CRITERION as BEHAVIOR_CHECK, classified_parts, exercise as behavior_exercise, parts as behavior_parts,
@@ -601,12 +602,16 @@ def lesson_action(project,index, *, candidate=None, resume=True):
         last = project["messages"][-1]
         if last["role"] == "tutor" and last["stage"] == index and not last.get("error"):
             held = last.get("question") if (last.get("question") or {}).get("choices") else None
+    if index == 4 and "cases" in gaps and not (
+            candidate and candidate.get("field")=="reasoning" and "reasoning" in gaps):
+        if task := casework.assignment(project,draft):
+            question = {**exercise_question(index,"cases",task["prompt"]), **task}
+            if held and all(held.get(k)==task.get(k) for k in ("position","part","scenario")):
+                if held.get("manual") or held.get("full_prompt") == task["prompt"]:
+                    question = held
+            return {"kind":"ask","question":question}
     for question in (candidate,held):
         if question and question_matches_lesson(project,index,question,draft,gaps):
-            if index == 4 and draft.get("cases") and question["field"] == "cases":
-                # A generic prompt can ask for the ordinary case indefinitely.
-                # Select the missing type from the cases already on file.
-                return {"kind":"ask","question":guidance_question(project,index,issues)}
             return {"kind":"ask","question":question}
     question = guidance_question(project,index,issues)
     return {"kind":"ask","question":question,"fallback":True}
@@ -694,19 +699,11 @@ def discussion_guidance(project, index, issues):
                 if field in fields:
                     return tip
         return "База нужна, если помощник регулярно обращается к одной коллекции. Хочешь хранить материалы отдельно или получать их при каждом запросе?"
-    cases = projected_draft(project,index).get("cases", [])
-    kinds = {case["kind"] for case in cases}
-    if cases and "cases" in fields:
-        if "Обычный" not in kinds:
-            return "Какую обычную просьбу проверим и что должно быть в ответе?"
-        if not kinds.intersection({"Вне темы","Нарушение инструкции"}):
-            return "Какой запрос проверит, что помощник не выходит за рамки своей задачи?"
-        if not kinds.intersection({"Нет сведений","Неполный"}):
-            return "Какой запрос проверит, что помощник замечает, когда материалов не хватает?"
-        note = next((item.get("message") for item in issues if item["field"]=="cases"),None)
-        if note:
-            return note
-    return "Давай начнём с обычной задачи. Какой запрос ты отправишь помощнику?"
+    if "cases" in fields:
+        if task := casework.assignment(project,projected_draft(project,index)):
+            return task["prompt"]
+        return next(item["message"] for item in issues if item["field"]=="cases")
+    return reasoning_prompt(project,index)
 
 
 GUIDANCE_ORDER = (
@@ -1447,7 +1444,7 @@ def case_amendment(text, cases):
     return None
 
 
-def discussion_plan(project, index, text, answer, turn, intent, active_question=None, example=None):
+def discussion_plan(project, index, text, answer, turn, intent, active_question=None, example=None, *, contribution=None):
     kind = answer["kind"]
     step = project["steps"][index]
     rows = sources(project,text,turn,intent)
@@ -1463,6 +1460,9 @@ def discussion_plan(project, index, text, answer, turn, intent, active_question=
     amendment = (case_amendment(text,drafts[4].get("cases",[])) if index == 4 and not intent and not reference
                  and not wants_explanation(text) and kind not in {"conflict","question","off_topic"}
                  and step["status"] != "accepted" else None)
+    if contribution:
+        selected, reference = None, False
+        amendment = contribution.get("change")
     if extra is not None:
         selected, reference, kind = None, False, "answer"
     if selected and field and field not in {"functions", "cases"}:
@@ -1505,7 +1505,7 @@ def discussion_plan(project, index, text, answer, turn, intent, active_question=
         selected = None
     if reference and not selected:
         kind = "uncertain"
-    if not intent and not reference and not quantities and (kind == "answer" or (index == 2 and kind == "correction")):
+    if not contribution and not intent and not reference and not quantities and (kind == "answer" or (index == 2 and kind == "correction")):
         explicit = list(literal_claims(text, index))
         if kind == "correction":
             explicit = [item for item in explicit if item["quote"] in set(output_specs(text))]
@@ -1829,12 +1829,31 @@ def discussion_plan(project, index, text, answer, turn, intent, active_question=
         evidence.setdefault(target,{})[field] = proof
     if amendment:
         position, case, quote = amendment
-        current_cases = drafts[4]["cases"]
-        if current_cases[position] != case:
-            recorded = step.get("evidence",{}).get("cases")
+        current_cases = drafts[4].get("cases",[])
+        if position == len(current_cases) or current_cases[position] != case:
+            recorded = project["steps"][4].get("evidence",{}).get("cases")
             proofs = list(recorded) if isinstance(recorded,list) else []
-            proofs.extend({} for _ in range(len(proofs),len(current_cases)))
-            proofs[position] = {"quote":quote,"source":"current","turn":turn}
+            proofs.extend({} for _ in range(len(proofs),max(len(current_cases),position+1)))
+            proof = {"quote":quote,"source":"current","turn":turn}
+            if contribution:
+                proof.update(question=active_question["prompt"],part=active_question["part"])
+                if proofs[position]:
+                    proof["previous"] = proofs[position]
+                if case == active_question.get("suggestion"):
+                    proof["example"] = active_question.get("full_prompt",active_question["prompt"])
+            # Keep the learner's explanation. Only link a risk explicitly
+            # shown and accepted with the test (or supplied by the learner).
+            reason = drafts[4].get("reasoning","")
+            if (contribution and position == 0 and reason and case.get("expected")
+                    and ("Ошибка — " in case["success"] or "Правило — " in case["success"])
+                    and case["success"] not in reason):
+                linked = reason.rstrip(".") + ".\nТест 1. " + case["success"]
+                if len(linked) <= 4000:
+                    patches.setdefault(4,{})["reasoning"] = linked
+                    previous = step.get("evidence",{}).get("reasoning",[])
+                    evidence.setdefault(4,{})["reasoning"] = [
+                        *(previous if isinstance(previous,list) else [previous]),proof]
+            proofs[position] = proof
             patches.setdefault(4,{})["cases"] = [*current_cases[:position],case,*current_cases[position+1:]]
             evidence.setdefault(4,{})["cases"] = proofs
     proposal = {"id":uuid4().hex,"kind":kind,"changes":list(disputed.values())} if disputed else None
@@ -1848,7 +1867,7 @@ def discussion_plan(project, index, text, answer, turn, intent, active_question=
             elif "reasoning" in patches.get(index,{}):
                 behavior = None
     return {"kind":kind,"patches":patches,"evidence":evidence,"proposal":proposal,
-            "behavior_exercise":behavior,"exercise_parts":fragments,"accepted_part":accepted_part,
+            "case_part":contribution,"behavior_exercise":behavior,"exercise_parts":fragments,"accepted_part":accepted_part,
             "progress":bool(patches),"discussion":True,"materials":for_stage(index,text),
             "adopted_example":example["turn"] if extra is not None else None,
             "example_field":example["field"] if extra is not None else None,
@@ -2032,6 +2051,9 @@ def finish_discussion(project, index, plan, response, *, preview=None):
             reply, prompt = replies[missing]
             question = exercise_question(index,"reasoning",prompt)
             question["part"] = missing
+    elif plan.get("case_part"):
+        reply = plan["case_part"]["notice"]
+        question = None
     elif (not instruction and not plan["progress"] and not plan["teaching"] and not plan["unresolved_reference"]
           and not plan["decision_conflicts"] and kind in {"answer","incomplete","uncertain"}
           and focus in gaps and plan["active_question"] and not question):
@@ -2069,6 +2091,24 @@ def finish_discussion(project, index, plan, response, *, preview=None):
     elif action["kind"]=="revise":
         question = None  # The review panel already displays this action.
         reply = reply_with_active_question(reply) or "Осталось уточнить замечание к черновику."
+    elif plan.get("case_part") and action.get("question"):
+        question = action["question"]
+        if plan["case_part"].get("manual"):
+            question = dict(question,manual=True,prompt=(
+                "Какой результат ты ожидаешь?" if question["part"]=="expected" else
+                "Какой свой запрос предложишь для этой ситуации?"))
+            question.pop("suggestion",None)
+            question.pop("full_prompt",None)
+        elif not plan["progress"] and question.get("suggestion"):
+            # The original offer remains visible in the transcript. A compact
+            # follow-up must still confirm precisely the same row after reload.
+            full = question.get("full_prompt",question["prompt"])
+            if any(m.get("prompt")==full and m["role"]=="tutor" for m in project["messages"][-10:]):
+                question = dict(question,full_prompt=full,prompt="Оставим этот вариант? Напиши «да» или «нет».")
+                if stalled_question(project,index,question,plan):
+                    reply = "Запрос переписывать не нужно. Если хочешь изменить пример, ответь «нет»."
+        elif question.get("part")=="bad" and stalled_question(project,index,question,plan):
+            reply = "Закончи фразу «Я попрошу переделать ответ, если…»."
     elif not (plan["teaching"] or instruction or plan["unresolved_reference"] or kind=="off_topic"):
         pending = action.get("question")
         if pending and stalled_question(project,index,pending,plan):

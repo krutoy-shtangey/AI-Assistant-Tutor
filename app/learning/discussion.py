@@ -20,7 +20,7 @@ from app.learning.instruction import FORMAT_STATEMENT, application, complete_app
 from app.learning.knowledge import for_stage
 from app.learning.drafts import prospective_project
 from app.learning.review import revision_feedback
-from app.learning.traceability import COUNT_TOKEN, compound_instruction_gap, compound_test_gap, obligations, witnesses
+from app.learning.traceability import COUNT_TOKEN, compound_instruction_gap, compound_test_gap, fingerprint, obligations, witnesses
 from app.validation import formal, has_content, incomplete_requirement, unambiguous_content_issues
 
 CHANGE_KINDS = {"answer", "correction", "conflict"}
@@ -533,7 +533,7 @@ EXERCISE_RETRY = (
     "Представь два ответа, хороший и плохой. По какой детали ты их отличишь?",
     "Что в ответе выдаст нарушение этого правила?",
     "Как помощник отличит свежий материал от старого?",
-    "Какой запрос проверит, что помощник соблюдает это ограничение?",
+    "Какое нарушение ты сможешь заметить в ответе на уже записанный запрос?",
 )
 
 
@@ -591,7 +591,27 @@ def lesson_action(project,index, *, candidate=None, resume=True):
         if notes and notes[0].get("field") in decision_fields(index):
             note = notes[0]
             text = note.get("action") or note.get("message") or review.get("next_action")
-            return {"kind":"revise","question":exercise_question(index,note["field"],text)}
+            identity = note.get("unlinked_decision")
+            item = obligations(project,index).get(identity) if identity and index>=2 else None
+            if not text or VAGUE_FEEDBACK.search(text):
+                text = discussion_guidance(project,index,[{"field":note["field"],"message":RETRY_HELP[index].get(note["field"],"")}])
+            question = exercise_question(index,note["field"],text)
+            question.update(review_criterion=note.get("id"),gap=note.get("gap"),reason=note.get("why"))
+            if item:
+                question.update(revision=identity,target=item["text"])
+            if index==4 and note["field"]=="cases":
+                task = casework.revision_task(project,item,draft.get("cases"))
+                if task:
+                    question.update(task)
+                    held = step.get("mentor_question") or {}
+                    if held.get("manual") and held.get("revision")==identity and held.get("position")==task["position"]:
+                        question = held
+            if not question.get("part"):
+                why = question.get("reason") or ""
+                if item or not why or VAGUE_FEEDBACK.search(why):
+                    why = focused_help(project,index,question)
+                question["prompt"] = f'{why} {text}' if why != text else text
+            return {"kind":"revise","question":question}
     if not issues:
         return {"kind":"review"}
     if step.get("decision_conflicts"):
@@ -748,9 +768,10 @@ RETRY_HELP = (
         "reasoning":"Представь один обычный запрос и два ответа. В хорошем есть результат, который нужен тебе. В плохом не хватает одной важной детали. Начни с этой детали.",
     },
     {
+        "audience":"Укажи, для кого помощник объясняет материал. От этого зависит сложность слов.",
         "role":"Начни инструкцию с одной фразы о том, кому и с какой задачей помогает ассистент.",
         "behavior":"Возьми уже согласованную функцию и запиши её как постоянное правило. Так помощник сможет применять её в каждом разговоре.",
-        "sources":"В инструкции достаточно назвать, каким сведениям помощник может доверять, например только тому, что ты ему отправил.",
+        "sources":"Укажи, откуда брать факты для ответа. Это поможет отличить разрешённый источник от случайной находки.",
         "limits":"Запиши одно уже согласованное ограничение как прямое правило для помощника. Если есть условия или исключения, сохрани их в той же фразе.",
         "exceptions":"Возьми один трудный случай. В правиле сначала опиши, когда он возникает, затем — что должен сделать помощник.",
         "format":"Опиши, из чего должен состоять ответ. Сохрани важные детали из паспорта, например количество, язык или срок.",
@@ -762,14 +783,47 @@ RETRY_HELP = (
         "update":"Для меняющихся сведений можно указывать дату или версию. Реши, кто передаст более свежий материал, когда он появится.",
         "tools":"Отдельный инструмент нужен, когда помощник должен сам что-то получить или сделать. Для работы только с присланным текстом можно обойтись без него.",
         "rules":"Выбери одно правило работы с материалом. Например, при расхождении версий помощник может опираться на самую свежую из присланных.",
-        "missing":"Если помощник не получил нужный материал, он может назвать, чего не хватает, и попросить прислать именно это.",
+        "missing":"Если источник недоступен, важно избежать выдуманных фактов. Можно проверить другой разрешённый источник или прямо сказать, что подтверждения нет.",
         "reasoning":"Свяжи выбор с реальной работой: что ты сможешь присылать сам и почему этого достаточно либо зачем нужно хранить материалы отдельно.",
     },
     {
-        "cases":"Возьми один запрос и опиши наблюдаемый результат. Для сложного случая измени одно условие: убери важные сведения или попроси нарушить правило.",
-        "reasoning":"Выбери сохранённый тест. Укажи одну ошибку, которую покажет его результат — например, ответ не уточнил важный факт или нарушил выбранный предел.",
+        "cases":"Начни с одной просьбы к помощнику. По ней мы сможем проверить, выполняет ли он твою задачу.",
+        "reasoning":"Возьми один тест. Объясни, какую ошибку он поможет заметить. Например, помощник мог нарушить согласованное ограничение.",
     },
 )
+
+
+VAGUE_FEEDBACK = re.compile(
+    r"пока неясно,? что именно проверять|опиши наблюдаемый результат|уточни свой ответ|"
+    r"подтверди решение в проверочных случаях|обоснуй свой выбор|ответь подробнее|"
+    r"в проверочных случаях нужно подтвердить решение", re.I)
+
+
+def focused_help(project, index, question, *, off_topic=False):
+    """Explain one open field using a short, already recorded fact when available."""
+    if not question:
+        return RETRY_HELP[index]["purpose"] if index==0 else STAGES[index]["goal"]
+    field = question["field"]
+    draft = projected_draft(project,index)
+    scope = projected_draft(project,0)
+    fact = next((v for v in (question.get("target"),draft.get(field),scope.get("output"),
+                              scope.get("purpose"),scope.get("audience"))
+                 if isinstance(v,str) and 2<len(v)<100 and "\n" not in v),None)
+    pieces = []
+    if off_topic:
+        pieces.append(f'Вернёмся к проекту. Эта реплика не объясняет пункт «{question["label"]}».')
+    if fact:
+        pieces.append(f'Уже есть «{fact.rstrip(".")}».')
+    tip = RETRY_HELP[index].get(field)
+    if field=="cases" and question.get("target"):
+        tip = ("Сопоставь это с одним из твоих тестов. Можно написать «В первом тесте ожидаю…» "
+               "и назвать деталь, без которой ответ придётся переделать.")
+    if field=="missing" and casework.independent(scope):
+        tip = ("Сначала помощник ищет сам. Если даже в других разрешённых источниках нет подтверждения, "
+               "важно сказать об этом, чтобы не выдумать факты.")
+    if tip:
+        pieces.append(tip)
+    return " ".join(pieces) or question["prompt"]
 
 
 def stalled_question(project, index, question, plan):
@@ -811,6 +865,9 @@ def model_context(project, index, message, question, turn, intent):
     earlier_question = next((m["text"] for m in reversed(recent)
                              if m["role"] == "user" and wants_explanation(m["text"])), "")
     feedback = revision_feedback(stage)
+    if feedback:
+        gaps = [feedback[0]["field"]]
+        question = lesson_action(project,index).get("question") or question
     return {
         "project": project["name"], "stage": index, "level": project["level"],
         "message": message if intent else None,
@@ -819,7 +876,8 @@ def model_context(project, index, message, question, turn, intent):
         "assistant_user": audience or None,
         "personal_use": personal,
         "next_decision_context": discussion_guidance(project,index,issues) if not question and issues and draft else None,
-        "revision_feedback": [{key:f[key] for key in ("id", "field", "why", "action")} for f in feedback],
+        "revision_feedback": [{k:f[k] for k in ("id","field","why","action","unlinked_decision","gap")
+                               if k in f} for f in feedback],
         "card": [{"stage": i, "status": step["status"],
                   "values": {} if step["status"] == "stale" else {k:v for k,v in projected_draft(project,i).items() if v}}
                  for i, step in enumerate(project["steps"])],
@@ -1841,10 +1899,13 @@ def discussion_plan(project, index, text, answer, turn, intent, active_question=
                     proof["previous"] = proofs[position]
                 if case == active_question.get("suggestion"):
                     proof["example"] = active_question.get("full_prompt",active_question["prompt"])
+                    identity = active_question.get("revision")
+                    if identity and (item := obligations(project,4).get(identity)):
+                        proof["confirmed_goal"] = fingerprint([item,case])
             # Keep the learner's explanation. Only link a risk explicitly
             # shown and accepted with the test (or supplied by the learner).
             reason = drafts[4].get("reasoning","")
-            if (contribution and position == 0 and reason and case.get("expected")
+            if (contribution and not active_question.get("revision") and position == 0 and reason and case.get("expected")
                     and ("Ошибка — " in case["success"] or "Правило — " in case["success"])
                     and case["success"] not in reason):
                 linked = reason.rstrip(".") + ".\nТест 1. " + case["success"]
@@ -2063,7 +2124,7 @@ def finish_discussion(project, index, plan, response, *, preview=None):
             reply = RETRY_HELP[index][focus]
         else:
             question = dict(active,inline=True)
-            reply = RETRY_HELP[index].get(focus,reply)
+            reply = focused_help(project,index,active)
     action = lesson_action(preview,index,candidate=question,resume=False)
     fallback = None
     if action["kind"]=="clarify" and not plan["proposal"]:
@@ -2090,7 +2151,17 @@ def finish_discussion(project, index, plan, response, *, preview=None):
                              "напиши, какое правило заменить и на что.")
     elif action["kind"]=="revise":
         question = None  # The review panel already displays this action.
-        reply = reply_with_active_question(reply) or "Осталось уточнить замечание к черновику."
+        pending = action["question"]
+        if (plan.get("case_part") or {}).get("manual"):
+            fallback = dict(pending,manual=True,prompt=(
+                f'Какую ошибку ты хочешь заметить в тесте №{pending["position"]+1} при проверке «{pending["target"]}»?'))
+            fallback.pop("suggestion",None)
+        elif (plan["active_question"] or {}).get("manual") and plan["active_question"].get("revision")==pending.get("revision"):
+            fallback = plan["active_question"]
+        elif not plan.get("case_part"):
+            reply = reply_with_active_question(reply)
+            if not reply or VAGUE_FEEDBACK.search(reply) or kind=="off_topic":
+                reply = focused_help(preview,index,pending,off_topic=kind=="off_topic")
     elif plan.get("case_part") and action.get("question"):
         question = action["question"]
         if plan["case_part"].get("manual"):
@@ -2112,7 +2183,7 @@ def finish_discussion(project, index, plan, response, *, preview=None):
     elif not (plan["teaching"] or instruction or plan["unresolved_reference"] or kind=="off_topic"):
         pending = action.get("question")
         if pending and stalled_question(project,index,pending,plan):
-            tip = RETRY_HELP[index].get(pending["field"],"Сверь это решение с одним реальным примером из своего проекта.")
+            tip = focused_help(preview,index,pending)
             if any(row.get("text")==tip for row in project["messages"][-4:]):
                 tip = "Можешь нажать «Покажи пример» и выбрать подходящий вариант или изменить его."
             reply, fallback, question = tip, dict(pending,inline=True), None
@@ -2126,6 +2197,12 @@ def finish_discussion(project, index, plan, response, *, preview=None):
             fallback, question = pending,None
         else:
             question = pending
+    if action["kind"]=="ask" and (current := action.get("question")) and not plan.get("case_part"):
+        if (kind in {"off_topic","nonsense"} or VAGUE_FEEDBACK.search(reply)
+                or (not reply and not plan["progress"] and not plan["unresolved_reference"])):
+            reply = focused_help(preview,index,current,off_topic=kind=="off_topic")
+            if not plan["teaching"] and not question:
+                fallback = current
     if question:
         reply = reply_with_active_question(reply)
     if not reply:

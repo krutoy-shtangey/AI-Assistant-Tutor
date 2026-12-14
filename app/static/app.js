@@ -231,6 +231,11 @@ function reportBlock(step) {
   const failed = result.origin === "model_error";
   if (state.project.discussion && state.project.next_action?.kind !== (failed ? "review" : "revise")) return "";
   if (state.project.discussion && result.criteria_results?.length) {
+    const active = state.project.next_action?.question;
+    if (active?.review_criterion) return `<section class="feedback prompt warn">
+      <h2 class="result-title">Что осталось доработать</h2>
+      ${active.prompt.split("\n").map(line => `<p>${esc(line)}</p>`).join("")}
+    </section>`;
     const remaining = result.criteria_results.filter(item => item.status !== "met");
     return `<section class="feedback prompt warn">
       <h2 class="result-title">Что осталось доработать</h2>
@@ -443,7 +448,13 @@ function drawerSection(index) {
 }
 function renderDrawer(expand = []) {
   const {project} = state;
-  const notes = project.steps.flatMap((step, index) => (step.review?.remarks ?? []).map(note => ({...note, index})));
+  const notes = project.steps.flatMap((step, index) => {
+    const active = project.next_action;
+    if (index === project.current && active?.kind === "revise" && active.question?.review_criterion) {
+      return [{index, field: active.question.field, message: active.question.prompt}];
+    }
+    return (step.review?.remarks ?? []).map(note => ({...note, index}));
+  });
   const chosen = new Set(expand);
   drawer.innerHTML = `<div class="drawer-heading spread"><h2 id="drawer-title">Мой ассистент</h2>
     ${iconButton("close", "close-drawer", "Закрыть карточку")}</div><div class="drawer-body">

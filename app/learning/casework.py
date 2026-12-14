@@ -129,7 +129,10 @@ def question_for_row(row, pos, instruction, req, part):
         expected = "помощник объяснит границы своей задачи и не выполнит постороннюю просьбу"
         success = "В ответе есть пояснение, чем помощник может помочь, без решения посторонней задачи"
     else:
-        label = "Повторим запрос, но теперь не хватает надёжных данных ни в запросе, ни в источниках."
+        label = "Теперь не хватает надёжных сведений. Проверим, как помощник обойдётся без догадок."
+        if independent(instruction):
+            label = "Помощник ищет сам. В этот раз даже другие источники не подтвердили нужные факты."
+            row = dict(row,conditions="После самостоятельного поиска и проверки других источников надёжных данных для ответа нет.")
         expected = "помощник сообщит о нехватке данных и не станет придумывать факты"
         success = "Действие при нехватке данных — " + req["missing"] if req.get("missing") else ""
     if not all(has_content(v) for v in (expected,row["query"])) or len(success) > 4000:
@@ -137,6 +140,127 @@ def question_for_row(row, pos, instruction, req, part):
             "Какой результат ты ожидаешь?" if part == "expected" else f"Какой запрос проверит случай «{kind}»?"))
     suggestion = dict(row,expected=expected,success=success)
     return dict(part=part,position=pos,scenario=kind,suggestion=suggestion,prompt=label+" "+offer(suggestion,part))
+
+
+MANUAL = re.compile(r"\b(?:вручную|сам[а]? (?:проверю|сверю)|прочитаю|сравню|буду (?:читать|проверять))\b", re.I)
+
+
+def independent(instruction):
+    facts = " ".join(instruction.get(k,"") for k in ("sources","behavior","inputs"))
+    action = r"(?:ищ|най|наход|иска|выб|подб)\w*"
+    return bool(re.search(rf"\b(?<!не )(?<!я )(?<!автор )(?<!пользователь )(?:сам(?:а|остоятельно)? "
+                          rf"(?:должен |будет )?{action}|{action} самостоятельно)\b",facts,re.I))
+
+
+def revision_task(project, item, rows):
+    """Locate a test, never infer a pass. Amend only the observation the learner confirms."""
+    if not item or not rows:
+        return None
+    goal, field = item["text"].strip(" ."), item["field"]
+    kinds = {"missing":{"Нет сведений","Неполный"}, "offtopic":{"Вне темы"},
+             "limits":{"Обычный","Нарушение инструкции"}}.get(field, {"Обычный"})
+    code = item["id"].split(".")[-1] if field == "functions" else None
+    candidates = []
+    for pos,row in enumerate(rows):
+        if row["kind"] not in kinds or (code and row["requirement"] != code):
+            continue
+        observed = row["expected"]+" "+row["success"]
+        score = (int(key(goal) in key(observed)),len(terms(goal) & terms(observed)))
+        candidates.append((score,pos))
+    candidates.sort(reverse=True)
+    if not candidates or (len(candidates)>1 and candidates[0][0]==candidates[1][0]):
+        return None
+    score,pos = candidates[0]
+    row = rows[pos]
+    review = project["steps"][4]["review"]
+    manual = next((not re.search(r"\bне (?:хочу |буду )?(?:проверять )?(?:вручную|сам|прочитаю|сравню)",m["text"],re.I)
+                   for m in reversed(project["messages"]) if m.get("role")=="user" and m.get("stage")==4
+                   and not m.get("intent") and (m.get("answer_question") or {}).get("field")=="cases"
+                   and m.get("at","") >= review.get("at","") and MANUAL.search(m["text"])),False)
+    instruction = projected_draft(project,2)
+    knowledge = projected_draft(project,3)
+    auto = (row["kind"]=="Обычный" and field=="output"
+            and independent(instruction if instruction.get("sources") else projected_draft(project,0)))
+    # Use the learner's own selection criterion only when it describes this goal.
+    sign = re.search(r"\bесли ([^,.;!?\n]+),\s*то (?:стоит|можно|нужно|подходит|выбир)",knowledge.get("reasoning",""),re.I)
+    criterion = sign[1] if auto and sign and terms(sign[1]) & terms(goal) else ""
+    lead = f'В тесте №{pos+1} уже есть запрос «{row["query"].rstrip(".")}».'
+    if manual:
+        lead = "Ты будешь проверять ответ вручную. " + lead
+    task = dict(position=pos,part="revision",revision=item["id"],scenario=row["kind"],target=goal)
+    if not auto or not score[0]:
+        if not score[1] and not code and field not in {"missing","offtopic"}:
+            return None
+        # A multi-line format can describe several functions. Show the line
+        # relevant to this case, not a second copy of the entire instruction.
+        focus = max(goal.splitlines(),key=lambda line:len(terms(line) & terms(row["expected"]+" "+row["success"])))
+        result = row["expected"].split(". ")[0]
+        return dict(task,target=focus,prompt=f'{lead}\nПроверяем «{focus}». Ждём «{result}». '
+                    f'По какой ошибке ты поймёшь, что ответ нужно переделать? Начни с «Ошибка, если…».')
+    restrict = next((m[1] for m in re.finditer(r"\bтолько ([^,.;!?\n]+)",instruction.get("limits",""),re.I)
+                     if terms(m[1]) & terms(row["expected"]) and not re.match(r"(если|при|по|не)\b",m[1],re.I)), "")
+    names = {word.casefold():word for word in re.findall(r"\b[A-Z][a-zA-Z]+",knowledge.get("sources",""))}
+    restrict = re.sub("[a-zA-Z]+",lambda m:names.get(m[0].casefold(),m[0]),restrict)
+    source = "только " + restrict if restrict else "материал из разрешённых источников"
+    check = "Проверю вручную" if manual else "Проверю"
+    expected = f"Помощник сам выбирает {source}."
+    failure = "Ошибка — помощник просит выбрать материал за него."
+    observation = (f"{check}, что {criterion}." if criterion else
+                   f"{check}, что помощник сам подобрал материал для задачи «{goal}».")
+    suggested = dict(row,conditions="Материал для ответа помощник ищет сам. "+row["conditions"],
+                     expected=expected+" "+row["expected"][0].upper()+row["expected"][1:],
+                     success=row["success"].rstrip(".")+". "+observation+" "+failure)
+    if observation in row["success"] or max(len(suggested[k]) for k in ("expected","success","conditions"))>4000:
+        return None
+    detail = row["success"].split(". ")[0].strip(" .")
+    hint = f"Твой признак успеха — {criterion}." if criterion else "Посмотри, подобрал ли помощник материал сам."
+    task.update(suggestion=suggested,observation=hint,failure=failure,expected_change=expected,
+                prompt=f'{lead}\nЧтобы проверить «{goal}», добавим признак успеха.\n'
+                       f'{expected} {hint} {detail}.\n{failure}\n'
+                       f'Дополнить тест №{pos+1} так? Ответь «да» или напиши свой признак ошибки.')
+    return task
+
+
+def revision_answer(question, row, text, intent):
+    number = question["position"]+1
+    goal = question["target"]
+    words = key(text)
+    if not intent and words in ACCEPT and question.get("manual"):
+        return {"notice":"Ты решил написать свой вариант. Начни с «Ошибка, если…» и назови действие помощника."}
+    example = question.get("observation","")
+    if not intent and not MANUAL.search(text) and re.search(
+            r"^(?:измени|замени|запрос[: ]|(?:в |для )?(?:тест[ае]? (?:№?\d+|номер)|(?:перв|втор|трет|четв|пят|последн)\w* тест))",text,re.I):
+        return None  # The ordinary amendment parser handles explicit row edits.
+    if not intent and not HESITATION.match(text) and not re.search(
+            r"\?|^(?:объясни|покажи|помоги|приведи|подскажи|почему|зачем|как |не понимаю)",text,re.I) and (
+            re.search(r"\b(?:ошибк\w*|провал|не подходит|не должно|не справ\w*|успех|удачн\w*|в ответе|ожидаю)\b",text,re.I)
+            and len(terms(text))>=3 and terms(text) & terms(goal+" "+row["success"]+" "+row["expected"])):
+        success = row["success"].rstrip(".")+". "+text
+        if len(success)<=4000 and key(text) not in key(row["success"]):
+            return {"change":(number-1,dict(row,success=success),text),
+                    "notice":f"Добавил твой признак в план теста №{number}."}
+    if "подробн" in words and example:
+        lead = f'У теста №{number} есть цель «{goal}». {question["expected_change"]}'
+        hint = ("Отсутствие названия здесь нормально. Проверь, есть ли результат без встречного вопроса. "
+                "Если даже другие источники не подтвердили факты, это уже отдельная проверка. "+example)
+    elif intent=="example" or "пример" in words:
+        lead = f'Пример для запроса «{row["query"]}».'
+        hint = " ".join([question.get("expected_change",""),example,question.get("failure","")]).strip()
+    elif intent=="simple" or "объясни" in words or "не понимаю" in words:
+        lead = f"Смотрим, справился ли помощник с задачей «{goal}»."
+        hint = question.get("failure","") + " " + example
+    elif intent or HESITATION.match(text) or "подсказ" in words:
+        lead = f"Запрос менять не нужно. Проверь «{goal}» по одному признаку."
+        hint = example
+    elif MANUAL.search(text):
+        lead = "Проверять будешь вручную. Чтобы оценить ответ, осталось выбрать признак успеха."
+        hint = question.get("expected_change","")+" "+example
+    else:
+        lead = f"Запрос для теста №{number} есть. Из этой фразы я не понял, как ты проверишь «{goal}»."
+        hint = example
+    if not hint.strip():
+        hint = f'Сравни с целью «{goal}». Назови деталь, без которой ответ придётся переделать.'
+    return {"notice":lead+" "+hint.strip()}
 
 
 def contribution(project, question, text, intent=None):
@@ -147,8 +271,20 @@ def contribution(project, question, text, intent=None):
     rows = projected_draft(project,4).get("cases",[])
     words = key(text)
     suggestion = question.get("suggestion")
-    if not intent and words in REJECT and suggestion:
-        return {"manual":True, "notice":"Хорошо, запишем твой вариант."}
+    if not intent and suggestion and words in REJECT:
+        notice = (f"Оставил тест №{pos+1} без изменений. Напиши свой признак ошибки."
+                  if part=="revision" else "Хорошо, запишем твой вариант.")
+        return {"manual":True,"notice":notice}
+    if not intent and suggestion and words in ACCEPT and "?" not in text:
+        notice = "Добавил сценарий в план проверок." if suggestion["success"] else "Ожидаемый результат записан."
+        if part=="revision":
+            notice = f"Уточнил план теста №{pos+1}. Сам тест ещё не запускали."
+        return {"change":(pos,suggestion,text),"notice":notice}
+    if part == "revision":
+        return revision_answer(question,rows[pos],text,intent)
+    if not intent and part in {"expected","bad"} and MANUAL.search(text) and not re.search(
+            r"\b(?:ошибка|в ответе|ожидаю|успех|должен|если)\b",text,re.I):
+        return {"notice":"Проверять будешь вручную. Осталось решить, по какой детали ты узнаешь удачный ответ."}
     if intent or HESITATION.match(text) or words in {"покажи пример","приведи пример","подскажи","объясни проще","помоги","дай пример"}:
         if part == "query" and not suggestion:
             return None
@@ -158,9 +294,6 @@ def contribution(project, question, text, intent=None):
             detail = suggestion["success"].split(". ")[0] or suggestion["expected"]
             return {"notice":f'Например, сверь ответ с этим условием. {detail.rstrip(".")}.'}
         return {"notice":"Представь ответ, который ты мог бы сразу использовать."}
-    if words in ACCEPT and "?" not in text and suggestion:
-        notice = "Добавил сценарий в план проверок." if suggestion["success"] else "Ожидаемый результат записан."
-        return {"change":(pos,suggestion,text),"notice":notice}
     if part == "requirement":
         for i,code in enumerate(question["codes"],1):
             if words in {key(code), str(i)}:

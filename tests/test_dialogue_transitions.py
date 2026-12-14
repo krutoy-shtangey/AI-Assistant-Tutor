@@ -5,6 +5,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from uuid import uuid4
 
+from app.learning.decisions import persist_decisions
 from app.learning.discussion import add_choices, discussion_plan, exercise_question, lesson_action
 from app.learning.drafts import apply_patch, prospective_project
 from app.learning.instruction import measure_changes
@@ -238,6 +239,89 @@ class DialogueTransitions(unittest.TestCase):
         self.assertIn("рамки",lesson_action(p,4)["question"]["prompt"])
         step["draft"]["cases"].append(dict(step["draft"]["cases"][0],kind="Вне темы"))
         self.assertIn("не хватает",lesson_action(p,4)["question"]["prompt"])
+
+    def travel_revision(self):
+        p = self.project_at_testing()
+        goal = "Поиск необычных маршрутов"
+        query = "Предложи поездку на выходные"
+        p["steps"][0]["draft"].update(output=goal,inputs="Помощник сам ищет материалы")
+        p["steps"][1]["draft"]["functions"] = [dict(code="R1",text="Подобрать поездку на выходные")]
+        p["steps"][2]["draft"].update(sources="Помощник сам ищет материалы",limits="Использовать только маршруты по городу")
+        persist_decisions(p,2,p["steps"][2]["draft"],{})
+        p["steps"][3]["draft"]["reasoning"] = "Если маршрут проходит через лес, то стоит взять его"
+        row = dict(kind="Обычный",requirement="R1",query=query,conditions="Сведения доступны",
+                   expected=goal+". Предлагает маршруты по городу",success="Есть карта и время в пути")
+        cases = [row,dict(row,kind="Нет сведений",conditions="Нет надёжных карт",
+                          expected="Скажет, что данных нет",success="Не придумает карту"),
+                 dict(row,kind="Вне темы",query="Напиши рецепт",expected="Объяснит границы",
+                      success="Не станет писать рецепт")]
+        note = dict(id="meaning",status="missing",gap="coverage",field="cases",evidence=[],
+                    unlinked_decision="scope.output",why=f"В проверочных случаях нужно подтвердить решение «{goal}».",
+                    action="В каком тесте видно это правило?")
+        p["steps"][4].update(status="insufficient",draft=dict(cases=cases,reasoning="Увижу ошибку, если в ответе нет карты"),
+                             review=dict(origin="api",status="insufficient",criteria_results=[note]))
+        self.store.update(p)
+        return cases
+
+    def test_revision_targets_the_goal_even_if_two_cases_have_the_same_query(self):
+        from app.learning.traceability import certificate
+        cases = self.travel_revision()
+        s = self.guide("Я проверю вручную и буду решать, подходит под условия или нет")
+        for intent in ("hint","example","simple"):
+            s = self.client.post(self.url+"/guide",dict(stage=4,revision=s["revision"],operation=uuid4().hex,intent=intent))
+            self.assertIn("через лес",s["messages"][-1]["text"])
+            q = s["next_action"]["question"]
+            self.assertIn("вручную",q["prompt"])
+            self.assertEqual((q["position"],q["revision"]),(0,"scope.output"))
+            self.assertEqual(s["steps"][4]["draft"]["cases"],cases)
+            self.assertFalse(s["ready_for_review"])
+        s = self.guide("да")
+        self.assertTrue(s["ready_for_review"])
+        self.assertEqual(s["current"],4)
+        self.assertEqual(s["steps"][4]["draft"]["cases"][1:], cases[1:])
+        self.assertIn("через лес",s["steps"][4]["draft"]["cases"][0]["success"])
+        self.assertFalse(self.model.sent)
+        p = self.store.find(s["id"])
+        # A proposed/confirmed test alone cannot produce a positive evaluation.
+        self.assertFalse(certificate(p,4,[])["links"])
+        links = [dict(id="observable_behavior.R1",target="case1",trigger=cases[0]["query"],quote="Предлагает маршруты по городу")]
+        self.assertIn("scope.output",[v["id"] for v in certificate(p,4,links)["links"]])
+        p["steps"][4]["draft"]["cases"][0]["success"]="Другой результат"
+        persist_decisions(p,4,{"cases":p["steps"][4]["draft"]["cases"]},{})
+        self.assertNotIn("scope.output",[v["id"] for v in certificate(p,4,links)["links"]])
+
+    def test_declined_offer_stays_declined_after_help_and_reload(self):
+        cases = self.travel_revision()
+        for text in ("нет","Покажи пример","да","А сколько стоит обед?"):
+            s = self.guide(text)
+            self.assertNotIn("suggestion",s["next_action"]["question"])
+            self.assertEqual(s["steps"][4]["draft"]["cases"],cases)
+        s = self.guide("Ошибка, если маршрут не проходит через лес")
+        self.assertIn("маршрут не проходит",s["steps"][4]["draft"]["cases"][0]["success"])
+        self.assertEqual(s["steps"][4]["draft"]["cases"][1:],cases[1:])
+        self.assertFalse(self.model.sent)
+
+    def test_unhelpful_or_off_topic_reply_returns_to_one_open_field(self):
+        from app.learning.discussion import finish_discussion, model_context
+        for index,field in enumerate(("purpose","missing","reasoning","strategy","cases")):
+            p = self.project_at_testing()
+            p["steps"][index].update(status="draft",draft={})
+            q = lesson_action(p,index)["question"]
+            with self.subTest(stage=index):
+                self.assertEqual(q["field"],field)
+                for kind in ("off_topic","uncertain","incomplete"):
+                    plan = discussion_plan(p,index,"Не пойму",dict(kind=kind,changes=[]),"turn",None,q)
+                    finish_discussion(p,index,plan,dict(reply="Ответь подробнее."))
+                    self.assertFalse(plan["patches"])
+                    self.assertNotIn("Ответь подробнее",plan["reply"])
+                    self.assertGreater(len(plan["reply"]),35)
+                    self.assertEqual(plan["pending_question"]["field"],field)
+        self.travel_revision()
+        p = self.store.find(self.client.get(self.url)["id"])
+        ctx = model_context(p,4,"Покажи пример",None,"turn","example")
+        self.assertEqual(ctx["open_criteria"],["cases"])
+        self.assertEqual(ctx["active_question"]["target"],"Поиск необычных маршрутов")
+        self.assertEqual(ctx["revision_feedback"][0]["unlinked_decision"],"scope.output")
 
     def test_exact_short_rule_is_traceable_but_a_substring_is_not(self):
         required = {"format":{"text":"PDF","field":"format"}}

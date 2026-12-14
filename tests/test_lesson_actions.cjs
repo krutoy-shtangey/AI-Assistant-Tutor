@@ -81,3 +81,14 @@ test("a paused animation cannot keep the response stream waiting", async () => {
   await stopped;
   assert.deepEqual(result, ["Первый ответ", "Второй ответ"]);
 });
+
+test("the review card uses the same escaped task as the next reply", () => {
+  const question = {field:"format", review_criterion:"meaning", prompt:"Длина < 60 секунд.\nПодходит этот вариант?"};
+  const review = {origin:"api", status:"insufficient", criteria_results:[
+    {status:"missing", why:"Старая цель", action:"Ответь подробнее."}
+  ]};
+  const html = render({kind:"revise",question},review);
+  assert.match(html,/Длина &lt; 60 секунд/);
+  assert.equal(html.match(/Подходит этот вариант/g).length,1);
+  assert.doesNotMatch(html,/Старая цель|Ответь подробнее|data-action="review"/);
+});

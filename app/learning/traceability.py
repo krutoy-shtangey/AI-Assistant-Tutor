@@ -304,6 +304,30 @@ def certificate(project, stage, links):
     required, targets = obligations(project,stage), witnesses(project,stage)
     modes = selected_source_modes(project,stage)
     checked = validated_links(stage,required,targets,links,modes)
+    if stage == 4:
+        # A rule copied verbatim into the instruction is the same obligation.
+        # A confirmed goal additionally needs a model-linked ordinary function,
+        # the unchanged row and the literal goal in that row's expected result.
+        proofs = project["steps"][4].get("evidence",{}).get("cases")
+        linked = {link["id"]:link for link in checked}
+        extra = []
+        for identity,item in required.items():
+            if identity in linked:
+                continue
+            if item["field"]=="limits":
+                for other,link in linked.items():
+                    if required[other]["field"]=="limits" and required[other]["text"]==item["text"]:
+                        extra.append(dict(link,id=identity))
+                        break
+            if item["field"]!="output" or not isinstance(proofs,list):
+                continue
+            for (target,row),proof in zip(targets.items(),proofs):
+                function = linked.get("observable_behavior."+row["requirement"])
+                if (row["kind"]=="Обычный" and function and function["target"]==target
+                        and isinstance(proof,dict) and proof.get("confirmed_goal")==fingerprint([item,row])
+                        and item["text"].casefold() in row["expected"].casefold()):
+                    extra.append(dict(id=identity,target=target,trigger=row["query"],quote=row["expected"]))
+        checked.extend(validated_links(stage,required,targets,extra))
     return {"version":VERSION,"scope":fingerprint([required,targets,modes]),"links":checked}
 
 

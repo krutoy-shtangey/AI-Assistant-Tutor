@@ -19,7 +19,7 @@ from app.learning import casework
 from app.learning.discussion import (
     PERSONAL_USER, TEST_RATIONALE, asks_for_options, choice_notice, contextual_answer, discussion_guidance, discussion_plan,
     displayed_discussion_question, example_match, exercise_focus, exercise_question, finish_discussion,
-    lesson_action,
+    focused_help, lesson_action,
     literal_claims, personal_project,
     previous_choice_for_revision, recent_example, recover_personal_audience,
     same_source_rule, unsuitable_question, upgrade,
@@ -712,7 +712,8 @@ class Tutor:
                 elif not intent and meaningless(text) and not (
                     project.get("discussion") and contextual_answer(text,question)[0]
                 ):
-                    append(clarification(question))
+                    append(focused_help(project,index,question) if project.get("discussion") and question
+                           else clarification(question))
                     if question and question["field"] == "inputs":
                         entry["question_field"] = "inputs"
                 elif (project.get("discussion") and action["kind"]=="review" and index==2 and
@@ -744,7 +745,7 @@ class Tutor:
                                          and (question or {}).get("field") == "reasoning"
                                          and complete_application(part["value"], text))
                     contribution = (casework.contribution(project,question,text,intent)
-                                    if index==4 and action["kind"]=="ask" and extra is None else None)
+                                    if index==4 and action["kind"] in {"ask","revise"} and extra is None else None)
                     if contribution or extra == "" or local_exercise or worked or completes_example:
                         analysis = {"kind":"answer","changes":[]}
                     elif reference:
@@ -763,10 +764,7 @@ class Tutor:
                         except ModelError:
                             response = {}
                     finish_discussion(project, index, plan, self.redact(response), preview=preview)
-                    if plan["kind"] == "off_topic":
-                        append(f"Вернёмся к проекту «{project['name']}».")
-                    else:
-                        append(plan["reply"])
+                    append(plan["reply"])
                 else:
                     explicit_example = re.match(r"^(?:а )?(?:можешь\s+)?(?:приведи(?:те)?|привести|покажи(?:те)?|показать)\s+пример\b", text, re.I)
                     if intent:

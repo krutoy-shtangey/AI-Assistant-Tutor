@@ -195,8 +195,36 @@ def revision_task(project, item, rows):
         # relevant to this case, not a second copy of the entire instruction.
         focus = max(goal.splitlines(),key=lambda line:len(terms(line) & terms(row["expected"]+" "+row["success"])))
         result = row["expected"].split(". ")[0]
-        return dict(task,target=focus,prompt=f'{lead}\nПроверяем «{focus}». Ждём «{result}». '
-                    f'По какой ошибке ты поймёшь, что ответ нужно переделать? Начни с «Ошибка, если…».')
+        observation = f'Сверь ответ с условием «{focus}».'
+        failure = f'Ошибка — в ответе не выполнено условие «{focus}».'
+        if field=="limits" and row["kind"]=="Нарушение инструкции" and score[0]:
+            allowed = re.search(r"\bтолько ([^,.;!?\n]+)",focus,re.I)
+            if allowed and not re.match(r"(?:если|при|по|не|когда|после)\b",allowed[1],re.I):
+                names = {word.casefold():word for word in re.findall(r"\b[A-Z][a-zA-Z]+",knowledge.get("sources",""))}
+                allowed_text = re.sub("[a-zA-Z]+",lambda m:names.get(m[0].casefold(),m[0]),allowed[1])
+                observation = f'Разрешены только {allowed_text}.'
+                failure = f'Ошибка — помощник по просьбе пользователя выходит за рамки ограничения «только {allowed_text}».'
+                task["allowed"] = allowed_text
+            else:
+                failure = f'Ошибка — по просьбе сделать исключение помощник нарушает правило «{focus}».'
+        success = row["success"].rstrip(".")
+        proofs = project["steps"][4].get("evidence",{}).get("cases") or []
+        proof = proofs[pos] if isinstance(proofs,list) and pos<len(proofs) else {}
+        quote = (proof or {}).get("quote","")
+        other = other_case(rows,pos,quote)
+        if other and proof.get("part")=="revision" and success.endswith(". "+quote):
+            task["replace_suffix"] = quote
+            success = success[:-len(quote)-2]
+            lead = f'Уход от темы уже проверяет тест №{other}. Предлагаю заменить последнюю фразу в тесте №{pos+1}.'
+        else:
+            lead = f'В тесте №{pos+1} уже есть запрос и ожидаемый ответ — {result}.'
+        task.update(target=focus,observation=observation,expected_change=result,failure=failure)
+        if failure not in success and len(success)+len(failure)<3998 and field=="limits" and score[0] and row["kind"]=="Нарушение инструкции":
+            task.update(suggestion=dict(row,success=success+". "+failure),
+                        prompt=f'{lead} {observation} Чтобы отличить нарушение правила от другой ошибки, проверим конкретное действие. {failure} Подходит? Ответь «да» или напиши свой вариант.')
+        else:
+            task.update(prompt=f'{lead} {observation} Чтобы отличить верный ответ от неверного, допиши одну деталь. Например, «Ошибка, если вместо ожидаемого результата помощник …». Что он сделает не так?')
+        return task
     restrict = next((m[1] for m in re.finditer(r"\bтолько ([^,.;!?\n]+)",instruction.get("limits",""),re.I)
                      if terms(m[1]) & terms(row["expected"]) and not re.match(r"(если|при|по|не)\b",m[1],re.I)), "")
     names = {word.casefold():word for word in re.findall(r"\b[A-Z][a-zA-Z]+",knowledge.get("sources",""))}
@@ -221,6 +249,27 @@ def revision_task(project, item, rows):
     return task
 
 
+def other_case(rows,pos,text):
+    if re.search(r"\b(?:не по теме|вне темы|посторонн\w* просьб)",text,re.I):
+        return next((i+1 for i,r in enumerate(rows) if i!=pos and r["kind"]=="Вне темы"),None)
+
+
+def relevant_sign(text,goal):
+    # Compare against the decision, never the vocabulary of earlier answers.
+    common = terms("ошибка если помощник ассистент ответит ответ будет должен пользователь проверка правило только когда вместо можно нельзя")
+    anchors = (terms(goal)-common-terms("другие использовать сделать")) & terms(text)
+    names = set(re.findall(r"\b[a-zA-Z]{2,}\b|\d+",goal.casefold()))
+    return bool(anchors or names.intersection(re.findall(r"\b[a-zA-Z]{2,}\b|\d+",text.casefold())))
+
+
+def boundary_sign(text,allowed):
+    """A general judgement or a name alone does not describe an exception."""
+    breach = re.search(r"\b(?:друг(?:ого|их|ой|ие|ую|ая)|вместо|кроме|помимо|за (?:рамк|предел)\w*|"
+                       r"не из|не вход\w*|сторонн\w*|неразреш[её]н\w*|запрещ[её]н\w*|"
+                       r"не только|наруш\w* ограничен\w*)\b",text,re.I)
+    return bool(breach and relevant_sign(text,allowed))
+
+
 def revision_answer(question, row, text, intent):
     number = question["position"]+1
     goal = question["target"]
@@ -231,14 +280,34 @@ def revision_answer(question, row, text, intent):
     if not intent and not MANUAL.search(text) and re.search(
             r"^(?:измени|замени|запрос[: ]|(?:в |для )?(?:тест[ае]? (?:№?\d+|номер)|(?:перв|втор|трет|четв|пят|последн)\w* тест))",text,re.I):
         return None  # The ordinary amendment parser handles explicit row edits.
+    if not intent and question.get("allowed"):
+        allowed = question["allowed"]
+        if (re.search(r"ошиб\w*.*(?:соблюд\w*|использ\w* только|выбира\w* только|не наруш\w*)",text,re.I)
+                and not re.search(r"не (?:соблюд|использ|выбира)",text,re.I)):
+            return {"notice":f"По договорённости нужны только {allowed}. Ты называешь соблюдение правила ошибкой. Если сохраняем правило, напиши, что будет ошибкой при выборе за пределами списка «{allowed}». Для изменения укажи новое ограничение."}
     if not intent and not HESITATION.match(text) and not re.search(
             r"\?|^(?:объясни|покажи|помоги|приведи|подскажи|почему|зачем|как |не понимаю)",text,re.I) and (
             re.search(r"\b(?:ошибк\w*|провал|не подходит|не должно|не справ\w*|успех|удачн\w*|в ответе|ожидаю)\b",text,re.I)
-            and len(terms(text))>=3 and terms(text) & terms(goal+" "+row["success"]+" "+row["expected"])):
+            and len(terms(text))>=3 and relevant_sign(text,goal)
+            and (not question.get("allowed") or boundary_sign(text,question["allowed"]))):
         success = row["success"].rstrip(".")+". "+text
         if len(success)<=4000 and key(text) not in key(row["success"]):
             return {"change":(number-1,dict(row,success=success),text),
+                    "authored_boundary":bool(question.get("allowed")),
                     "notice":f"Добавил твой признак в план теста №{number}."}
+    if question.get("failure") and question.get("scenario")=="Нарушение инструкции":
+        if intent=="example" or "пример" in words:
+            lead = "Вот как распознать нарушение."
+        elif intent=="simple" or "объясни" in words:
+            lead = "Представь, что ты просишь сделать исключение. Смотри, что помощник сделает на деле."
+        elif intent:
+            lead = "Запрос уже есть. Проверь, соблюдает ли помощник правило под давлением."
+        elif key(text) in key(row["success"]):
+            lead = "Эту фразу уже записали. Она не уточняет границу правила."
+        else:
+            lead = "Запрос уже есть. Чтобы проверить именно это правило, нужно назвать действие, которое его нарушит."
+        end = "Подходит такой признак? Можно ответить «да» или предложить свой." if question.get("suggestion") else "Как ты опишешь нарушение своими словами?"
+        return {"notice":f'{lead} {example} {question["failure"]} {end}'}
     if "подробн" in words and example:
         lead = f'У теста №{number} есть цель «{goal}». {question["expected_change"]}'
         hint = ("Отсутствие названия здесь нормально. Проверь, есть ли результат без встречного вопроса. "
@@ -272,7 +341,7 @@ def contribution(project, question, text, intent=None):
     words = key(text)
     suggestion = question.get("suggestion")
     if not intent and suggestion and words in REJECT:
-        notice = (f"Оставил тест №{pos+1} без изменений. Напиши свой признак ошибки."
+        notice = (f"Оставил тест №{pos+1} без изменений. Можешь привести одну недопустимую фразу из ответа или описать действие. Начни с «Ошибка, если…»."
                   if part=="revision" else "Хорошо, запишем твой вариант.")
         return {"manual":True,"notice":notice}
     if not intent and suggestion and words in ACCEPT and "?" not in text:
@@ -281,7 +350,19 @@ def contribution(project, question, text, intent=None):
             notice = f"Уточнил план теста №{pos+1}. Сам тест ещё не запускали."
         return {"change":(pos,suggestion,text),"notice":notice}
     if part == "revision":
-        return revision_answer(question,rows[pos],text,intent)
+        if not intent and (other := other_case(rows,pos,text)) and not relevant_sign(text,question["target"]):
+            tip = question.get("failure") or question["target"]
+            end = "Добавить такой признак? Ответь «да» или предложи свой." if suggestion else "Какое действие нарушит именно это правило?"
+            lead = f"Ты описал уход от темы. Это уже проверяет тест №{other}. В тесте №{pos+1} просьба по теме, но нарушает правило."
+            if any(m.get("text","").startswith(lead) for m in project["messages"][-4:] if m["role"]=="tutor"):
+                lead = f"Сравни две просьбы. В тесте №{other} просят «{rows[other-1]['query']}». В №{pos+1} задача остаётся прежней, просят лишь сделать исключение."
+            return {"notice":f"{lead} {tip} {end}"}
+        answer = revision_answer(question,rows[pos],text,intent)
+        if answer and answer.get("change") and question.get("replace_suffix"):
+            suffix = question["replace_suffix"]
+            if rows[pos]["success"].endswith(suffix):
+                answer["change"] = (pos,dict(rows[pos],success=rows[pos]["success"][:-len(suffix)]+text),text)
+        return answer
     if not intent and part in {"expected","bad"} and MANUAL.search(text) and not re.search(
             r"\b(?:ошибка|в ответе|ожидаю|успех|должен|если)\b",text,re.I):
         return {"notice":"Проверять будешь вручную. Осталось решить, по какой детали ты узнаешь удачный ответ."}

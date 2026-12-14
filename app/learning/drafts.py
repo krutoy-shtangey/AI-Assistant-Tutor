@@ -4,7 +4,9 @@ from copy import deepcopy
 from app.learning.adaptive import EXTRA_FIELDS, draft_suggestions
 from app.learning.course import STAGES
 from app.learning.decisions import dismiss_proposal, persist_decisions, remember_unclassified
-from app.learning.review import review_affected
+from app.learning.review import review_affected, revision_feedback
+from app.learning.casework import revision_task
+from app.learning.traceability import obligations
 
 
 class Problem(Exception):
@@ -81,6 +83,14 @@ def save_draft(project, index, incoming, *, manual_fields=()):
                         or any(step["draft"].get(key) for key in changed))
     status = "stale" if project.get("discussion") and step["status"] == "stale" else "draft"
     review = step.get("review") if project.get("discussion") and not review_affected(step,index,changed) else None
+    if index==4 and "cases" in changed and project.get("discussion"):
+        # Editing a different test does not address the assessor's observation.
+        notes = revision_feedback(step)
+        identity = notes[0].get("unlinked_decision") if notes else None
+        before = step["draft"].get("cases",[])
+        if identity and (task:=revision_task(project,obligations(project,index).get(identity),before)):
+            if before[task["position"]] in draft.get("cases",[]):
+                review = step["review"]
     step.update(draft=draft, status=status, review=review)
     if manual_fields:
         step.pop("completion_note",None)

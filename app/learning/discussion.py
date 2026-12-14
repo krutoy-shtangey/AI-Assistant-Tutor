@@ -568,6 +568,13 @@ def input_choices(draft):
 
 
 def lesson_action(project,index, *, candidate=None, resume=True):
+    action = _lesson_action(project,index,candidate=candidate,resume=resume)
+    if q:=action.get("question"):
+        action["attempts"] = attempts(project,index,q)
+    return action
+
+
+def _lesson_action(project,index, *, candidate=None, resume=True):
     """The same decision drives the reply, the browser and the next incoming turn."""
     step = project["steps"][index]
     if step.get("proposal"):
@@ -826,26 +833,58 @@ def focused_help(project, index, question, *, off_topic=False):
     return " ".join(pieces) or question["prompt"]
 
 
-def stalled_question(project, index, question, plan):
-    field = question["field"]
-    recent = project["messages"][-1] if project["messages"] else {}
-    active = plan["active_question"] or recent.get("answer_guidance") or {}
-    if (plan["teaching"] or plan["proposal"] or field in plan["patches"].get(index,{})
-            or active.get("criterion") != question["criterion"] or active.get("part") != question.get("part")):
-        return False
+def task_key(question):
+    return tuple((question or {}).get(k) for k in
+                 ("criterion","review_criterion","gap","revision","position","scenario","part"))
+
+
+def attempts(project,index,question):
+    """Count attempts on the same obligation, including across review and reload."""
     count = 0
     for row in reversed(project["messages"]):
-        if row["stage"] != index or row["role"] != "user" or row.get("intent") or row.get("decision_intent") == "explain":
+        if row["stage"] != index or row["role"] != "user" or row.get("intent") or row.get("decision_intent")=="explain":
             continue
         prior = row.get("answer_question") or row.get("answer_guidance") or {}
-        if prior.get("criterion") != question["criterion"] or prior.get("part") != question.get("part"):
-            break
-        if field in row.get("resolved_fields",[]):
+        if task_key(prior)!=task_key(question):
+            if question.get("revision") and prior.get("revision"):
+                continue
             break
         count += 1
-        if count >= 2:
-            return True
-    return False
+    return count
+
+
+def stalled_question(project,index,question,plan):
+    return (not plan["teaching"] and not plan["proposal"]
+            and task_key(plan["active_question"])==task_key(question)
+            and attempts(project,index,question)>=2)
+
+
+def retry_help(project,index,question):
+    tip = focused_help(project,index,question)
+    if question.get("choices"):
+        return tip+" Выбери ближайший вариант по номеру или напиши свой."
+    if question.get("suggestion"):
+        return question.get("failure",tip)+" Если подходит, ответь «да». Можно написать свой вариант."
+    if question.get("revision"):
+        return tip+" "+question["prompt"]
+    if index==0 and question["field"]=="purpose":
+        return "Начни с одной работы, которую хочется ускорить. Например, «Хочу, чтобы помощник составлял конспект по моим записям». Какую работу ты поручишь ему?"
+    if index==1 and question["field"]=="missing":
+        return ("Представь, что ни один доступный источник не подтвердил нужный факт. "
+                "Чтобы помощник ничего не выдумал, можно написать «Если факт не подтверждён, скажи об этом и не строй на нём ответ». "
+                "Как поступить в твоём проекте?")
+    if index==2 and question["field"]=="reasoning":
+        rule = projected_draft(project,1).get("limits","").splitlines()
+        if rule:
+            return (f'Возьми принятое правило «{rule[0]}». Покажи один ответ, в котором оно нарушено. '
+                    'Начни с «Если убрать это правило, помощник может…». Так станет видно, зачем оно нужно.')
+    if index==4 and question.get("part")=="query":
+        query = projected_draft(project,0).get("queries","")
+        if isinstance(query,str) and query.strip():
+            return f'Уже есть пример из проекта «{query.strip().splitlines()[0]}». Возьми его за основу и напиши одну просьбу, которую можно отправить без пояснений.'
+    if index==3 and question["field"]=="strategy":
+        return "Речь о постоянном хранилище. Даже без него можно искать сведения во внешних источниках. Нужна ли отдельная база? Можно ответить «да» или «нет»."
+    return "Давай заполним только один пункт. "+tip+" "+question["prompt"]
 
 
 def model_context(project, index, message, question, turn, intent):
@@ -872,6 +911,7 @@ def model_context(project, index, message, question, turn, intent):
         "project": project["name"], "stage": index, "level": project["level"],
         "message": message if intent else None,
         "help": intent, "active_question": question,
+        "attempts": attempts(project,index,question) if question else 0,
         "goal": STAGES[index]["goal"], "assignment": STAGES[index]["task"], "criteria": criteria(index),
         "assistant_user": audience or None,
         "personal_use": personal,
@@ -906,6 +946,7 @@ def mentor_payload(context, operation):
     keys = ("project","stage","level","active_question","assistant_user","personal_use","pending")
     data = {key:context[key] for key in keys}
     if operation != "extract":
+        data["attempts"] = context.get("attempts",0)
         data["pending"] = [item if item["stage"] != 2 else {"stage":2,"field":item["field"]}
                            for item in context["pending"]]
     for key in {
@@ -1899,6 +1940,7 @@ def discussion_plan(project, index, text, answer, turn, intent, active_question=
                     proof["previous"] = proofs[position]
                 if case == active_question.get("suggestion"):
                     proof["example"] = active_question.get("full_prompt",active_question["prompt"])
+                if case == active_question.get("suggestion") or contribution.get("authored_boundary"):
                     identity = active_question.get("revision")
                     if identity and (item := obligations(project,4).get(identity)):
                         proof["confirmed_goal"] = fingerprint([item,case])
@@ -2160,7 +2202,9 @@ def finish_discussion(project, index, plan, response, *, preview=None):
             fallback = plan["active_question"]
         elif not plan.get("case_part"):
             reply = reply_with_active_question(reply)
-            if not reply or VAGUE_FEEDBACK.search(reply) or kind=="off_topic":
+            if stalled_question(project,index,pending,plan):
+                reply = retry_help(preview,index,pending)
+            elif not reply or VAGUE_FEEDBACK.search(reply) or kind=="off_topic":
                 reply = focused_help(preview,index,pending,off_topic=kind=="off_topic")
     elif plan.get("case_part") and action.get("question"):
         question = action["question"]
@@ -2183,10 +2227,8 @@ def finish_discussion(project, index, plan, response, *, preview=None):
     elif not (plan["teaching"] or instruction or plan["unresolved_reference"] or kind=="off_topic"):
         pending = action.get("question")
         if pending and stalled_question(project,index,pending,plan):
-            tip = focused_help(preview,index,pending)
-            if any(row.get("text")==tip for row in project["messages"][-4:]):
-                tip = "Можешь нажать «Покажи пример» и выбрать подходящий вариант или изменить его."
-            reply, fallback, question = tip, dict(pending,inline=True), None
+            reply = retry_help(preview,index,pending)
+            fallback, question = dict(pending,inline=True), None
         elif pending and action.get("fallback"):
             question = None
             fallback = pending if pending.get("choices") else dict(pending,inline=True)
@@ -2203,6 +2245,15 @@ def finish_discussion(project, index, plan, response, *, preview=None):
             reply = focused_help(preview,index,current,off_topic=kind=="off_topic")
             if not plan["teaching"] and not question:
                 fallback = current
+    if action["kind"] in {"ask","revise","clarify"} and not plan.get("case_part"):
+        current = action["question"]
+        if re.search(r"можно (?:уже )?проверить этап|этап (?:завершён|пройден)",reply,re.I):
+            reply = focused_help(preview,index,current)
+        if not plan["teaching"] and plan["progress"] and task_key(current)==task_key(plan["active_question"]):
+            others = [decision_fields(index)[k] for k in plan["patches"].get(index,{})
+                      if k!=current["field"] and k in decision_fields(index)]
+            if others:
+                reply = f'Записал «{others[0]}». Отдельно нужен пункт «{current["label"]}». '+focused_help(preview,index,current)
     if question:
         reply = reply_with_active_question(reply)
     if not reply:

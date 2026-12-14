@@ -300,10 +300,51 @@ def exact_links(stage, required, targets):
     return validated_links(stage, required, targets, links)
 
 
+def unchanged_links(project, stage, required, targets, modes):
+    """Reuse evidence, never grades. Verify legacy snapshots against the review hash."""
+    step = project["steps"][stage]
+    prior = next((r["trace"] for r in reversed(step.get("history",[])) if r.get("trace")), {})
+    if prior.get("version") != VERSION:
+        return []
+    hashes = prior.get("witnesses",{})
+    if not hashes and stage==4:
+        for record in reversed(project.get("decisions",[])):
+            if record["stage"]!=stage or record["destination"]!="cases" or not isinstance(record["meaning"],list):
+                continue
+            rows = {f"case{i}":r for i,r in enumerate(record["meaning"],1)}
+            if fingerprint([required,rows,modes])==prior.get("scope"):
+                hashes = {k:fingerprint([required,v,modes]) for k,v in rows.items()}
+                break
+    return [link for link in prior.get("links",[]) if (k:=link.get("target")) in targets
+            and hashes.get(k)==fingerprint([required,targets[k],modes])]
+
+
+def format_witness(item,required,targets,linked):
+    """A composite format needs every line, including numeric constraints."""
+    lines = item["text"].splitlines()
+    if len(lines)<2:
+        return None
+    covered = {key(required[k]["text"]) for k in linked if required[k]["field"] in {"output","format"}}
+    remaining = [re.sub(r"^(?:главная задача|важно), чтобы ","",line,flags=re.I)
+                 for line in lines if line.strip() and key(line) not in covered]
+    if not remaining:
+        return None
+    for target,row in targets.items():
+        behavior = linked.get("observable_behavior."+row["requirement"],{})
+        if row["kind"]!="Обычный" or behavior.get("target")!=target:
+            continue
+        if all(any(line.casefold() in row[k].casefold() for k in ("expected","success")) for line in remaining):
+            quote = max(remaining,key=lambda line:(len(re.findall(r"\d+",line)),len(line)))
+            return dict(id=item["id"],target=target,trigger=row["query"],quote=quote)
+
+
 def certificate(project, stage, links):
     required, targets = obligations(project,stage), witnesses(project,stage)
     modes = selected_source_modes(project,stage)
-    checked = validated_links(stage,required,targets,links,modes)
+    prior = unchanged_links(project,stage,required,targets,modes)
+    checked = {v["id"]:v for v in validated_links(stage,required,targets,prior,modes)}
+    checked.update({v["id"]:v for v in validated_links(stage,required,targets,links,modes)})
+    checked = list(checked.values())
     if stage == 4:
         # A rule copied verbatim into the instruction is the same obligation.
         # A confirmed goal additionally needs a model-linked ordinary function,
@@ -315,10 +356,14 @@ def certificate(project, stage, links):
             if identity in linked:
                 continue
             if item["field"]=="limits":
-                for other,link in linked.items():
-                    if required[other]["field"]=="limits" and required[other]["text"]==item["text"]:
-                        extra.append(dict(link,id=identity))
-                        break
+                for (target,row),proof in zip(targets.items(),proofs if isinstance(proofs,list) else []):
+                    if (row["kind"]=="Нарушение инструкции" and isinstance(proof,dict)
+                            and proof.get("confirmed_goal")==fingerprint([item,row])
+                            and item["text"] in row["query"] and item["text"] in row["success"]
+                            and (("example" in proof and "Ошибка — " in row["success"])
+                                 or (proof.get("part")=="revision" and proof.get("quote")
+                                     and row["success"].endswith(proof["quote"])))):
+                        extra.append(dict(id=identity,target=target,trigger=row["query"],quote=row["success"]))
             if item["field"]!="output" or not isinstance(proofs,list):
                 continue
             for (target,row),proof in zip(targets.items(),proofs):
@@ -327,8 +372,20 @@ def certificate(project, stage, links):
                         and isinstance(proof,dict) and proof.get("confirmed_goal")==fingerprint([item,row])
                         and item["text"].casefold() in row["expected"].casefold()):
                     extra.append(dict(id=identity,target=target,trigger=row["query"],quote=row["expected"]))
-        checked.extend(validated_links(stage,required,targets,extra))
-    return {"version":VERSION,"scope":fingerprint([required,targets,modes]),"links":checked}
+        linked.update({v["id"]:v for v in validated_links(stage,required,targets,extra)})
+        for identity,item in required.items():
+            if identity in linked:
+                continue
+            if item["field"]=="limits":
+                match = next((v for k,v in linked.items() if required[k]["field"]=="limits"
+                              and required[k]["text"]==item["text"]),None)
+                if match:
+                    linked[identity] = dict(match,id=identity)
+            elif item["field"]=="format" and (link:=format_witness(item,required,targets,linked)):
+                linked[identity]=link
+        checked = validated_links(stage,required,targets,list(linked.values()))
+    hashes = {k:fingerprint([required,v,modes]) for k,v in targets.items()}
+    return {"version":VERSION,"scope":fingerprint([required,targets,modes]),"links":checked,"witnesses":hashes}
 
 
 def first_gap(project, stage, certificate_data=None):
